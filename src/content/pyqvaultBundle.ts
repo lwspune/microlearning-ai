@@ -38,11 +38,40 @@ export type BundleCourse = {
 
 export type PyqVaultBundle = { courses: BundleCourse[]; chapters: SeedPayload[] };
 
-/** The pilot: Std XII Maths for the Maharashtra Board and CBSE (owner, 2026-10-27); NDA Maths, both years (owner, 2026-11-22). */
+/**
+ * The pilot: Std XII Maths for the Maharashtra Board and CBSE (owner, 2026-10-27); NDA Maths, both years
+ * (owner, 2026-11-22); every other course with chapters, in every subject (owner, 2026-11-27). A board course
+ * goes one standard per PYQ Vault exam (CBSE Class 11 and 12 are two exams there); an entrance exam takes
+ * every year. NEET has no biology course here yet, and CDS, AFCAT and CAPF have no chapters.
+ */
 export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "mh-board", exam: "mh-hsc-12", subject: "maths", standard: 12 },
   { course: "cbse", exam: "cbse-12", subject: "maths", standard: 12 },
   { course: "nda", exam: "nda", subject: "maths" },
+  { course: "cbse", exam: "cbse-11", subject: "maths", standard: 11 },
+  { course: "cbse", exam: "cbse-11", subject: "physics", standard: 11 },
+  { course: "cbse", exam: "cbse-11", subject: "chemistry", standard: 11 },
+  { course: "cbse", exam: "cbse-12", subject: "physics", standard: 12 },
+  { course: "cbse", exam: "cbse-12", subject: "chemistry", standard: 12 },
+  { course: "mh-board", exam: "mh-sb-9", subject: "maths", standard: 9 },
+  { course: "mh-board", exam: "mh-ssc-10", subject: "maths", standard: 10 },
+  { course: "mh-board", exam: "mh-sb-11", subject: "maths", standard: 11 },
+  { course: "mh-board", exam: "mh-sb-11", subject: "physics", standard: 11 },
+  { course: "mh-board", exam: "mh-sb-11", subject: "chemistry", standard: 11 },
+  { course: "mh-board", exam: "mh-sb-11", subject: "biology", standard: 11 },
+  { course: "mh-board", exam: "mh-hsc-12", subject: "physics", standard: 12 },
+  { course: "mh-board", exam: "mh-hsc-12", subject: "chemistry", standard: 12 },
+  { course: "mh-board", exam: "mh-hsc-12", subject: "biology", standard: 12 },
+  { course: "mht-cet", exam: "mht-cet", subject: "maths" },
+  { course: "mht-cet", exam: "mht-cet", subject: "physics" },
+  { course: "mht-cet", exam: "mht-cet", subject: "chemistry" },
+  { course: "jee-main", exam: "jee-mains", subject: "maths" },
+  { course: "jee-main", exam: "jee-mains", subject: "physics" },
+  { course: "jee-main", exam: "jee-mains", subject: "chemistry" },
+  { course: "neet", exam: "neet", subject: "physics" },
+  { course: "neet", exam: "neet", subject: "chemistry" },
+  { course: "nda", exam: "nda", subject: "physics" },
+  { course: "nda", exam: "nda", subject: "chemistry" },
 ];
 
 /** `verified` must only be true when the sympy verifier has passed for these chapters. */

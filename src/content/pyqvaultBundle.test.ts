@@ -12,26 +12,54 @@ describe("pyqvaultBundle", () => {
       ["mh-hsc-12-maths", "mh-hsc-12", "maths", 12],
       ["cbse-12-maths", "cbse-12", "maths", 12],
       ["nda-maths", "nda", "maths", 12],
+      ["cbse-11-maths", "cbse-11", "maths", 11],
+      ["cbse-11-physics", "cbse-11", "physics", 11],
+      ["cbse-11-chemistry", "cbse-11", "chemistry", 11],
+      ["cbse-12-physics", "cbse-12", "physics", 12],
+      ["cbse-12-chemistry", "cbse-12", "chemistry", 12],
+      ["mh-sb-9-maths", "mh-sb-9", "maths", 9],
+      ["mh-ssc-10-maths", "mh-ssc-10", "maths", 10],
+      ["mh-sb-11-maths", "mh-sb-11", "maths", 11],
+      ["mh-sb-11-physics", "mh-sb-11", "physics", 11],
+      ["mh-sb-11-chemistry", "mh-sb-11", "chemistry", 11],
+      ["mh-sb-11-biology", "mh-sb-11", "biology", 11],
+      ["mh-hsc-12-physics", "mh-hsc-12", "physics", 12],
+      ["mh-hsc-12-chemistry", "mh-hsc-12", "chemistry", 12],
+      ["mh-hsc-12-biology", "mh-hsc-12", "biology", 12],
+      ["mht-cet-maths", "mht-cet", "maths", 12],
+      ["mht-cet-physics", "mht-cet", "physics", 12],
+      ["mht-cet-chemistry", "mht-cet", "chemistry", 12],
+      ["jee-mains-maths", "jee-mains", "maths", 12],
+      ["jee-mains-physics", "jee-mains", "physics", 12],
+      ["jee-mains-chemistry", "jee-mains", "chemistry", 12],
+      ["neet-physics", "neet", "physics", 12],
+      ["neet-chemistry", "neet", "chemistry", 12],
+      ["nda-physics", "nda", "physics", 12],
+      ["nda-chemistry", "nda", "chemistry", 11],
     ]);
   });
 
-  it("takes every Maths chapter of the target's standard (every standard when it names none), in the course's order", () => {
+  it("takes every chapter of the target's subject and standard (every standard when it names none), in the course's order", () => {
     for (const target of PYQVAULT_TARGETS) {
       const course = courses.find((c) => c.slug === target.course)!;
       const expected = course.chapters
         .map((entry) => resolveEntry(entry, chapters))
-        .filter((r) => (target.standard === undefined || r.standard === target.standard) && r.subject === "maths")
+        .filter((r) => (target.standard === undefined || r.standard === target.standard) && r.subject === target.subject)
         .map((r) => r.slug);
-      const got = bundle.courses.find((c) => c.exam === target.exam)!.chapters.map((c) => c.slug);
+      const got = bundle.courses.find((c) => c.slug === `${target.exam}-${target.subject}`)!.chapters.map((c) => c.slug);
       expect(got).toEqual(expected);
     }
-    expect(bundle.courses[0].chapters).toHaveLength(15);
-    expect(bundle.courses[1].chapters).toHaveLength(13);
-    expect(bundle.courses[2].chapters).toHaveLength(31);
+    const size = (slug: string) => bundle.courses.find((c) => c.slug === slug)!.chapters.length;
+    expect(size("mh-hsc-12-maths")).toBe(15);
+    expect(size("cbse-12-maths")).toBe(13);
+    expect(size("nda-maths")).toBe(31);
+    expect(size("mh-hsc-12-chemistry")).toBe(16);
+    expect(size("jee-mains-physics")).toBe(27);
+    expect(size("nda-chemistry")).toBe(11);
   });
 
   it("exports NDA across Std XI and XII: each chapter keeps its own standard, the course takes the highest", () => {
-    const nda = bundle.courses.find((c) => c.exam === "nda")!;
+    const nda = bundle.courses.find((c) => c.slug === "nda-maths")!;
     const course = courses.find((c) => c.slug === "nda")!;
     const maths = course.chapters.map((e) => resolveEntry(e, chapters)).filter((r) => r.subject === "maths");
     expect(nda.chapters.map((c) => c.standard)).toEqual(maths.map((r) => r.standard));
@@ -42,7 +70,7 @@ describe("pyqvaultBundle", () => {
   it("gives each part the concepts the course shows from that pool chapter", () => {
     for (const target of PYQVAULT_TARGETS) {
       const course = courses.find((c) => c.slug === target.course)!;
-      const out = bundle.courses.find((c) => c.exam === target.exam)!;
+      const out = bundle.courses.find((c) => c.slug === `${target.exam}-${target.subject}`)!;
       for (const ch of out.chapters) {
         const entry = course.chapters.find((e) => resolveEntry(e, chapters).slug === ch.slug && resolveEntry(e, chapters).standard === ch.standard)!;
         const expected = partsOf(entry).map((p) => {
