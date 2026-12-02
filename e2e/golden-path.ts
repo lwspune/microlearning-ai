@@ -155,8 +155,12 @@ await (async () => {
     await page.goto(BASE + "/courses/mht-cet");
     const cetLimits = page.getByRole("link", { name: /Limits/ });
     await cetLimits.waitFor();
-    const cetHeadings = await page.locator("main h3").filter({ visible: true }).allInnerTexts();
-    check(cetHeadings.join("|").toUpperCase() === "STD XI|STD XII", `MHT-CET: Std XI and Std XII headings (got ${cetHeadings.join("|")})`);
+    // One section per subject, each split into Std XI and Std XII.
+    const cetHeadings = await page.locator("main h2, main h3").filter({ visible: true }).allInnerTexts();
+    check(
+      cetHeadings.join("|").toUpperCase() === "MATHS|STD XI|STD XII|PHYSICS|STD XI|STD XII|CHEMISTRY|STD XI|STD XII",
+      `MHT-CET: Maths, Physics and Chemistry, each with Std XI and Std XII (got ${cetHeadings.join("|")})`,
+    );
     check(!(await page.getByRole("link", { name: /Continuity/ }).count()), "MHT-CET: Continuity is not a chapter of its own");
     check(!(await page.getByRole("link", { name: /Measures of Dispersion/ }).count()), "MHT-CET: Measures of Dispersion is left out");
     await shot("00-cet-course");
