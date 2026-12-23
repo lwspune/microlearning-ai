@@ -13,10 +13,10 @@ describe("Std XII Enhancement of Food Production chapter", () => {
     expect([enhancementFoodProduction.subject, enhancementFoodProduction.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 9 concepts, 6 edges", () => {
+  it("keeps the graph: 10 concepts, 7 edges", () => {
     const edges = enhancementFoodProduction.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(enhancementFoodProduction.graph).toHaveLength(9);
-    expect(edges).toBe(6);
+    expect(enhancementFoodProduction.graph).toHaveLength(10);
+    expect(edges).toBe(7);
   });
 
   it("keeps edges transitively reduced", () => {
