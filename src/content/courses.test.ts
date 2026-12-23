@@ -1763,7 +1763,7 @@ describe("the catalog", () => {
 
     it("places concepts where NCERT teaches them, not where the MH books do", () => {
       // Binomial nomenclature is NCERT's Living World; the chromosome's shapes are its Cell chapter.
-      expect(parts("neet", "the-living-world")).toEqual(["living-world C01", "systematics C01"]);
+      expect(parts("neet", "the-living-world")).toEqual(["living-world C01,C05", "systematics C01"]);
       expect(parts("neet", "biological-classification")).toEqual(["systematics C02,C03,C04,C05,C06"]);
       expect(parts("neet", "cell-the-unit-of-life")).toEqual(["cell-structure", "inheritance-and-variation C07"]);
       expect(parts("neet", "structural-organisation-in-animals")).toEqual(["animal-tissue"]);
@@ -1778,8 +1778,8 @@ describe("the catalog", () => {
         expect(parts(slug, "human-reproduction")).toEqual(["reproduction-in-animals C02,C03,C04,C05,C06,C07,C08,C09,C10"]);
         expect(parts(slug, "reproductive-health")).toEqual(["reproduction-in-animals C11,C12"]);
         expect(parts(slug, "microbes-in-human-welfare")).toEqual(["enhancement-food-production C05,C06,C07,C08,C09"]);
-        expect(parts(slug, "biotechnology-principles-and-processes")).toEqual(["biotechnology C01,C02,C03"]);
-        expect(parts(slug, "biotechnology-and-its-applications")).toEqual(["biotechnology C04,C05,C06,C07"]);
+        expect(parts(slug, "biotechnology-principles-and-processes")).toEqual(["biotechnology C01,C02,C03,C08,C09"]);
+        expect(parts(slug, "biotechnology-and-its-applications")).toEqual(["biotechnology C04,C05,C06,C07,C10"]);
         expect(parts(slug, "organisms-and-populations")).toEqual(["organisms-populations C03,C04,C05,C06"]);
         expect(parts(slug, "ecosystem")).toEqual(["ecosystems-energy-flow C01,C02,C03,C04"]);
         expect(parts(slug, "biodiversity-and-conservation")).toEqual(["biodiversity-conservation C01,C02,C03"]);
@@ -1839,6 +1839,36 @@ describe("the catalog", () => {
       const slugs = biologyOf("neet").map((r) => r.slug);
       expect(slugs).toContain("biomolecules-bio");
       expect(biologyOf("cbse").map((r) => r.slug)).toEqual(slugs.slice(XI.length));
+    });
+
+    // Phase 2: what NEET and CBSE ask that the MH books don't teach, appended to the pool chapters.
+    const gaps: [chapter: string, concept: string, courses: string[]][] = [
+      ["living-world", "taxonomic-categories", ["neet"]],
+      ["morphology-flowering-plants", "floral-formula-families", ["neet"]],
+      ["animal-tissue", "frog", ["neet"]],
+      ["cell-structure", "cytoskeleton-cilia-centrioles", ["neet"]],
+      ["biotechnology", "selecting-recombinants-hosts", ["neet", "cbse"]],
+      ["biotechnology", "isolating-dna-bioreactors", ["neet", "cbse"]],
+      ["biotechnology", "rna-interference", ["neet", "cbse"]],
+    ];
+
+    it("puts each gap concept in its pool chapter, covered by exactly the courses that ask it", () => {
+      for (const [slug, concept, want] of gaps) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        const id = ch.graph.find((n) => n.slug === concept)?.id;
+        expect(id, `${slug}/${concept} is in the graph`).toBeDefined();
+        const have = coursesIn("school").filter((c) => coveredIds(c, ch).has(id!)).map((c) => c.slug);
+        expect(have.sort(), `${slug}/${concept}`).toEqual([...want].sort());
+      }
+    });
+
+    it("appends the gap concepts after the book's, with the next ids, sourced from the exams", () => {
+      for (const slug of new Set(gaps.map(([s]) => s))) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        const added = ch.graph.filter((n) => gaps.some(([s, concept]) => s === slug && concept === n.slug));
+        expect(ch.graph.slice(ch.graph.length - added.length), slug).toEqual(added);
+        for (const n of added) expect(n.sources.some((s) => s.startsWith("mh-sb-")), `${slug} ${n.id}`).toBe(false);
+      }
     });
 
     it("has every list approved", () => {
@@ -2035,12 +2065,13 @@ describe("the catalog", () => {
       expect(standards.lastIndexOf(11)).toBeLessThan(standards.indexOf(12));
     });
 
-    it("puts biology after chemistry and covers each chapter whole", () => {
+    it("puts biology after chemistry and covers each chapter's book concepts", () => {
       const subjects = resolved.map((r) => r.subject);
       expect(subjects.lastIndexOf("chemistry")).toBeLessThan(subjects.indexOf("biology"));
       expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
-      for (const e of findCourse("mh-board")!.chapters.filter((x) => chapters.find((c) => c.slug === x.chapter)?.subject === "biology")) {
-        expect(e.coverage, e.chapter).toBeUndefined();
+      for (const ch of chapters.filter((c) => c.subject === "biology")) {
+        const book = ch.graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => n.id);
+        expect([...coveredIds(findCourse("mh-board")!, ch)].sort(), ch.slug).toEqual(book.sort());
       }
     });
   });

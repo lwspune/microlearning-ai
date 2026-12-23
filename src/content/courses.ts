@@ -350,15 +350,15 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
   const xi = (slug: string, title: string, entry: CourseChapter): CourseChapter => ({ ...entry, slug, title, standard: 11 });
   const xii = (slug: string, title: string, entry: CourseChapter): CourseChapter => ({ ...entry, slug, title, standard: 12 });
   const classXI = [
-    // Taxonomic aids left the 2024 syllabus (no NEET question since).
-    xi("the-living-world", "The Living World", { ...bio("living-world", ["C01"]), more: [bio("systematics", ["C01"])] }),
+    // Taxonomic aids left the 2024 syllabus (no NEET question since); taxonomic categories (C05) are NEET's, not the book's.
+    xi("the-living-world", "The Living World", { ...bio("living-world", ["C01", "C05"]), more: [bio("systematics", ["C01"])] }),
     xi("biological-classification", "Biological Classification", bio("systematics", range(2, 6))),
     // The 2024 syllabus lists algae to gymnosperms; the rationalised book keeps angiosperms only in passing.
     xi("plant-kingdom", "Plant Kingdom", bio("kingdom-plantae", range(1, 7), ["C06"])),
     xi("animal-kingdom", "Animal Kingdom", { chapter: "kingdom-animalia" }),
     xi("morphology-of-flowering-plants", "Morphology of Flowering Plants", { chapter: "morphology-flowering-plants" }),
     xi("anatomy-of-flowering-plants", "Anatomy of Flowering Plants", { chapter: "plant-tissues" }),
-    // NEET asked the cockroach up to 2024 and the frog from 2025.
+    // NEET asked the cockroach up to 2024 and the frog (C08, phase 2) from 2025.
     xi("structural-organisation-in-animals", "Structural Organisation in Animals", { chapter: "animal-tissue" }),
     xi("cell-the-unit-of-life", "Cell: The Unit of Life", { chapter: "cell-structure", more: [bio("inheritance-and-variation", ["C07"])] }),
     xi("biomolecules-bio", "Biomolecules", { chapter: "biomolecules-bio" }),
@@ -385,8 +385,8 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xii("evolution", "Evolution", { chapter: "origin-and-evolution-of-life" }),
     xii("human-health-and-disease", "Human Health and Disease", { chapter: "human-health-diseases" }),
     xii("microbes-in-human-welfare", "Microbes in Human Welfare", bio("enhancement-food-production", range(5, 9))),
-    xii("biotechnology-principles-and-processes", "Biotechnology: Principles and Processes", bio("biotechnology", range(1, 3))),
-    xii("biotechnology-and-its-applications", "Biotechnology and its Applications", bio("biotechnology", range(4, 7))),
+    xii("biotechnology-principles-and-processes", "Biotechnology: Principles and Processes", bio("biotechnology", [...range(1, 3), "C08", "C09"])),
+    xii("biotechnology-and-its-applications", "Biotechnology and its Applications", bio("biotechnology", [...range(4, 7), "C10"])),
     xii("organisms-and-populations", "Organisms and Populations", bio("organisms-populations", range(3, 6))),
     xii("ecosystem", "Ecosystem", bio("ecosystems-energy-flow", range(1, 4))),
     xii("biodiversity-and-conservation", "Biodiversity and Conservation", bio("biodiversity-conservation", range(1, 3))),
@@ -541,16 +541,16 @@ export const courses: Course[] = [
       { chapter: "polymers" },
       { chapter: "green-chemistry-nanochemistry" },
       // Std XI Biology, Balbharati book order, before Std XII (PLAN.md "Std XI and XII Biology").
-      { chapter: "living-world" },
+      book("living-world", 4),
       { chapter: "systematics" },
       { chapter: "kingdom-plantae" },
       { chapter: "kingdom-animalia" },
-      { chapter: "cell-structure" },
+      book("cell-structure", 6),
       { chapter: "biomolecules-bio" },
       { chapter: "cell-division" },
       { chapter: "plant-tissues" },
-      { chapter: "morphology-flowering-plants" },
-      { chapter: "animal-tissue" },
+      book("morphology-flowering-plants", 7),
+      book("animal-tissue", 7),
       { chapter: "cockroach" },
       { chapter: "photosynthesis" },
       { chapter: "respiration-energy-transfer" },
@@ -569,7 +569,7 @@ export const courses: Course[] = [
       { chapter: "control-coordination" },
       { chapter: "human-health-diseases" },
       { chapter: "enhancement-food-production" },
-      { chapter: "biotechnology" },
+      book("biotechnology", 7),
       { chapter: "organisms-populations" },
       { chapter: "ecosystems-energy-flow" },
       { chapter: "biodiversity-conservation" },

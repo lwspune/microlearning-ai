@@ -48,4 +48,20 @@ export const graph: GraphNode[] = [
     oneLiner: t`A biopatent protects a biological invention such as a GM strain; biopiracy takes biological resources and traditional knowledge without benefit-sharing, as with neem, basmati and turmeric`,
     prereqs: ["C05"], ext: [], sources: [S("Biopatent and Biopiracy")],
   },
+  // NCERT's processes and RNAi (NEET and CBSE, PLAN.md "Biology for NEET and CBSE Class 12", phase 2)
+  {
+    id: "C08", slug: "selecting-recombinants-hosts", title: "Selecting recombinants and competent hosts", group: "Processes", tier: "core",
+    oneLiner: t`Inserting a gene into a marker gene inactivates it, so recombinants show up (white colonies, or lost antibiotic resistance); cells take up DNA after Ca²⁺ and a heat shock, by microinjection or by a gene gun`,
+    prereqs: ["C02"], ext: [], sources: ["cbse/biotechnology-principles-and-processes#Cloning Vectors and Competent Host", "neet/biotechnology-principles-and-processes#Cloning Vectors and Competent Hosts"],
+  },
+  {
+    id: "C09", slug: "isolating-dna-bioreactors", title: "Isolating DNA, gel electrophoresis and bioreactors", group: "Processes", tier: "core",
+    oneLiner: t`Enzymes break the cell and remove RNA and protein, chilled ethanol precipitates DNA, agarose gels sort fragments by size; bioreactors grow the host at scale and downstream processing purifies the product`,
+    prereqs: ["C02"], ext: [], sources: ["cbse/biotechnology-principles-and-processes#Isolation, Cutting and Amplification of DNA", "cbse/biotechnology-principles-and-processes#Insertion, Expression and Downstream Processing", "neet/biotechnology-principles-and-processes#Restriction Enzymes and Gel Electrophoresis", "neet/biotechnology-principles-and-processes#Processes and Bioreactors"],
+  },
+  {
+    id: "C10", slug: "rna-interference", title: "RNA interference", group: "Applications", tier: "core",
+    oneLiner: t`RNAi silences a specific mRNA with a complementary double-stranded RNA; tobacco given nematode genes that make sense and antisense RNA resists the root-knot nematode *Meloidogyne incognita*`,
+    prereqs: ["C05"], ext: [], sources: ["cbse/biotechnology-and-its-applications#Biotechnological Applications in Agriculture", "neet/biotechnology-and-its-applications#Biotechnology in Agriculture"],
+  },
 ];

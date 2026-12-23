@@ -6,6 +6,7 @@ import { c04 } from "./concepts/c04-inflorescence.ts";
 import { c05 } from "./concepts/c05-flower-whorls-aestivation.ts";
 import { c06 } from "./concepts/c06-placentation.ts";
 import { c07 } from "./concepts/c07-dicot-seed.ts";
+import { c08 } from "./concepts/c08-floral-formula-families.ts";
 import { graph } from "./graph.ts";
 
 export const morphologyFloweringPlants: Chapter = {
@@ -16,5 +17,5 @@ export const morphologyFloweringPlants: Chapter = {
   // Balbharati Biology Std XI (PLAN.md "Std XI and XII Biology").
   standard: 11,
   graph,
-  concepts: [c01, c02, c03, c04, c05, c06, c07],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08],
 };

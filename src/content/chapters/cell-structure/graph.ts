@@ -43,4 +43,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`A double nuclear envelope, continuous with the ER, encloses nucleoplasm (karyolymph), chromatin and a membrane-less nucleolus of rRNA and proteins that makes ribosomes`,
     prereqs: ["C04"], ext: [], sources: [S("Nucleus and Chromatin")],
   },
+  // Ribosomes and the cytoskeleton (NEET, PLAN.md "Biology for NEET and CBSE Class 12", phase 2)
+  {
+    id: "C07", slug: "cytoskeleton-cilia-centrioles", title: "Ribosomes, cytoskeleton, cilia and centrioles", group: "Organelles", tier: "core",
+    oneLiner: t`Membrane-less ribosomes (80S of 60S + 40S, 70S of 50S + 30S) make proteins; the cytoskeleton gives support and motility; cilia and flagella have a 9 + 2 axoneme; a centriole has a 9 + 0 cartwheel of triplets`,
+    prereqs: ["C05", "C06"], ext: [], sources: ["neet/cell-the-unit-of-life#Cytoskeleton, Cilia and the Nucleus", "neet/cell-the-unit-of-life#Mitochondria, Plastids and Ribosomes"],
+  },
 ];

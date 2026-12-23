@@ -1800,11 +1800,19 @@ Digestion and Absorption and Environmental Issues (PYQ Vault's questions on them
   split pool chapters link back to the right course chapter; CBSE Std XI with Biology remembered opens on Maths.
   Sheet `screenshots/2026-12-23-biology-courses/before-after.png`.
 
-**Phase 2 (next): the gaps,** appended to their pool chapters, placed only in the courses that ask them, MH Board pinned
-to the book with `book()` first: RNA interference (CBSE agriculture subtopic 55, NEET), competent hosts, bioreactors
-and downstream processing (CBSE 57 + 9, NEET 8), ribosomes, cytoskeleton, cilia and centrioles (NEET 9), the frog
-(NEET 8, 2025–26), floral formula and the three families (NEET 7), taxonomic categories (NEET 5). Earthworm left out
-(no NEET question since 2023).
+**Phase 1 merged and pushed 2026-12-23 (a74fa46)** on the owner's "Ok on sheet, merge, push and start phase 2".
+
+**Phase 2 (built 2026-12-23, branch `biology-gaps`, c395e9f): seven gap concepts,** written by me (no agents), appended
+to their pool chapters and covered only by the courses that ask them; MH Board pinned to the books with `book()`:
+- NEET: taxonomic categories (Living World C05), floral formula and three families (Morphology C08), the frog (Animal
+  Tissue C08), ribosomes, cytoskeleton, cilia and centrioles (Cell C07; prerequisites C05 and C06).
+- NEET and CBSE: selecting recombinants and competent hosts (Biotechnology C08), isolating DNA, gel electrophoresis
+  and bioreactors (C09), RNA interference (C10). The pool taught none of insertional inactivation, DNA isolation or
+  gel electrophoresis, so the biotech gap became three concepts.
+- 35 items (`authored`, from the NEET 2021–26 and CBSE 2022–26 questions), every wrong option a modelled mistake;
+  check-concept and the seed's verifier 0 problems; 0 phone overflows, 0 KaTeX errors; seeded. Read through against
+  NCERT by me (no independent agent check: the owner's no-agents rule for this build). Earthworm left out (no NEET
+  question since 2023). The biology courses are complete; NEET biology's PYQ Vault export is still open (SUGGESTIONS.md).
 
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
