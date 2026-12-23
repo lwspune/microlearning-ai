@@ -54,4 +54,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Diazotrophs fix N₂ to ammonia with 16 ATP per N₂; ammonification, nitrification (Nitrosomonas, Nitrobacter) and denitrification (Pseudomonas) complete the cycle`,
     prereqs: ["C07"], ext: [], sources: [S("Nitrogen Cycle")],
   },
+  // NDA asks tropisms and plant movements (PLAN.md "Biology gaps: NDA and CBSE Class 11").
+  {
+    id: "C09", slug: "tropisms-movements", title: "Tropisms and plant movements", group: "Hormones", tier: "core",
+    oneLiner: t`A tropism is growth towards (positive) or away from (negative) a stimulus: shoots are positively phototropic and negatively geotropic, roots the reverse and positively hydrotropic; auxin gathering on the shaded side bends a shoot to light; nastic movements such as Mimosa's folding ignore direction`,
+    prereqs: ["C04"], ext: [], sources: ["nda/plant-biology#Transpiration, Tropisms and Plant Processes"],
+  },
 ];

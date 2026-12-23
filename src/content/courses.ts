@@ -333,16 +333,17 @@ function ncertChemistry(exam: NcertExam): CourseChapter[] {
 }
 
 // A course's share of a biology pool chapter, settled against the NMC 2024 NEET syllabus, the rationalised NCERT books
-// and PYQ Vault's NEET 2021–26 and CBSE 2022–26 papers; approved on the owner's say-so 2026-12-23 (PLAN.md "Biology for
-// NEET and CBSE Class 12"); `unsure` marks doubtful concepts.
+// and PYQ Vault's NEET 2021–26 and CBSE 2022–26 papers, and for NDA against its 2017–26 papers; approved on the owner's
+// say-so 2026-12-23 (PLAN.md "Biology for NEET and CBSE Class 12", "Biology gaps: NDA and CBSE Class 11"); `unsure`
+// marks doubtful concepts.
 const bio = (chapter: string, ids: ConceptId[], unsure?: ConceptId[]): CourseChapter => ({
   chapter,
   coverage: unsure ? { ids, unsure, status: "approved" } : { ids, status: "approved" },
 });
 
 /**
- * NCERT's Class 11 and 12 biology chapters, in book order, under PYQ Vault's names: NEET takes both classes, CBSE Class
- * 12 only (its Class 11 has no board exam). Both follow the rationalised books and the 2024 NEET syllabus, which dropped
+ * NCERT's Class 11 and 12 biology chapters, in book order, under PYQ Vault's names, for NEET and CBSE (Class 11 added
+ * 2026-12-23). Both follow the rationalised books and the 2024 NEET syllabus, which dropped
  * Transport in Plants, Mineral Nutrition, Digestion and Absorption, Environmental Issues, Reproduction in Organisms and
  * the food-production strategies. Concepts sit where NCERT teaches them: binomial nomenclature is The Living World, the
  * chromosome's shapes are the Cell chapter, and the MH books' combined chapters split into NCERT's.
@@ -359,8 +360,8 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xi("animal-kingdom", "Animal Kingdom", { chapter: "kingdom-animalia" }),
     xi("morphology-of-flowering-plants", "Morphology of Flowering Plants", { chapter: "morphology-flowering-plants" }),
     xi("anatomy-of-flowering-plants", "Anatomy of Flowering Plants", { chapter: "plant-tissues" }),
-    // NEET asked the cockroach up to 2024 and the frog (C08, phase 2) from 2025.
-    xi("structural-organisation-in-animals", "Structural Organisation in Animals", { chapter: "animal-tissue" }),
+    // NEET asked the cockroach up to 2024 and the frog (C08, phase 2) from 2025; CBSE's book is the frog alone.
+    xi("structural-organisation-in-animals", "Structural Organisation in Animals", exam === "cbse" ? bio("animal-tissue", ["C08"]) : { chapter: "animal-tissue" }),
     xi("cell-the-unit-of-life", "Cell: The Unit of Life", { chapter: "cell-structure", more: [bio("inheritance-and-variation", ["C07"])] }),
     xi("biomolecules-bio", "Biomolecules", { chapter: "biomolecules-bio" }),
     xi("cell-cycle-and-cell-division", "Cell Cycle and Cell Division", { chapter: "cell-division" }),
@@ -375,7 +376,8 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xi("locomotion-and-movement", "Locomotion and Movement", bio("skeleton-movement", ["C01", "C02", ...range(4, 6)])),
     // The sense organs left the book (no NEET question since 2023); NCERT opens with nervous systems across animals briefly.
     xi("neural-control-and-coordination", "Neural Control and Coordination", bio("control-coordination", range(1, 6), ["C03"])),
-    xi("chemical-coordination-and-integration", "Chemical Coordination and Integration", bio("control-coordination", range(8, 10))),
+    // The heart's, kidney's and gut's hormones (C11) are NCERT's, not the MH book's.
+    xi("chemical-coordination-and-integration", "Chemical Coordination and Integration", bio("control-coordination", range(8, 11))),
   ];
   const classXII = [
     xii("sexual-reproduction-in-flowering-plants", "Sexual Reproduction in Flowering Plants", bio("reproduction-in-plants", range(2, 12))),
@@ -384,7 +386,8 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xii("principles-of-inheritance-and-variation", "Principles of Inheritance and Variation", bio("inheritance-and-variation", [...range(1, 6), ...range(8, 11)])),
     xii("molecular-basis-of-inheritance", "Molecular Basis of Inheritance", { chapter: "molecular-basis-of-inheritance" }),
     xii("evolution", "Evolution", { chapter: "origin-and-evolution-of-life" }),
-    xii("human-health-and-disease", "Human Health and Disease", { chapter: "human-health-diseases" }),
+    // C09 and C10, more diseases and their vectors, are NDA's.
+    xii("human-health-and-disease", "Human Health and Disease", bio("human-health-diseases", range(1, 8))),
     xii("microbes-in-human-welfare", "Microbes in Human Welfare", bio("enhancement-food-production", range(5, 9))),
     xii("biotechnology-principles-and-processes", "Biotechnology: Principles and Processes", bio("biotechnology", [...range(1, 3), "C08", "C09"])),
     xii("biotechnology-and-its-applications", "Biotechnology and its Applications", bio("biotechnology", [...range(4, 7), "C10"])),
@@ -392,7 +395,7 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xii("ecosystem", "Ecosystem", bio("ecosystems-energy-flow", range(1, 4))),
     xii("biodiversity-and-conservation", "Biodiversity and Conservation", bio("biodiversity-conservation", range(1, 3))),
   ];
-  return exam === "neet" ? [...classXI, ...classXII] : classXII;
+  return [...classXI, ...classXII];
 }
 
 export const courses: Course[] = [
@@ -555,7 +558,7 @@ export const courses: Course[] = [
       { chapter: "cockroach" },
       { chapter: "photosynthesis" },
       { chapter: "respiration-energy-transfer" },
-      { chapter: "human-nutrition" },
+      book("human-nutrition", 6),
       { chapter: "excretion-osmoregulation" },
       { chapter: "skeleton-movement" },
       // Std XII Biology, Balbharati book order (PLAN.md "Std XI and XII Biology").
@@ -565,10 +568,10 @@ export const courses: Course[] = [
       { chapter: "molecular-basis-of-inheritance" },
       { chapter: "origin-and-evolution-of-life" },
       { chapter: "plant-water-relation" },
-      { chapter: "plant-growth-mineral-nutrition" },
+      book("plant-growth-mineral-nutrition", 8),
       { chapter: "respiration-circulation" },
-      { chapter: "control-coordination" },
-      { chapter: "human-health-diseases" },
+      book("control-coordination", 10),
+      book("human-health-diseases", 8),
       { chapter: "enhancement-food-production" },
       book("biotechnology", 7),
       { chapter: "organisms-populations" },
@@ -785,7 +788,7 @@ export const courses: Course[] = [
       // build had no rows for (biofortification C10, ecosystem services C07), which MH Board covers too.
       { chapter: "biomolecules-bio" },
       { chapter: "respiration-energy-transfer" },
-      { chapter: "human-nutrition" },
+      book("human-nutrition", 6),
       { chapter: "excretion-osmoregulation" },
       { chapter: "reproduction-in-plants" },
       { chapter: "reproduction-in-animals" },
@@ -793,10 +796,10 @@ export const courses: Course[] = [
       { chapter: "molecular-basis-of-inheritance" },
       { chapter: "origin-and-evolution-of-life" },
       { chapter: "plant-water-relation" },
-      { chapter: "plant-growth-mineral-nutrition" },
+      book("plant-growth-mineral-nutrition", 8),
       { chapter: "respiration-circulation" },
-      { chapter: "control-coordination" },
-      { chapter: "human-health-diseases" },
+      book("control-coordination", 10),
+      book("human-health-diseases", 8),
       { chapter: "enhancement-food-production" },
       book("biotechnology", 7),
       { chapter: "organisms-populations" },
@@ -882,7 +885,7 @@ export const courses: Course[] = [
     title: "NDA",
     short: "NDA",
     group: "school",
-    tagline: "UPSC NDA & NA, Mathematics, Physics and Chemistry",
+    tagline: "UPSC NDA & NA, Mathematics, Physics, Chemistry and Biology",
     // PYQ Vault's chapters that the pool covers (owner, 2026-10-19; PLAN.md "NDA Maths course"); the
     // phase 2b chapters (Logarithms, Height & Distance, Binary Numbers, the sphere) are built for NDA.
     // NDA's syllabus has no polar coordinates, Rolle or mean value theorems, approximations,
@@ -1082,6 +1085,85 @@ export const courses: Course[] = [
         more: [chm("p-block-13-14-15", ["C07"]), chm("p-block-16-17-18", ["C04", "C06"], ["C04"]), chm("everyday-chemistry", ["C08"])],
       },
       { ...chm("everyday-chemistry", ["C01", "C02", "C05", "C06", "C07"]), slug: "chemistry-in-everyday-life", standard: 11 },
+      // Biology: PYQ Vault's nine NDA chapters in its order (PLAN.md "Biology gaps: NDA and CBSE Class 11"). NDA asks
+      // Class 9–12 basics in one step, so each takes the books' basics its 2017–26 papers ask; Class 11 topics sit in Std XI,
+      // Class 12 topics in Std XII, as NCERT has them. The eye is NDA physics' (Optics C09), antibiotics its chemistry's.
+      {
+        chapter: "cell-structure",
+        slug: "cell-biology",
+        title: "Cell Biology",
+        standard: 11,
+        more: [
+          { chapter: "cell-division" },
+          bio("molecular-basis-of-inheritance", ["C03", "C04"]),
+          bio("plant-water-relation", ["C02"]),
+          bio("respiration-energy-transfer", range(1, 4)),
+        ],
+      },
+      { chapter: "biomolecules-bio", slug: "biochemistry", title: "Biochemistry", standard: 11, more: [bio("respiration-energy-transfer", ["C06"])] },
+      {
+        ...bio("plant-tissues", ["C01", "C02", "C03", "C06"]),
+        slug: "plant-biology",
+        title: "Plant Biology",
+        standard: 11,
+        more: [
+          bio("photosynthesis", range(1, 3)),
+          bio("plant-water-relation", range(5, 7)),
+          bio("plant-growth-mineral-nutrition", ["C04", "C05", "C09"]),
+          bio("reproduction-in-plants", ["C01", "C11"]),
+        ],
+      },
+      {
+        ...bio("animal-tissue", range(1, 7)),
+        slug: "human-physiology",
+        title: "Human Physiology",
+        standard: 11,
+        more: [
+          { chapter: "human-nutrition" },
+          // The vitamins and their deficiency diseases, from the chemistry pool.
+          bio("biomolecules", ["C08"]),
+          { chapter: "respiration-circulation" },
+          bio("control-coordination", ["C01", "C02", ...range(4, 11)]),
+          bio("excretion-osmoregulation", ["C01", "C02", "C03", "C05"]),
+          bio("human-health-diseases", range(5, 7)),
+        ],
+      },
+      {
+        ...bio("living-world", ["C05"]),
+        slug: "biodiversity-and-classification",
+        title: "Biodiversity and Classification",
+        standard: 11,
+        more: [bio("systematics", range(1, 5)), bio("kingdom-plantae", range(1, 6)), { chapter: "kingdom-animalia" }],
+      },
+      {
+        ...bio("reproduction-in-plants", ["C02", "C07", "C09", "C10"]),
+        slug: "reproduction",
+        title: "Reproduction",
+        standard: 12,
+        more: [bio("reproduction-in-animals", [...range(1, 4), "C06", "C07", "C11"])],
+      },
+      {
+        ...bio("inheritance-and-variation", [...range(1, 3), ...range(9, 11)]),
+        slug: "genetics-and-evolution",
+        title: "Genetics and Evolution",
+        standard: 12,
+        more: [bio("molecular-basis-of-inheritance", ["C01", "C02"]), bio("origin-and-evolution-of-life", ["C02", "C04", "C05"])],
+      },
+      {
+        ...bio("human-health-diseases", [...range(1, 4), "C09", "C10"]),
+        slug: "microbiology-and-disease",
+        title: "Microbiology and Disease",
+        standard: 12,
+        more: [bio("systematics", ["C06"]), bio("enhancement-food-production", ["C05", "C06"])],
+      },
+      {
+        ...bio("ecosystems-energy-flow", range(1, 4)),
+        slug: "ecology-and-environment",
+        title: "Ecology and Environment",
+        standard: 12,
+        // Biogas is the sewage concept's.
+        more: [bio("organisms-populations", ["C05"]), { chapter: "biodiversity-conservation" }, bio("enhancement-food-production", ["C07"])],
+      },
     ],
   },
   { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },

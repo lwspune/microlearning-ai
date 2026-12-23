@@ -49,4 +49,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Membrane-less ribosomes (80S of 60S + 40S, 70S of 50S + 30S) make proteins; the cytoskeleton gives support and motility; cilia and flagella have a 9 + 2 axoneme; a centriole has a 9 + 0 cartwheel of triplets`,
     prereqs: ["C05", "C06"], ext: [], sources: ["neet/cell-the-unit-of-life#Cytoskeleton, Cilia and the Nucleus", "neet/cell-the-unit-of-life#Mitochondria, Plastids and Ribosomes"],
   },
+  // NDA, CBSE Class 11 and NEET ask who saw cells first and the cell theory (PLAN.md "Biology gaps: NDA and CBSE Class 11").
+  {
+    id: "C08", slug: "cell-theory-microscope", title: "Cell theory and the microscope", group: "Cells", tier: "core",
+    oneLiner: t`Hooke named cells in cork (1665) and Leeuwenhoek first saw living bacteria; Schleiden and Schwann proposed the cell theory and Virchow added that every cell comes from a cell; a compound microscope magnifies with an objective and an eyepiece`,
+    prereqs: [], ext: [], sources: ["nda/cell-biology#Microscopy", "cbse-11/cell-the-unit-of-life#Cell and Cell Theory"],
+  },
 ];

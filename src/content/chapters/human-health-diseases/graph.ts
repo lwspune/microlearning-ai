@@ -53,4 +53,15 @@ export const graph: GraphNode[] = [
     oneLiner: t`Heroin comes from opium, charas and ganja from Cannabis sativa, cocaine from the coca plant; nicotine and alcohol addict, causing emphysema, lung cancer and liver cirrhosis`,
     prereqs: [], ext: [], sources: [S("Drug Abuse"), S("Addiction"), S("Adolescence")],
   },
+  // NDA's diseases beyond the book's: PLAN.md "Biology gaps: NDA and CBSE Class 11".
+  {
+    id: "C09", slug: "bacterial-viral-diseases", title: "More bacterial and viral diseases", group: "Diseases", tier: "core",
+    oneLiner: t`Bacteria cause tuberculosis (Mycobacterium), cholera (Vibrio), syphilis and peptic ulcers (Helicobacter); viruses cause polio, rabies, measles, hepatitis, dengue and smallpox; antibiotics kill bacteria, not viruses; cholera, typhoid and hepatitis A are waterborne`,
+    prereqs: ["C01"], ext: [], sources: ["nda/microbiology-and-disease#Pathogens and Diseases", "nda/microbiology-and-disease#Antibiotics — Discovery"],
+  },
+  {
+    id: "C10", slug: "protozoan-diseases-vectors", title: "Protozoan diseases and their vectors", group: "Diseases", tier: "core",
+    oneLiner: t`Leishmania causes kala-azar (sandfly) and Trypanosoma sleeping sickness (tsetse fly); female Anopheles carries malaria, Culex filariasis and Aedes dengue and chikungunya; houseflies carry germs of typhoid and cholera on their bodies`,
+    prereqs: ["C02"], ext: [], sources: ["nda/microbiology-and-disease#Pathogens and Diseases", "nda/microbiology-and-disease#Disease Vectors — Malaria"],
+  },
 ];

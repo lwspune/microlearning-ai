@@ -13,10 +13,10 @@ describe("Std XII Plant Growth and Mineral Nutrition chapter", () => {
     expect([plantGrowthMineralNutrition.subject, plantGrowthMineralNutrition.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 8 concepts, 6 edges", () => {
+  it("keeps the graph: 9 concepts, 7 edges", () => {
     const edges = plantGrowthMineralNutrition.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(plantGrowthMineralNutrition.graph).toHaveLength(8);
-    expect(edges).toBe(6);
+    expect(plantGrowthMineralNutrition.graph).toHaveLength(9);
+    expect(edges).toBe(7);
   });
 
   it("keeps edges transitively reduced", () => {

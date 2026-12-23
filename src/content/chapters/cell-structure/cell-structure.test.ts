@@ -13,9 +13,9 @@ describe("Std XI Cell Structure and Organization chapter", () => {
     expect([cellStructure.subject, cellStructure.standard]).toEqual(["biology", 11]);
   });
 
-  it("keeps the graph: 7 concepts, 7 edges", () => {
+  it("keeps the graph: 8 concepts, 7 edges", () => {
     const edges = cellStructure.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(cellStructure.graph).toHaveLength(7);
+    expect(cellStructure.graph).toHaveLength(8);
     expect(edges).toBe(7);
   });
 
