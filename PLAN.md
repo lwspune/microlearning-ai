@@ -1900,6 +1900,13 @@ kept full), an independent fact-check before approval; I review, register, seed 
    World Politics); Planning and the Indian Economy (3, Std XI: Indian Economic Development). 29 concepts for 296
    questions. Left out as dated: schemes (PMKSY, Livestock Mission, Bharatmala, Civil Aviation Policy 2016), FDI caps
    and investment rankings, office records ("longest-serving"), a state's proposed security act.
+   **Wave 1 status, 2026-12-24: built, seeded and merged.** All 29 concepts drafted by up to 3 agents, each checked
+   by an independent fact-check agent (Constitution text, NCERT, Laxmikanth), fixes applied, approved; no key needed
+   changing after review. Lessons from the first checks went into `verify/agent-brief-gat.md`. Five chapters seeded
+   (175 items, 0 problems), 0 phone overflows, smoke all routes ok; before/after sheet at
+   `screenshots/2026-12-24-nda-gat/before-after.png` (tagline and home card). PYQ Vault errata (5 wrong keys, 20
+   solution or stem slips) wait in SUGGESTIONS.md for the owner's word to file. Two tests already failing on main
+   (`seed.db.test.ts` translations, golden path's MHT-CET subjects) logged there too.
 2. **History** (Modern 253, Ancient 132, Medieval 99, World 47 questions).
 3. **Geography** (7 chapters, 1,160 questions).
 4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and

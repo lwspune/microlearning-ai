@@ -177,6 +177,46 @@ then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biolog
 **Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
 names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
 
+## PYQ Vault errata from NDA Polity and Economics, not yet filed (logged 2026-12-24)
+
+Found while drafting and fact-checking wave 1 (PLAN.md "NDA General Ability and Computer Science"); waiting for the
+owner's word before filing them as PYQ Vault `question_reports`. Five wrong keys (marked); the rest are solutions,
+stems or options. Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
+- nda/indian-constitution-making-foundation-and-amendments/practice 0e06b12f: solution says the Constituent Assembly's symbol was the Ashoka Chakra; standard answer (Laxmikanth) is the elephant. Unverified: check before filing.
+- nda/indian-constitution-making-foundation-and-amendments/practice 2134518b: statement 3 says the Preamble was "considered the basic structure" in Kesavananda (the case held it is part of the Constitution); statement 4 credits the three kinds of justice to the Russian Revolution. Key rests on loose statements.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 433a792a: solution says only Delhi and Puducherry among UTs have Rajya Sabha seats; Jammu and Kashmir has had seats since 2019. Key still right.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 8b12fe38: key "relinquish his seat as soon as he is elected"; Article 59(1) vacates the seat on the date he enters office. Best of the four options, but loose.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 36f6ff0f: key right (no time limit), solution wrong: cites Article 56 and the six-month rule; the authority is Article 68(2) ("as soon as possible"); six months is Article 62, for the President.
+- nda/fundamental-rights-dpsp-and-local-governance/practice 44324a99: stem "Article 14 guarantees Indian citizens"; Article 14 says "any person".
+- nda/fundamental-rights-dpsp-and-local-governance/practice c6707465: key right (Directive Principles), solution says the Preamble stresses international peace; it does not, only Article 51.
+- **Wrong key** nda/indian-constitution-making-foundation-and-amendments/practice 5ba8a6a7: key "five years" for a Lieutenant Governor's tenure; under Article 239 the administrator serves at the President's pleasure (Article 156's five years is for Governors). None of its options is right.
+- **Wrong key** nda/indian-constitution-making-foundation-and-amendments/practice 37bd2ce7: key "Both (a) and (b)" (Lieutenant Governors and Chief Commissioners); right is Lieutenant Governors and Administrators, (a) and (c). "Chief Commissioner" is a former title.
+- nda/indian-constitution-making-foundation-and-amendments/practice d525b25c: key right (Rajasthan), solution lists Jammu and Kashmir as a state with two Houses; it no longer is a state.
+- nda/indian-constitution-making-foundation-and-amendments/practice c84e74c8: solution off-topic (STV elections); key "Six" is a count that changes.
+- **Wrong key (ambiguous stem)** nda/indian-constitution-making-foundation-and-amendments/practice 1c018464: key "a maximum period of six months" for a national emergency; once approved it runs six months at a time with no upper limit (its own solution says so). Reword stem or key "an indefinite period".
+- nda/indian-constitution-making-foundation-and-amendments/practice 8bc0a283: key right; solution lists "internal disturbance" as a current ground of Article 352 (replaced by "armed rebellion", 44th Amendment 1978).
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 0d9b7e7a: key right; option A uses the pre-1978 "internal disturbances" wording.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice f3fec6fe: key right (a law of Parliament); solution says raising the number of Supreme Court judges needs ratification by half the states. An ordinary law does it (Supreme Court (Number of Judges) Act 1956).
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice b0a9cc79: key right; solution says "Regulation act of 1772". It was the Regulating Act 1773; the Supreme Court at Calcutta came in 1774.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 7e6e9bc3: solution says a state legislature cannot widen or narrow a High Court's jurisdiction; List II Entry 65 lets the state legislate on courts' jurisdiction (except the Supreme Court) on State List matters.
+- **Wrong key** nda/indian-constitution-making-foundation-and-amendments/practice 33320aab: "right to property removed during the rule of": key A (Indira Gandhi Government); right is B (Morarji Desai Government): the 44th Amendment (1978) was the Janata government's, as the row's own solution says.
+- nda/.../2017 Apr 05a3b2f0: stem misprints "86th Amendment Act, 2006"; it is 2002. Key B unaffected.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice ff328ff5: key right (individual ministers responsible to the President, Article 75(2)); solution text says the Prime Minister.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 76603ffe: stem asks who appoints the Governor of Jammu and Kashmir; it has been a Union Territory under a Lieutenant Governor since 2019. Key (President) still right; reword the stem.
+- nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 3ea5a076: option B garbled ("bhutan exception is recognished…"); solution leans on a changing count of states.
+- **Wrong key as printed** nda/world-polity-democracy-and-international-relations/2025 Apr e265edf1: key C (1, 2 and 3), but statement 3 reads "accountability of the ruled to the ruler", so as printed the key is A (1 and 2 only). Fix statement 3's misprint (the rulers' accountability to the people).
+- nda/world-polity-democracy-and-international-relations/practice 175dc3ea: key D (all three monarchy features) holds only for an absolute monarchy; the stem should say "absolute monarchy".
+- nda/world-polity-democracy-and-international-relations/practice 4cd00266: key right; solution says the 1954 India–China agreement was "signed by Nehru and Zhou Enlai"; it was signed by their envoys (N. Raghavan and Chang Han-fu).
+
+## Two stale tests, failing on main before NDA GAT (logged 2026-12-24)
+
+- `supabase/tests/seed.db.test.ts` "stores a concept's translation with its remediation and solutions": its subqueries
+  read `misconception_translations` (and `item_translations`) with `lang = 'hi'` across the whole database, not the test
+  chapter, so once real Hindi lessons were seeded they return many rows ("more than one row returned by a subquery").
+  Fix: join through `concepts` to the test chapter `${T}`, as the `TR` query beside it does.
+- `e2e/golden-path.ts` expects MHT-CET to have Maths, Physics and Chemistry only; MHT-CET biology shipped 2026-12-23
+  (9acbe72). Fix: add Biology (Std XI, Std XII) to the expected subjects.
+
 ## NDA Polity and Economics in the PYQ Vault export (logged 2026-12-24)
 
 NDA's Polity and Economics chapters are in the course but not in `PYQVAULT_TARGETS`: PYQ Vault's bundle reader refuses
