@@ -1812,7 +1812,8 @@ to their pool chapters and covered only by the courses that ask them; MH Board p
 - 35 items (`authored`, from the NEET 2021–26 and CBSE 2022–26 questions), every wrong option a modelled mistake;
   check-concept and the seed's verifier 0 problems; 0 phone overflows, 0 KaTeX errors; seeded. Read through against
   NCERT by me (no independent agent check: the owner's no-agents rule for this build). Earthworm left out (no NEET
-  question since 2023). The biology courses are complete; NEET biology's PYQ Vault export is still open (SUGGESTIONS.md).
+  question since 2023). The biology courses are complete. NEET biology joined the PYQ Vault export the same day (branch
+  `neet-biology-export`), once PYQ Vault's link step read Botany and Zoology too.
 
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 

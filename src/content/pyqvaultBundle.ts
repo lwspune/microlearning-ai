@@ -42,8 +42,8 @@ export type PyqVaultBundle = { courses: BundleCourse[]; chapters: SeedPayload[] 
  * The pilot: Std XII Maths for the Maharashtra Board and CBSE (owner, 2026-10-27); NDA Maths, both years
  * (owner, 2026-11-22); every other course with chapters, in every subject (owner, 2026-11-27). A board course
  * goes one standard per PYQ Vault exam (CBSE Class 11 and 12 are two exams there); an entrance exam takes
- * every year. NEET biology waits: PYQ Vault files it under Botany and Zoology, so its link step can't resolve a
- * "Biology" course until it maps one to the other (2026-12-23). CDS, AFCAT and CAPF have no chapters.
+ * every year. NEET biology joined once PYQ Vault's link step looked for a biology chapter in its Botany and Zoology
+ * too (2026-12-23). CDS, AFCAT and CAPF have no chapters.
  */
 export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "mh-board", exam: "mh-hsc-12", subject: "maths", standard: 12 },
@@ -72,6 +72,7 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "jee-main", exam: "jee-mains", subject: "chemistry" },
   { course: "neet", exam: "neet", subject: "physics" },
   { course: "neet", exam: "neet", subject: "chemistry" },
+  { course: "neet", exam: "neet", subject: "biology" },
   { course: "nda", exam: "nda", subject: "physics" },
   { course: "nda", exam: "nda", subject: "chemistry" },
 ];

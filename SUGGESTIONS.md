@@ -165,6 +165,9 @@ its `learn:links` refuses to write while any chapter doesn't resolve. Needs, on 
 Concept Ladder "Biology" chapter to a Botany or Zoology chapter (for example by chapter name across both subjects),
 then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biology for NEET and CBSE Class 12".
 
+**Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
+names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
