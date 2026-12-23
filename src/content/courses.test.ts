@@ -1791,9 +1791,10 @@ describe("the catalog", () => {
     const XII_OUT = [
       ...ids("reproduction-in-plants", "C01"),
       ...ids("reproduction-in-animals", "C01"),
-      ...ids("enhancement-food-production", "C01", "C02", "C03", "C04"),
+      // Biofortification (C10) and ecosystem services (C07): the rationalised NCERT books dropped both.
+      ...ids("enhancement-food-production", "C01", "C02", "C03", "C04", "C10"),
       ...ids("organisms-populations", "C01", "C02"),
-      ...ids("ecosystems-energy-flow", "C05", "C06"),
+      ...ids("ecosystems-energy-flow", "C05", "C06", "C07"),
       ...ids("biodiversity-conservation", "C04", "C05", "C06"),
     ];
 
@@ -1904,14 +1905,14 @@ describe("the catalog", () => {
       "ecosystems-energy-flow",
       "biodiversity-conservation",
     ];
-    // Sections of the Std XII book that the HSC build had no rows for, asked in CET's 2025–26 papers.
-    const gaps: [chapter: string, concept: string][] = [
+    // Sections of the Std XII book that the HSC build had no rows for, built from CET's 2025–26 papers; MH Board
+    // covers them too (owner, 2026-12-23: "Mh board yes").
+    const added: [chapter: string, concept: string][] = [
       ["enhancement-food-production", "biofortification"],
       ["ecosystems-energy-flow", "ecosystem-services"],
     ];
     const pool = (slug: string) => chapters.find((c) => c.slug === slug)!;
     const bookIds = (slug: string) => pool(slug).graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => n.id);
-    const gapIds = (slug: string) => pool(slug).graph.filter((n) => gaps.some(([s, concept]) => s === slug && concept === n.slug)).map((n) => n.id);
 
     it("lists the four Std XI chapters CET asks, then the whole Std XII book, each whole under the book's name", () => {
       expect(byStandard(biology).map((g) => [g.standard, g.chapters.map((c) => c.slug)])).toEqual([
@@ -1927,22 +1928,23 @@ describe("the catalog", () => {
       expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
     });
 
-    it("covers each chapter's book concepts and CET's gaps, not the concepts built for NEET and CBSE", () => {
+    it("covers each chapter's book concepts, not the concepts built for NEET and CBSE", () => {
       for (const slug of [...XI, ...XII]) {
-        expect([...coveredIds(cet, pool(slug))].sort(), slug).toEqual([...bookIds(slug), ...gapIds(slug)].sort());
+        expect([...coveredIds(cet, pool(slug))].sort(), slug).toEqual(bookIds(slug).sort());
       }
     });
 
-    it("puts each gap concept in its pool chapter, after the book's, covered by MHT-CET alone and sourced from its papers", () => {
-      for (const [slug, concept] of gaps) {
+    it("appends the two sections after the book's other concepts, sourced from the book and CET, for MH Board and MHT-CET", () => {
+      for (const [slug, concept] of added) {
         const ch = pool(slug);
         const node = ch.graph.find((n) => n.slug === concept);
         expect(node, `${slug}/${concept} is in the graph`).toBeDefined();
         expect(ch.graph.at(-1), slug).toBe(node);
         expect(node!.sources.length, `${slug}/${concept}`).toBeGreaterThan(0);
-        expect(node!.sources.every((s) => s.startsWith("mht-cet/")), `${slug}/${concept}`).toBe(true);
+        expect(node!.sources.some((s) => s.startsWith("mh-sb-12/")), `${slug}/${concept}`).toBe(true);
+        expect(node!.sources.some((s) => s.startsWith("mht-cet/")), `${slug}/${concept}`).toBe(true);
         const have = coursesIn("school").filter((c) => coveredIds(c, ch).has(node!.id)).map((c) => c.slug);
-        expect(have, `${slug}/${concept}`).toEqual(["mht-cet"]);
+        expect(have, `${slug}/${concept}`).toEqual(["mh-board", "mht-cet"]);
       }
     });
 

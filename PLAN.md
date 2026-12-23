@@ -1840,7 +1840,8 @@ me, covered by MHT-CET only, MH Board pinned to its concepts with `book()`:
 Left out, one question each: Bt corn and the Monarch butterfly, the Biological Diversity Act, Miyawaki planting,
 nuclein, levels of eukaryotic gene regulation. 10 items, `authored`; check-concept and the verifier 0 problems;
 0 phone overflows, 0 KaTeX errors. Read through by me against NCERT (the book text is no longer on disk), no agent
-check. Whether MH Board should also cover the two is a backfill question (SUGGESTIONS.md).
+check. MH Board covers the two as well (owner, 2026-12-23: "Mh board yes"; SUGGESTIONS.md backfill ledger), so they are
+sourced from the book (`mh-sb-12`) and CET.
 
 **Checked on the dev server:** all 19 chapter pages load with their maps, no sideways scroll at 390 px. Sheet
 `screenshots/2026-12-23-cet-biology/before-after.png` (before = `main` locally: the live site is paused).
