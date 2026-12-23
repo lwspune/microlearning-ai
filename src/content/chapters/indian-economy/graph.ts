@@ -19,7 +19,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C02", slug: "five-year-plans", title: "The Five-Year Plans", group: "Planning", tier: "core",
-    oneLiner: t`The First Plan stressed agriculture, the Second (Mahalanobis) heavy industry, the Third was the Gadgil plan; Annual Plans filled 1966–69; the Eleventh sought faster, more inclusive growth and the Twelfth (2012–17) faster, sustainable and more inclusive growth`,
+    oneLiner: t`The First Plan stressed agriculture, the Second (Mahalanobis) heavy industry, the Third sought a self-reliant economy; Annual Plans filled 1966–69; the Eleventh sought faster, more inclusive growth and the Twelfth (2012–17) faster, sustainable and more inclusive growth`,
     prereqs: ["C01"], ext: [], sources: [E("Five Year Plans and Indian Planning")],
   },
   {
