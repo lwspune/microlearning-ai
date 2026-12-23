@@ -158,6 +158,14 @@ loose lines. APPLIED 2026-11-27 on the owner's OK ("Fix all 3 groups"): commits 
   pollen compatibility (book Ex Q2(1)); in gametophytic self-incompatibility
   rejection is often in the style.
 
+## Backfill ledger: two Std XII biology sections for MH Board (logged 2026-12-23)
+
+Built for MHT-CET (PLAN.md "MHT-CET Biology"): Enhancement of Food Production C10 (biofortification) and Ecosystems
+and Energy Flow C07 (ecosystem services). Both are sections of the Balbharati Std XII book (PYQ Vault's `mh-sb-12`
+taxonomy lists them), but the HSC build had no rows for them, so MH Board is pinned to its concepts with `book()`.
+Candidate: let MH Board cover them too (drop the two `book()` pins, move each node's source to `S("…")`, update the
+MH Board test). Ask first: it changes what shipped MH Board students see.
+
 ## NEET biology in the PYQ Vault export (logged 2026-12-23)
 
 NEET biology is in the course but not in `PYQVAULT_TARGETS`: PYQ Vault files NEET biology under Botany and Zoology, and
