@@ -36,6 +36,7 @@ describe("pyqvaultBundle", () => {
       ["jee-mains-chemistry", "jee-mains", "chemistry", 12],
       ["neet-physics", "neet", "physics", 12],
       ["neet-chemistry", "neet", "chemistry", 12],
+      ["neet-biology", "neet", "biology", 12],
       ["nda-physics", "nda", "physics", 12],
       ["nda-chemistry", "nda", "chemistry", 11],
     ]);
@@ -59,6 +60,7 @@ describe("pyqvaultBundle", () => {
     expect(size("jee-mains-physics")).toBe(27);
     expect(size("nda-chemistry")).toBe(11);
     expect(size("cbse-12-biology")).toBe(13);
+    expect(size("neet-biology")).toBe(32);
     expect(size("mht-cet-biology")).toBe(19);
   });
 
