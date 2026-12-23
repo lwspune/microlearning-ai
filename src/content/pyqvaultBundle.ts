@@ -67,6 +67,7 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "mht-cet", exam: "mht-cet", subject: "maths" },
   { course: "mht-cet", exam: "mht-cet", subject: "physics" },
   { course: "mht-cet", exam: "mht-cet", subject: "chemistry" },
+  { course: "mht-cet", exam: "mht-cet", subject: "biology" },
   { course: "jee-main", exam: "jee-mains", subject: "maths" },
   { course: "jee-main", exam: "jee-mains", subject: "physics" },
   { course: "jee-main", exam: "jee-mains", subject: "chemistry" },

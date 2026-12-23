@@ -779,6 +779,29 @@ export const courses: Course[] = [
       book("biomolecules", 7),
       { chapter: "polymers" },
       { chapter: "green-chemistry-nanochemistry" },
+      // Biology: PYQ Vault's 19 chapters (owner, 2026-12-23; PLAN.md "MHT-CET Biology"), under the books' names and in
+      // book order: the four Std XI chapters CET asks, then the whole Std XII book. Biotechnology keeps the book's
+      // seven (C08-C10 were built for NEET and CBSE); Food Production and Ecosystems add the sections the HSC build had
+      // no rows for (biofortification C10, ecosystem services C07).
+      { chapter: "biomolecules-bio" },
+      { chapter: "respiration-energy-transfer" },
+      { chapter: "human-nutrition" },
+      { chapter: "excretion-osmoregulation" },
+      { chapter: "reproduction-in-plants" },
+      { chapter: "reproduction-in-animals" },
+      { chapter: "inheritance-and-variation" },
+      { chapter: "molecular-basis-of-inheritance" },
+      { chapter: "origin-and-evolution-of-life" },
+      { chapter: "plant-water-relation" },
+      { chapter: "plant-growth-mineral-nutrition" },
+      { chapter: "respiration-circulation" },
+      { chapter: "control-coordination" },
+      { chapter: "human-health-diseases" },
+      { chapter: "enhancement-food-production" },
+      book("biotechnology", 7),
+      { chapter: "organisms-populations" },
+      { chapter: "ecosystems-energy-flow" },
+      { chapter: "biodiversity-conservation" },
     ],
   },
   {

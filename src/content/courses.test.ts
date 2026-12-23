@@ -1882,6 +1882,79 @@ describe("the catalog", () => {
     });
   });
 
+  // MHT-CET biology from the MH pool (owner, 2026-12-23; PLAN.md "MHT-CET Biology").
+  describe("biology for MHT-CET", () => {
+    const cet = findCourse("mht-cet")!;
+    const biology = cet.chapters.map((e) => resolveEntry(e, chapters)).filter((r) => r.subject === "biology");
+    const XI = ["biomolecules-bio", "respiration-energy-transfer", "human-nutrition", "excretion-osmoregulation"];
+    const XII = [
+      "reproduction-in-plants",
+      "reproduction-in-animals",
+      "inheritance-and-variation",
+      "molecular-basis-of-inheritance",
+      "origin-and-evolution-of-life",
+      "plant-water-relation",
+      "plant-growth-mineral-nutrition",
+      "respiration-circulation",
+      "control-coordination",
+      "human-health-diseases",
+      "enhancement-food-production",
+      "biotechnology",
+      "organisms-populations",
+      "ecosystems-energy-flow",
+      "biodiversity-conservation",
+    ];
+    // Sections of the Std XII book that the HSC build had no rows for, asked in CET's 2025–26 papers.
+    const gaps: [chapter: string, concept: string][] = [
+      ["enhancement-food-production", "biofortification"],
+      ["ecosystems-energy-flow", "ecosystem-services"],
+    ];
+    const pool = (slug: string) => chapters.find((c) => c.slug === slug)!;
+    const bookIds = (slug: string) => pool(slug).graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => n.id);
+    const gapIds = (slug: string) => pool(slug).graph.filter((n) => gaps.some(([s, concept]) => s === slug && concept === n.slug)).map((n) => n.id);
+
+    it("lists the four Std XI chapters CET asks, then the whole Std XII book, each whole under the book's name", () => {
+      expect(byStandard(biology).map((g) => [g.standard, g.chapters.map((c) => c.slug)])).toEqual([
+        [11, XI],
+        [12, XII],
+      ]);
+      expect(biology.map((r) => r.title)).toEqual([...XI, ...XII].map((slug) => pool(slug).title));
+    });
+
+    it("comes last, after chemistry", () => {
+      const subjects = cet.chapters.map((e) => resolveEntry(e, chapters).subject);
+      expect(subjects.indexOf("biology")).toBe(subjects.lastIndexOf("chemistry") + 1);
+      expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
+    });
+
+    it("covers each chapter's book concepts and CET's gaps, not the concepts built for NEET and CBSE", () => {
+      for (const slug of [...XI, ...XII]) {
+        expect([...coveredIds(cet, pool(slug))].sort(), slug).toEqual([...bookIds(slug), ...gapIds(slug)].sort());
+      }
+    });
+
+    it("puts each gap concept in its pool chapter, after the book's, covered by MHT-CET alone and sourced from its papers", () => {
+      for (const [slug, concept] of gaps) {
+        const ch = pool(slug);
+        const node = ch.graph.find((n) => n.slug === concept);
+        expect(node, `${slug}/${concept} is in the graph`).toBeDefined();
+        expect(ch.graph.at(-1), slug).toBe(node);
+        expect(node!.sources.length, `${slug}/${concept}`).toBeGreaterThan(0);
+        expect(node!.sources.every((s) => s.startsWith("mht-cet/")), `${slug}/${concept}`).toBe(true);
+        const have = coursesIn("school").filter((c) => coveredIds(c, ch).has(node!.id)).map((c) => c.slug);
+        expect(have, `${slug}/${concept}`).toEqual(["mht-cet"]);
+      }
+    });
+
+    it("has every list approved", () => {
+      const statuses = cet.chapters
+        .filter((e) => resolveEntry(e, chapters).subject === "biology")
+        .flatMap(partsOf)
+        .flatMap((p) => (p.coverage ? [p.coverage.status] : []));
+      expect(new Set(statuses)).toEqual(new Set(["approved"]));
+    });
+  });
+
   // Phase 2: what the other courses ask that the MH books don't teach (owner, 2026-11-26: "11 main topics, now";
   // PLAN.md "Physics for CBSE, MHT-CET, JEE Main, NEET and NDA").
   describe("physics concepts the MH books don't teach", () => {
