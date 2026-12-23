@@ -13,10 +13,10 @@ describe("Std XI Living World chapter", () => {
     expect([livingWorld.subject, livingWorld.standard]).toEqual(["biology", 11]);
   });
 
-  it("keeps the graph: 4 concepts, 3 edges", () => {
+  it("keeps the graph: 5 concepts, 4 edges", () => {
     const edges = livingWorld.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(livingWorld.graph).toHaveLength(4);
-    expect(edges).toBe(3);
+    expect(livingWorld.graph).toHaveLength(5);
+    expect(edges).toBe(4);
   });
 
   it("keeps edges transitively reduced", () => {

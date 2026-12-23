@@ -50,4 +50,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Smooth muscle is spindle-shaped, non-striated and involuntary; skeletal muscle is striated, multinucleate and voluntary; cardiac muscle has intercalated discs`,
     prereqs: ["C01"], ext: [], sources: [S("Muscular Tissue")],
   },
+  // The frog (NEET, PLAN.md "Biology for NEET and CBSE Class 12", phase 2)
+  {
+    id: "C08", slug: "frog", title: "The frog", group: "Frog", tier: "core",
+    oneLiner: t`*Rana tigrina* is a cold-blooded amphibian that breathes through skin, buccal cavity and lungs, has a three-chambered heart with hepatic and renal portal systems, ten pairs of cranial nerves and a cloaca`,
+    prereqs: ["C01"], ext: [], sources: ["neet/structural-organisation-in-animals#Frog"],
+  },
 ];

@@ -13,10 +13,10 @@ describe("Std XII Biotechnology chapter", () => {
     expect([biotechnology.subject, biotechnology.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 7 concepts, 6 edges", () => {
+  it("keeps the graph: 10 concepts, 9 edges", () => {
     const edges = biotechnology.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(biotechnology.graph).toHaveLength(7);
-    expect(edges).toBe(6);
+    expect(biotechnology.graph).toHaveLength(10);
+    expect(edges).toBe(9);
   });
 
   it("keeps edges transitively reduced", () => {

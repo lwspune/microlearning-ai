@@ -33,4 +33,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`In situ conservation protects organisms at home, as in sacred groves; ex situ conservation keeps them elsewhere, as in zoos; over-exploitation by a growing population is a main cause of loss`,
     prereqs: ["C03"], ext: [], sources: [S("Conservation of Biodiversity")],
   },
+  // Taxonomic categories (NEET, PLAN.md "Biology for NEET and CBSE Class 12", phase 2)
+  {
+    id: "C05", slug: "taxonomic-categories", title: "Taxonomic categories", group: "Taxonomy", tier: "core",
+    oneLiner: t`Organisms are ranked in a hierarchy of categories: species, genus, family, order, class, phylum (division in plants) and kingdom; the higher the rank, the fewer characters its members share`,
+    prereqs: ["C01"], ext: ["Binomial nomenclature"], sources: ["neet/the-living-world#Taxonomic Categories"],
+  },
 ];

@@ -47,4 +47,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`A dicot seed has a seed coat (testa and tegmen) with a hilum and micropyle, and inside it two cotyledons and an embryonal axis of plumule and radicle`,
     prereqs: ["C01"], ext: [], sources: [S("Seed")],
   },
+  // Floral formula and families (NEET, PLAN.md "Biology for NEET and CBSE Class 12", phase 2)
+  {
+    id: "C08", slug: "floral-formula-families", title: "Floral formula and three families", group: "Description", tier: "core",
+    oneLiner: t`A floral formula writes a flower in symbols (⊕ or %, K, C, A, G, with the ovary's position); Fabaceae, Solanaceae and Liliaceae each have their own formula and marks`,
+    prereqs: ["C06"], ext: [], sources: ["neet/morphology-of-flowering-plants#Floral Formula and Families"],
+  },
 ];
