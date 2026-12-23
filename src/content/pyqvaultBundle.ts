@@ -52,6 +52,7 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "cbse", exam: "cbse-11", subject: "maths", standard: 11 },
   { course: "cbse", exam: "cbse-11", subject: "physics", standard: 11 },
   { course: "cbse", exam: "cbse-11", subject: "chemistry", standard: 11 },
+  { course: "cbse", exam: "cbse-11", subject: "biology", standard: 11 },
   { course: "cbse", exam: "cbse-12", subject: "physics", standard: 12 },
   { course: "cbse", exam: "cbse-12", subject: "chemistry", standard: 12 },
   { course: "cbse", exam: "cbse-12", subject: "biology", standard: 12 },
@@ -76,6 +77,7 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "neet", exam: "neet", subject: "biology" },
   { course: "nda", exam: "nda", subject: "physics" },
   { course: "nda", exam: "nda", subject: "chemistry" },
+  { course: "nda", exam: "nda", subject: "biology" },
 ];
 
 /** `verified` must only be true when the sympy verifier has passed for these chapters. */

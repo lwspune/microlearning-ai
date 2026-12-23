@@ -1846,6 +1846,44 @@ sourced from the book (`mh-sb-12`) and CET.
 **Checked on the dev server:** all 19 chapter pages load with their maps, no sideways scroll at 390 px. Sheet
 `screenshots/2026-12-23-cet-biology/before-after.png` (before = `main` locally: the live site is paused).
 
+## Biology gaps: NDA and CBSE Class 11 (approved 2026-12-23, branch `bio-gaps`)
+
+Owner, 2026-12-23: "Let's fill the gaps first which you identified. Do it end to end autonomously. Use upto 3 agents
+and keep no agent empty. Run the gate at the end only." The gaps: the two courses with a subject PYQ Vault has and
+Concept Ladder didn't (picked from a users-and-subjects survey of PYQ Vault's Class 11–12 exams, the same day; UP Board
+and Bihar Board Class 12 come next).
+
+**Sources:** PYQ Vault's CBSE Class 11 Biology (19 chapters, 324 practice questions, no board PYQs) and NDA Biology
+(9 chapters, 490 questions, ~200 PYQs 2017–26), their subtopics and question text, read-only.
+
+**Decisions (mine, owner asked for autonomy):**
+1. **CBSE Class 11 biology** is NEET's Class 11 list from `ncertBiology()`, with one difference: the rationalised
+   book's Structural Organisation in Animals is the frog alone (PYQ Vault's only subtopic), so CBSE takes Animal Tissue
+   C08 and not the tissues. CBSE Class 11 biology joins the PYQ Vault export (`cbse-11-biology`).
+2. **NDA biology:** PYQ Vault's nine chapters in its order, each taking the books' basics its papers ask (NDA asks
+   Class 9–12 science in one step); Cell Biology, Biochemistry, Plant Biology, Human Physiology and Biodiversity in Std
+   XI, Reproduction, Genetics and Evolution, Microbiology and Disease, Ecology and Environment in Std XII, as NCERT has
+   them. The eye stays NDA physics' (Optics C09) and antibiotics its chemistry's (Everyday Chemistry C07); Human
+   Physiology takes the chemistry pool's vitamins (Biomolecules C08). Left out: food spoilage (2 questions), biomes and
+   mixed cropping (1 each), golden rice. Joins the PYQ Vault export (`nda-biology`); the tagline names Biology.
+3. **Six gap concepts**, appended to their pool chapters, covered only by the courses that ask them; MH Board and
+   MHT-CET pinned to the book with `book()`, and NEET and CBSE Class 12's Human Health and Disease to C01–C08:
+   - NDA: vitamin names, minerals and a balanced diet (Human Nutrition C07), more bacterial and viral diseases (Human
+     Health C09), protozoan diseases and their vectors (C10), tropisms and plant movements (Plant Growth C09).
+   - NEET, CBSE Class 11 and NDA: cell theory and the microscope (Cell Structure C08; NCERT 8.1–8.2), hormones of the
+     heart, kidney and gut (Control and Coordination C11; NCERT 19.3.8).
+4. Agents (up to 3, every slot kept full) draft one concept each from a PYQ Vault pack; I review every draft, fix, and
+   do all registration, seeding and git. An independent fact-check agent reads every draft before it is approved.
+
+**Status (2026-12-23): done.** All six concepts drafted, fact-checked, fixed and approved; seeded (cell-structure,
+human-nutrition, human-health-diseases, plant-growth-mineral-nutrition, control-coordination: 0 problems); no formula
+overflows on a phone slide. Fact-check fixes: wording (platelets are cell fragments, *T. b. gambiense* a subspecies,
+antibiotics act on bacteria not viruses), a tropism option that named the wrong cause, and Control C11 Q5's match list,
+whose key was the most-seen value in every slot (two wrong options now rotate three values). Kept on purpose, as PYQ
+format: a few keys a careful reader can narrow from the wording (Nutrition C07 Q6, Health C09 Q2 and Q5, C10 Q4).
+The course page now says "1 concept" (CBSE's Structural Organisation in Animals is the first one-concept chapter).
+Before/after sheet: `screenshots/2026-12-23-bio-gaps/`.
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a

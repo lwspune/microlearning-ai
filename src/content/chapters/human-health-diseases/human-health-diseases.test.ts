@@ -13,10 +13,10 @@ describe("Std XII Human Health and Diseases chapter", () => {
     expect([humanHealthDiseases.subject, humanHealthDiseases.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 8 concepts, 7 edges", () => {
+  it("keeps the graph: 10 concepts, 9 edges", () => {
     const edges = humanHealthDiseases.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(humanHealthDiseases.graph).toHaveLength(8);
-    expect(edges).toBe(7);
+    expect(humanHealthDiseases.graph).toHaveLength(10);
+    expect(edges).toBe(9);
   });
 
   it("keeps edges transitively reduced", () => {

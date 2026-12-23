@@ -768,7 +768,7 @@ describe("the catalog", () => {
         ],
         [12, ["Fluid Mechanics and Properties of Matter", "Oscillations and Waves", "Electricity and Magnetism", "Modern Physics"]],
       ]);
-      expect(all.filter((r) => r.subject !== "chemistry").slice(-physics.length)).toEqual(physics);
+      expect(all.filter((r) => r.subject === "maths" || r.subject === "physics").slice(-physics.length)).toEqual(physics);
     });
 
     it("joins pool chapters the way PYQ Vault's NDA chapters do", () => {
@@ -1583,7 +1583,7 @@ describe("the catalog", () => {
             ],
           ],
         ]);
-        expect(findCourse("nda")!.tagline).toBe("UPSC NDA & NA, Mathematics, Physics and Chemistry");
+        expect(findCourse("nda")!.tagline).toBe("UPSC NDA & NA, Mathematics, Physics, Chemistry and Biology");
       });
 
       it("takes the books' basics where PYQ Vault's rulings place NDA's topics", () => {
@@ -1621,7 +1621,8 @@ describe("the catalog", () => {
         ["organic-chemistry-basics", "detecting-elements", NCERT],
         ["organic-chemistry-basics", "estimating-elements", NCERT],
         ["hydrocarbons", "conformations", NCERT],
-        ["biomolecules", "vitamins", NCERT],
+        // NDA biology's Human Physiology takes it too (2026-12-23).
+        ["biomolecules", "vitamins", [...NCERT, "nda"]],
         ["analytical-chemistry", "equivalents-normality", ["jee-main"]],
         ["coordination-compounds", "metal-carbonyls", ["neet", "jee-main"]],
         ["transition-elements", "tests-for-metal-ions", ["jee-main"]],
@@ -1690,8 +1691,6 @@ describe("the catalog", () => {
         .find((r) => r.slug === chapterSlug)!
         .parts.map((p) => `${p.chapter.slug}${p.coverage ? ` ${p.coverage.ids.join(",")}` : ""}`);
     const ids = (chapter: string, ...list: string[]) => list.map((id) => `${chapter} ${id}`);
-    const book = (standard: Standard) =>
-      chapters.filter((c) => c.subject === "biology" && c.standard === standard).flatMap((ch) => ch.graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => `${ch.slug} ${n.id}`));
     const whole = (chapter: string) =>
       chapters
         .find((c) => c.slug === chapter)!
@@ -1744,13 +1743,15 @@ describe("the catalog", () => {
       "Biodiversity and Conservation",
     ];
 
-    it("lists NCERT's chapters by class under PYQ Vault's names: NEET both classes, CBSE Class 12 only", () => {
-      // The 2024 NEET syllabus dropped Transport in Plants, Mineral Nutrition, Digestion and Absorption and Environmental Issues.
-      expect(byClass("neet")).toEqual([
-        [11, XI],
-        [12, XII],
-      ]);
-      expect(byClass("cbse")).toEqual([[12, XII]]);
+    it("lists NCERT's chapters by class under PYQ Vault's names, both classes for NEET and CBSE", () => {
+      // The 2024 NEET syllabus and the rationalised books dropped Transport in Plants, Mineral Nutrition, Digestion and
+      // Absorption and Environmental Issues. CBSE Class 11 joined on 2026-12-23 (PLAN.md "Biology gaps: NDA and CBSE Class 11").
+      for (const slug of ["neet", "cbse"]) {
+        expect(byClass(slug), slug).toEqual([
+          [11, XI],
+          [12, XII],
+        ]);
+      }
     });
 
     it("comes last, after chemistry", () => {
@@ -1763,17 +1764,19 @@ describe("the catalog", () => {
 
     it("places concepts where NCERT teaches them, not where the MH books do", () => {
       // Binomial nomenclature is NCERT's Living World; the chromosome's shapes are its Cell chapter.
-      expect(parts("neet", "the-living-world")).toEqual(["living-world C01,C05", "systematics C01"]);
-      expect(parts("neet", "biological-classification")).toEqual(["systematics C02,C03,C04,C05,C06"]);
-      expect(parts("neet", "cell-the-unit-of-life")).toEqual(["cell-structure", "inheritance-and-variation C07"]);
+      // The rationalised book's Structural Organisation in Animals is the frog alone; NEET's syllabus keeps animal tissues.
       expect(parts("neet", "structural-organisation-in-animals")).toEqual(["animal-tissue"]);
-      expect(parts("neet", "breathing-and-exchange-of-gases")).toEqual(["respiration-circulation C01,C02,C03,C04"]);
-      expect(parts("neet", "body-fluids-and-circulation")).toEqual(["respiration-circulation C05,C06,C07,C08,C09,C10"]);
-      expect(parts("neet", "neural-control-and-coordination")).toEqual(["control-coordination C01,C02,C03,C04,C05,C06"]);
-      expect(parts("neet", "chemical-coordination-and-integration")).toEqual(["control-coordination C08,C09,C10"]);
-      expect(parts("neet", "plant-growth-and-development")).toEqual(["plant-growth-mineral-nutrition C01,C02,C03,C04,C05"]);
-      expect(parts("neet", "locomotion-and-movement")).toEqual(["skeleton-movement C01,C02,C04,C05,C06"]);
+      expect(parts("cbse", "structural-organisation-in-animals")).toEqual(["animal-tissue C08"]);
       for (const slug of ["neet", "cbse"]) {
+        expect(parts(slug, "the-living-world")).toEqual(["living-world C01,C05", "systematics C01"]);
+        expect(parts(slug, "biological-classification")).toEqual(["systematics C02,C03,C04,C05,C06"]);
+        expect(parts(slug, "cell-the-unit-of-life")).toEqual(["cell-structure", "inheritance-and-variation C07"]);
+        expect(parts(slug, "breathing-and-exchange-of-gases")).toEqual(["respiration-circulation C01,C02,C03,C04"]);
+        expect(parts(slug, "body-fluids-and-circulation")).toEqual(["respiration-circulation C05,C06,C07,C08,C09,C10"]);
+        expect(parts(slug, "neural-control-and-coordination")).toEqual(["control-coordination C01,C02,C03,C04,C05,C06"]);
+        expect(parts(slug, "chemical-coordination-and-integration")).toEqual(["control-coordination C08,C09,C10,C11"]);
+        expect(parts(slug, "plant-growth-and-development")).toEqual(["plant-growth-mineral-nutrition C01,C02,C03,C04,C05"]);
+        expect(parts(slug, "locomotion-and-movement")).toEqual(["skeleton-movement C01,C02,C04,C05,C06"]);
         expect(parts(slug, "sexual-reproduction-in-flowering-plants")).toEqual([`reproduction-in-plants ${["C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"].join(",")}`]);
         expect(parts(slug, "human-reproduction")).toEqual(["reproduction-in-animals C02,C03,C04,C05,C06,C07,C08,C09,C10"]);
         expect(parts(slug, "reproductive-health")).toEqual(["reproduction-in-animals C11,C12"]);
@@ -1813,15 +1816,17 @@ describe("the catalog", () => {
           ...XII_OUT,
         ].sort(),
       );
-      // CBSE Class 12 takes no Class 11 concept, nor the chromosome's shapes (NCERT's Class 11 Cell).
+      // CBSE leaves out the same, and the animal tissues too: its book's chapter is the frog alone.
       expect(leftOut("cbse", [11, 12])).toEqual(
         [
-          ...book(11),
+          ...ids("living-world", "C02", "C03", "C04"),
+          ...whole("cockroach"),
+          ...whole("animal-tissue"),
+          ...whole("human-nutrition"),
           ...whole("plant-water-relation"),
-          ...whole("plant-growth-mineral-nutrition"),
-          ...whole("respiration-circulation"),
-          ...whole("control-coordination"),
-          ...ids("inheritance-and-variation", "C07"),
+          ...ids("plant-growth-mineral-nutrition", "C06", "C07", "C08"),
+          ...ids("skeleton-movement", "C03"),
+          ...ids("control-coordination", "C07"),
           ...XII_OUT,
         ].sort(),
       );
@@ -1839,15 +1844,18 @@ describe("the catalog", () => {
     it("gives each course chapter its own URL, clear of the chemistry chapter of the same name", () => {
       const slugs = biologyOf("neet").map((r) => r.slug);
       expect(slugs).toContain("biomolecules-bio");
-      expect(biologyOf("cbse").map((r) => r.slug)).toEqual(slugs.slice(XI.length));
+      expect(biologyOf("cbse").map((r) => r.slug)).toEqual(slugs);
     });
 
     // Phase 2: what NEET and CBSE ask that the MH books don't teach, appended to the pool chapters.
+    // CBSE Class 11 and NDA take the Class 11 ones they ask, and two more were built for them (2026-12-23).
     const gaps: [chapter: string, concept: string, courses: string[]][] = [
-      ["living-world", "taxonomic-categories", ["neet"]],
-      ["morphology-flowering-plants", "floral-formula-families", ["neet"]],
-      ["animal-tissue", "frog", ["neet"]],
-      ["cell-structure", "cytoskeleton-cilia-centrioles", ["neet"]],
+      ["living-world", "taxonomic-categories", ["neet", "cbse", "nda"]],
+      ["morphology-flowering-plants", "floral-formula-families", ["neet", "cbse"]],
+      ["animal-tissue", "frog", ["neet", "cbse"]],
+      ["cell-structure", "cytoskeleton-cilia-centrioles", ["neet", "cbse", "nda"]],
+      ["cell-structure", "cell-theory-microscope", ["neet", "cbse", "nda"]],
+      ["control-coordination", "heart-kidney-gut-hormones", ["neet", "cbse", "nda"]],
       ["biotechnology", "selecting-recombinants-hosts", ["neet", "cbse"]],
       ["biotechnology", "isolating-dna-bioreactors", ["neet", "cbse"]],
       ["biotechnology", "rna-interference", ["neet", "cbse"]],
@@ -1950,6 +1958,110 @@ describe("the catalog", () => {
 
     it("has every list approved", () => {
       const statuses = cet.chapters
+        .filter((e) => resolveEntry(e, chapters).subject === "biology")
+        .flatMap(partsOf)
+        .flatMap((p) => (p.coverage ? [p.coverage.status] : []));
+      expect(new Set(statuses)).toEqual(new Set(["approved"]));
+    });
+  });
+
+  // NDA biology from the MH pool (owner, 2026-12-23: "fill the gaps"; PLAN.md "Biology gaps: NDA and CBSE Class 11").
+  describe("biology for NDA", () => {
+    const nda = findCourse("nda")!;
+    const biology = nda.chapters.map((e) => resolveEntry(e, chapters)).filter((r) => r.subject === "biology");
+    const parts = (slug: string) =>
+      biology.find((r) => r.slug === slug)!.parts.map((p) => `${p.chapter.slug}${p.coverage ? ` ${p.coverage.ids.join(",")}` : ""}`);
+    const pool = (slug: string) => chapters.find((c) => c.slug === slug)!;
+
+    it("lists PYQ Vault's nine chapters in its order, Class 11 topics under Std XI and Class 12 under Std XII", () => {
+      expect(byStandard(biology).map((g) => [g.standard, g.chapters.map((c) => c.title)])).toEqual([
+        [11, ["Cell Biology", "Biochemistry", "Plant Biology", "Human Physiology", "Biodiversity and Classification"]],
+        [12, ["Reproduction", "Genetics and Evolution", "Microbiology and Disease", "Ecology and Environment"]],
+      ]);
+    });
+
+    it("comes last, after chemistry", () => {
+      const subjects = nda.chapters.map((e) => resolveEntry(e, chapters).subject);
+      expect(subjects.indexOf("biology")).toBe(subjects.lastIndexOf("chemistry") + 1);
+      expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
+    });
+
+    it("joins the pool chapters the way PYQ Vault's NDA chapters do", () => {
+      expect(parts("cell-biology")).toEqual([
+        "cell-structure",
+        "cell-division",
+        "molecular-basis-of-inheritance C03,C04",
+        "plant-water-relation C02",
+        "respiration-energy-transfer C01,C02,C03,C04",
+      ]);
+      expect(parts("biochemistry")).toEqual(["biomolecules-bio", "respiration-energy-transfer C06"]);
+      expect(parts("plant-biology")).toEqual([
+        "plant-tissues C01,C02,C03,C06",
+        "photosynthesis C01,C02,C03",
+        "plant-water-relation C05,C06,C07",
+        "plant-growth-mineral-nutrition C04,C05,C09",
+        "reproduction-in-plants C01,C11",
+      ]);
+      // The eye is Optics C09 in NDA physics; antibiotics are Chemistry in Everyday Life.
+      expect(parts("human-physiology")).toEqual([
+        "animal-tissue C01,C02,C03,C04,C05,C06,C07",
+        "human-nutrition",
+        "biomolecules C08",
+        "respiration-circulation",
+        "control-coordination C01,C02,C04,C05,C06,C07,C08,C09,C10,C11",
+        "excretion-osmoregulation C01,C02,C03,C05",
+        "human-health-diseases C05,C06,C07",
+      ]);
+      expect(parts("biodiversity-and-classification")).toEqual([
+        "living-world C05",
+        "systematics C01,C02,C03,C04,C05",
+        "kingdom-plantae C01,C02,C03,C04,C05,C06",
+        "kingdom-animalia",
+      ]);
+      expect(parts("reproduction")).toEqual([
+        "reproduction-in-plants C02,C07,C09,C10",
+        "reproduction-in-animals C01,C02,C03,C04,C06,C07,C11",
+      ]);
+      expect(parts("genetics-and-evolution")).toEqual([
+        "inheritance-and-variation C01,C02,C03,C09,C10,C11",
+        "molecular-basis-of-inheritance C01,C02",
+        "origin-and-evolution-of-life C02,C04,C05",
+      ]);
+      expect(parts("microbiology-and-disease")).toEqual([
+        "human-health-diseases C01,C02,C03,C04,C09,C10",
+        "systematics C06",
+        "enhancement-food-production C05,C06",
+      ]);
+      expect(parts("ecology-and-environment")).toEqual([
+        "ecosystems-energy-flow C01,C02,C03,C04",
+        "organisms-populations C05",
+        "biodiversity-conservation",
+        "enhancement-food-production C07",
+      ]);
+    });
+
+    // NDA's general science the books don't teach.
+    const gaps: [chapter: string, concept: string][] = [
+      ["human-nutrition", "vitamins-minerals-diet"],
+      ["human-health-diseases", "bacterial-viral-diseases"],
+      ["human-health-diseases", "protozoan-diseases-vectors"],
+      ["plant-growth-mineral-nutrition", "tropisms-movements"],
+    ];
+
+    it("appends NDA's own gap concepts to their pool chapters, covered by NDA alone, sourced from its papers", () => {
+      for (const [slug, concept] of gaps) {
+        const ch = pool(slug);
+        const node = ch.graph.find((n) => n.slug === concept);
+        expect(node, `${slug}/${concept} is in the graph`).toBeDefined();
+        expect(node!.sources.length).toBeGreaterThan(0);
+        expect(node!.sources.every((s) => s.startsWith("nda/")), `${slug}/${concept}`).toBe(true);
+        const have = coursesIn("school").filter((c) => coveredIds(c, ch).has(node!.id)).map((c) => c.slug);
+        expect(have, `${slug}/${concept}`).toEqual(["nda"]);
+      }
+    });
+
+    it("has every list approved", () => {
+      const statuses = nda.chapters
         .filter((e) => resolveEntry(e, chapters).subject === "biology")
         .flatMap(partsOf)
         .flatMap((p) => (p.coverage ? [p.coverage.status] : []));

@@ -44,4 +44,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Kwashiorkor is protein deficiency in children of one to three years; jaundice is abnormal bilirubin metabolism; alcoholism damages the liver: fatty liver, hepatitis, fibrosis and cirrhosis`,
     prereqs: ["C05"], ext: [], sources: [S("Nutritional and Digestive Disorders")],
   },
+  // NDA asks the vitamins' names, the minerals and a balanced diet (PLAN.md "Biology gaps: NDA and CBSE Class 11").
+  {
+    id: "C07", slug: "vitamins-minerals-diet", title: "Vitamin names, minerals and a balanced diet", group: "Health", tier: "core",
+    oneLiner: t`B₁ is thiamine (beriberi), B₂ riboflavin, B₃ niacin (pellagra), C ascorbic acid (scurvy), D calciferol (rickets); gut bacteria make vitamin K; iron builds haemoglobin, iodine thyroxine, calcium and phosphorus bones; a balanced diet adds roughage and water`,
+    prereqs: [], ext: ["Vitamins (Chemistry: Biomolecules)"], sources: ["nda/human-physiology#Nutrition, Vitamins and Minerals"],
+  },
 ];

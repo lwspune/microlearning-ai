@@ -7,6 +7,7 @@ import { c05 } from "./concepts/c05-cytokinin-ethylene-aba.ts";
 import { c06 } from "./concepts/c06-photoperiodism-vernalization.ts";
 import { c07 } from "./concepts/c07-mineral-nutrition.ts";
 import { c08 } from "./concepts/c08-nitrogen-cycle.ts";
+import { c09 } from "./concepts/c09-tropisms-movements.ts";
 import { graph } from "./graph.ts";
 
 export const plantGrowthMineralNutrition: Chapter = {
@@ -17,5 +18,5 @@ export const plantGrowthMineralNutrition: Chapter = {
   // Balbharati Biology Std XII (PLAN.md "Std XI and XII Biology").
   standard: 12,
   graph,
-  concepts: [c01, c02, c03, c04, c05, c06, c07, c08],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09],
 };

@@ -13,9 +13,9 @@ describe("Std XI Human Nutrition chapter", () => {
     expect([humanNutrition.subject, humanNutrition.standard]).toEqual(["biology", 11]);
   });
 
-  it("keeps the graph: 6 concepts, 5 edges", () => {
+  it("keeps the graph: 7 concepts, 5 edges", () => {
     const edges = humanNutrition.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(humanNutrition.graph).toHaveLength(6);
+    expect(humanNutrition.graph).toHaveLength(7);
     expect(edges).toBe(5);
   });
 

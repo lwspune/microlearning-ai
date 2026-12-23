@@ -13,10 +13,10 @@ describe("Std XII Control and Coordination chapter", () => {
     expect([controlCoordination.subject, controlCoordination.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 10 concepts, 8 edges", () => {
+  it("keeps the graph: 11 concepts, 9 edges", () => {
     const edges = controlCoordination.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(controlCoordination.graph).toHaveLength(10);
-    expect(edges).toBe(8);
+    expect(controlCoordination.graph).toHaveLength(11);
+    expect(edges).toBe(9);
   });
 
   it("keeps edges transitively reduced", () => {

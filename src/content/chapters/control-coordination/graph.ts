@@ -62,4 +62,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Beta cells make insulin, alpha cells glucagon; lack of corticoids is Addison's disease; the corpus luteum makes progesterone, the anti-abortion hormone`,
     prereqs: ["C08"], ext: [], sources: [S("Endocrine System")],
   },
+  // CBSE Class 11 and NEET: NCERT's hormones of the heart, kidney and gut (PLAN.md "Biology gaps: NDA and CBSE Class 11").
+  {
+    id: "C11", slug: "heart-kidney-gut-hormones", title: "Hormones of the heart, kidney and gut", group: "Hormones", tier: "core",
+    oneLiner: t`The atria release ANF, which widens vessels and lowers blood pressure; the kidney's juxtaglomerular cells make erythropoietin for red cells; the gut's gastrin, secretin, cholecystokinin and GIP control digestive juices`,
+    prereqs: ["C08"], ext: [], sources: ["cbse-11/chemical-coordination-and-integration#Hormones of Heart, Kidney and Gastrointestinal Tract", "neet/chemical-coordination-and-integration#Hormones of Heart, Kidney and Gastrointestinal Tract"],
+  },
 ];

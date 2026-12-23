@@ -60,3 +60,15 @@ alleles. Labels are plain Unicode (CO₂, Na⁺); the validator rejects `_` in a
 - Hooks are facts too: "a starfish matches when cut any way", "siblings are never identical" and "our cells carry
   chloroplasts" all shipped in drafts and were caught only by an independent fact-check. Give every draft one before
   it is committed.
+
+## Lessons from the NDA and CBSE Class 11 gap concepts (2026-12-23)
+- **Citing PYQ Vault rows:** `ItemSource` has no `pyqvault-pyq` kind. Cite every PYQ Vault row, board paper or
+  practice, as `{ kind: "pyqvault-practice", ref: "<exam>/<chapter-slug>/<year or practice> <id8>" }` (e.g.
+  `nda/microbiology-and-disease/2025 Apr 8b39982f`); your own items use `authored`.
+- **Keys that give themselves away:** an independent fact-check flagged keys a test-wise student can pick without the
+  biology: the longest option, the one that holds every other option, or the one where the features shared by the
+  other options meet ("variola" in three options, "vaccination" in two). With a two-part answer, balance the parts
+  (each appears in two options), or ask one part per item.
+- **"Only" and "all" are usually false in biology:** "*Anopheles* carries only malaria" (it carries filaria too),
+  "the germ enters only through a bite" (transfusion, mother to baby), "water-soluble vitamins are not stored" (B₁₂
+  is). Platelets are cell fragments, not cells.

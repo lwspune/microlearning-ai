@@ -45,13 +45,14 @@ function ChapterCard({ course, ch }: { course: string; ch: CourseChapterProgress
       </div>
     );
   }
+  const progress = `${ch.mastered} of ${ch.total} ${ch.total === 1 ? "concept" : "concepts"} mastered`;
   return (
     <Link href={`/courses/${course}/${ch.slug}`} className={`${linkCard} group flex items-center gap-5 p-5`}>
-      <ProgressRing value={ch.mastered} max={ch.total} size={56} label={`${ch.mastered} of ${ch.total} concepts mastered`} />
+      <ProgressRing value={ch.mastered} max={ch.total} size={56} label={progress} />
       <span className="min-w-0 flex-1">
         <span className="block font-display text-xl font-semibold">{ch.title}</span>
         <span className="mt-0.5 block text-sm text-muted tabular-nums">
-          {ch.mastered} of {ch.total} concepts mastered
+          {progress}
         </span>
       </span>
       <ArrowRightIcon className="h-5 w-5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
