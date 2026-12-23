@@ -53,3 +53,14 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
 - "Only" and "all" are usually false: check every absolute word in a slide or an option.
 - The key must not give itself away: not the longest option, not the one that contains the others, not the value that
   repeats most across the options.
+
+## Lessons from the first fact-checks (2026-12-24)
+- **Absolutes with constitutional exceptions:** "officials and citizens answer to the same courts" (Article 361 shields
+  the President and Governors), "the President never sits in either House" (the President addresses them, Articles
+  86–87; the fact is that the President is not a member, Article 59). Say what the Constitution says, with its exception.
+- **"In all", "finished", "every":** the Assembly "finished its work" on 26 November 1949 but met again on 24 January
+  1950 and sat as the provisional Parliament until 1952. Scope every such claim ("finished framing the Constitution").
+- **A list under one heading is not one rule:** "Articles 25 to 28: every person may freely profess…" is Article 25
+  alone. Name the article each line belongs to.
+- **Near-duplicate pairs and the one hedged option:** when two options differ in one phrase and the rest are absolutes
+  ("every", "all", "can"), the key stands out. Give every option the same shape and hedge a wrong one too.
