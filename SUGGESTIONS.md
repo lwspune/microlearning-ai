@@ -177,6 +177,15 @@ then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biolog
 **Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
 names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
 
+## NDA Polity and Economics in the PYQ Vault export (logged 2026-12-24)
+
+NDA's Polity and Economics chapters are in the course but not in `PYQVAULT_TARGETS`: PYQ Vault's bundle reader refuses
+a course whose subject is not a Learn subject (`src/lib/learn/bundle.ts`, `isLearnSubject`), which would block the whole
+import. Needs, on PYQ Vault's side, `polity` and `economics` in `LearnSubject` and `BANK_SUBJECTS` ("Polity",
+"Economics"); then add `{ course: "nda", exam: "nda", subject: "polity" }` and the economics one here. Course chapter
+titles are already PYQ Vault's names. The same applies to History, Geography, English and Computer Science as they come.
+PLAN.md "NDA General Ability and Computer Science".
+
 ## Backfill ledger: biology gap concepts for MH Board and MHT-CET (logged 2026-12-23)
 
 Built for NDA, CBSE Class 11 and NEET (PLAN.md "Biology gaps: NDA and CBSE Class 11"); MH Board and MHT-CET are pinned

@@ -1,0 +1,55 @@
+# Addendum: NDA General Ability concepts (PLAN.md "NDA General Ability and Computer Science")
+
+Read [agent-brief-concept.md](agent-brief-concept.md) first and follow it; this file changes only what differs for
+NDA's General Ability Test subjects (Polity and Economics in wave 1; History, Geography and English later). Where the two
+disagree, this file wins. Sections 2–4 of [agent-brief-biology.md](agent-brief-biology.md) ("Turning biology questions
+into one-answer MCQs", the lessons) apply too: these are fact concepts, built the same way.
+
+## Who you write for
+A student preparing for UPSC NDA & NA (Class 11–12 age), English medium. Plain words; define every term the first time
+("a **writ** is a court order that…"). Use the Constitution's own names: "Article 32", "Part IV", "the Seventh
+Schedule", "Lok Sabha", "Rajya Sabha", "Directive Principles of State Policy".
+
+## Sources: the chapter's pack
+`<scratch>/gat/packs/<pyqvault-chapter-slug>.md` holds every PYQ Vault NDA question of that chapter, by subtopic: year
+(or `practice`), the id's first 8 characters, the stem, the options with PYQ Vault's key starred, and its solution.
+- Cite a row as `source='{ kind: "pyqvault-practice", ref: "nda/<pyqvault-chapter-slug>/<year month | practice> <id8>" }'`,
+  copying the year/month and id from the row's `###` line (e.g. `nda/indian-economy/2019 Sep 1a2b3c4d`). Your own items
+  use `source='{ kind: "authored" }'`.
+- **Re-derive every key.** PYQ Vault's keys and solutions are sometimes wrong. Where you disagree, use the right answer and
+  list the row (ref, its key, the right key, one line why) under "Errata" in your reply.
+- The NCERT books (Class 11 Indian Constitution at Work and Political Theory, Class 12 Contemporary World Politics,
+  Class 11 Indian Economic Development) and the Constitution's text are the authority. Teach what they say.
+
+## Facts that date: leave them out
+NDA papers ask some facts that change: office holders, "the longest-serving", "recently", current schemes, rankings, the
+number of states or seats today, FDI caps. **Never make one the key of an item, a hook or a slide fact.** Teach the rule
+behind it instead (who appoints the Governor, how seats are shared by population), or a fact fixed in history (the 1954
+Panchsheel agreement, the Planning Commission in 1950). If a figure is fixed by the Constitution (12 nominated Rajya Sabha
+members, a tenth as quorum, 50 members to admit a no-confidence motion), it may be taught. Article numbers only where you
+are certain; one wrong article number teaches a falsehood to every student.
+
+## Turning polity and economics questions into one-answer MCQs
+- **Who / which body / which article:** the key is the right one; the wrong options are its classic confusions (Article 32
+  vs 226, Lok Sabha vs Rajya Sabha, President vs Prime Minister, 42nd vs 44th Amendment, constitutional vs statutory
+  body, Second vs Third Plan). Each wrong option is a stated misconception, never a random wrong fact.
+- **"Consider the following statements… which is/are correct":** keep the PYQ format. Options are combinations
+  (`1_only`, `2_only`, `both`, `neither`); each wrong combination comes from a misconception about one statement. Write
+  the statements inline in the stem, `(1) …; (2) ….`, as other concepts do; at most 3 statements.
+- **Match lists:** at most 4 pairs. Spread the keys so a student can't pick the answer from which values repeat across the
+  options (C11 of Control and Coordination was caught by this; agent-brief-biology.md has the rule).
+- **Order / chronology:** the key is the right order; the wrong options are the orders a stated mix-up gives.
+- Named answers are plain identifiers (`article_32`, `rajya_sabha`, `both_houses_separately`). Give every option `text=`.
+
+## Notation and figures
+No maths and no figures: these are text concepts (`visual` still gets its one sentence). Years as plain numbers; article
+numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short timeline or comparison may be a
+`$$\begin{array}{l|l} ... \end{array}$$` table: at most 2 columns of short text, at most 6 rows.
+
+## Lessons carried over
+- Models: `verify/models/<pkg>/cNN.py` with `mixed_models("CNN", TABLE, n)` from the package's `_mix.py` (already in
+  place). See `verify/models/human_health_diseases/c10.py` for the shape.
+- Hooks are facts too, and every draft gets an independent fact-check before it is approved. Keep `status: "draft"`.
+- "Only" and "all" are usually false: check every absolute word in a slide or an option.
+- The key must not give itself away: not the longest option, not the one that contains the others, not the value that
+  repeats most across the options.

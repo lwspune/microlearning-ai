@@ -1884,6 +1884,33 @@ format: a few keys a careful reader can narrow from the wording (Nutrition C07 Q
 The course page now says "1 concept" (CBSE's Structural Organisation in Animals is the first one-concept chapter).
 Before/after sheet: `screenshots/2026-12-23-bio-gaps/`.
 
+## NDA General Ability and Computer Science (approved 2026-12-24)
+
+Owner, 2026-12-23: "NDA gat subjects and computer science as well"; 2026-12-24: "Yes" to the five-wave plan, leaving out
+Current Affairs (its answers date) and Static GK (46 questions of lists). Concept Ladder's first subjects beyond
+science. Same process as biology: PYQ Vault packs, fact tables and the verifier, up to 3 drafting agents (every slot
+kept full), an independent fact-check before approval; I review, register, seed and commit (`verify/agent-brief-gat.md`).
+
+**Waves:**
+1. **Setup, Polity and Economics** (branch `gat-polity`). New subjects `polity` and `economics`; NDA's tagline becomes
+   "UPSC NDA & NA, Mathematics and the General Ability Test" so it stops growing. Five pool chapters, one per PYQ Vault
+   chapter, titled with PYQ Vault's names in the course, filed under the year NCERT teaches them: The Indian
+   Constitution (8 concepts), Union and State Government (9), Rights, Directive Principles and Local Government (6),
+   all Std XI (Class 11 Indian Constitution at Work); Democracy, the UN and Foreign Policy (3, Std XII: Contemporary
+   World Politics); Planning and the Indian Economy (3, Std XI: Indian Economic Development). 29 concepts for 296
+   questions. Left out as dated: schemes (PMKSY, Livestock Mission, Bharatmala, Civil Aviation Policy 2016), FDI caps
+   and investment rankings, office records ("longest-serving"), a state's proposed security act.
+2. **History** (Modern 253, Ancient 132, Medieval 99, World 47 questions).
+3. **Geography** (7 chapters, 1,160 questions).
+4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
+   idioms (~1,070 questions) as practice, not lessons.
+5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
+
+**PYQ Vault export waits for PYQ Vault.** Its bundle reader refuses a course whose subject isn't a Learn subject
+(`isLearnSubject`), so adding `nda-polity` to `pyqvaultBundle.ts` now would block its whole import. Concept Ladder
+adds the export targets once PYQ Vault knows `polity` and `economics` (`LearnSubject`, `BANK_SUBJECTS`: "Polity",
+"Economics"); course titles are already PYQ Vault's chapter names, so the links resolve then. SUGGESTIONS.md holds it.
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a
