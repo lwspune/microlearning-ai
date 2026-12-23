@@ -158,6 +158,13 @@ loose lines. APPLIED 2026-11-27 on the owner's OK ("Fix all 3 groups"): commits 
   pollen compatibility (book Ex Q2(1)); in gametophytic self-incompatibility
   rejection is often in the style.
 
+## NEET biology in the PYQ Vault export (logged 2026-12-23)
+
+NEET biology is in the course but not in `PYQVAULT_TARGETS`: PYQ Vault files NEET biology under Botany and Zoology, and
+its `learn:links` refuses to write while any chapter doesn't resolve. Needs, on PYQ Vault's side, a way to resolve a
+Concept Ladder "Biology" chapter to a Botany or Zoology chapter (for example by chapter name across both subjects),
+then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biology for NEET and CBSE Class 12".
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
