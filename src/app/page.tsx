@@ -12,7 +12,7 @@ import type { Figure } from "@/content/types";
 import { FigureFrame } from "@/figures/FigureFrame";
 import { FigureView } from "@/figures/FigureView";
 import { BRAND } from "@/lib/brand";
-import { reviewEnabled } from "@/lib/review";
+import { reviewEnabled } from "@/lib/reviewEnabled";
 
 /** The hero picture: z = 3 + 2i as a point, an arrow, its modulus and argument. */
 const HERO: Figure = {
