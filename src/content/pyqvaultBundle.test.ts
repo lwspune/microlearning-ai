@@ -17,6 +17,7 @@ describe("pyqvaultBundle", () => {
       ["cbse-11-chemistry", "cbse-11", "chemistry", 11],
       ["cbse-12-physics", "cbse-12", "physics", 12],
       ["cbse-12-chemistry", "cbse-12", "chemistry", 12],
+      ["cbse-12-biology", "cbse-12", "biology", 12],
       ["mh-sb-9-maths", "mh-sb-9", "maths", 9],
       ["mh-ssc-10-maths", "mh-ssc-10", "maths", 10],
       ["mh-sb-11-maths", "mh-sb-11", "maths", 11],
@@ -56,6 +57,7 @@ describe("pyqvaultBundle", () => {
     expect(size("mh-hsc-12-chemistry")).toBe(16);
     expect(size("jee-mains-physics")).toBe(27);
     expect(size("nda-chemistry")).toBe(11);
+    expect(size("cbse-12-biology")).toBe(13);
   });
 
   it("exports NDA across Std XI and XII: each chapter keeps its own standard, the course takes the highest", () => {
