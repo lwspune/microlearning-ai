@@ -388,6 +388,7 @@ written by me (owner, 2026-10-25: I approve; they check in the app).
 | Some misconceptions are undetectable on some inputs (C14-M1 in quadrants I/IV) | `engineNotes` |
 | Postgres echoes the failing SQL in its error, so `/attempts/` can "pass" spuriously | assert constraint names or exact messages (`sql.ts`) |
 | DB tests broke once real content existed | scope fixtures to their own test chapter `t` |
+| A Python fix-up script (`open(p, "w")`) wrote CRLF into six LF source files on Windows; git showed a warning on every file | open files with `newline=""` (read and write) in Python edit scripts, or use the Edit tool; `grep -c $'\r' <file>` must print 0 |
 | Testing a role's access: the lookup itself is denied first | resolve ids before `set local role` |
 | `ON DELETE CASCADE` from content to attempts would erase student history | `RESTRICT` (migration `seed_chapter`) |
 | With Partial Prefetching, `notFound()` after the shell streams returns 200 (+ noindex) | `npm run smoke` asserts the not-found page, not the status |

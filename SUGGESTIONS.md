@@ -177,6 +177,17 @@ then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biolog
 **Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
 names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
 
+## Backfill ledger: biology gap concepts for MH Board and MHT-CET (logged 2026-12-23)
+
+Built for NDA, CBSE Class 11 and NEET (PLAN.md "Biology gaps: NDA and CBSE Class 11"); MH Board and MHT-CET are pinned
+to their book concepts with `book()` in the five chapters that gained them. Candidates, each needs a check of the
+Balbharati book's sections (PYQ Vault's `mh-sb-11`/`mh-sb-12` subtopics) before covering it:
+- Cell Structure C08, cell theory and the microscope: the Std XI book's Ch.5 likely opens with the cell's discovery and
+  the cell theory. The likeliest to apply.
+- Control and Coordination C11, hormones of the heart, kidney and gut: check the Std XII book's endocrine section.
+- Human Nutrition C07 (vitamin names, minerals, diet), Human Health C09–C10 (more diseases, vectors), Plant Growth C09
+  (tropisms): NDA general science; probably not the book's, decline unless a section names them.
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
