@@ -13,10 +13,10 @@ describe("Std XII Ecosystems and Energy Flow chapter", () => {
     expect([ecosystemsEnergyFlow.subject, ecosystemsEnergyFlow.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 6 concepts, 4 edges", () => {
+  it("keeps the graph: 7 concepts, 5 edges", () => {
     const edges = ecosystemsEnergyFlow.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(ecosystemsEnergyFlow.graph).toHaveLength(6);
-    expect(edges).toBe(4);
+    expect(ecosystemsEnergyFlow.graph).toHaveLength(7);
+    expect(edges).toBe(5);
   });
 
   it("keeps edges transitively reduced", () => {
