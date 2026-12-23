@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "@/components/icons";
 import { RevealList } from "@/components/RevealList";
 import { Tabs } from "@/components/Tabs";
 import { linkCardShape } from "@/components/ui";
-import { chapters } from "@/content/chapters";
+import { lightChapters } from "@/content/lightChapters";
 import { type Course, courseSize, coursesIn, GROUPS, parseGroup, SUBJECTS } from "@/content/courses";
 import type { GroupId } from "@/content/types";
 import { rememberGroup } from "@/app/courses/actions";
@@ -13,9 +13,9 @@ import { rememberedGroupValue } from "@/server/courses";
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function CourseCard({ course, index }: { course: Course; index: number }) {
-  const size = courseSize(course, chapters);
+  const size = courseSize(course, lightChapters);
   const soon = size.concepts === 0;
-  const subjects = [...new Set(course.chapters.map((e) => chapters.find((c) => c.slug === e.chapter)!.subject))];
+  const subjects = [...new Set(course.chapters.map((e) => lightChapters.find((c) => c.slug === e.chapter)!.subject))];
   return (
     <li className="reveal-item" style={{ "--i": index } as CSSProperties}>
       <Link

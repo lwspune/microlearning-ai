@@ -5,20 +5,20 @@ import { Suspense } from "react";
 import { ArrowLeftIcon } from "@/components/icons";
 import { ChapterMapSection, MapSkeleton } from "@/components/ChapterMap";
 import { eyebrow } from "@/components/ui";
-import { chapters } from "@/content/chapters";
+import { lightChapters } from "@/content/lightChapters";
 
 export function generateStaticParams() {
-  return chapters.map((c) => ({ chapter: c.slug }));
+  return lightChapters.map((c) => ({ chapter: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/learn/[chapter]">): Promise<Metadata> {
   const { chapter } = await params;
-  return { title: chapters.find((c) => c.slug === chapter)?.title ?? "Learn" };
+  return { title: lightChapters.find((c) => c.slug === chapter)?.title ?? "Learn" };
 }
 
 async function ChapterContent({ params }: { params: PageProps<"/learn/[chapter]">["params"] }) {
   const { chapter } = await params;
-  const ch = chapters.find((c) => c.slug === chapter);
+  const ch = lightChapters.find((c) => c.slug === chapter);
   if (!ch) notFound();
   return (
     <>

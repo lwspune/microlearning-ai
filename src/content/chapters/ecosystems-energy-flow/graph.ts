@@ -43,4 +43,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`The carbon cycle is gaseous, with the atmosphere and oceans (71% of carbon) as reservoirs and rocks and fossil fuels as sinks; the phosphorus cycle is sedimentary, and phosphorus limits productivity`,
     prereqs: ["C02"], ext: [], sources: [S("Nutrient Cycles")],
   },
+  // Asked in MHT-CET's 2025–26 papers (book section "Ecosystem Services", no HSC rows to build from).
+  {
+    id: "C07", slug: "ecosystem-services", title: "Ecosystem services", group: "Ecosystem", tier: "core",
+    oneLiner: t`The benefits people get from ecosystems, in four categories (Millennium Ecosystem Assessment, 2005): provisioning, regulating, cultural and supporting; photosynthesis is the most important, and crops need pollination to set fruit`,
+    prereqs: ["C01"], ext: [], sources: ["mht-cet/ecosystems-energy-flow#Ecosystem Services"],
+  },
 ];

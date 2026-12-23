@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeftIcon, LockIcon } from "@/components/icons";
 import { card, eyebrow, primaryButton } from "@/components/ui";
-import { chapters } from "@/content/chapters";
+import { lightChapters } from "@/content/lightChapters";
 import { type Course, coveredIds, entryFor, findCourse, mapLink, parseStandard, withCourse } from "@/content/courses";
-import type { Chapter } from "@/content/types";
+import type { ChapterMeta } from "@/content/chapterMeta";
 import { gateFor } from "@/engine/unlock";
 import { rememberedStandardValue } from "@/server/courses";
 import { rememberedLanguage } from "@/server/language";
@@ -17,7 +17,7 @@ import { GuestStart } from "../../GuestStart";
 import { SlideDeck } from "./SlideDeck";
 
 export function generateStaticParams() {
-  return chapters.flatMap((ch) =>
+  return lightChapters.flatMap((ch) =>
     ch.concepts
       .filter((c) => c.status === "approved")
       .map((c) => ({ chapter: ch.slug, concept: ch.graph.find((n) => n.id === c.id)!.slug })),
@@ -26,12 +26,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/learn/[chapter]/[concept]">): Promise<Metadata> {
   const { chapter, concept } = await params;
-  const node = chapters.find((c) => c.slug === chapter)?.graph.find((n) => n.slug === concept);
+  const node = lightChapters.find((c) => c.slug === chapter)?.graph.find((n) => n.slug === concept);
   return { title: node?.title ?? "Learn" };
 }
 
 /** The course the learner came from (`?course=`), if it's real and includes this chapter. */
-function courseFrom(value: string | string[] | undefined, ch: Chapter): Course | null {
+function courseFrom(value: string | string[] | undefined, ch: ChapterMeta): Course | null {
   const course = findCourse(typeof value === "string" ? value : null);
   return course && entryFor(course, ch.slug) ? course : null;
 }
@@ -46,7 +46,7 @@ async function ConceptSection({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const ch = chapters.find((c) => c.slug === chapter)!;
+  const ch = lightChapters.find((c) => c.slug === chapter)!;
   const course = courseFrom(sp.course, ch);
   const viewer = await currentViewer();
   const userId = viewer?.userId;
@@ -55,7 +55,7 @@ async function ConceptSection({
   }
 
   const standard = parseStandard(await rememberedStandardValue());
-  const mapHref = mapLink(course, ch, chapters, ch.graph.find((n) => n.slug === concept)?.id, standard).href;
+  const mapHref = mapLink(course, ch, lightChapters, ch.graph.find((n) => n.slug === concept)?.id, standard).href;
   const refresher = typeof sp.from === "string" ? refresherFrom(ch, concept, sp.from) : null;
   const session = await getConceptSession(chapter, concept, userId, {
     allowLocked: refresher !== null,
@@ -101,12 +101,12 @@ async function ConceptContent({
   searchParams: PageProps<"/learn/[chapter]/[concept]">["searchParams"];
 }) {
   const { chapter, concept } = await params;
-  const ch = chapters.find((c) => c.slug === chapter);
+  const ch = lightChapters.find((c) => c.slug === chapter);
   const node = ch?.graph.find((n) => n.slug === concept);
   const published = ch?.concepts.some((c) => c.id === node?.id && c.status === "approved");
   if (!ch || !node || !published) notFound();
   const course = courseFrom((await searchParams).course, ch);
-  const map = mapLink(course, ch, chapters, node.id, parseStandard(await rememberedStandardValue()));
+  const map = mapLink(course, ch, lightChapters, node.id, parseStandard(await rememberedStandardValue()));
 
   return (
     <>

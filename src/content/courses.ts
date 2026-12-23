@@ -1,3 +1,4 @@
+import type { ChapterMeta } from "./chapterMeta.ts";
 import type { Chapter, ConceptId, GroupId, Standard, SubjectId } from "./types.ts";
 
 /**
@@ -45,7 +46,7 @@ export type ResolvedCourseChapter = {
   title: string;
   subject: SubjectId;
   standard?: Standard;
-  parts: { chapter: Chapter; coverage?: Coverage }[];
+  parts: { chapter: ChapterMeta; coverage?: Coverage }[];
 };
 
 export type Course = {
@@ -568,10 +569,10 @@ export const courses: Course[] = [
       { chapter: "respiration-circulation" },
       { chapter: "control-coordination" },
       { chapter: "human-health-diseases" },
-      { chapter: "enhancement-food-production" },
+      book("enhancement-food-production", 9),
       book("biotechnology", 7),
       { chapter: "organisms-populations" },
-      { chapter: "ecosystems-energy-flow" },
+      book("ecosystems-energy-flow", 6),
       { chapter: "biodiversity-conservation" },
     ],
   },
@@ -778,6 +779,29 @@ export const courses: Course[] = [
       book("biomolecules", 7),
       { chapter: "polymers" },
       { chapter: "green-chemistry-nanochemistry" },
+      // Biology: PYQ Vault's 19 chapters (owner, 2026-12-23; PLAN.md "MHT-CET Biology"), under the books' names and in
+      // book order: the four Std XI chapters CET asks, then the whole Std XII book. Biotechnology keeps the book's
+      // seven (C08-C10 were built for NEET and CBSE); Food Production and Ecosystems add the sections the HSC build had
+      // no rows for (biofortification C10, ecosystem services C07).
+      { chapter: "biomolecules-bio" },
+      { chapter: "respiration-energy-transfer" },
+      { chapter: "human-nutrition" },
+      { chapter: "excretion-osmoregulation" },
+      { chapter: "reproduction-in-plants" },
+      { chapter: "reproduction-in-animals" },
+      { chapter: "inheritance-and-variation" },
+      { chapter: "molecular-basis-of-inheritance" },
+      { chapter: "origin-and-evolution-of-life" },
+      { chapter: "plant-water-relation" },
+      { chapter: "plant-growth-mineral-nutrition" },
+      { chapter: "respiration-circulation" },
+      { chapter: "control-coordination" },
+      { chapter: "human-health-diseases" },
+      { chapter: "enhancement-food-production" },
+      book("biotechnology", 7),
+      { chapter: "organisms-populations" },
+      { chapter: "ecosystems-energy-flow" },
+      { chapter: "biodiversity-conservation" },
     ],
   },
   {
@@ -1180,7 +1204,7 @@ export function slugOf(entry: CourseChapter): string {
  * and the whole chapter until then. A share of a split chapter shows its list at once: a split
  * places concepts in course chapters and drops none, so there is nothing to wait for.
  */
-export function partScope(course: Course, part: { coverage?: Coverage }, chapter: Chapter, { includeDraft = false } = {}): Set<ConceptId> {
+export function partScope(course: Course, part: { coverage?: Coverage }, chapter: ChapterMeta, { includeDraft = false } = {}): Set<ConceptId> {
   const coverage = part.coverage;
   const split = partsFor(course, chapter.slug).length > 1;
   if (coverage && (coverage.status === "approved" || includeDraft || split)) return new Set(coverage.ids);
@@ -1200,8 +1224,8 @@ export function partsFor(course: Course, chapterSlug: string): { entry: CourseCh
 export function entryFor(
   course: Course,
   chapterSlug: string,
-  concept?: { id: ConceptId; chapter: Chapter },
-  prefer?: { standard: Standard; chapters: Chapter[] },
+  concept?: { id: ConceptId; chapter: ChapterMeta },
+  prefer?: { standard: Standard; chapters: ChapterMeta[] },
 ): CourseChapter | null {
   const found = partsFor(course, chapterSlug);
   const holding = concept ? found.filter(({ part }) => partScope(course, part, concept.chapter).has(concept.id)) : [];
@@ -1210,7 +1234,7 @@ export function entryFor(
 }
 
 /** Looks up a course chapter's pool chapters (the catalog is validated, so they exist). */
-export function resolveEntry(entry: CourseChapter, chapters: Chapter[]): ResolvedCourseChapter {
+export function resolveEntry(entry: CourseChapter, chapters: ChapterMeta[]): ResolvedCourseChapter {
   const parts = partsOf(entry).map((p) => ({ chapter: chapters.find((c) => c.slug === p.chapter)!, coverage: p.coverage }));
   const first = parts[0].chapter;
   return { slug: slugOf(entry), title: entry.title ?? first.title, subject: first.subject, standard: entry.standard ?? first.standard, parts };
@@ -1223,8 +1247,8 @@ export function resolveEntry(entry: CourseChapter, chapters: Chapter[]): Resolve
  */
 export function mapLink(
   course: Course | null,
-  chapter: Chapter,
-  chapters: Chapter[],
+  chapter: ChapterMeta,
+  chapters: ChapterMeta[],
   conceptId?: ConceptId,
   standard?: Standard | null,
 ): { href: string; title: string } {
@@ -1287,12 +1311,12 @@ export function parseStandard(value: string | null | undefined): Standard | null
  * The concepts of `chapter` the course covers. Students get the whole chapter
  * until the coverage is approved; reviewers can ask for the draft.
  */
-export function coveredIds(course: Course, chapter: Chapter, { includeDraft = false } = {}): Set<ConceptId> {
+export function coveredIds(course: Course, chapter: ChapterMeta, { includeDraft = false } = {}): Set<ConceptId> {
   return new Set(partsFor(course, chapter.slug).flatMap(({ part }) => [...partScope(course, part, chapter, { includeDraft })]));
 }
 
 /** Concepts of `chapter` that exactly one course covers, mapped to that course's slug. */
-export function uniqueConcepts(chapter: Chapter, list: Course[] = courses, opts: { includeDraft?: boolean } = {}): Map<ConceptId, string> {
+export function uniqueConcepts(chapter: ChapterMeta, list: Course[] = courses, opts: { includeDraft?: boolean } = {}): Map<ConceptId, string> {
   const unique = new Map<ConceptId, string>();
   for (const node of chapter.graph) {
     const owners = list.filter((c) => coveredIds(c, chapter, opts).has(node.id));
@@ -1308,7 +1332,7 @@ export function withCourse(href: string, course: string | undefined): string {
 }
 
 /** What a student can open in the course today: its chapters, and the published concepts it covers. */
-export function courseSize(course: Course, chapters: Chapter[]): { chapters: number; concepts: number } {
+export function courseSize(course: Course, chapters: ChapterMeta[]): { chapters: number; concepts: number } {
   let concepts = 0;
   // Each pool chapter once, even when the course splits it.
   for (const slug of new Set(course.chapters.flatMap(partsOf).map((p) => p.chapter))) {

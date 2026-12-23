@@ -270,6 +270,10 @@ Guests are anonymous logins with no profile.
    published, so the course shows the chapter as "Coming soon". The catalog
    test "lists only chapters whose concepts are approved" fails otherwise
    (20 chemistry chapters were registered and seeded as drafts, 2026-11-27).
+   **After any change to a graph, a title or a concept's status, run `npm run
+   content:light`** and commit `src/content/lightChapters.json`: the pages
+   students open read that light index, not the full chapters (Vercel cold
+   starts, 2026-12-23), and its test fails while it is out of date.
    Draft items from bash, or strip the BOM: PowerShell 5.1's `>` writes one,
    and it breaks the first item of the built concept file.
 7. **Check:** `npm test` (structure) · `npm run content:verify` (sympy:
@@ -297,7 +301,7 @@ Guests are anonymous logins with no profile.
    slide titled by its lead-in and, in a visual concept, with a figure that
    shows what it says (AUTHORING.md 17–19). Watch each turning arm play.
 8. **Review:** the user approves on `/review`. Then set `status: "approved"`,
-   commit, run `npm run content:seed`.
+   run `npm run content:light`, commit, run `npm run content:seed`.
 9. **Remember the unlock consequence:** publishing a prerequisite *locks*
    the concepts that depend on it for new learners. Update `npm run e2e`
    expectations if the starting concepts change.

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { ChapterMapSection, MapSkeleton } from "@/components/ChapterMap";
 import { ArrowLeftIcon, ExternalIcon } from "@/components/icons";
 import { eyebrow } from "@/components/ui";
-import { chapters } from "@/content/chapters";
+import { lightChapters } from "@/content/lightChapters";
 import { courses, findCourse, partScope, practiceLink, resolveEntry, slugOf } from "@/content/courses";
 
 export function generateStaticParams() {
@@ -17,7 +17,7 @@ function find(courseSlug: string, chapterSlug: string) {
   const course = findCourse(courseSlug);
   const entry = course?.chapters.find((e) => slugOf(e) === chapterSlug);
   if (!course || !entry) return null;
-  return { course, chapter: resolveEntry(entry, chapters), practice: practiceLink(course, entry) };
+  return { course, chapter: resolveEntry(entry, lightChapters), practice: practiceLink(course, entry) };
 }
 
 export async function generateMetadata({ params }: PageProps<"/courses/[course]/[chapter]">): Promise<Metadata> {

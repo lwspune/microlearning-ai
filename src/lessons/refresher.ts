@@ -1,4 +1,4 @@
-import type { Chapter } from "@/content/types";
+import type { ChapterMeta } from "@/content/chapterMeta";
 import { ancestorsOf } from "@/content/validate";
 
 /**
@@ -8,7 +8,7 @@ import { ancestorsOf } from "@/content/validate";
  * (direct or indirect) of the source. Anything else returns null.
  */
 export function refresherFrom(
-  chapter: Chapter,
+  chapter: ChapterMeta,
   targetSlug: string,
   fromSlug: string,
 ): { fromSlug: string; fromTitle: string } | null {

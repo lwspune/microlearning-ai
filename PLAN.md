@@ -1815,6 +1815,36 @@ to their pool chapters and covered only by the courses that ask them; MH Board p
   question since 2023). The biology courses are complete. NEET biology joined the PYQ Vault export the same day (branch
   `neet-biology-export`), once PYQ Vault's link step read Botany and Zoology too.
 
+## MHT-CET Biology (approved 2026-12-23, branch `cet-biology`)
+
+Owner, 2026-12-23: "Option 1" (MHT-CET Biology next), then "Yes" to the plan: one phase, course list plus gap check,
+no agents, merge and push after the sheet is OK'd.
+
+**Sources:** PYQ Vault's MHT-CET Biology: 1,394 questions (2025: 2 papers, 199; 2026: 12 papers, 1,195), every one
+with a subtopic; its chapter names are the Balbharati books' own.
+
+**Course list:** 19 chapters, each whole, in book order, after chemistry: the four Std XI chapters CET asks
+(Biomolecules, Respiration and Energy Transfer, Human Nutrition, Excretion and Osmoregulation) and the whole Std XII
+book. Biotechnology keeps the book's seven concepts (C08–C10 were built for NEET and CBSE). Out: 10 stray questions
+under six other Std XI chapters (Systematics 3, Morphology 2, Cell Structure 2, Plant Tissues, Cell Division and
+Animal Tissue 1 each), most likely misfiled. MHT-CET biology joins the PYQ Vault export (`mht-cet-biology`, 19
+chapters).
+
+**Gap check:** every CET subtopic read against the pool's concepts. Two book sections had no concept (the HSC build
+had no exercise or board rows for them; PYQ Vault's `mh-sb-12` taxonomy does list both), so two concepts, written by
+me, covered by MHT-CET only, MH Board pinned to its concepts with `book()`:
+- Enhancement of Food Production C10, biofortification (3 CET questions): Atlas 66, maize lysine and tryptophan,
+  iron rice, IARI's vegetables.
+- Ecosystems and Energy Flow C07, ecosystem services (6): the four MEA categories, photosynthesis as the main
+  service, pollination for fruit set.
+Left out, one question each: Bt corn and the Monarch butterfly, the Biological Diversity Act, Miyawaki planting,
+nuclein, levels of eukaryotic gene regulation. 10 items, `authored`; check-concept and the verifier 0 problems;
+0 phone overflows, 0 KaTeX errors. Read through by me against NCERT (the book text is no longer on disk), no agent
+check. Whether MH Board should also cover the two is a backfill question (SUGGESTIONS.md).
+
+**Checked on the dev server:** all 19 chapter pages load with their maps, no sideways scroll at 390 px. Sheet
+`screenshots/2026-12-23-cet-biology/before-after.png` (before = `main` locally: the live site is paused).
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a
