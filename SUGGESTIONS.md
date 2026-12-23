@@ -164,7 +164,8 @@ Built for MHT-CET (PLAN.md "MHT-CET Biology"): Enhancement of Food Production C1
 and Energy Flow C07 (ecosystem services). Both are sections of the Balbharati Std XII book (PYQ Vault's `mh-sb-12`
 taxonomy lists them), but the HSC build had no rows for them, so MH Board is pinned to its concepts with `book()`.
 Candidate: let MH Board cover them too (drop the two `book()` pins, move each node's source to `S("…")`, update the
-MH Board test). Ask first: it changes what shipped MH Board students see.
+MH Board test). APPLIED 2026-12-23 on the owner's "Mh board yes": pins dropped, nodes sourced from the book
+and CET; NEET and CBSE leave both out (the rationalised NCERT books dropped them).
 
 ## NEET biology in the PYQ Vault export (logged 2026-12-23)
 

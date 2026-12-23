@@ -58,10 +58,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Bt's cry protein kills caterpillars; Trichoderma checks soil fungi; Nosema attacks grasshoppers; Alternaria crassa kills water hyacinth and Phytophthora palmivora milk weed`,
     prereqs: ["C08"], ext: [], sources: [S("Microbes as Biocontrol Agents")],
   },
-  // Asked in MHT-CET's 2025–26 papers (book section "Biofortification", no HSC rows to build from).
+  // Book section "Biofortification": no HSC rows to build from, so written from MHT-CET's 2025–26 papers.
   {
     id: "C10", slug: "biofortification", title: "Biofortification", group: "Crops", tier: "core",
     oneLiner: t`Breeding crops richer in vitamins, minerals, protein or healthy fats: Atlas 66 wheat is high in protein, maize hybrids have twice the lysine and tryptophan, a rice has five times the iron`,
-    prereqs: ["C01"], ext: [], sources: ["mht-cet/enhancement-food-production#Biofortification"],
+    prereqs: ["C01"], ext: [], sources: [S("Biofortification"), "mht-cet/enhancement-food-production#Biofortification"],
   },
 ];
