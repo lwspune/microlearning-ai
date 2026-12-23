@@ -72,7 +72,14 @@ export const GROUPS: Group[] = [
   { id: "graduate", title: "Graduates", blurb: "Defence and services exams after graduation." },
 ];
 
-export const SUBJECTS: Record<SubjectId, string> = { maths: "Maths", physics: "Physics", chemistry: "Chemistry", biology: "Biology" };
+export const SUBJECTS: Record<SubjectId, string> = {
+  maths: "Maths",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  biology: "Biology",
+  polity: "Polity",
+  economics: "Economics",
+};
 
 export const STANDARD_TITLE: Record<Standard, string> = { 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" };
 
@@ -885,7 +892,7 @@ export const courses: Course[] = [
     title: "NDA",
     short: "NDA",
     group: "school",
-    tagline: "UPSC NDA & NA, Mathematics, Physics, Chemistry and Biology",
+    tagline: "UPSC NDA & NA, Mathematics and the General Ability Test",
     // PYQ Vault's chapters that the pool covers (owner, 2026-10-19; PLAN.md "NDA Maths course"); the
     // phase 2b chapters (Logarithms, Height & Distance, Binary Numbers, the sphere) are built for NDA.
     // NDA's syllabus has no polar coordinates, Rolle or mean value theorems, approximations,
@@ -1164,6 +1171,13 @@ export const courses: Course[] = [
         // Biogas is the sewage concept's.
         more: [bio("organisms-populations", ["C05"]), { chapter: "biodiversity-conservation" }, bio("enhancement-food-production", ["C07"])],
       },
+      // General Ability beyond science (PLAN.md "NDA General Ability and Computer Science"): PYQ Vault's chapter
+      // names, each its own pool chapter, under the year NCERT teaches it.
+      { chapter: "indian-constitution", title: "Indian Constitution — Making, Foundation and Amendments" },
+      { chapter: "union-and-state-government", title: "Government Structure — Parliament, Judiciary and Constitutional Bodies" },
+      { chapter: "rights-and-local-government", title: "Fundamental Rights, DPSP and Local Governance" },
+      { chapter: "world-polity", title: "World Polity, Democracy and International Relations" },
+      { chapter: "indian-economy", title: "Indian Economy" },
     ],
   },
   { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },

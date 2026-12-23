@@ -1,0 +1,13 @@
+import type { Chapter } from "../../types.ts";
+import { graph } from "./graph.ts";
+
+export const indianEconomy: Chapter = {
+  slug: "indian-economy",
+  title: "Planning and the Indian Economy",
+  group: "school",
+  subject: "economics",
+  // NCERT Class 11 Indian Economic Development, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
+  standard: 11,
+  graph,
+  concepts: [],
+};

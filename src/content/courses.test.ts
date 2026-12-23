@@ -329,8 +329,15 @@ describe("lookups", () => {
     expect(STANDARD_TITLE).toEqual({ 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" });
   });
 
-  it("names the subjects Maths, Physics, Chemistry and Biology", () => {
-    expect(SUBJECTS).toEqual({ maths: "Maths", physics: "Physics", chemistry: "Chemistry", biology: "Biology" });
+  it("names the subjects, sciences first", () => {
+    expect(SUBJECTS).toEqual({
+      maths: "Maths",
+      physics: "Physics",
+      chemistry: "Chemistry",
+      biology: "Biology",
+      polity: "Polity",
+      economics: "Economics",
+    });
   });
 
   it("parses only known subjects", () => {
@@ -1367,13 +1374,14 @@ describe("the catalog", () => {
         .map((n) => `${chapter} ${n.id}`);
     const subjectsOf = (slug: string) => findCourse(slug)!.chapters.map((e) => resolveEntry(e, chapters).subject);
 
-    it("comes right after physics in each course, with only biology after it", () => {
+    it("comes right after physics in each course, with only biology after it (and NDA's General Ability subjects)", () => {
       for (const slug of ["cbse", "mht-cet", "jee-main", "neet", "nda"]) {
         const subjects = subjectsOf(slug);
         expect(subjects.indexOf("chemistry"), slug).toBe(subjects.lastIndexOf("physics") + 1);
         const after = subjects.slice(subjects.lastIndexOf("chemistry") + 1);
         expect(subjects.slice(subjects.indexOf("chemistry"), subjects.lastIndexOf("chemistry") + 1).every((s) => s === "chemistry"), slug).toBe(true);
-        expect(after.every((s) => s === "biology"), slug).toBe(true);
+        const gat = slug === "nda" ? after.findIndex((s) => s === "polity") : -1;
+        expect((gat < 0 ? after : after.slice(0, gat)).every((s) => s === "biology"), slug).toBe(true);
       }
     });
 
@@ -1583,7 +1591,7 @@ describe("the catalog", () => {
             ],
           ],
         ]);
-        expect(findCourse("nda")!.tagline).toBe("UPSC NDA & NA, Mathematics, Physics, Chemistry and Biology");
+        expect(findCourse("nda")!.tagline).toBe("UPSC NDA & NA, Mathematics and the General Ability Test");
       });
 
       it("takes the books' basics where PYQ Vault's rulings place NDA's topics", () => {
@@ -1980,10 +1988,10 @@ describe("the catalog", () => {
       ]);
     });
 
-    it("comes last, after chemistry", () => {
+    it("comes after chemistry, ahead of the General Ability subjects", () => {
       const subjects = nda.chapters.map((e) => resolveEntry(e, chapters).subject);
       expect(subjects.indexOf("biology")).toBe(subjects.lastIndexOf("chemistry") + 1);
-      expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
+      expect(subjects.slice(subjects.indexOf("biology"), subjects.indexOf("polity")).every((s) => s === "biology")).toBe(true);
     });
 
     it("joins the pool chapters the way PYQ Vault's NDA chapters do", () => {
@@ -2066,6 +2074,59 @@ describe("the catalog", () => {
         .flatMap(partsOf)
         .flatMap((p) => (p.coverage ? [p.coverage.status] : []));
       expect(new Set(statuses)).toEqual(new Set(["approved"]));
+    });
+  });
+
+  // NDA's General Ability Test beyond science (PLAN.md "NDA General Ability and Computer Science", wave 1).
+  describe("polity and economics for NDA", () => {
+    const nda = findCourse("nda")!;
+    const rows = nda.chapters.map((e) => resolveEntry(e, chapters));
+    const of = (subject: string) => rows.filter((r) => r.subject === subject);
+    const pool = (slug: string) => chapters.find((c) => c.slug === slug)!;
+
+    it("names the subjects", () => {
+      expect([SUBJECTS.polity, SUBJECTS.economics]).toEqual(["Polity", "Economics"]);
+      expect(parseSubject("polity")).toBe("polity");
+      expect(parseSubject("economics")).toBe("economics");
+    });
+
+    it("titles each chapter with PYQ Vault's name, under the year NCERT teaches it", () => {
+      expect(byStandard(of("polity")).map((g) => [g.standard, g.chapters.map((c) => [c.slug, c.title])])).toEqual([
+        [
+          11,
+          [
+            ["indian-constitution", "Indian Constitution — Making, Foundation and Amendments"],
+            ["union-and-state-government", "Government Structure — Parliament, Judiciary and Constitutional Bodies"],
+            ["rights-and-local-government", "Fundamental Rights, DPSP and Local Governance"],
+          ],
+        ],
+        [12, [["world-polity", "World Polity, Democracy and International Relations"]]],
+      ]);
+      expect(byStandard(of("economics")).map((g) => [g.standard, g.chapters.map((c) => [c.slug, c.title])])).toEqual([
+        [11, [["indian-economy", "Indian Economy"]]],
+      ]);
+    });
+
+    it("comes after biology, polity then economics, each teaching its whole pool chapter", () => {
+      const subjects = rows.map((r) => r.subject);
+      expect(subjects.slice(subjects.lastIndexOf("biology") + 1)).toEqual(["polity", "polity", "polity", "polity", "economics"]);
+      for (const r of [...of("polity"), ...of("economics")]) {
+        expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
+      }
+    });
+
+    it("keeps the pool chapters in the school group, sourced from NDA's papers", () => {
+      for (const slug of ["indian-constitution", "union-and-state-government", "rights-and-local-government", "world-polity", "indian-economy"]) {
+        const ch = pool(slug);
+        expect(ch.group).toBe("school");
+        expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith("nda/"))), slug).toBe(true);
+        const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
+        expect(have, slug).toEqual(["nda"]);
+      }
+    });
+
+    it("says what NDA covers in a tagline that won't grow with every subject", () => {
+      expect(nda.tagline).toBe("UPSC NDA & NA, Mathematics and the General Ability Test");
     });
   });
 
