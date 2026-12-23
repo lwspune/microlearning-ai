@@ -1367,11 +1367,13 @@ describe("the catalog", () => {
         .map((n) => `${chapter} ${n.id}`);
     const subjectsOf = (slug: string) => findCourse(slug)!.chapters.map((e) => resolveEntry(e, chapters).subject);
 
-    it("comes last in each course, right after physics", () => {
+    it("comes right after physics in each course, with only biology after it", () => {
       for (const slug of ["cbse", "mht-cet", "jee-main", "neet", "nda"]) {
         const subjects = subjectsOf(slug);
         expect(subjects.indexOf("chemistry"), slug).toBe(subjects.lastIndexOf("physics") + 1);
-        expect(subjects.slice(subjects.indexOf("chemistry")).every((s) => s === "chemistry"), slug).toBe(true);
+        const after = subjects.slice(subjects.lastIndexOf("chemistry") + 1);
+        expect(subjects.slice(subjects.indexOf("chemistry"), subjects.lastIndexOf("chemistry") + 1).every((s) => s === "chemistry"), slug).toBe(true);
+        expect(after.every((s) => s === "biology"), slug).toBe(true);
       }
     });
 
@@ -1669,6 +1671,180 @@ describe("the catalog", () => {
       for (const slug of ["cbse", "mht-cet", "jee-main", "neet", "nda"]) {
         const statuses = findCourse(slug)!
           .chapters.filter((e) => resolveEntry(e, chapters).subject === "chemistry")
+          .flatMap(partsOf)
+          .flatMap((p) => (p.coverage ? [p.coverage.status] : []));
+        expect(new Set(statuses), slug).toEqual(new Set(["approved"]));
+      }
+    });
+  });
+
+  // PLAN.md "Biology for NEET and CBSE Class 12" (owner, 2026-12-23: all four recommendations).
+  describe("biology for NEET and CBSE", () => {
+    const biologyOf = (slug: string) =>
+      findCourse(slug)!
+        .chapters.map((e) => resolveEntry(e, chapters))
+        .filter((r) => r.subject === "biology");
+    const byClass = (slug: string) => byStandard(biologyOf(slug)).map((g) => [g.standard, g.chapters.map((c) => c.title)]);
+    const parts = (slug: string, chapterSlug: string) =>
+      biologyOf(slug)
+        .find((r) => r.slug === chapterSlug)!
+        .parts.map((p) => `${p.chapter.slug}${p.coverage ? ` ${p.coverage.ids.join(",")}` : ""}`);
+    const ids = (chapter: string, ...list: string[]) => list.map((id) => `${chapter} ${id}`);
+    const book = (standard: Standard) =>
+      chapters.filter((c) => c.subject === "biology" && c.standard === standard).flatMap((ch) => ch.graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => `${ch.slug} ${n.id}`));
+    const whole = (chapter: string) =>
+      chapters
+        .find((c) => c.slug === chapter)!
+        .graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-")))
+        .map((n) => `${chapter} ${n.id}`);
+    /** Every MH book concept of the given standards the course doesn't cover, as "chapter Cnn". */
+    const leftOut = (slug: string, standards: Standard[]) =>
+      chapters
+        .filter((c) => c.subject === "biology" && standards.includes(c.standard!))
+        .flatMap((ch) => {
+          const covered = coveredIds(findCourse(slug)!, ch);
+          return ch.graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-")) && !covered.has(n.id)).map((n) => `${ch.slug} ${n.id}`);
+        })
+        .sort();
+
+    const XI = [
+      "The Living World",
+      "Biological Classification",
+      "Plant Kingdom",
+      "Animal Kingdom",
+      "Morphology of Flowering Plants",
+      "Anatomy of Flowering Plants",
+      "Structural Organisation in Animals",
+      "Cell: The Unit of Life",
+      "Biomolecules",
+      "Cell Cycle and Cell Division",
+      "Photosynthesis in Higher Plants",
+      "Respiration in Plants",
+      "Plant Growth and Development",
+      "Breathing and Exchange of Gases",
+      "Body Fluids and Circulation",
+      "Excretory Products and their Elimination",
+      "Locomotion and Movement",
+      "Neural Control and Coordination",
+      "Chemical Coordination and Integration",
+    ];
+    const XII = [
+      "Sexual Reproduction in Flowering Plants",
+      "Human Reproduction",
+      "Reproductive Health",
+      "Principles of Inheritance and Variation",
+      "Molecular Basis of Inheritance",
+      "Evolution",
+      "Human Health and Disease",
+      "Microbes in Human Welfare",
+      "Biotechnology: Principles and Processes",
+      "Biotechnology and its Applications",
+      "Organisms and Populations",
+      "Ecosystem",
+      "Biodiversity and Conservation",
+    ];
+
+    it("lists NCERT's chapters by class under PYQ Vault's names: NEET both classes, CBSE Class 12 only", () => {
+      // The 2024 NEET syllabus dropped Transport in Plants, Mineral Nutrition, Digestion and Absorption and Environmental Issues.
+      expect(byClass("neet")).toEqual([
+        [11, XI],
+        [12, XII],
+      ]);
+      expect(byClass("cbse")).toEqual([[12, XII]]);
+    });
+
+    it("comes last, after chemistry", () => {
+      for (const slug of ["neet", "cbse"]) {
+        const subjects = findCourse(slug)!.chapters.map((e) => resolveEntry(e, chapters).subject);
+        expect(subjects.indexOf("biology"), slug).toBe(subjects.lastIndexOf("chemistry") + 1);
+        expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology"), slug).toBe(true);
+      }
+    });
+
+    it("places concepts where NCERT teaches them, not where the MH books do", () => {
+      // Binomial nomenclature is NCERT's Living World; the chromosome's shapes are its Cell chapter.
+      expect(parts("neet", "the-living-world")).toEqual(["living-world C01", "systematics C01"]);
+      expect(parts("neet", "biological-classification")).toEqual(["systematics C02,C03,C04,C05,C06"]);
+      expect(parts("neet", "cell-the-unit-of-life")).toEqual(["cell-structure", "inheritance-and-variation C07"]);
+      expect(parts("neet", "structural-organisation-in-animals")).toEqual(["animal-tissue"]);
+      expect(parts("neet", "breathing-and-exchange-of-gases")).toEqual(["respiration-circulation C01,C02,C03,C04"]);
+      expect(parts("neet", "body-fluids-and-circulation")).toEqual(["respiration-circulation C05,C06,C07,C08,C09,C10"]);
+      expect(parts("neet", "neural-control-and-coordination")).toEqual(["control-coordination C01,C02,C03,C04,C05,C06"]);
+      expect(parts("neet", "chemical-coordination-and-integration")).toEqual(["control-coordination C08,C09,C10"]);
+      expect(parts("neet", "plant-growth-and-development")).toEqual(["plant-growth-mineral-nutrition C01,C02,C03,C04,C05"]);
+      expect(parts("neet", "locomotion-and-movement")).toEqual(["skeleton-movement C01,C02,C04,C05,C06"]);
+      for (const slug of ["neet", "cbse"]) {
+        expect(parts(slug, "sexual-reproduction-in-flowering-plants")).toEqual([`reproduction-in-plants ${["C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"].join(",")}`]);
+        expect(parts(slug, "human-reproduction")).toEqual(["reproduction-in-animals C02,C03,C04,C05,C06,C07,C08,C09,C10"]);
+        expect(parts(slug, "reproductive-health")).toEqual(["reproduction-in-animals C11,C12"]);
+        expect(parts(slug, "microbes-in-human-welfare")).toEqual(["enhancement-food-production C05,C06,C07,C08,C09"]);
+        expect(parts(slug, "biotechnology-principles-and-processes")).toEqual(["biotechnology C01,C02,C03"]);
+        expect(parts(slug, "biotechnology-and-its-applications")).toEqual(["biotechnology C04,C05,C06,C07"]);
+        expect(parts(slug, "organisms-and-populations")).toEqual(["organisms-populations C03,C04,C05,C06"]);
+        expect(parts(slug, "ecosystem")).toEqual(["ecosystems-energy-flow C01,C02,C03,C04"]);
+        expect(parts(slug, "biodiversity-and-conservation")).toEqual(["biodiversity-conservation C01,C02,C03"]);
+      }
+    });
+
+    // Dropped by the rationalised books and the 2024 NEET syllabus, and not asked since: asexual reproduction, plant
+    // breeding and animal husbandry, adaptations, succession and nutrient cycles, pollution.
+    const XII_OUT = [
+      ...ids("reproduction-in-plants", "C01"),
+      ...ids("reproduction-in-animals", "C01"),
+      ...ids("enhancement-food-production", "C01", "C02", "C03", "C04"),
+      ...ids("organisms-populations", "C01", "C02"),
+      ...ids("ecosystems-energy-flow", "C05", "C06"),
+      ...ids("biodiversity-conservation", "C04", "C05", "C06"),
+    ];
+
+    it("leaves out what each exam neither teaches nor asks", () => {
+      // NEET's Class 11: taxonomic aids, the cockroach (frog since 2025), muscle properties, sense organs, photoperiodism,
+      // and the three chapters the 2024 syllabus dropped.
+      expect(leftOut("neet", [11, 12])).toEqual(
+        [
+          ...ids("living-world", "C02", "C03", "C04"),
+          ...whole("cockroach"),
+          ...whole("human-nutrition"),
+          ...whole("plant-water-relation"),
+          ...ids("plant-growth-mineral-nutrition", "C06", "C07", "C08"),
+          ...ids("skeleton-movement", "C03"),
+          ...ids("control-coordination", "C07"),
+          ...XII_OUT,
+        ].sort(),
+      );
+      // CBSE Class 12 takes no Class 11 concept, nor the chromosome's shapes (NCERT's Class 11 Cell).
+      expect(leftOut("cbse", [11, 12])).toEqual(
+        [
+          ...book(11),
+          ...whole("plant-water-relation"),
+          ...whole("plant-growth-mineral-nutrition"),
+          ...whole("respiration-circulation"),
+          ...whole("control-coordination"),
+          ...ids("inheritance-and-variation", "C07"),
+          ...XII_OUT,
+        ].sort(),
+      );
+    });
+
+    it("marks doubtful concepts unsure: angiosperms, and nervous systems across animals", () => {
+      const unsure = (slug: string, chapterSlug: string) =>
+        biologyOf(slug)
+          .find((r) => r.slug === chapterSlug)!
+          .parts.flatMap((p) => p.coverage?.unsure ?? []);
+      expect(unsure("neet", "plant-kingdom")).toEqual(["C06"]);
+      expect(unsure("neet", "neural-control-and-coordination")).toEqual(["C03"]);
+    });
+
+    it("gives each course chapter its own URL, clear of the chemistry chapter of the same name", () => {
+      const slugs = biologyOf("neet").map((r) => r.slug);
+      expect(slugs).toContain("biomolecules-bio");
+      expect(biologyOf("cbse").map((r) => r.slug)).toEqual(slugs.slice(XI.length));
+    });
+
+    it("has every list approved", () => {
+      for (const slug of ["neet", "cbse"]) {
+        const statuses = findCourse(slug)!
+          .chapters.filter((e) => resolveEntry(e, chapters).subject === "biology")
           .flatMap(partsOf)
           .flatMap((p) => (p.coverage ? [p.coverage.status] : []));
         expect(new Set(statuses), slug).toEqual(new Set(["approved"]));

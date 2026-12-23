@@ -331,6 +331,69 @@ function ncertChemistry(exam: NcertExam): CourseChapter[] {
   ];
 }
 
+// A course's share of a biology pool chapter, settled against the NMC 2024 NEET syllabus, the rationalised NCERT books
+// and PYQ Vault's NEET 2021–26 and CBSE 2022–26 papers; approved on the owner's say-so 2026-12-23 (PLAN.md "Biology for
+// NEET and CBSE Class 12"); `unsure` marks doubtful concepts.
+const bio = (chapter: string, ids: ConceptId[], unsure?: ConceptId[]): CourseChapter => ({
+  chapter,
+  coverage: unsure ? { ids, unsure, status: "approved" } : { ids, status: "approved" },
+});
+
+/**
+ * NCERT's Class 11 and 12 biology chapters, in book order, under PYQ Vault's names: NEET takes both classes, CBSE Class
+ * 12 only (its Class 11 has no board exam). Both follow the rationalised books and the 2024 NEET syllabus, which dropped
+ * Transport in Plants, Mineral Nutrition, Digestion and Absorption, Environmental Issues, Reproduction in Organisms and
+ * the food-production strategies. Concepts sit where NCERT teaches them: binomial nomenclature is The Living World, the
+ * chromosome's shapes are the Cell chapter, and the MH books' combined chapters split into NCERT's.
+ */
+function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
+  const xi = (slug: string, title: string, entry: CourseChapter): CourseChapter => ({ ...entry, slug, title, standard: 11 });
+  const xii = (slug: string, title: string, entry: CourseChapter): CourseChapter => ({ ...entry, slug, title, standard: 12 });
+  const classXI = [
+    // Taxonomic aids left the 2024 syllabus (no NEET question since).
+    xi("the-living-world", "The Living World", { ...bio("living-world", ["C01"]), more: [bio("systematics", ["C01"])] }),
+    xi("biological-classification", "Biological Classification", bio("systematics", range(2, 6))),
+    // The 2024 syllabus lists algae to gymnosperms; the rationalised book keeps angiosperms only in passing.
+    xi("plant-kingdom", "Plant Kingdom", bio("kingdom-plantae", range(1, 7), ["C06"])),
+    xi("animal-kingdom", "Animal Kingdom", { chapter: "kingdom-animalia" }),
+    xi("morphology-of-flowering-plants", "Morphology of Flowering Plants", { chapter: "morphology-flowering-plants" }),
+    xi("anatomy-of-flowering-plants", "Anatomy of Flowering Plants", { chapter: "plant-tissues" }),
+    // NEET asked the cockroach up to 2024 and the frog from 2025.
+    xi("structural-organisation-in-animals", "Structural Organisation in Animals", { chapter: "animal-tissue" }),
+    xi("cell-the-unit-of-life", "Cell: The Unit of Life", { chapter: "cell-structure", more: [bio("inheritance-and-variation", ["C07"])] }),
+    xi("biomolecules-bio", "Biomolecules", { chapter: "biomolecules-bio" }),
+    xi("cell-cycle-and-cell-division", "Cell Cycle and Cell Division", { chapter: "cell-division" }),
+    xi("photosynthesis-in-higher-plants", "Photosynthesis in Higher Plants", { chapter: "photosynthesis" }),
+    xi("respiration-in-plants", "Respiration in Plants", { chapter: "respiration-energy-transfer" }),
+    // Photoperiodism and vernalisation left the book.
+    xi("plant-growth-and-development", "Plant Growth and Development", bio("plant-growth-mineral-nutrition", range(1, 5))),
+    xi("breathing-and-exchange-of-gases", "Breathing and Exchange of Gases", bio("respiration-circulation", range(1, 4))),
+    xi("body-fluids-and-circulation", "Body Fluids and Circulation", bio("respiration-circulation", range(5, 10))),
+    xi("excretory-products-and-their-elimination", "Excretory Products and their Elimination", { chapter: "excretion-osmoregulation" }),
+    // Tetanus, fatigue and fibre types aren't NCERT's.
+    xi("locomotion-and-movement", "Locomotion and Movement", bio("skeleton-movement", ["C01", "C02", ...range(4, 6)])),
+    // The sense organs left the book (no NEET question since 2023); NCERT opens with nervous systems across animals briefly.
+    xi("neural-control-and-coordination", "Neural Control and Coordination", bio("control-coordination", range(1, 6), ["C03"])),
+    xi("chemical-coordination-and-integration", "Chemical Coordination and Integration", bio("control-coordination", range(8, 10))),
+  ];
+  const classXII = [
+    xii("sexual-reproduction-in-flowering-plants", "Sexual Reproduction in Flowering Plants", bio("reproduction-in-plants", range(2, 12))),
+    xii("human-reproduction", "Human Reproduction", bio("reproduction-in-animals", range(2, 10))),
+    xii("reproductive-health", "Reproductive Health", bio("reproduction-in-animals", range(11, 12))),
+    xii("principles-of-inheritance-and-variation", "Principles of Inheritance and Variation", bio("inheritance-and-variation", [...range(1, 6), ...range(8, 11)])),
+    xii("molecular-basis-of-inheritance", "Molecular Basis of Inheritance", { chapter: "molecular-basis-of-inheritance" }),
+    xii("evolution", "Evolution", { chapter: "origin-and-evolution-of-life" }),
+    xii("human-health-and-disease", "Human Health and Disease", { chapter: "human-health-diseases" }),
+    xii("microbes-in-human-welfare", "Microbes in Human Welfare", bio("enhancement-food-production", range(5, 9))),
+    xii("biotechnology-principles-and-processes", "Biotechnology: Principles and Processes", bio("biotechnology", range(1, 3))),
+    xii("biotechnology-and-its-applications", "Biotechnology and its Applications", bio("biotechnology", range(4, 7))),
+    xii("organisms-and-populations", "Organisms and Populations", bio("organisms-populations", range(3, 6))),
+    xii("ecosystem", "Ecosystem", bio("ecosystems-energy-flow", range(1, 4))),
+    xii("biodiversity-and-conservation", "Biodiversity and Conservation", bio("biodiversity-conservation", range(1, 3))),
+  ];
+  return exam === "neet" ? [...classXI, ...classXII] : classXII;
+}
+
 export const courses: Course[] = [
   {
     slug: "mh-board",
@@ -605,6 +668,8 @@ export const courses: Course[] = [
       { ...cbse("probability", range(7, 10)), slug: "probability-12", standard: 12 },
       ...ncertPhysics("cbse"),
       ...ncertChemistry("cbse"),
+      // Class 12 biology (owner, 2026-12-23); Class 11 has no board exam.
+      ...ncertBiology("cbse"),
     ],
   },
   {
@@ -785,8 +850,8 @@ export const courses: Course[] = [
     short: "NEET",
     group: "school",
     tagline: "National medical entrance",
-    // Physics (owner, 2026-11-26), then chemistry (2026-11-27); Experimental Skills is left out (no PYQs). Biology waits.
-    chapters: [...ncertPhysics("neet"), ...ncertChemistry("neet")],
+    // Physics (owner, 2026-11-26), chemistry (2026-11-27), then biology (2026-12-23); Experimental Skills is left out (no PYQs).
+    chapters: [...ncertPhysics("neet"), ...ncertChemistry("neet"), ...ncertBiology("neet")],
   },
   {
     slug: "nda",

@@ -1768,7 +1768,43 @@ photosynthesis Ex Q1(F) 94123bf3 and Ex Q1(K) e11dff5a, excretion Ex Q1(G) 35623
 2d215287), 1 `other` (excretion Ex Q1(I) 98f260c1) and 1 `incorrect-solution` (animal-tissue Ex Q2(C) 96da595f).
 Not filed: the 16 textbook misprints (figures, equations, wording) that PYQ Vault's own solutions already note.
 
-**Later (plan separately):** NEET biology (PYQ Vault has its Botany 19 and Zoology 17 chapters) from this pool.
+**Later (planned 2026-12-23, below):** NEET biology (PYQ Vault has its Botany 19 and Zoology 17 chapters) from this pool.
+
+## Biology for NEET and CBSE Class 12 (approved 2026-12-23, branch `neet-cbse-biology`)
+
+Owner, 2026-12-23: "Go ahead with all four recommendations": CBSE Class 12 only (its Class 11 has no board exam and no
+PYQs); NEET as one Biology subject in NCERT order, not Botany and Zoology; leave out the chapters the 2024 NEET syllabus
+dropped; phase 1 (course lists) then phase 2 (gap concepts), I settle every list and write every concept, no agents,
+merge and push after each phase.
+
+**Sources:** PYQ Vault's chapters and subtopics (NEET Botany 19 + Zoology 17 chapters, ~770 PYQs 2021–26; CBSE Class 12
+Biology 13 live chapters, ~1,516 PYQs 2022–26), keyword counts by year over those PYQs, the NMC 2024 NEET syllabus and
+the rationalised NCERT books. PYQ Vault has no NCERT biology text.
+
+**Phase 1 (built 2026-12-23, e3c9927):** `ncertBiology(exam)` in `courses.ts`: NEET 32 chapters (Class 11: 19, Class
+12: 13), CBSE the 13 of Class 12, after chemistry. NEET's 2024 syllabus dropped Transport in Plants, Mineral Nutrition,
+Digestion and Absorption and Environmental Issues (PYQ Vault's questions on them stop by 2024). Placement and cuts:
+- Splits of the MH books' combined chapters: Respiration and Circulation (Breathing C01–C04, Body Fluids C05–C10),
+  Control and Coordination (Neural C01–C06, Chemical C08–C10), Reproduction in Animals (Human Reproduction C02–C10,
+  Reproductive Health C11–C12), Biotechnology (Principles C01–C03, Applications C04–C07), Systematics (binomial
+  nomenclature C01 to The Living World, the rest to Biological Classification); the chromosome's shapes (Inheritance
+  C07) are NCERT's Cell chapter (NEET only).
+- Out, from the PYQs by year: taxonomic aids (0 NEET), the cockroach (NEET asked it up to 2024, the frog from 2025),
+  muscle properties (0), sense organs (none since 2023), photoperiodism (one, 2021), adaptations (one, 2021),
+  succession and nutrient cycles (one, 2022), asexual reproduction, plant breeding and husbandry, pollution.
+- Unsure: angiosperms (Plant Kingdom C06), nervous systems across animals (Control and Coordination C03).
+- CBSE Class 12 biology joins the PYQ Vault export. **NEET biology does not yet:** PYQ Vault files it under Botany and
+  Zoology, and its `learn:links` step refuses to write while a chapter doesn't resolve; it needs a Biology → Botany or
+  Zoology mapping on PYQ Vault's side first (SUGGESTIONS.md).
+- Checked on the dev server: all 45 new chapter pages load with their maps, no sideways scroll at 390 px; lessons from
+  split pool chapters link back to the right course chapter; CBSE Std XI with Biology remembered opens on Maths.
+  Sheet `screenshots/2026-12-23-biology-courses/before-after.png`.
+
+**Phase 2 (next): the gaps,** appended to their pool chapters, placed only in the courses that ask them, MH Board pinned
+to the book with `book()` first: RNA interference (CBSE agriculture subtopic 55, NEET), competent hosts, bioreactors
+and downstream processing (CBSE 57 + 9, NEET 8), ribosomes, cytoskeleton, cilia and centrioles (NEET 9), the frog
+(NEET 8, 2025–26), floral formula and the three families (NEET 7), taxonomic categories (NEET 5). Earthworm left out
+(no NEET question since 2023).
 
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
