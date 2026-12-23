@@ -1,4 +1,5 @@
 import type { Chapter } from "../../types.ts";
+import { c04 } from "./concepts/c04-parliament-houses.ts";
 import { graph } from "./graph.ts";
 
 export const unionAndStateGovernment: Chapter = {
@@ -9,5 +10,5 @@ export const unionAndStateGovernment: Chapter = {
   // NCERT Class 11 Indian Constitution at Work, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 11,
   graph,
-  concepts: [],
+  concepts: [c04],
 };
