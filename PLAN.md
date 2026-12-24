@@ -2018,6 +2018,13 @@ ledger: figures in the text subjects" holds the background and the owner's sourc
   ancient-india, modern-india, world-history, medieval-india (1 concept); polity indian-constitution,
   rights-and-local-government, union-and-state-government, world-polity; economics indian-economy.
 - **End gate before merge:** typecheck, tests, content:verify, lint; then merge, push, cleanup.
+- **Resumed 2026-12-25 with up to 10 agents, end to end** (owner: "Resume with upto 10 agents", "Can you do end to end
+  autonomously?", "All the backfill work?"). Check agents now also fix figure-only problems (brief "check and fix");
+  figure-sheet renders at most 3 at once.
+- **Then PYQ Vault** (owner: "Post that need to import in PYQ vault"): the export ships the images (9893b7a);
+  `verify/pyqvault-figures-handoff.md` says what PYQ Vault ports (box, area, image, credit). Its Learn session
+  ("UI layout, colors, user journey") waits for my "merged and pushed" message, then imports. GAT subjects stay out of
+  the export: PYQ Vault's Learn takes maths, physics, chemistry and biology only (a migration there; owner's call).
 - **Lesson:** 20 agents each rendering in Edge against one dev server exhausted memory (commit 26 of 28 GB, the
   pagefile grew 3 GB and the disk fell to 1 GB). Next time: at most 8 drafting agents, one shared render queue (or
   renders done by me per chapter), and delete a stale production `.next/server` before starting.
