@@ -1988,6 +1988,24 @@ kept full), an independent fact-check before approval; I review, register, seed 
 adds the export targets once PYQ Vault knows `polity` and `economics` (`LearnSubject`, `BANK_SUBJECTS`: "Polity",
 "Economics"); course titles are already PYQ Vault's chapter names, so the links resolve then. SUGGESTIONS.md holds it.
 
+## Figures in the text subjects: backfill (approved 2026-12-25, branch `figures-backfill`)
+
+Owner, 2026-12-25, after the 360 in chat (biology 7 of 245 concepts had a figure, history 8 of 39, polity 0 of 26,
+economics 0 of 3): "yes do all bio and related subjects backfill. use upto 20 agents". SUGGESTIONS.md "Backfill
+ledger: figures in the text subjects" holds the background and the owner's source rules (AUTHORING.md rule 30).
+
+- **Scope:** every concept of the 30 biology chapters still without figures (238 concepts), history (Ancient, Modern,
+  World, and Medieval's last concept), polity (4 chapters) and economics (1). Figures on the idea slide, the formal
+  slides where a picture teaches, and the worked example where it helps. No text, item or key changes.
+- **Sources:** complex anatomy, structures, sections and many-label pathways are cropped from the Balbharati Std XI and
+  XII Biology books (`scripts/crop-figure.py`, credited, `from: "textbook"`); flowcharts, cycles, crosses, pedigrees,
+  pyramids, charts, maps and timelines are our own drawings, checked against the book. History, polity and economics
+  have no book on disk: own drawings only, facts from the lesson text.
+- **Process:** one drafting agent per chapter, then an independent check agent against the book, up to 20 agents at
+  once; I review every chapter's figure sheet and commit per chapter. Order: Std XII biology, Std XI biology, history,
+  polity, economics. Merge and push in batches; seed with the other unseeded chapters once a Vercel production deploy
+  succeeds (the live code cannot draw these figure kinds yet).
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a
