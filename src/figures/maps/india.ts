@@ -1,7 +1,19 @@
 import type { Figure, FigureElement, Pt } from "@/content/types";
 import { INDIA_OUTLINE } from "./indiaOutline.ts";
+import { INDIA_RIVERS } from "./indiaRivers.ts";
 
 export { INDIA_OUTLINE };
+
+/** The rivers river() can draw, under NCERT's names. */
+export const RIVERS = Object.keys(INDIA_RIVERS) as (keyof typeof INDIA_RIVERS)[];
+
+/**
+ * A river's course for a map figure (Natural Earth's centreline, public domain): one curve per stretch, appearing at
+ * `step`. Label it with a `label` element at a real place on its bank, placed with geo().
+ */
+export function river(name: keyof typeof INDIA_RIVERS, step?: number): FigureElement[] {
+  return INDIA_RIVERS[name].map((points): FigureElement => ({ kind: "curve", points, tone: "accent", ...(step && { step }) }));
+}
 
 /** Longitude is shortened by cos 23° (India's middle latitude), so the map keeps its shape. */
 const K = Math.cos((23 * Math.PI) / 180);
