@@ -28,15 +28,15 @@ const seg = (from: Pt, to: Pt, step?: number): FigureElement => ({ kind: "segmen
 export const shootRootTips: Figure = {
   alt: "Two columns. Shoot tip: apical meristem at the top, mature region below it. Root tip: mature region at the top, apical meristem below it, and the root cap at the very tip",
   axes: "none",
-  view: { x: [0, 10], y: [0.6, 6.6] },
+  view: { x: [0, 10], y: [2.4, 6.6] },
   elements: [
     text([2.7, 5.9], "Shoot tip", "n", 1),
     box([2.7, 5.2], 3.8, "Apical meristem", "accent", 1),
     box([2.7, 4.1], 3.8, "Mature region", "muted", 3),
     text([7.3, 5.9], "Root tip", "n", 2),
-    box([7.3, 4.1], 3.8, "Mature region", "muted", 3),
-    box([7.3, 3.0], 3.8, "Apical meristem", "accent", 2),
-    box([7.3, 1.9], 3.8, "Root cap", "good", 2),
+    box([7.3, 5.2], 3.8, "Mature region", "muted", 3),
+    box([7.3, 4.1], 3.8, "Apical meristem", "accent", 2),
+    box([7.3, 3.0], 3.8, "Root cap", "good", 2),
   ],
 };
 

@@ -17,7 +17,7 @@ export const c06: Concept = {
       t`It is seen in dicots and gymnosperms.`,
       t`It is made by lateral meristems.`,
     ],
-    figure: bookFigure({ src: "/figures/plant-tissues/secondary-growth.webp", ratio: 1.326, book: BALBHARATI_XI_BIO, fig: "Fig. 8.13", alt: "The textbook's dicot stem before and after secondary growth: a young stem with a ring of bundles, then an older stem with a vascular cambium ring, a wide band of secondary xylem, secondary phloem, cork cambium, cork and bark", marks: [mark([4.67, 6.46], 1.96, 0.96, 1), mark([3.91, 2.16], 1.75, 0.7, 3)] }),
+    figure: bookFigure({ src: "/figures/plant-tissues/secondary-growth.webp", ratio: 1.326, book: BALBHARATI_XI_BIO, fig: "Fig. 8.13", alt: "The textbook's dicot stem before and after secondary growth: a young stem with a ring of bundles, then an older stem with a vascular cambium ring, a wide band of secondary xylem, secondary phloem, cork cambium, cork and bark", marks: [mark([4.67, 6.46], 1.96, 0.96, 1), mark([6.43, 0.59], 1.96, 0.96, 1), mark([3.91, 2.16], 1.75, 0.7, 3)] }),
     formal: [
       {
         title: "Cambial ring",
