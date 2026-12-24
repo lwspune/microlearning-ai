@@ -3,6 +3,8 @@ import type { Figure, FigureElement, Pt } from "@/content/types";
 /** Book names for credits: "<book>, Fig. 12.1". */
 export const BALBHARATI_XI_BIO = "Balbharati Std XI Biology";
 export const BALBHARATI_XII_BIO = "Balbharati Std XII Biology";
+export const BALBHARATI_XI_GEO = "Balbharati Std XI Geography";
+export const BALBHARATI_XII_GEO = "Balbharati Std XII Geography";
 
 const r = (v: number) => Math.round(v * 1000) / 1000;
 
