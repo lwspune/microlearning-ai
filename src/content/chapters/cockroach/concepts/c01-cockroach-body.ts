@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { classificationLadder, segmentPlates, sexTable } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`Its body is covered by a hard exoskeleton of **chitin**.`,
       t`Each segment is boxed in by chitinous plates.`,
     ],
+    figure: bookFigure({ src: "/figures/cockroach/dorsal-view.webp", ratio: 1.648, book: BALBHARATI_XI_BIO, fig: "Fig. 11.1", alt: "The textbook's cockroach seen from above: filiform antennae, compound eye, head, pronotum, mesothorax, metathorax, the prothoracic, mesothoracic and metathoracic legs, tegmina, hind wing, abdomen and anal cerci", marks: [mark([7.99, 1.69], 1.82, 0.48, 3)] }),
     formal: [
       {
         title: "Systematic position",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`Phylum **Arthropoda**: jointed appendages, segmented body, chitinous exoskeleton.`,
           t`Class **Insecta**: two pairs of wings, three pairs of walking legs. Genus *Periplaneta*: nocturnal, straight wings.`,
         ],
+        figure: classificationLadder,
       },
       {
         title: "Plates and sexes",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`Each segment has a dorsal **tergum**, a ventral **sternum** and lateral **pleurons**.`,
           t`Only the male has **anal styles** on the ninth sternum; both sexes have **anal cerci** on the tenth tergum.`,
         ],
+        figure: segmentPlates,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`Anal styles are present only in the male.`,
       ],
       answer: t`Female`,
+      figure: sexTable,
     },
     visualSpec: t`A ladder of ranks from kingdom Animalia down to species *americana*, one character beside each.`,
   },

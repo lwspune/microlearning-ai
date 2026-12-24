@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c02: Concept = {
       t`Its **mouthparts** chew and bite.`,
       t`The **foregut** stores and grinds the food.`,
     ],
+    figure: bookFigure({ src: "/figures/cockroach/head.webp", ratio: 1.038, book: BALBHARATI_XI_BIO, fig: "Fig. 11.3", alt: "The textbook's head of the cockroach from the side: ocellar spot, compound eye, maxilla, mandible, labrum and labium", marks: [mark([3.06, 3.23], 1.96, 0.53, 2), mark([9.1, 4.42], 1.64, 0.53, 2), mark([3.85, 2.18], 1.64, 0.53, 2), mark([8.22, 0.32], 1.5, 0.53, 2)] }),
     formal: [
       {
         title: "Mouth and saliva",
@@ -23,6 +25,7 @@ export const c02: Concept = {
           t`The **hypopharynx** (lingua) sits at the centre of the mouth.`,
           t`The salivary duct opens at its base; it mixes saliva with food.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/mouth-parts.webp", ratio: 0.987, book: BALBHARATI_XI_BIO, fig: "Fig. 11.4", alt: "The textbook's mouth parts laid out: labrum, a pair of mandibles with grinding and incising regions, hypopharynx, a pair of maxillae and the labium", marks: [mark([3.1, 7.07], 1.85, 1.9, 1), mark([5.04, 5.1], 2.67, 0.53, 2)] }),
       },
       {
         title: "Foregut",
@@ -31,6 +34,7 @@ export const c02: Concept = {
           t`**Crop**: a large pear-shaped sac that stores food for a time.`,
           t`**Gizzard**: six chitinous teeth crush food; backward bristles filter it.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/digestive-system.webp", ratio: 0.927, book: BALBHARATI_XI_BIO, fig: "Fig. 11.6", alt: "The textbook's digestive system: pharynx, salivary gland and salivary reservoir, oesophagus, crop, gizzard, hepatic caeca, mesenteron or midgut, Malpighian tubules, ileum, colon and rectum", marks: [mark([7.02, 10.42], 1.74, 0.53, 1), mark([2.32, 7.39], 2.49, 0.53, 1), mark([2.08, 6.17], 1.08, 0.53, 2), mark([1.85, 5.49], 1.66, 0.53, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c02: Concept = {
         t`Its teeth crush and its bristles filter the food.`,
       ],
       answer: t`The gizzard: crushed and filtered`,
+      figure: bookFigure({ src: "/figures/cockroach/gizzard-ts.webp", ratio: 1.367, book: BALBHARATI_XI_BIO, fig: "Fig. 11.7", alt: "The textbook's gizzard cut across: chitinous teeth pointing inward, circular muscles round them and a longitudinal groove", marks: [mark([8.36, 1.48], 1.97, 1.1, 2)] }),
     },
     visualSpec: t`A tube from mouth to gizzard: pharynx, oesophagus, crop, then gizzard.`,
   },

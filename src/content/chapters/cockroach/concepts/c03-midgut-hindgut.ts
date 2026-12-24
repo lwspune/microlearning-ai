@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { gutRegions, hindgutPath } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`It has three regions: foregut, midgut, hindgut.`,
       t`Digestion and absorption happen mainly in the midgut.`,
     ],
+    figure: gutRegions,
     formal: [
       {
         title: "Midgut (mesenteron)",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`It secretes digestive enzymes: the main site of digestion and absorption.`,
           t`The blind, tubular **hepatic caeca** also secrete enzymes.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/digestive-system.webp", ratio: 0.927, book: BALBHARATI_XI_BIO, fig: "Fig. 11.6", alt: "The textbook's digestive system: pharynx, salivary gland and salivary reservoir, oesophagus, crop, gizzard, hepatic caeca, mesenteron or midgut, Malpighian tubules, ileum, colon and rectum", marks: [mark([1.41, 3.73], 2.38, 1.05, 1), mark([1.66, 4.67], 2.87, 0.53, 3)] }),
       },
       {
         title: "Hindgut (proctodaeum)",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`Ileum, then **colon**, which reabsorbs water as needed.`,
           t`The **rectum** has six rectal pads that absorb water; the anus opens on segment 10.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/digestive-system.webp", ratio: 0.927, book: BALBHARATI_XI_BIO, fig: "Fig. 11.6", alt: "The textbook's digestive system: pharynx, salivary gland and salivary reservoir, oesophagus, crop, gizzard, hepatic caeca, mesenteron or midgut, Malpighian tubules, ileum, colon and rectum", marks: [mark([1.26, 2.38], 2.38, 1.05, 1), mark([2.39, 1.41], 1.21, 0.53, 2), mark([3.5, 0.64], 1.29, 0.53, 2), mark([9.05, 1.68], 1.49, 0.53, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`Ileum, then colon, then rectum.`,
       ],
       answer: t`Ileum, colon, rectum`,
+      figure: hindgutPath,
     },
     visualSpec: t`A tube in three colours: foregut, midgut with caeca, hindgut with Malpighian tubules.`,
   },
