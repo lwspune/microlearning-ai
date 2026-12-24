@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { barnacleWhale, clownfish, lichen, positiveSigns } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c05: Concept = {
           t`**Lichens**: a fungus with an alga or cyanobacterium.`,
           t`**Hummingbirds** and flowers: food for the bird, pollination for the plant.`,
         ],
+        figure: lichen,
       },
       {
         title: "Commensalism (+, 0)",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`An **orchid** on a mango tree.`,
           t`The **clown fish** in a sea anemone.`,
         ],
+        figure: clownfish,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`The whale is unaffected.`,
       ],
       answer: t`Commensalism`,
+      figure: barnacleWhale,
     },
+    figure: positiveSigns,
     visualSpec: t`A table of interactions with + , 0 and − signs for each partner.`,
   },
   misconceptions: [

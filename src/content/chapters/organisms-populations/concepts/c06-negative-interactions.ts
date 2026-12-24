@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { frogsLocusts, koel, monarch, negativeSigns } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c06: Concept = {
           t`Predators keep prey in check.`,
           t`**Biological control** of pests is based on **predation**.`,
         ],
+        figure: koel,
       },
       {
         title: "Defences",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`**Chemical**: poisons and bad tastes.`,
           t`**Camouflage**: blending with the background.`,
         ],
+        figure: monarch,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`Without predators, prey multiply.`,
       ],
       answer: t`Predation stopped`,
+      figure: frogsLocusts,
     },
+    figure: negativeSigns,
     visualSpec: t`A crow feeding a large koel chick in its nest.`,
   },
   misconceptions: [
