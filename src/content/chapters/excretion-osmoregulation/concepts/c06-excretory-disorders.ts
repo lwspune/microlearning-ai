@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { dialysisMembrane, disorderSummary, stonesUremia } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`Stones can form anywhere in the urinary tract.`,
       t`Other organs help: the lungs breathe out CO₂, water vapour and volatile substances.`,
     ],
+    figure: disorderSummary,
     formal: [
       {
         title: "Disorders",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`**Urolithiasis**: kidney stones (renal calculi) of calcium oxalate or phosphate, struvite, uric acid or cystine.`,
           t`Struvite stones follow infection by urea-splitting bacteria; uric acid stones, too little water or a high-protein diet.`,
         ],
+        figure: stonesUremia,
       },
       {
         title: "Dialysis and transplant",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`Blood passes through cellophane in isosmotic **dialysate**; **heparin** prevents clotting.`,
           t`Dialysis cannot secrete erythropoietin, renin or calcitriol; a **transplant** restores them, with immunosuppressants.`,
         ],
+        figure: bookFigure({ src: "/figures/excretion-osmoregulation/haemodialysis.webp", ratio: 1.041, book: BALBHARATI_XI_BIO, fig: "Fig. 15.12", alt: "The textbook's haemodialysis: blood removed from the patient for cleaning passes a blood pump, arterial pressure monitor and heparin pump (to prevent clotting) into the dialyser, where fresh dialysate flows in and used dialysate flows out; the clean blood passes a venous pressure monitor and an air trap and air detector back to the patient", marks: [mark([1.47, 5.7], 1.42, 0.38, 2), mark([1.41, 6.39], 2.46, 0.38, 2), mark([1.58, 2.56], 2.86, 0.89, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`Urea is absent from the dialysate, so it moves out of the blood.`,
       ],
       answer: t`Urea is absent from the dialysate; salts are balanced.`,
+      figure: dialysisMembrane,
     },
     visualSpec: t`A haemodialysis loop: arm, blood pump, dialyser with dialysate, and clean blood back to a vein.`,
   },

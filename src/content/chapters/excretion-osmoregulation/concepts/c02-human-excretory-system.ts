@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { retroperitoneal, urinarySystem } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`The kidney has an outer **cortex** and an inner **medulla** of pyramids.`,
       t`The **nephron** is the structural and functional unit of the kidney.`,
     ],
+    figure: urinarySystem,
     formal: [
       {
         title: "Kidney structure",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`The **cortex** holds Malpighian bodies and convoluted tubules; the medulla's pyramids hold loops of Henle and collecting ducts.`,
           t`A papilla opens into a **minor calyx**; calyces form the pelvis, which continues as the ureter.`,
         ],
+        figure: bookFigure({ src: "/figures/excretion-osmoregulation/kidney-ls.webp", ratio: 0.913, book: BALBHARATI_XI_BIO, fig: "Fig. 15.5", alt: "The textbook's L.S. of kidney: an outer renal cortex and an inner renal medulla of renal pyramids separated by renal columns; each pyramid's renal papilla opens into a minor calyx; minor calyces join major calyces, which form the renal pelvis, continuing as the ureter", marks: [mark([8.72, 9.29], 2.32, 0.48, 2), mark([9.15, 8.07], 1.4, 1.0, 2), mark([8.6, 1.85], 1.46, 1.0, 2), mark([8.29, 10.33], 2.46, 0.95, 3), mark([1.47, 10.22], 2.25, 0.48, 3), mark([1.29, 8.82], 2.25, 0.48, 3), mark([0.73, 3.62], 1.14, 1.0, 3), mark([1.03, 1.19], 1.21, 0.48, 3)] }),
       },
       {
         title: "The nephron",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`The neck is ciliated; the **PCT** has cuboidal cells with a brush border of microvilli.`,
           t`Next come the loop of Henle, the DCT and the collecting duct.`,
         ],
+        figure: bookFigure({ src: "/figures/excretion-osmoregulation/nephron-capillaries.webp", ratio: 0.691, book: BALBHARATI_XI_BIO, fig: "Fig. 15.7", alt: "The textbook's nephron and peritubular capillaries: the glomerulus in the glomerular (Bowman) capsule between afferent and efferent arterioles; the proximal convoluted tubule; the loop of Henle with descending and ascending limbs; the distal convoluted tubule; the collecting duct running to the calyx; peritubular capillaries from the renal artery to the renal vein around them", marks: [mark([6.07, 13.4], 2.24, 0.5, 1), mark([8.35, 13.535], 2.21, 1.49, 1), mark([1.32, 8.575], 2.11, 1.49, 2), mark([0.87, 2.58], 1.55, 1.0, 3), mark([1.26, 10.415], 2.11, 1.49, 3), mark([6.8, 2.155], 1.99, 0.99, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`The kidneys lie behind the peritoneum, held by the renal fascia.`,
       ],
       answer: t`They lie behind the peritoneum.`,
+      figure: retroperitoneal,
     },
     visualSpec: t`A nephron drawn across the cortex–medulla line: capsule, PCT, loop of Henle, DCT and collecting duct.`,
   },

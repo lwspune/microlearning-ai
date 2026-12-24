@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { adhUrine, countercurrent, medullaADH, specificGravity } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`**ADH** decides how much water the collecting duct takes back.`,
       t`More water taken back means less urine, more concentrated.`,
     ],
+    figure: medullaADH,
     formal: [
       {
         title: "Loop of Henle and ADH",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`The thick **ascending limb** is impermeable to water but pumps out Na⁺ and Cl⁻: the filtrate turns **hypotonic**.`,
           t`ADH makes the last part of the DCT and the collecting duct permeable to water.`,
         ],
+        figure: countercurrent,
       },
       {
         title: "Urine and its colour",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`Without ADH, large volumes of dilute urine pass: **diabetes insipidus**.`,
           t`Urine is pale yellow from **urochrome**, from haemoglobin breakdown; urea and uric acid are colourless.`,
         ],
+        figure: adhUrine,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`The same solutes sit in less water.`,
       ],
       answer: t`The urine is more concentrated.`,
+      figure: specificGravity,
     },
     visualSpec: t`A loop of Henle: water arrows out of the descending limb, Na⁺ and Cl⁻ arrows out of the ascending limb.`,
   },
