@@ -2006,6 +2006,22 @@ ledger: figures in the text subjects" holds the background and the owner's sourc
   polity, economics. Merge and push in batches; seed with the other unseeded chapters once a Vercel production deploy
   succeeds (the live code cannot draw these figure kinds yet).
 
+**Status 2026-12-25 (paused for a laptop restart; owner: "Don't issue anymore new agents").**
+- **Drafted and committed on the branch (20 chapters, all Std XII biology plus 4 Std XI: cell-structure,
+  plant-tissues, morphology-flowering-plants, animal-tissue, cockroach):** every concept passes check-concept. None is
+  reviewed. Per-chapter render status, readability risks, the biodiversity-conservation checker's findings and every
+  book-vs-lesson note are in `verify/figure-backfill-notes.md`.
+- **Next, per drafted chapter:** render every slug light and dark (most were never rendered: the dev server ran out of
+  memory), apply the biodiversity-conservation SHOULD-FIXes, a check agent against the book, my sheet review.
+- **Still to draft:** Std XI living-world, systematics, kingdom-plantae, kingdom-animalia, biomolecules-bio,
+  cell-division, respiration-energy-transfer, human-nutrition, excretion-osmoregulation, skeleton-movement; history
+  ancient-india, modern-india, world-history, medieval-india (1 concept); polity indian-constitution,
+  rights-and-local-government, union-and-state-government, world-polity; economics indian-economy.
+- **End gate before merge:** typecheck, tests, content:verify, lint; then merge, push, cleanup.
+- **Lesson:** 20 agents each rendering in Edge against one dev server exhausted memory (commit 26 of 28 GB, the
+  pagefile grew 3 GB and the disk fell to 1 GB). Next time: at most 8 drafting agents, one shared render queue (or
+  renders done by me per chapter), and delete a stale production `.next/server` before starting.
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a
