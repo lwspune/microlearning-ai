@@ -1,6 +1,6 @@
 import type { Concept } from "../../../types.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
-import { aidsCancerIdea, elisaWorked } from "../figures.ts";
+import { aidsCancerIdea, elisaWorked, tumours } from "../figures.ts";
 
 const t = String.raw;
 
@@ -35,7 +35,7 @@ export const c04: Concept = {
           t`**Carcinogens**: chemicals, radiation, oncogenic viruses, smoking.`,
           t`Asbestos affects the **lungs**.`,
         ],
-        figure: bookFigure({ src: "/figures/human-health-diseases/tumours.webp", ratio: 2.647, book: BALBHARATI_XII_BIO, fig: "Fig. 10.12", alt: "The textbook's benign and malignant tumours. Benign: abnormal cells held in a connective tissue capsule among normal tissue cells. Malignant: cancer cells spreading among normal tissue cells", marks: [mark([0.88, 1.545], 1.29, 0.51, 1), mark([9.39, 0.82], 1.16, 0.22, 1)] }),
+        figure: tumours,
       },
     ],
     worked: {

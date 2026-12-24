@@ -71,12 +71,12 @@ export function diseaseTree(alt: string, steps: { cong?: number; acq?: number; s
     box([2.5, 2.1], 2.8, "Congenital", { step: steps.cong }),
     line([5.5, 3.1], [7.5, 2.4], { step: steps.acq }),
     box([7.5, 2.1], 2.8, "Acquired", { step: steps.acq }),
-    line([7.0, 1.8], [4.6, 0.9], { step: steps.split }),
+    line([7.0, 1.8], [4.2, 0.9], { step: steps.split }),
     line([8.0, 1.8], [8.0, 0.9], { step: steps.split }),
-    box([4.4, 0.6], 3.0, "Communicable", { step: steps.split }),
+    box([4.0, 0.6], 3.0, "Communicable", { step: steps.split }),
     box([8.0, 0.6], 3.8, "Non-communicable", { step: steps.split }),
   ];
-  if (pick) els.push(box([7.5, 2.1], 2.8, "Acquired", { step: pick.acq, tone: "good" }), box([4.4, 0.6], 3.0, "Communicable", { step: pick.comm, tone: "good" }));
+  if (pick) els.push(box([7.5, 2.1], 2.8, "Acquired", { step: pick.acq, tone: "good" }), box([4.0, 0.6], 3.0, "Communicable", { step: pick.comm, tone: "good" }));
   return fig(alt, 3.9, els);
 }
 
@@ -91,16 +91,16 @@ export const communicableOrNot = fig(
     box([7.4, 6.0], 4.2, "Non-communicable", { step: 2 }),
     box([7.4, 5.2], 3.2, "Cancer", { step: 2, tone: "muted", h: 0.55 }),
     box([7.4, 4.5], 3.2, "Diabetes", { step: 2, tone: "muted", h: 0.55 }),
-    box([1.75, 2.4], 3.3, "Hepatitis B", { step: 3 }),
-    arrow([3.45, 2.4], [4.2, 2.4], { step: 3 }),
-    box([5.75, 2.4], 3.0, "Shared needle", { step: 3, tone: "bad" }),
-    arrow([7.3, 2.4], [7.95, 2.4], { step: 3 }),
-    box([8.975, 2.4], 1.95, "New host", { step: 3, tone: "muted" }),
-    box([1.75, 1.1], 3.3, "Elephantiasis", { step: 3 }),
-    arrow([3.45, 1.1], [4.2, 1.1], { step: 3 }),
-    box([5.75, 1.1], 3.0, "In mosquito", { step: 3, tone: "good" }),
-    arrow([7.3, 1.1], [7.95, 1.1], { step: 3 }),
-    box([8.975, 1.1], 1.95, "New host", { step: 3, tone: "muted" }),
+    box([1.575, 2.4], 3.05, "Hepatitis B", { step: 3 }),
+    arrow([3.1, 2.4], [3.6, 2.4], { step: 3 }),
+    box([5.15, 2.4], 3.1, "Shared needle", { step: 3, tone: "bad" }),
+    arrow([6.7, 2.4], [7.2, 2.4], { step: 3 }),
+    box([8.45, 2.4], 2.5, "New host", { step: 3, tone: "muted" }),
+    box([1.575, 1.1], 3.05, "Elephantiasis", { step: 3 }),
+    arrow([3.1, 1.1], [3.6, 1.1], { step: 3 }),
+    box([5.15, 1.1], 3.1, "In mosquito", { step: 3, tone: "good" }),
+    arrow([6.7, 1.1], [7.2, 1.1], { step: 3 }),
+    box([8.45, 1.1], 2.5, "New host", { step: 3, tone: "muted" }),
   ],
 );
 
@@ -191,19 +191,63 @@ export const elisaWorked = fig(
   ],
 );
 
+/** After the textbook's Fig. 10.12 (its crop's labels were too small at phone width). */
+const cell = (c: Pt): FigureElement => ({ kind: "ellipse", centre: c, rx: 0.3, ry: 0.17, tone: "muted" });
+const cancerCell = (c: Pt, turn: number): FigureElement => ({
+  kind: "area",
+  tone: "bad",
+  points: [0.34, 0.16, 0.3, 0.12, 0.36, 0.15, 0.28, 0.13].map((rad, i): Pt => {
+    const a = turn + (i * Math.PI) / 4;
+    return [r(c[0] + rad * Math.cos(a)), r(c[1] + rad * Math.sin(a))];
+  }),
+});
+const heading = (at: Pt, label: string): FigureElement => ({ kind: "label", at, label, labelAt: "e" });
+
+export const tumours = fig(
+  "Two panels after the textbook's Fig. 10.12. Benign: abnormal cells packed inside a round connective tissue capsule, normal tissue cells around it. Malignant: jagged cancer cells crowding and spreading among the normal tissue cells, with no capsule",
+  7.4,
+  [
+    heading([0.1, 7.05], "Benign"),
+    { kind: "circle", centre: [2.6, 5.3], r: 1.1 },
+    ...([[2.6, 5.3], [2.05, 5.3], [3.15, 5.3], [2.32, 5.78], [2.88, 5.78], [2.32, 4.82], [2.88, 4.82]] as Pt[]).map(
+      (c): FigureElement => ({ kind: "circle", centre: c, r: 0.25, tone: "bad" }),
+    ),
+    cell([0.6, 6.55]), cell([4.4, 6.6]), cell([0.6, 4.25]), cell([0.8, 5.45]), cell([4.5, 5.35]),
+    line([4.75, 6.6], [5.3, 6.6]),
+    text([5.4, 6.8], "Normal tissue", "e"),
+    text([5.4, 6.4], "cells", "e"),
+    line([3.7, 5.65], [5.3, 5.8]),
+    text([5.4, 5.8], "Connective tissue", "e"),
+    text([5.4, 5.4], "capsule", "e"),
+    line([3.1, 4.65], [5.3, 4.4]),
+    text([5.4, 4.4], "Abnormal cells", "e"),
+    line([0, 3.65], [10, 3.65]),
+    heading([0.1, 3.25], "Malignant"),
+    ...([[2.5, 1.7, 0.2], [1.95, 2.2, 1.1], [3.05, 2.25, 0.6], [1.6, 1.45, 1.6], [3.3, 1.5, 0.9], [2.45, 1.05, 2.3], [1.85, 0.7, 0.4], [3.25, 0.8, 1.9], [2.6, 2.6, 2.8], [1.2, 2.3, 0.3], [3.9, 2.0, 1.3]] as [number, number, number][]).map(
+      ([x, y, a]) => cancerCell([x, y], a),
+    ),
+    cell([0.6, 2.75]), cell([4.4, 2.9]), cell([0.55, 0.5]), cell([4.4, 0.5]),
+    line([4.75, 2.9], [5.3, 2.9]),
+    text([5.4, 3.0], "Normal tissue", "e"),
+    text([5.4, 2.6], "cells", "e"),
+    line([4.25, 1.85], [5.3, 1.6]),
+    text([5.4, 1.6], "Cancer cells", "e"),
+  ],
+);
+
 // ---- C05 Immunity --------------------------------------------------------------------------------------------------
 
 export const immunityIdea = fig(
   "Immunity splits into innate, inborn and nonspecific, and acquired, which develops during life and is specific",
-  3.7,
+  2.9,
   [
-    box([5, 3.2], 2.6, "Immunity", { step: 1 }),
-    line([4.4, 2.9], [2.5, 2.2], { step: 2 }),
-    box([2.5, 1.9], 2.6, "Innate", { step: 2 }),
-    text([2.5, 1.45], "inborn · nonspecific", "s", { step: 2 }),
-    line([5.6, 2.9], [7.5, 2.2], { step: 3 }),
-    box([7.5, 1.9], 2.6, "Acquired", { step: 3 }),
-    text([7.5, 1.45], "develops · specific", "s", { step: 3 }),
+    box([5, 2.4], 2.6, "Immunity", { step: 1 }),
+    line([4.4, 2.1], [2.5, 1.4], { step: 2 }),
+    box([2.5, 1.1], 2.6, "Innate", { step: 2 }),
+    text([2.5, 0.65], "inborn · nonspecific", "s", { step: 2 }),
+    line([5.6, 2.1], [7.5, 1.4], { step: 3 }),
+    box([7.5, 1.1], 2.6, "Acquired", { step: 3 }),
+    text([7.5, 0.65], "develops · specific", "s", { step: 3 }),
   ],
 );
 
@@ -225,23 +269,23 @@ export const innateBarriers = fig(
 /** Acquired immunity: its features, then active (infection, vaccine) and passive (antiserum, mother's milk). */
 export function acquiredTree(alt: string, steps: { features?: number; active?: number; passive?: number }, pickPassive?: number): Figure {
   const els: FigureElement[] = [
-    box([5, 4.6], 2.6, "Acquired"),
-    text([5, 4.2], "specificity · diversity · memory", "s", { step: steps.features }),
-    line([4.2, 3.7], [2.5, 2.8], { step: steps.active }),
-    box([2.5, 2.5], 3.0, "Active (own)", { step: steps.active }),
-    line([5.8, 3.7], [7.3, 2.8], { step: steps.passive }),
-    box([7.3, 2.5], 4.6, "Passive (ready-made)", { step: steps.passive }),
-    line([1.9, 2.2], [1.2, 1.5], { step: steps.active }),
-    line([3.1, 2.2], [3.35, 1.5], { step: steps.active }),
-    box([1.2, 1.2], 2.2, "Infection", { step: steps.active, tone: "muted" }),
-    box([3.35, 1.2], 1.8, "Vaccine", { step: steps.active, tone: "muted" }),
-    line([6.4, 2.2], [5.55, 1.5], { step: steps.passive }),
-    line([8.2, 2.2], [8.35, 1.5], { step: steps.passive }),
-    box([5.55, 1.2], 2.2, "Antiserum", { step: steps.passive, tone: "muted" }),
-    box([8.35, 1.2], 3.0, "Mother's milk", { step: steps.passive, tone: "muted" }),
+    box([5, 4.0], 2.6, "Acquired"),
+    text([5, 3.6], "specificity · diversity · memory", "s", { step: steps.features }),
+    line([4.2, 2.95], [2.5, 2.3], { step: steps.active }),
+    box([2.5, 2.0], 3.0, "Active (own)", { step: steps.active }),
+    line([5.8, 2.95], [7.3, 2.3], { step: steps.passive }),
+    box([7.3, 2.0], 4.6, "Passive (ready-made)", { step: steps.passive }),
+    line([1.9, 1.7], [1.2, 1.0], { step: steps.active }),
+    line([3.1, 1.7], [3.35, 1.0], { step: steps.active }),
+    box([1.2, 0.7], 2.2, "Infection", { step: steps.active, tone: "muted" }),
+    box([3.35, 0.7], 1.8, "Vaccine", { step: steps.active, tone: "muted" }),
+    line([6.4, 1.7], [5.55, 1.0], { step: steps.passive }),
+    line([8.2, 1.7], [8.35, 1.0], { step: steps.passive }),
+    box([5.55, 0.7], 2.2, "Antiserum", { step: steps.passive, tone: "muted" }),
+    box([8.35, 0.7], 3.0, "Mother's milk", { step: steps.passive, tone: "muted" }),
   ];
-  if (pickPassive) els.push(box([7.3, 2.5], 4.6, "Passive (ready-made)", { step: pickPassive, tone: "good" }));
-  return fig(alt, 5.1, els);
+  if (pickPassive) els.push(box([7.3, 2.0], 4.6, "Passive (ready-made)", { step: pickPassive, tone: "good" }));
+  return fig(alt, 4.4, els);
 }
 
 export const antivenomWorked = fig(
@@ -265,7 +309,7 @@ export const lymphocyteIdea = fig(
     box([5, 3.4], 5.4, "Stem cell (bone marrow)", { step: 1 }),
     line([4.2, 3.1], [2.3, 2.4], { step: 2 }),
     line([5.8, 3.1], [7.4, 2.4], { step: 2 }),
-    text([7.0, 3.0], "thymus", "e", { step: 2 }),
+    text([7.55, 2.72], "thymus", "e", { step: 2 }),
     box([2.3, 2.1], 2.0, "B cell", { step: 2 }),
     box([7.4, 2.1], 2.0, "T cell", { step: 2 }),
     line([2.3, 1.8], [2.3, 1.1], { step: 2 }),
@@ -299,17 +343,17 @@ export const tCellFigure = fig(
   [
     box([5, 3.4], 3.6, "T cell (thymus)", { step: 1 }),
     text([6.9, 3.4], "forms CMIS", "e", { step: 1 }),
-    line([4.0, 3.1], [1.1, 2.25], { step: 1 }),
-    line([4.6, 3.1], [3.5, 2.25], { step: 1 }),
-    line([5.4, 3.1], [6.45, 2.25], { step: 1 }),
-    line([6.0, 3.1], [9.0, 2.25], { step: 1 }),
-    box([1.1, 1.95], 1.9, "Helper T", { step: 2 }),
-    box([3.5, 1.95], 2.6, "Cytotoxic T", { step: 3 }),
-    box([6.45, 1.95], 2.8, "Suppressor T", { step: 1, tone: "muted" }),
-    box([9.0, 1.95], 1.9, "Memory T", { step: 1, tone: "muted" }),
-    arrow([1.1, 1.65], [1.1, 1.05], { step: 2 }),
+    line([4.0, 3.1], [1.05, 2.25], { step: 1 }),
+    line([4.6, 3.1], [3.475, 2.25], { step: 1 }),
+    line([5.4, 3.1], [6.325, 2.25], { step: 1 }),
+    line([6.0, 3.1], [8.9, 2.25], { step: 1 }),
+    box([1.05, 1.95], 1.9, "Helper T", { step: 1 }),
+    box([3.475, 1.95], 2.55, "Cytotoxic T", { step: 1 }),
+    box([6.325, 1.95], 2.75, "Suppressor T", { step: 1, tone: "muted" }),
+    box([8.9, 1.95], 2.0, "Memory T", { step: 1, tone: "muted" }),
+    arrow([1.05, 1.65], [1.05, 1.05], { step: 2 }),
     box([1.4, 0.75], 2.6, "Activates B", { step: 2, tone: "good" }),
-    arrow([3.5, 1.65], [3.5, 1.05], { step: 3 }),
+    arrow([3.475, 1.65], [3.475, 1.05], { step: 3 }),
     box([4.0, 0.75], 2.2, "Perforins", { step: 3, tone: "bad" }),
   ],
 );
@@ -332,7 +376,7 @@ export const hivWorked = fig(
 
 export const bloodGroupTable = fig(
   "After the textbook's Table 10.3: group A has antigen A and antibody b; group B has antigen B and antibody a; group AB has antigens A and B and no antibody; group O has no antigen and antibodies a and b. Below: Rh positive has the D antigen, Rh negative lacks it",
-  4.4,
+  4.6,
   [
     ...table(
       [2.0, 3.4, 4.0],
@@ -343,7 +387,7 @@ export const bloodGroupTable = fig(
         { cells: ["AB", "A and B", "Nil"], step: 2 },
         { cells: ["O", "Nil", "a and b"], step: 2 },
       ],
-      4.3,
+      4.5,
     ),
     box([2.5, 0.45], 4.8, "Rh +ve: has D antigen", { step: 3, tone: "good" }),
     box([7.45, 0.45], 4.7, "Rh −ve: lacks it", { step: 3, tone: "muted" }),
@@ -376,13 +420,14 @@ export const addictionCycle = fig(
   [
     box([5, 3.7], 2.9, "Repeated use", { step: 1 }),
     arrow([6.5, 3.55], [7.4, 2.95], { step: 1 }),
-    box([7.9, 2.6], 3.5, "Tolerance rises", { step: 1 }),
+    box([8.1, 2.6], 3.4, "Tolerance rises", { step: 1 }),
     arrow([7.6, 2.25], [6.45, 1.35], { step: 1 }),
     box([5, 1.0], 2.8, "Higher dose", { step: 1 }),
     arrow([3.55, 1.1], [2.3, 2.25], { step: 1 }),
     box([2.0, 2.6], 2.6, "Withdrawal", { step: 1, tone: "bad" }),
     arrow([2.4, 2.95], [3.5, 3.55], { step: 1 }),
     text([5, 2.4], "dependence", "n", { step: 1 }),
+    text([3.15, 1.75], "if stopped", "e", { step: 1 }),
   ],
 );
 
@@ -504,7 +549,7 @@ export const dengueSmallpox = fig(
     arrow([6.8, 3.0], [7.25, 3.0], { step: 2 }),
     box([8.4, 3.0], 2.2, "Bleeding", { step: 2, tone: "bad" }),
     box([2.05, 1.7], 3.9, "Smallpox: variola", { step: 3 }),
-    text([4.46, 1.7], "≠", "n", { step: 3 }),
+    text([4.46, 1.45], "≠", "n", { step: 3 }),
     box([7.4, 1.7], 4.95, "Chicken pox: varicella", { step: 3, tone: "muted" }),
     arrow([2.4, 1.4], [2.4, 0.8], { step: 4 }),
     box([2.4, 0.5], 4.6, "WHO: eradicated 1980", { step: 4, tone: "good" }),
