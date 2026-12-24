@@ -67,7 +67,7 @@ export const earthwormPlane: Figure = {
 
 /** Idea slide: the three simplest phyla, all aquatic, at the cell or tissue level. */
 export const lowerInvertebrateGroups: Figure = {
-  alt: "Three columns: Porifera (sponges), Cnidaria (jelly fish) and Ctenophora (comb jellies); a band of water under all three reads all aquatic; Porifera is at the cell level, Cnidaria and Ctenophora at the tissue level",
+  alt: "Three columns: Porifera (sponges), Cnidaria (jelly fish) and Ctenophora (comb jellies); a band of water under all three reads all aquatic; Porifera is at the cell level, Ctenophora at the tissue level",
   axes: "none",
   view: { x: [0, 10], y: [0, 4.2] },
   elements: [
@@ -78,11 +78,12 @@ export const lowerInvertebrateGroups: Figure = {
       step: 2,
     },
     text([5.0, 0.3], "all aquatic", "n", "accent", 2),
-    ...([[1.7, "Porifera", "sponges", "cell level"], [5.0, "Cnidaria", "jelly fish", "tissue level"], [8.3, "Ctenophora", "comb jellies", "tissue level"]] as const).flatMap(
+    // The book states the grade only for Porifera (cell aggregate, no tissues) and Ctenophora (tissue level).
+    ...([[1.7, "Porifera", "sponges", "cell level"], [5.0, "Cnidaria", "jelly fish", ""], [8.3, "Ctenophora", "comb jellies", "tissue level"]] as const).flatMap(
       ([x, phylum, common, level]): FigureElement[] => [
         box([x, 3.7], 3.1, phylum, "accent"),
         text([x, 3.25], common, "s", "muted"),
-        box([x, 2.0], 3.1, level, "muted", 3),
+        ...(level ? [box([x, 2.0], 3.1, level, "muted", 3)] : []),
       ],
     ),
   ],
@@ -247,7 +248,7 @@ export const vertebrateTree: Figure = {
 
 /** Formal "Amphibia": skin, the three ways of breathing, and metamorphosis from tadpole to frog. */
 export const amphibianLife: Figure = {
-  alt: "Two notes: moist, glandular skin; breathes by skin, lungs and buccopharynx. Below, a cycle: eggs, then a tadpole (larva), which turns by metamorphosis into an adult frog, which lays eggs in water again",
+  alt: "Two notes: moist, glandular skin; breathes by skin, lungs and buccopharynx. Below, a cycle: eggs, then a tadpole (larva), which turns by metamorphosis into an adult frog, which lays eggs again",
   axes: "none",
   view: { x: [0, 10], y: [0, 4.0] },
   elements: [
@@ -262,7 +263,7 @@ export const amphibianLife: Figure = {
     line([8.55, 1.15], [8.55, 0.4], "muted", 3),
     line([8.55, 0.4], [1.2, 0.4], "muted", 3),
     arrow([1.2, 0.4], [1.2, 1.1], "muted", 3),
-    text([5.0, 0.45], "lays eggs in water", "n", "muted", 3),
+    text([5.0, 0.45], "lays eggs", "n", "muted", 3),
   ],
 };
 
@@ -302,6 +303,23 @@ export const reptileBird: Figure = {
     box([7.45, 1.75], 4.6, "air sacs", "muted", 3, 0.55),
     box([7.45, 1.05], 4.6, "scales on legs", "muted", 3, 0.55),
     box([7.45, 0.35], 4.6, "nucleated RBCs", "muted", 3, 0.55),
+  ],
+};
+
+/** Formal "Mammals": mammary glands give milk; hair and pinna; aquatic mammals. */
+export const mammalHallmarks: Figure = {
+  alt: "Under the title Mammalia: mammary glands, noted as modified sweat glands, lead by an arrow to milk for the young; below, hair and pinna (external ear); at the bottom, aquatic: dolphin, whale",
+  axes: "none",
+  view: { x: [0, 10], y: [0, 4.6] },
+  elements: [
+    box([5.0, 4.15], 3.0, "Mammalia", "good"),
+    box([2.6, 3.2], 4.4, "mammary glands", "accent", 1),
+    arrow([4.85, 3.2], [5.35, 3.2], "muted", 1),
+    box([7.4, 3.2], 4.0, "milk for young", "muted", 1),
+    text([2.6, 2.85], "modified sweat glands", "s", "muted", 1),
+    box([2.6, 1.7], 4.4, "hair", "muted", 2),
+    box([7.4, 1.7], 4.4, "pinna: external ear", "muted", 2),
+    box([5.0, 0.6], 6.0, "aquatic: dolphin, whale", "good", 3),
   ],
 };
 

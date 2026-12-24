@@ -35,7 +35,7 @@ export const c04: Concept = {
           t`Grouped as a non-chordate phylum.`,
           t`It has gill slits but no true notochord.`,
         ],
-        figure: bookFigure({ src: "/figures/kingdom-animalia/balanoglossus.webp", ratio: 0.895, book: BALBHARATI_XI_BIO, fig: "Fig. 4.16 a", alt: "The textbook's Balanoglossus: a worm-like body of proboscis, collar and a trunk with branchial, genital and hepatic regions, ending at the anus", marks: [mark([6.54, 10.65], 2.18, 0.59, 1), mark([7.09, 8.4], 1.48, 0.59, 1), mark([8.06, 6.07], 3.72, 0.59, 3)] }),
+        figure: bookFigure({ src: "/figures/kingdom-animalia/balanoglossus.webp", ratio: 0.805, book: BALBHARATI_XI_BIO, fig: "Fig. 4.16 a", alt: "The textbook's Balanoglossus: a worm-like body of proboscis, collar and a trunk with branchial, genital and hepatic regions, bending round to end at the anus", marks: [mark([6.54, 11.85], 2.18, 0.59, 1), mark([7.08, 9.61], 1.48, 0.59, 1), mark([8.06, 7.27], 3.72, 0.59, 3)] }),
       },
     ],
     worked: {

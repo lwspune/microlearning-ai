@@ -26,7 +26,7 @@ export const c03: Concept = {
           t`**Arthropoda** (millipede, crab): jointed legs, **chitinous exoskeleton**, moulting.`,
           t`Arthropoda is the largest phylum.`,
         ],
-        figure: bookFigure({ src: "/figures/kingdom-animalia/annelids-arthropods.webp", ratio: 2.381, book: BALBHARATI_XI_BIO, fig: "Figs. 4.12, 4.13", alt: "The textbook's photographs of annelids, Nereis with its parapodia, Hirudo and Pheretima, and of arthropods, Periplaneta, the millipede Archispirostreptus and the scorpion Hottentotta, with their jointed legs", marks: [mark([1.37, 1.82], 0.79, 0.24, 1), mark([5.92, 1.76], 1.24, 0.24, 2), mark([8.99, 1.83], 1.86, 0.24, 2)] }),
+        figure: bookFigure({ src: "/figures/kingdom-animalia/annelids.webp", ratio: 1.141, book: BALBHARATI_XI_BIO, fig: "Fig. 4.12", alt: "The textbook's photographs of annelids: Nereis, its segmented body fringed with parapodia; the leech Hirudo; and the earthworm Pheretima with its ringed body", marks: [mark([3.0, 4.25], 1.68, 0.51, 1)] }),
       },
       {
         title: "Mollusca and Echinodermata",
