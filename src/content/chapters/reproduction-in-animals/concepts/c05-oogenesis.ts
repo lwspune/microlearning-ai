@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { unequalDivision } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c05: Concept = {
       t`It begins before birth: primary oocytes form in the foetus.`,
       t`Each meiosis gives one large egg and small **polar bodies**.`,
     ],
+    figure: unequalDivision,
     formal: [
       {
         title: "Stages",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/oogenesis.webp", ratio: 1.097, book: BALBHARATI_XII_BIO, fig: "Fig. 2.11", alt: "The textbook's oogenesis: primordial germ cells (2n) divide by mitosis into oogonia (2n); one grows into a primary oocyte (2n); meiosis I gives a secondary oocyte (n) and the first polar body; meiosis II gives the ovum (n) and second polar bodies", marks: [mark([9.18, 6.04], 1.47, 0.91, 1), mark([8.23, 4.48], 3.35, 0.39, 1), mark([8.08, 3.74], 1.56, 0.39, 2), mark([3.61, 4.04], 1.77, 0.91, 3), mark([8.64, 2.97], 2.6, 0.39, 3), mark([8.65, 2.27], 1.69, 0.39, 4), mark([3.84, 0.27], 1.53, 0.39, 5)] }),
         points: [
           t`**Oogonia** (2n) form **primary oocytes** (2n) before birth.`,
           t`Primary oocytes stay arrested in **prophase I** until puberty.`,
@@ -28,6 +32,7 @@ export const c05: Concept = {
       },
       {
         title: "Its coverings",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/ovum.webp", ratio: 1.446, book: BALBHARATI_XII_BIO, fig: "Fig. 2.12", alt: "The textbook's unfertilized egg: the vitelline membrane, the perivitelline space with the first polar body, the zona pellucida, and the corona radiata cells outside; the germinal vesicle inside", marks: [mark([8.37, 3.43], 2.8, 0.46, 1), mark([8.28, 2.53], 2.94, 0.46, 2)] }),
         points: [
           t`The **zona pellucida**: a thick, non-cellular layer.`,
           t`The **corona radiata**: follicle cells around it.`,
@@ -36,6 +41,7 @@ export const c05: Concept = {
     ],
     worked: {
       prompt: t`How many polar bodies can one primary oocyte give in all?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/oogenesis.webp", ratio: 1.097, book: BALBHARATI_XII_BIO, fig: "Fig. 2.11", alt: "The textbook's oogenesis: primordial germ cells (2n) divide by mitosis into oogonia (2n); one grows into a primary oocyte (2n); meiosis I gives a secondary oocyte (n) and the first polar body; meiosis II gives the ovum (n) and second polar bodies", marks: [mark([8.64, 2.97], 2.6, 0.39, 1), mark([7.04, 0.69], 2.97, 0.39, 2)] }),
       steps: [
         t`Meiosis I gives one; normally it does not divide again.`,
         t`Meiosis II gives one more.`,

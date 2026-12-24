@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { eggPath, femaleOrgans, uterusWall } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +18,11 @@ export const c03: Concept = {
       t`The **oviduct** (fallopian tube) catches the egg; fertilization happens in its **ampulla**.`,
       t`The **uterus**, or womb, holds the developing young.`,
     ],
+    figure: eggPath,
     formal: [
       {
         title: "The organs",
+        figure: femaleOrgans,
         points: [
           t`Oviduct: infundibulum, ampulla, isthmus.`,
           t`Uterus wall: perimetrium, myometrium (muscle), **endometrium** (lining).`,
@@ -28,6 +32,7 @@ export const c03: Concept = {
       },
       {
         title: "The Graafian follicle",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/graafian-follicle.webp", ratio: 1.762, book: BALBHARATI_XII_BIO, fig: "Fig. 2.6", alt: "The textbook's Graafian follicle: theca externa and theca interna outside, granulosa cells around a fluid-filled antrum, and the oocyte inside the corona radiata", marks: [mark([7.53, 3.47], 1.9, 0.56, 1), mark([7.98, 4.97], 3.38, 0.56, 2), mark([8.01, 4.18], 3.29, 0.56, 3), mark([7.98, 1.9], 3.6, 0.56, 4)] }),
         points: [
           t`A mature follicle with a fluid-filled **antrum**.`,
           t`**Theca externa**: an outer fibrous cover.`,
@@ -38,6 +43,7 @@ export const c03: Concept = {
     ],
     worked: {
       prompt: t`Which layer of the uterus contracts during childbirth?`,
+      figure: uterusWall,
       steps: [
         t`The uterus wall has three layers.`,
         t`The muscular one, the myometrium, contracts.`,

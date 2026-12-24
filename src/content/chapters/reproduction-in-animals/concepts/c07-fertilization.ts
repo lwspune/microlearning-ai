@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { fertilizationIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c07: Concept = {
       t`In humans it is internal, in the **ampulla** of the oviduct.`,
       t`The two pronuclei fuse, so the zygote has **one** nucleus.`,
     ],
+    figure: fertilizationIdea,
     formal: [
       {
         title: "Steps",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/fertilization.webp", ratio: 1.165, book: BALBHARATI_XII_BIO, fig: "Fig. 2.13", alt: "The textbook's fertilization in four pictures: the sperm enters through the corona radiata and zona pellucida and the oocyte completes meiosis II; sperm and ovum nuclei swell into male and female pronuclei; a mitotic spindle forms between them; their chromosomes intermix in the zygote", marks: [mark([1.67, 7.585], 2.49, 0.82, 2), mark([1.67, 6.715], 2.92, 0.82, 3), mark([1.95, 4.46], 3.21, 0.83, 5), mark([1.73, 0.74], 1.2, 0.39, 5)] }),
         points: [
           t`**Capacitation**: sperms become able to fertilize after hours in the female tract.`,
           t`**Acrosome reaction**: lytic enzymes dissolve the corona radiata and zona pellucida.`,
@@ -29,6 +33,7 @@ export const c07: Concept = {
     ],
     worked: {
       prompt: t`Why does the ovum complete meiosis II only at fertilization?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/fertilization.webp", ratio: 1.165, book: BALBHARATI_XII_BIO, fig: "Fig. 2.13", alt: "The textbook's fertilization in four pictures: the sperm enters through the corona radiata and zona pellucida and the oocyte completes meiosis II; sperm and ovum nuclei swell into male and female pronuclei; a mitotic spindle forms between them; their chromosomes intermix in the zygote", marks: [mark([7.94, 8.24], 2.41, 0.39, 2), mark([1.67, 6.715], 2.92, 0.82, 2)] }),
       steps: [
         t`It is released as a secondary oocyte.`,
         t`Sperm entry triggers meiosis II.`,

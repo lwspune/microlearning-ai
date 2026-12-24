@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { cycleControl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c06: Concept = {
       t`It is run by pituitary hormones (FSH, LH) and ovarian hormones.`,
       t`Its aim: release an egg and prepare the uterus to receive an embryo.`,
     ],
+    figure: cycleControl,
     formal: [
       {
         title: "Phases",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/menstrual-cycle.webp", ratio: 0.972, book: BALBHARATI_XII_BIO, fig: "Fig. 2.8", alt: "The textbook's chart of one 28-day cycle: FSH and LH levels with an LH peak at day 14; the follicle growing, ovulating and turning into the corpus luteum; estrogen and progesterone levels; the uterine lining shed in the menses, rebuilt in the proliferative phase and thickest in the secretory phase", marks: [mark([3.18, 1.34], 1.0, 0.38, 1), mark([4.95, 1.15], 1.7, 0.77, 2), mark([3.31, 4.94], 1.45, 0.35, 2), mark([5.49, 9.55], 0.48, 0.3, 3), mark([6.1, 6.34], 1.3, 0.3, 3), mark([7.91, 1.2], 2.31, 0.35, 4), mark([8.82, 5.8], 1.74, 0.35, 4), mark([8.42, 6.32], 2.57, 0.35, 5)] }),
         points: [
           t`**Menstrual** (days 1–5): the lining is shed.`,
           t`**Proliferative** (follicular): estrogen rebuilds the lining.`,
@@ -29,6 +33,7 @@ export const c06: Concept = {
     ],
     worked: {
       prompt: t`Which hormone keeps the uterine lining ready after ovulation?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/ovary-ts.webp", ratio: 1.5, book: BALBHARATI_XII_BIO, fig: "Fig. 2.5", alt: "The textbook's T.S. of ovary: follicles from primordial to mature in the cortex, the ovulated ovum on day 14, then the corpus luteum (day 20) and the corpus albicans; the medulla with blood vessels in the middle", marks: [mark([8.41, 1.08], 2.87, 0.44, 1), mark([3.01, 0.475], 1.39, 0.97, 2)] }),
       steps: [
         t`After ovulation the corpus luteum forms.`,
         t`It secretes progesterone.`,
