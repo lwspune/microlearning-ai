@@ -1,5 +1,6 @@
 import type { Chapter } from "../../types.ts";
 import { c01 } from "./concepts/c01-addressing-modes.ts";
+import { c02 } from "./concepts/c02-data-transfer-arithmetic.ts";
 import { graph } from "./graph.ts";
 
 export const instructionSet8085: Chapter = {
@@ -10,5 +11,5 @@ export const instructionSet8085: Chapter = {
   // MSBSHSE Std XII Computer Science syllabus, taught from Gaonkar's Microprocessor Architecture, Programming and Applications with the 8085 (no MH textbook on disk; owner, 2026-12-24: "use the standard references"). PLAN.md "NDA General Ability and Computer Science", wave 5.
   standard: 12,
   graph,
-  concepts: [c01],
+  concepts: [c01, c02],
 };
