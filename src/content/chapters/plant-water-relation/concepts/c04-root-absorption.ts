@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { absorptionModes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`Their sap is hypertonic to soil water, so water enters.`,
       t`Water then crosses the cortex, endodermis and pericycle to reach the xylem.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-water-relation/root-hair.webp", ratio: 2.095, book: BALBHARATI_XII_BIO, fig: "Fig. 6.1 b", alt: "The textbook's root hair cell: a root epithelial (epiblemal) cell whose wall grows out into a long tube; labelled nucleus, mitochondria, vacuole, cytoplasm, cell membrane and cell wall", marks: [mark([5.31, 4.41], 2.79, 0.44, 1), mark([6.12, 0.69], 4.91, 0.44, 1), mark([4.56, 1.42], 1.55, 0.44, 2)] }),
     formal: [
       {
         title: "Mechanism",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Active absorption**: the root's own osmotic and metabolic work.`,
           t`Active absorption builds root pressure.`,
         ],
+        figure: absorptionModes,
       },
       {
         title: "Path across the root",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`**Symplast**: from cytoplasm to cytoplasm through **plasmodesmata**.`,
           t`At the endodermis the Casparian strip forces water into the symplast.`,
         ],
+        figure: bookFigure({ src: "/figures/plant-water-relation/root-pathways.webp", ratio: 1.298, book: BALBHARATI_XII_BIO, fig: "Fig. 6.3", alt: "The textbook's root section: water from a root hair crosses the cortex by the apoplastic path (through walls) and the symplastic path (through cytoplasm) to the endodermis with its Casparian strip, then the pericycle and the xylem, with phloem beside it", marks: [mark([1.25, 0.56], 2.01, 0.95, 1), mark([1.57, 5.45], 2.06, 0.95, 2), mark([7.2, 1.15], 1.91, 0.95, 3), mark([3.68, 7.34], 2.2, 0.43, 3)] }),
       },
     ],
     worked: {

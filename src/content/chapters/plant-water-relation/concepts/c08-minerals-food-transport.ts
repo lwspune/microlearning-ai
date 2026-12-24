@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lateralTranslocation, mineralPath, xylemPhloem } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c08: Concept = {
       t`Their uptake is **independent** of water uptake; many ions are taken in actively, some passively.`,
       t`Food moves through phloem as **sucrose**.`,
     ],
+    figure: xylemPhloem,
     formal: [
       {
         title: "Minerals",
@@ -23,6 +25,7 @@ export const c08: Concept = {
           t`They reach the xylem and rise with the water.`,
           t`Uptake does not depend on how much water is absorbed.`,
         ],
+        figure: mineralPath,
       },
       {
         title: "Food",
@@ -31,6 +34,7 @@ export const c08: Concept = {
           t`Phloem to pith: **radial** translocation.`,
           t`Phloem to cortex: **tangential** translocation.`,
         ],
+        figure: lateralTranslocation,
       },
     ],
     worked: {

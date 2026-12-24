@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cellPressures, dpdCells, dpdTurgor, waterPotential } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c03: Concept = {
       t`Water entering presses on the wall: **turgor pressure (T.P.)**; the wall presses back with **wall pressure**.`,
       t`Their difference is the cell's net pull on water: the **DPD**.`,
     ],
+    figure: cellPressures,
     formal: [
       {
         title: "DPD",
@@ -23,6 +25,7 @@ export const c03: Concept = {
           t`In a **fully turgid** cell T.P. = O.P., so DPD = 0.`,
           t`In a flaccid cell T.P. = 0, so DPD = O.P., its maximum.`,
         ],
+        figure: dpdTurgor,
       },
       {
         title: "Water potential",
@@ -31,6 +34,7 @@ export const c03: Concept = {
           t`Water moves from **higher** $\psi_w$ to **lower** $\psi_w$: from lower DPD to **higher DPD**.`,
           t`Extra pressure on water **raises** its water potential.`,
         ],
+        figure: waterPotential,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c03: Concept = {
         t`Water moves to the higher DPD.`,
       ],
       answer: t`From B to A`,
+      figure: dpdCells,
     },
     visualSpec: t`Two cells side by side, an arrow from the low-DPD cell to the high-DPD cell.`,
   },

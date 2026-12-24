@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cohesionAdhesion, soilWater, soilWaterForms } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`Only one of them is available to roots.`,
       t`Water's own properties, cohesion and adhesion, let it stick together and climb narrow tubes.`,
     ],
+    figure: soilWater,
     formal: [
       {
         title: "Forms of soil water",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**Capillary water** fills the fine pores between particles: the form **available** to roots.`,
           t`**Hygroscopic water** is a thin film held tightly around particles, and **combined water** is bound in hydrated oxides of Si and Al: neither is available.`,
         ],
+        figure: soilWaterForms,
       },
       {
         title: "Properties of water",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`**Adhesion**: water molecules attract other surfaces, such as xylem walls.`,
           t`Together they hold an unbroken water column in the xylem.`,
         ],
+        figure: cohesionAdhesion,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`Capillary water sits loosely in the pores.`,
       ],
       answer: t`Capillary water`,
+      figure: soilWater,
     },
     visualSpec: t`A soil particle wrapped in a thin film, with water filling the pores between particles.`,
   },
