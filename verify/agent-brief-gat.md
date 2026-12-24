@@ -219,3 +219,39 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   - **A hook or slide example counts as a key:** a PYQ whose key rests on a variant (cut a *sad* figure, singular *their*, *different to*) is not used to teach the rule, even in the hook; pick a clean row, or report the variant as a variant. Check idioms with an open slot (cut a ___ figure) in Merriam-Webster or Oxford before calling one word the only form.
   - **Hedge a rule everywhere it appears:** when a slide says *usually*, its solution steps, remediation and feedback say it too; fact-checks keep finding the hedge on the slide and the absolute in the solution.
   - **The worked example gets the item checks too:** one defensible answer, and no majority-letter or majority-wording cue. In ordering tasks, test every option as a full paragraph; a time word (*within days*) can count from a sentence two places back.
+
+## Computer Science (wave 5)
+MH Board Std XII Computer Science (Papers I and II), not NDA: write for a Maharashtra HSC science student. Same
+pipeline as the GAT waves (draft, independent fact-check, review); this section overrides the NDA-specific lines above.
+- **Authority:** the MSBSHSE Std XII Computer Science syllabus for what to teach, and the standard references for what is
+  true: Galvin, Gagne and Silberschatz (operating systems), Lipschutz's Schaum's Outline (data structures), Balagurusamy
+  (object-oriented programming with C++), the W3C HTML 4.01 specification (HTML), Gaonkar (8085), Mazidi (8051), Intel's
+  manuals (80286, 80486, Pentium), Tanenbaum (networks). There is no MH textbook on disk; where the references word a
+  definition differently, teach the plain common core and never key an item on one book's wording.
+- **Sources:** `<scratch>/gat/packs-cs/<pyqvault-chapter-slug>.md`, PYQ Vault's Maharashtra HSC papers (2023 to 2026,
+  March and July). Cite a row as `{ kind: "pyqvault-practice", ref: "mh-hsc-12/<slug>/<year month> <id8>" }` from its
+  `###` line. Most rows are subjective (define, list, explain, write a program); PYQ Vault's solutions are drafts:
+  re-derive every fact and list a wrong one under "Errata".
+- **Turning HSC questions into one-answer MCQs:** "Define X" becomes "which term is…" or "which statement describes X";
+  "List the features" becomes "which is NOT a feature" (the three true ones from the syllabus, the false one a stated
+  mix-up); "Explain the difference" becomes a comparison item; "Write a program" becomes the worked example, and the items
+  ask what a line does, what a register, flag or memory byte holds after it, or which line is wrong. Distractors are the
+  classic confusions (paging vs segmentation, preorder vs postorder, hub vs switch, RLC vs RAL, CMP vs SUB, MVI vs LXI,
+  private vs protected, overloading vs overriding, `<ol>` vs `<ul>`, colspan vs rowspan), each a stated misconception.
+- **Computed answers are computed.** A register, flag or memory value after an 8085 program comes from `verify/i8085.py`
+  (`run(program, mem=...)`, `hx(n)` for "3CH" style values): call it in the model, never write the value by hand. An
+  instruction's byte count comes from `size()`. C++ output, an array element's address (Base + w(K − LB)), a traversal
+  order, a search's comparisons or a sort's pass are re-computed in the model in Python. A named answer is an identifier
+  (`paging`, `star_topology`, `x3ch`); a hex value shown in an option is `text="3CH"`.
+- **Facts that date:** teach what the syllabus and references teach (HTML 4 tags such as `font` and `center`, Turbo
+  C++'s 16-bit `int`, the 8085), and say once, where it matters, what changed since (HTML5 leaves presentation to CSS; a
+  32- or 64-bit compiler makes `int` 4 bytes). Never key an item on a value that depends on the compiler or version
+  unless the stem fixes it ("on a 16-bit compiler such as Turbo C++").
+- **Mnemonics, tags and code in text:** write instruction mnemonics, registers, tags and C++ keywords as plain text
+  (MOV A, B; the `a` tag as "the a tag" or "<a>"; cout). An asterisk starts italics in lesson text, so write a pointer
+  as "pointer p" or "the dereference operator (asterisk)" in prose, never a bare `*p`, until the code format lands.
+- **Figures:** computer science is taught with pictures where a picture teaches: the 8085 block diagram and pin groups,
+  the flag register's bits, a machine cycle's T-states, memory partitions and pages, a disk's tracks and sectors, a
+  linked list's nodes and pointers, a binary tree, the network topologies, a cable's cross-section, an HTML table as it
+  shows on screen. Draw them yourself with `box`, `segment`, `vector`, `area` and `label`, readable at 390 px. No
+  textbook crops.
