@@ -288,6 +288,141 @@ Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
 - nda/indian-geography-economy-resources-and-transport/2023 Sep 71b784cf (second-wrong-statement): option C "Salem steel plant is on the bank of the Kaveri": Salem lies on the Thirumanimutharu, not the Kaveri; key B still stands.
 - nda/indian-geography-economy-resources-and-transport/practice 85372aae (wrong-solution): key C (Kolkata) right, but the solution puts the South Eastern Railway headquarters at Bilaspur; Bilaspur is the South East Central Railway's, South Eastern is at Kolkata (Garden Reach).
 
+## PYQ Vault errata from NDA English, NOT filed (logged 2026-12-24)
+
+Found while drafting and fact-checking wave 4 (PLAN.md "NDA General Ability and Computer Science"). Waiting for the owner's word to file as `question_reports` (org 5d528776…, status open; "doubtful" rows go in as "Doubtful key, please verify:"). 10 certain shifted keys plus 94 other rows: wrong keys, doubtful keys (mostly usages the grammars disagree on), solution and formatting slips, misfiled rows. Grouped by the concept that found them.
+
+**Certain wrong keys: "No error" moved to option A, key letter not moved (10 rows; each row's own solution names the right option).**
+- nda/grammar/2019 Sep 2108bb2c: starred C, right D.
+- nda/grammar/2019 Sep 210c5921: starred B, right C.
+- nda/grammar/2019 Sep 30de5447: starred B, right C.
+- nda/grammar/2019 Sep 3ce60577: starred C, right D.
+- nda/grammar/2019 Sep 71447313: starred C, right D.
+- nda/grammar/2019 Sep 807d7d11: starred D, right A.
+- nda/grammar/2019 Sep bf5a12ea: starred D, right A.
+- nda/grammar/2019 Sep d914074d: starred B, right C.
+- nda/grammar/2019 Sep e1043ef6: starred A, right B.
+- nda/spotting-errors/2019 Apr 5d30e588: starred B, right C.
+
+**grammar C07 (connectors)**
+- nda/grammar/2026 Apr 682d5acf: keyed A "Although it was raining, we had the picnic"; though ... yet (option C) also accepted by Wren and Martin. Doubtful key.
+- nda/grammar/2026 Apr 613bd0e0: keyed unless; "until he sends me the bill again" also correct. Two defensible answers.
+- nda/grammar/practice b4c3bc66: starred "predominantly" but its own solution says "of course". Key contradicts solution.
+- nda/grammar/practice 85f49352, practice cfd13e4f: "since" + noun keyed Adverb; it is a preposition (85f49352 offers no preposition option).
+**idioms C01**
+- nda/idioms-and-phrases/practice a31f931c: no right option, two identical options (PYQ Vault's solution already notes it).
+**grammar C01 (nouns, pronouns): all doubtful (variant usage)**
+- nda/spotting-errors/practice 8d266b10: "One should keep his word" keyed (c) error; one ... his accepted in American usage.
+- nda/spotting-errors/2022 Apr b3011922, practice ae59ac1e: singular "their" keyed as error; Oxford/Cambridge accept singular they.
+- nda/spotting-errors/practice f6638650: "It was him who came" keyed error; standard in British usage.
+- nda/grammar/practice 61aa3b7f vs practice c91d9d68: "their" keyed possessive pronoun in one, possessive adjective in other.
+**grammar C12 (clauses)**
+- nda/grammar/2026 Apr 682d5acf: (also raised by C07) although ... yet defensible. Two answers.
+- nda/grammar/2025 Apr ba8b82f5: key "He is considered as the brightest intellectual"; "considered as" is marked wrong by grammars, own solution says "considered the". No option fully correct.
+- nda/grammar/2026 Apr eddb22e6: key A, but B ("till you see the green light") also grammatical; own solution admits it. Two answers.
+- nda/grammar/2025 Apr 2625699f, practice 053eabe0: "No other mountain is taller than the Himalayas" treats a range as a mountain. Minor.
+**vocabulary C01**
+- nda/vocabulary/2021 Sep 38848c3f: maleficent keyed "cunning"; maleficent = causing harm; no option (generous, cunning, criminal, friendly) is a clean synonym.
+**vocabulary C02**
+- nda/vocabulary/2023 Sep 723d5eb2: plane/plain keyed B; option C ("plane: something that flies; plain: flat surface") also defensible.
+**grammar C05 (articles)**
+- nda/grammar/practice dfc1a227: "doesn't have ___ patience" keyed much; "the" also idiomatic. Two answers.
+- nda/grammar/practice cf56fe22: "the desire of ___ tourist" keyed every; each equally correct. Two answers.
+- nda/grammar/practice c42a50e4: stem has an article error: "Taj Mahal is one of..." should be "The Taj Mahal". Typo.
+- nda/spotting-errors/2022 Sep 948299ed: key (b) "a honest" right, but (c) "viewed as basic right" also lacks "a": two errors.
+- nda/grammar/2025 Apr edc9d328: "organise ___" key "a picnic" best, "picnics" also grammatical. Minor.
+**grammar C06 (prepositions)**
+- nda/spotting-errors/practice 18b1b7d3: keyed (c) "among the two countries"; (b) "close relationship" also lacks "a": two errors.
+- nda/spotting-errors/practice 63b7529d: keyed (a) "angry at me"; angry at/with a person both accepted (Oxford, Cambridge). Variant usage.
+- nda/grammar/practice 3de0bb5f: "favourite" keyed Verb; it is an adjective and no option offers Adjective. Broken row.
+**grammar C04 (adjectives)**
+- nda/grammar/2025 Sep 2f50cd83: own note says "any further" and "further" both fit. Two answers.
+- nda/grammar/2025 Apr ba8b82f5: (also C12) "considered as".
+**grammar C02 (tenses)**
+- nda/spotting-errors/practice 388afb37: "I have played basketball for the past three hours" keyed error; present perfect simple with for is grammatical. Doubtful.
+- nda/spotting-errors/2022 Sep 47871fa7: key (a) right; solution says only 'should be had met', but 'met' (simple past) is equally correct after 'before'. Incomplete solution.
+**grammar C09 (voice)**
+- nda/grammar/2026 Apr c00e2d3e: key "I only"; pair II "You are advised to not insult the weak" is Wren and Martin's pattern bar the split infinitive (variant). Doubtful.
+- nda/grammar/2026 Sep 09635470: key "I only" accepts "My name was asked by them"; Wren and Martin gives "I was asked my name". Doubtful.
+- nda/grammar/practice b1df1418: key "I should be listened to" for "Listen to me"; Wren and Martin gives "Let me be listened to". Doubtful.
+**SYSTEMATIC: key letter shifted one option (options reordered with 'No error' moved to A, key letter not moved); the row's own solution names the right option. Wrong answer, certain.**
+- nda/grammar/2019 Sep 2108bb2c: starred C, right D (solution names it).
+- nda/grammar/2019 Sep 210c5921: starred B, right C (solution names it).
+- nda/grammar/2019 Sep 30de5447: starred B, right C (solution names it).
+- nda/grammar/2019 Sep 3ce60577: starred C, right D (solution names it).
+- nda/grammar/2019 Sep 71447313: starred C, right D (solution names it).
+- nda/grammar/2019 Sep 807d7d11: starred D, right A (solution names it).
+- nda/grammar/2019 Sep bf5a12ea: starred D, right A (solution names it).
+- nda/grammar/2019 Sep d914074d: starred B, right C (solution names it).
+- nda/grammar/2019 Sep e1043ef6: starred A, right B (solution names it).
+**grammar C08 (agreement)**
+- nda/spotting-errors/2021 Sep 99ecdfee: key A, right D (No error): with "or" the verb agrees with nearer "forces", "are" correct.
+- Doubtful (variant): 2022 Apr e511cfcd (company ... have ... their), grammar practice a46dec9a (committee were divided, keyed plural), 2022 Apr e0862ca9 (The Olympic Games reflects keyed error), 2026 Apr 831abf6d (keyed "on the weekend"; British "at the weekend").
+**grammar C03 (conditionals)**
+- nda/grammar/2024 Sep 5b4141d1 and practice eda45fa3: keyed B "I wouldn't buy that dress"; A "I shouldn't buy that dress" also correct British English. Two answers.
+- nda/fill-in-the-blanks/2017 Sep 46a288a2: "He looks as if he ___ weary" keyed were; "is" also standard when it seems true. Two answers.
+- nda/fill-in-the-blanks/2021 Apr ebe34b3e: "I wish I ___ her before we met" has no right option (needs had known); own solution says so.
+**grammar C11 (modals)**
+- nda/grammar/practice ad66a6e5: "tend to be" keyed "bare infinitive"; it is a to-infinitive, and no option (noun, verb, preposition) is right. Wrong key / broken options.
+**grammar C10 (reported speech)**
+- nda/grammar/practice 39aaf7b2: keys "she was going to see his son"; should be "her" (ea03c380 keys it right). Wrong key.
+- nda/grammar/practice 704c367c: keys "why he didn't attend"; exam rule gives "why he had not attended". Doubtful.
+- nda/grammar/practice 243cfa6e: keys "how long the journey would take" for "does the journey take"; shift rule gives "took". Wrong key.
+- nda/grammar/practice 9b3ede98, ff9a8129: keep "this medicine"; papers' rule gives "that medicine". Doubtful.
+- nda/grammar/2025 Apr 1e55154c: keys "Nitin wondered before his brother that it was a beautiful painting": odd English; no standard "exclaimed that" option. Doubtful.
+- nda/grammar/2026 Sep e9238fc7: keys pair II ("the sun rose in the East") as wrong; Swan allows the shift. Variant.
+- nda/grammar/practice 7fb57644, f3333ae6: key "his parents took a walk every day"; still-true habit may keep its tense. Variant.
+**spotting-errors C01**
+- nda/spotting-errors/2019 Apr 182609ae: key B, right D (No error): Caxton brought printing to England under Edward IV (1476); sentence grammatical. Wrong key.
+- nda/spotting-errors/2018 Apr 34b3e452: key B; error more likely (c) "he made" → "he had made". Doubtful.
+**fill-in-the-blanks C01**
+- nda/fill-in-the-blanks/practice 20801fd2: "helped to ____ the tense situation" keyed "diffuse"; right word "defuse", not among options; own solution admits it. Broken row.
+- nda/fill-in-the-blanks/2018 Apr 55e4b34a: "ghastly accident" row; "nasty" also arguable. Doubtful.
+- nda/grammar/2025 Sep 33d5be13: option C "where she was the week before" arguable (a past simple often stays in speech, Swan). Doubtful.
+- nda/spotting 2026 Apr 3425024c: keys "yesterday" in reported speech; ambiguous, nothing says when the speaker saw Arnab. Doubtful key.
+- nda/spotting 2022 Sep 47871fa7: solution says "should be had met"; key right but plain past "met" equally correct. Solution fix.
+**spotting C02 agreement**
+- nda/spotting-errors 2018 Sep f2c2d631: starred B, right C (who has written -> who have written). Not a shift (No error still D): key marked the subject's part; solution's own fix is in (c).
+- nda/spotting-errors 2018 Sep fe916524: starred A, right B (owns -> wins). Shifted key.
+- nda/spotting-errors 2021 Sep 51db6291: starred A, right C (starts on April -> start in April); solution says (a) but describes (c).
+- nda/spotting-errors 2021 Sep 99ecdfee: starred A; doubtful: with "or" verb follows nearer "forces", "are" correct, looks No error.
+- nda/spotting-errors 2026 Apr 831abf6d: doubtful: key rests on at/on the weekend (British vs American).
+- nda/spotting-errors 2022 Apr e511cfcd: doubtful: "A company of soldiers ... have" keyed wrong; British English allows plural with collective noun.
+- nda/spotting-errors 2022 Apr b3011922: keys singular 'their' (Every person ... for their convictions) as the error; Swan/Oxford/Cambridge accept it. Doubtful key.
+**spotting C06 sentence improvement**
+- nda/spotting-errors 2017 Apr 2babf6b2: "bought spectacles" defensible as is vs key "a pair of spectacles". Doubtful.
+- nda/spotting-errors 2017 Apr 369e174d: "in their home" defensible vs key "at home". Doubtful.
+- nda/spotting-errors practice e3f569c8: "If you will come with me" keyed No improvement. Doubtful.
+**spotting C05 word choice**
+- nda/spotting-errors practice e136e304: keys "different to" as error; British English accepts it. Doubtful.
+- nda/spotting-errors practice 63b7529d: keys "angry at me" as error; dictionaries accept it. Doubtful.
+- nda/spotting-errors practice 99b120e1: keys "by foot"; dictionaries record it. Doubtful.
+- nda/spotting-errors practice cc595ad5: part right but correction "is fewer" wrong; should be small/smaller. Solution fix.
+- nda/spotting-errors practice ee81c182: keys No error on "not only on ... but on" without also; Wren & Martin want but also. Doubtful.
+**spotting C04 articles/pronouns**
+- nda/spotting-errors practice ae59ac1e: keys singular their (every one of my boys ... their). Doubtful.
+- nda/spotting-errors practice 8d266b10: keys "One should keep his word" as error; one ... his is an accepted variant. Doubtful.
+- nda/spotting-errors practice f6638650: keys "It was him who"; "him" accepted usage. Doubtful.
+- nda/spotting-errors 2022 Sep 948299ed: key (b) "a honest" right, but (c) "viewed as basic right" also lacks "a": two errors.
+- nda/spotting-errors practice 744a01dc: "I and Gopal" is courtesy, not grammar. Doubtful.
+- nda/spotting-errors practice fc13ba88: "the same dog which" rests on an old same...that rule. Doubtful.
+- nda/spotting-errors 2017 Apr 79fc855f: keys "cut a sad figure" -> sorry; "cut a sad figure" is an attested variant (MW: cut a fine/dashing figure). Doubtful.
+- nda/spotting-errors practice 613540ca: key right (A) but directions pasted from a parts-of-speech question; should be sentence-improvement directions. Typo/formatting.
+- nda/spotting-errors practice 9bf63108: keys "comprised of" as wrong; passive "be comprised of" accepted by Oxford. Doubtful.
+- nda/cloze-test baf07fe6: "Some of ____ changes" keyed these; "those" also arguable. Doubtful.
+- nda/fill-in-the-blanks 2018 Sep 02efa4e6: key "called off" but "put off" fits as well (match postponed for weather); solution only says "fits better". Doubtful.
+**rearrangement C02 PQRS**
+- nda/sentence-rearrangement 2026 Sep 51f7d286: key right, but solution's reason ("R is the only bare noun phrase") false: S is one too; sense picks R. Solution fix.
+- nda/sentence-rearrangement ce79630f: key R Q P S, but R S Q P also grammatical (agent phrase moves). Doubtful (second order not offered).
+- nda/sentence-rearrangement 07e85585: key Q R P S, but Q R S P also works. Doubtful (second order not offered).
+**rearrangement C03 paragraph**
+- nda/sentence-rearrangement 2018 Sep bfe74abe: key C (QSPR), right B (RSPQ); its own solution derives RSPQ. Wrong key. Also a sentence-part item misfiled under Paragraph Sequencing (wrong-taxonomy).
+- nda/sentence-rearrangement 2019 Apr 0b7f66d0: key D (SRPQ), likely A (SPRQ): "For example, we are unable to manage our machines" illustrates S. Doubtful.
+- nda/sentence-rearrangement 2018 Apr 8706b7c5: key A (PQRS); natural order Q P S R not offered. Defective row.
+- nda/sentence-rearrangement 2025 Apr c28d59c1: key PRSQ, but PRQS reads as well. Doubtful.
+- nda/sentence-rearrangement 2025 Apr 1735953a: key PQSR, but PQRS (option C) reads as well. Doubtful (two answers offered).
+- nda/sentence-rearrangement 2018 Sep 3993742d, 8b311f0d, 8ff5dd3d, 9893b5c2: sentence-part items misfiled under Paragraph Sequencing. Wrong taxonomy.
+
 ## Two stale tests, failing on main before NDA GAT (logged 2026-12-24)
 
 - `supabase/tests/seed.db.test.ts` "stores a concept's translation with its remediation and solutions": its subqueries

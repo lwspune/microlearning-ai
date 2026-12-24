@@ -1940,8 +1940,22 @@ kept full), an independent fact-check before approval; I review, register, seed 
    of this merge or later succeeds, `npm run content:seed -- earth-structure-landforms climatology oceanography
    earth-in-space india-physical india-economic world-human-geography` and check them live. 38 PYQ Vault errata (41
    question reports) filed 2026-12-24 (owner: "Yes, file the errata").
-4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
-   idioms (~1,070 questions) as practice, not lessons.
+4. **English** (branch `gat-english`; started 2026-12-24, owner: "Yes, file the errata and start wave 4", then "Yes"
+   to the plan). New subject `english`; eight pool chapters, one per PYQ Vault chapter (2,745 questions), all filed
+   under Std XII because a school-group chapter needs a standard: Vocabulary (2 method lessons), Idioms and Phrases (1),
+   Grammar (12), Spotting Errors (6), Reading Comprehension (3), Cloze Test (2), Sentence Rearrangement (3), Fill in the
+   Blanks (3). 32 concepts. Vocabulary and idioms are taught as methods with short lists, not as word lists; passages
+   are our own (60–120 words). English rules in `verify/agent-brief-gat.md` "English (wave 4)".
+   **Wave 4 status, 2026-12-24: built, not seeded.** All 32 concepts approved (192 items, 0 verifier problems). Drafts
+   by up to 10 agents, each checked by an independent fact-check agent, fixes applied, every figure rendered and checked
+   by me. Fact-checks most often caught: the majority wording across four versions of a sentence spelling out the key;
+   a usage the grammars disagree on taught as the one rule (singular *their*, *different to*, *cut a sad figure*);
+   a hedge on a slide dropped in the solution; a second order that also reads well in ordering items. Those lessons
+   are in the brief. A systematic PYQ Vault fault turned up: in NDA 2019 Sep grammar rows "No error" was moved to
+   option A without moving the key. 0 phone overflows; smoke passes except the eight chapters' course and `/learn`
+   pages, which wait for seeding with geography's. **Not seeded:** seed with geography once a production deploy
+   succeeds: `npm run content:seed -- vocabulary idioms-and-phrases grammar spotting-errors reading-comprehension
+   cloze-test sentence-rearrangement fill-in-the-blanks`. PYQ Vault errata wait in SUGGESTIONS.md for the owner's word.
 5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
 
 **PYQ Vault export waits for PYQ Vault.** Its bundle reader refuses a course whose subject isn't a Learn subject
