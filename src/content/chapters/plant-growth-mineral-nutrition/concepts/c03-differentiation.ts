@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cellSteps, heterophyllyBook } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c03: Concept = {
     reveal: t`Plant cells can go back: mature cells can start dividing again and then mature into something new.`,
   },
   explanation: {
+    figure: cellSteps("Four cells joined by arrows: a meristem cell becomes a mature cell by differentiation; the mature cell divides again by dedifferentiation; then becomes mature again by redifferentiation", { diff: 1, dediff: 2, rediff: 2 }),
     intuition: [
       t`Cells from meristems mature into tissues: they **differentiate**.`,
       t`Mature cells can regain the power to divide.`,
@@ -18,6 +20,7 @@ export const c03: Concept = {
     formal: [
       {
         title: "Three steps",
+        figure: cellSteps("A meristem cell becomes a mature cell by differentiation; by dedifferentiation it divides again, as in cork cambium; by redifferentiation it matures again, as into cork or secondary xylem", { diff: 1, dediff: 2, rediff: 3, examples: true }),
         points: [
           t`**Differentiation**: permanent change of meristem cells into mature cells.`,
           t`**Dedifferentiation**: mature cells regain the power to divide, as in interfascicular and cork cambium.`,
@@ -26,6 +29,7 @@ export const c03: Concept = {
       },
       {
         title: "Plasticity",
+        figure: heterophyllyBook,
         points: [
           t`**Plasticity**: forming different structures in response to the environment.`,
           t`Example: **heterophylly**, leaves of different shapes on one plant.`,
@@ -34,6 +38,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: cellSteps("A meristem cell becomes a mature cell, which divides again: the arrow from mature cell to dividing cell, dedifferentiation, is marked; then it matures again", { dediff: 1, focus: "dediff" }),
       prompt: t`Mature cortex cells start dividing to form cork cambium. Which step is this?`,
       steps: [
         t`Mature cells are regaining the power to divide.`,

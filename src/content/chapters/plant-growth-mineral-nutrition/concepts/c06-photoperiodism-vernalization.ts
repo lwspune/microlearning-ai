@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dayLengthBars, nightBreak, photoperiodismBook, vernalizationFlow } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c06: Concept = {
     reveal: t`By measuring the night. The length of day and night (the photoperiod) tells them when to flower.`,
   },
   explanation: {
+    figure: photoperiodismBook,
     intuition: [
       t`Garner and Allard found that day length controls flowering: **photoperiodism**.`,
       t`The **critical photoperiod** is the day length above or below which a plant flowers.`,
@@ -18,6 +20,7 @@ export const c06: Concept = {
     formal: [
       {
         title: "Three groups",
+        figure: dayLengthBars,
         points: [
           t`**Short day plants**: flower when days are shorter than critical; really **long night** plants: a flash of light at night stops them. Tobacco, soybean.`,
           t`**Long day plants**: need longer days than critical. Wheat, pea, radish, spinach.`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "Vernalization",
+        figure: vernalizationFlow,
         points: [
           t`Chilling seeds or seedlings (about 1–6 °C) to hasten flowering.`,
           t`Cereals and crucifers need it.`,
@@ -34,6 +38,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: nightBreak,
       prompt: t`A short day plant gets a flash of light in the middle of its long night. Will it flower?`,
       steps: [
         t`Its critical period is the dark.`,

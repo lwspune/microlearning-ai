@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { apicalDominance, auxinDiscoveryBook, auxinFlow, gibberellinEffects } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c04: Concept = {
     reveal: t`The tip makes auxin, which flows down and holds the side buds back. Remove the tip, and the side buds grow.`,
   },
   explanation: {
+    figure: auxinDiscoveryBook,
     intuition: [
       t`Plant hormones are chemicals made in tiny amounts that control growth.`,
       t`**Auxins** and **gibberellins** mainly promote growth.`,
@@ -18,6 +20,7 @@ export const c04: Concept = {
     formal: [
       {
         title: "Auxins",
+        figure: auxinFlow,
         points: [
           t`The main natural auxin is **IAA**, indole-3-acetic acid, made from **tryptophan**.`,
           t`It causes cell elongation and **apical dominance**.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Gibberellins",
+        figure: gibberellinEffects,
         points: [
           t`They elongate stems; in rosette plants such as cabbage and beet they cause **bolting**.`,
           t`They break seed dormancy and can replace the cold treatment for flowering.`,
@@ -34,6 +38,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: apicalDominance,
       prompt: t`A gardener cuts off a plant's shoot tip. Why do side branches appear?`,
       steps: [
         t`The tip was the source of auxin.`,

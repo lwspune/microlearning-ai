@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { atpCount, fixationFlow, nitrogenCycleBook, soilNitrogenSteps } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c08: Concept = {
     reveal: t`$\ce{N2}$ has a very strong triple bond. Only some bacteria can break it, turning it into ammonia that plants can use.`,
   },
   explanation: {
+    figure: nitrogenCycleBook,
     intuition: [
       t`Plants use nitrogen as $\ce{NH4+}$ and $\ce{NO3-}$, not as $\ce{N2}$.`,
       t`Bacteria move nitrogen around a cycle.`,
@@ -18,6 +20,7 @@ export const c08: Concept = {
     formal: [
       {
         title: "Fixation",
+        figure: fixationFlow,
         points: [
           t`**Diazotrophs** fix $\ce{N2}$ to ammonia, e.g. *Rhizobium* in root nodules.`,
           t`$\ce{N2 + 8H+ + 8e- + 16ATP}$ $\rightarrow$ $\ce{2NH3 + H2}$ $+$ $\ce{16ADP + 16Pi}$`,
@@ -26,6 +29,7 @@ export const c08: Concept = {
       },
       {
         title: "The cycle",
+        figure: soilNitrogenSteps,
         points: [
           t`**Ammonification**: dead matter → ammonia.`,
           t`**Nitrification**: ammonia → nitrite (*Nitrosomonas*) → nitrate (*Nitrobacter*).`,
@@ -34,6 +38,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: atpCount,
       prompt: t`How many ATP are used to form 10 molecules of ammonia?`,
       steps: [
         t`One $\ce{N2}$ gives 2 ammonia for 16 ATP.`,

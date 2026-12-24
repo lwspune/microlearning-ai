@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phasesFlow, rootZones, sigmoidCurve } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c01: Concept = {
     reveal: t`Meristems: patches of cells at the root and shoot tips (and in the stem) that never stop dividing. Plant growth is open.`,
   },
   explanation: {
+    figure: rootZones({ formation: 2, growing: 3 }),
     intuition: [
       t`Growth is a permanent, irreversible increase in size.`,
       t`Plants keep **meristems** all their lives, so their growth is **open** (indeterminate).`,
@@ -18,6 +20,7 @@ export const c01: Concept = {
     formal: [
       {
         title: "Phases of growth",
+        figure: phasesFlow,
         points: [
           t`**Cell division**: meristem cells divide; growth is slow: the **lag** phase.`,
           t`**Cell enlargement**: cells take in water and enlarge; growth is fastest: the **log** phase.`,
@@ -26,6 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "The growth curve",
+        figure: sigmoidCurve("An S-shaped curve of size against time: a slow lag part, a steep log part and a flat stationary part; a bar under the time axis spans all three, the grand period of growth", { curve: 1, parts: 2, period: 3 }),
         points: [
           t`Size plotted against time gives an S-shaped **sigmoid** curve.`,
           t`Lag, then log, then stationary.`,
@@ -34,6 +38,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: sigmoidCurve("The S-shaped growth curve with a line along its steepest part, in the middle: the log phase, between lag and stationary", { tangent: 1, log: 2 }),
       prompt: t`On a sigmoid curve, where is growth fastest?`,
       steps: [
         t`The steepest part of the curve has the fastest growth.`,

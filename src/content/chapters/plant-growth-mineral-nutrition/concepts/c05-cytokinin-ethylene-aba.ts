@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { abaEffects, callusRatio, droughtAba, threeHormones } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c05: Concept = {
     reveal: t`Ethylene, a gaseous hormone. Ripe fruit releases it, and it speeds the ripening of fruit nearby.`,
   },
   explanation: {
+    figure: threeHormones,
     intuition: [
       t`**Cytokinins** promote cell division.`,
       t`**Ethylene** is the only gaseous hormone.`,
@@ -18,6 +20,7 @@ export const c05: Concept = {
     formal: [
       {
         title: "Cytokinins and ethylene",
+        figure: callusRatio,
         points: [
           t`Cytokinins drive cell division and **delay senescence**.`,
           t`In tissue culture, high cytokinin : auxin gives **shoots**; low gives **roots**.`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Abscisic acid",
+        figure: abaEffects,
         points: [
           t`The **stress hormone**: in drought it closes stomata by moving $\ce{K+}$ out of guard cells.`,
           t`It causes **dormancy** of buds and seeds.`,
@@ -34,6 +38,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: droughtAba,
       prompt: t`A crop faces drought. Which hormone rises, and what does it do?`,
       steps: [
         t`Drought is a stress.`,

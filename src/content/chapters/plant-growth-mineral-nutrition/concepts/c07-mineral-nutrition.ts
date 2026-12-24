@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { deficiencySymptoms, interveinalChlorosis, macroMicro, mineralOverview } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c07: Concept = {
     reveal: t`Photosynthesis makes sugars, but a plant cannot make elements. Nitrogen, potassium and the rest must come from the soil.`,
   },
   explanation: {
+    figure: mineralOverview,
     intuition: [
       t`Plants take **essential elements** from the soil as ions.`,
       t`They are grouped by how much is needed.`,
@@ -18,6 +20,7 @@ export const c07: Concept = {
     formal: [
       {
         title: "Macro and micro",
+        figure: macroMicro,
         points: [
           t`**Macronutrients**, needed in large amounts: C, H, O, N, P, K, Ca, Mg, S and (in this book) Fe.`,
           t`**Micronutrients**, needed in traces: Zn, Cu, Mn, B, Mo, Cl (the book also lists Al and Si).`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Deficiency symptoms",
+        figure: deficiencySymptoms,
         points: [
           t`**Chlorosis**: loss of chlorophyll, so leaves turn yellow.`,
           t`**Necrosis**: death of tissue.`,
@@ -34,6 +38,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: interveinalChlorosis,
       prompt: t`Leaves of a crop turn yellow between the veins. What is the symptom called?`,
       steps: [
         t`Yellowing comes from loss of chlorophyll.`,
