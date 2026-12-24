@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`Bacteria use them to destroy invading viral DNA.`,
       t`Type II enzymes are the ones used in rDNA technology.`,
     ],
+    figure: bookFigure({ src: "/figures/biotechnology/ecori-action.webp", ratio: 0.803, book: BALBHARATI_XII_BIO, fig: "Fig. 12.3", alt: "The textbook's EcoRI at work: a DNA double helix with the palindrome GAATTC over CTTAAG, the restriction enzyme EcoRI, the enzyme sitting on the site, and the two cut pieces with single-stranded ends AATTC and CTTAA", marks: [mark([8.11, 7.59], 3.63, 1.0, 1)] }),
     formal: [
       {
         title: "Recognition sites",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`*Eco*RI: GAATTC. *Hin*d III: **AAGCTT**. *Alu* I: AGCT.`,
           t`They cut the **phosphodiester** bonds of both strands.`,
         ],
+        figure: F.recognitionSite,
       },
       {
         title: "Ends",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`A straight cut leaves **blunt ends** (*Alu* I).`,
           t`Sticky ends pair with matching ends cut by the same enzyme.`,
         ],
+        figure: F.stickyBlunt,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`Both strands read the same.`,
       ],
       answer: t`Yes`,
+      figure: F.palindromeCheck,
     },
     visualSpec: t`A DNA double strand with the GAATTC site, cut in a zigzag to leave sticky ends.`,
   },

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`It needs the DNA, two primers, the four dNTPs and a heat-stable polymerase.`,
       t`A thermal cycler repeats three steps.`,
     ],
+    figure: F.pcrIdea,
     formal: [
       {
         title: "One cycle",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`**Annealing**, 40–60 °C: primers bind.`,
           t`**Extension**, about 72 °C: ***Taq* polymerase** (from *Thermus aquaticus*) builds new strands.`,
         ],
+        figure: bookFigure({ src: "/figures/biotechnology/pcr-cycle.webp", ratio: 0.563, book: BALBHARATI_XII_BIO, fig: "Fig. 12.1", alt: "The textbook's PCR cycle: one copy of a gene; 1, denaturation at 90 to 98 °C separates the strands; 2, primers anneal at 40 to 60 °C and Taq polymerase builds new strands at 70 to 75 °C; 3, two copies of the gene; a second cycle gives 4 copies and n cycles 2 to the n", marks: [mark([7.65, 15.0], 4.58, 0.46, 1), mark([7.58, 11.13], 4.17, 1.0, 2), mark([7.96, 8.86], 3.32, 2.1, 3)] }),
       },
       {
         title: "Doubling",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`After $n$ cycles: $2^n$ copies.`,
           t`About 30 cycles give a billion copies in a few hours.`,
         ],
+        figure: F.pcrDoubling,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`$2^5 = 32$.`,
       ],
       answer: t`32`,
+      figure: F.pcrBars,
     },
     visualSpec: t`A graph of DNA copies doubling cycle by cycle, with the three temperatures of one cycle beside it.`,
   },

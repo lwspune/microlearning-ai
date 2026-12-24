@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c08: Concept = {
       t`Inserting a gene into a marker switches the marker off: **insertional inactivation**.`,
       t`First, though, the host cell must be made able to take up DNA: **competent**.`,
     ],
+    figure: F.insertionIdea,
     formal: [
       {
         title: "Antibiotic markers",
@@ -26,6 +28,7 @@ export const c08: Concept = {
           t`So recombinants grow on ampicillin but not on tetracycline.`,
           t`This needs plating on two plates, each with one antibiotic.`,
         ],
+        figure: F.antibioticMarkers,
       },
       {
         title: "Colour markers",
@@ -35,6 +38,7 @@ export const c08: Concept = {
           t`Recombinants lose the enzyme and give **no colour**.`,
           t`One plate is enough to tell them apart.`,
         ],
+        figure: F.colourMarkers,
       },
       {
         title: "Making bacteria competent",
@@ -43,6 +47,7 @@ export const c08: Concept = {
           t`Cells treated with a **divalent cation** such as $\ce{Ca^{2+}}$ take DNA in through pores.`,
           t`Cells and rDNA are kept on ice, given a brief **heat shock at 42 °C**, then put back on ice.`,
         ],
+        figure: F.competentCells,
       },
       {
         title: "Plant and animal cells",
@@ -51,6 +56,7 @@ export const c08: Concept = {
           t`**Biolistics** (gene gun): plant cells are bombarded with **gold or tungsten** particles coated with DNA.`,
           t`**Disarmed pathogens**: *Agrobacterium* or retroviruses carry the gene in without causing disease.`,
         ],
+        figure: F.deliveryMethods,
       },
     ],
     worked: {
@@ -60,6 +66,7 @@ export const c08: Concept = {
         t`The tetracycline gene is untouched.`,
       ],
       answer: t`Tetracycline`,
+      figure: F.pvuInsert,
     },
     visualSpec: t`Two plates side by side: blue and white colonies, the white ones circled as recombinants.`,
   },

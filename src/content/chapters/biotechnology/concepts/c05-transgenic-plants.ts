@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`Genes are often carried in by *Agrobacterium*.`,
       t`Aims: pest resistance, nutrition, shelf life, oil quality.`,
     ],
+    figure: F.plantIdea,
     formal: [
       {
         title: "Examples",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`**Flavr Savr** tomato: polygalacturonase blocked, longer **shelf life**.`,
           t`**Golden rice**: **β-carotene** (vitamin A).`,
         ],
+        figure: F.plantExamples,
       },
       {
         title: "More examples",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`Tomato with **chalcone isomerase**: more flavonoids.`,
           t`***Arabidopsis*** genes improve oil crops; the $\alpha$AI-Pv gene in tobacco resists bean weevils.`,
         ],
+        figure: F.plantMore,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`β-carotene becomes vitamin A, preventing blindness.`,
       ],
       answer: t`It supplies vitamin A`,
+      figure: F.goldenRice,
     },
     visualSpec: t`Four crops, each tagged with its added gene and benefit.`,
   },

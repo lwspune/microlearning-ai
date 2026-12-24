@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`These are pure and identical to human proteins.`,
       t`They treat many disorders.`,
     ],
+    figure: F.proteinIdea,
     formal: [
       {
         title: "Insulin",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`DNA for chains **A and B** was put into **separate pBR322 plasmids** in *E. coli*.`,
           t`The chains were joined to make human insulin.`,
         ],
+        figure: F.insulinTracks,
       },
       {
         title: "Others",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`**Relaxin**: parturition. **$\alpha_1$-antitrypsin**: emphysema.`,
           t`**PDGF**: atherosclerosis. **Factor VIII**: haemophilia A.`,
         ],
+        figure: F.proteinTable,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`That is factor VIII.`,
       ],
       answer: t`Factor VIII`,
+      figure: F.factorEight,
     },
     visualSpec: t`E. coli cells with plasmids, one set making chain A and another chain B.`,
   },

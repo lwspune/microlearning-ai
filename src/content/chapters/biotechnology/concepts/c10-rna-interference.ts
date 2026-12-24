@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c10: Concept = {
       t`**RNA interference** (RNAi) silences one chosen mRNA, so its protein is never made.`,
       t`RNAi happens in all eukaryotes, as a way for cells to defend themselves.`,
     ],
+    figure: F.rnaiIdea,
     formal: [
       {
         title: "How RNAi works",
@@ -23,6 +25,7 @@ export const c10: Concept = {
           t`It binds that mRNA and stops it being translated: the mRNA is **silenced**.`,
           t`Natural sources of dsRNA: RNA viruses, and transposons that copy themselves through RNA.`,
         ],
+        figure: F.rnaiMechanism,
       },
       {
         title: "Pest-resistant tobacco",
@@ -32,6 +35,7 @@ export const c10: Concept = {
           t`The two are complementary, so they paired into dsRNA.`,
           t`The dsRNA silenced a specific nematode mRNA, and the parasite could not survive in the plant.`,
         ],
+        figure: F.pestTobacco,
       },
     ],
     worked: {
@@ -41,6 +45,7 @@ export const c10: Concept = {
         t`Complementary strands pair into double-stranded RNA.`,
       ],
       answer: t`They are complementary`,
+      figure: F.senseAntisense,
     },
     visualSpec: t`A sense strand and an antisense strand zipping into dsRNA, which then sits on a matching mRNA and blocks a ribosome.`,
   },

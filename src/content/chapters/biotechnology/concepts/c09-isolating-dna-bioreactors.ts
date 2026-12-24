@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c09: Concept = {
       t`After cutting, you sort the pieces by size to find the one you want.`,
       t`To sell the product, you grow the host in huge vessels and purify what it makes.`,
     ],
+    figure: F.processIdea,
     formal: [
       {
         title: "Isolating DNA",
@@ -23,6 +25,7 @@ export const c09: Concept = {
           t`Remove RNA with **ribonuclease** and proteins with **protease**.`,
           t`Add **chilled ethanol**: pure DNA comes out as fine threads.`,
         ],
+        figure: F.isolateDna,
       },
       {
         title: "Gel electrophoresis",
@@ -33,6 +36,7 @@ export const c09: Concept = {
           t`Stained with **ethidium bromide**, the bands glow orange under UV light.`,
           t`The wanted band is cut out and the DNA extracted: **elution**.`,
         ],
+        figure: F.gelElectrophoresis,
       },
       {
         title: "Bioreactors",
@@ -43,6 +47,7 @@ export const c09: Concept = {
           t`A stirrer mixes it and spreads oxygen; sterile air can also be bubbled in (sparged).`,
           t`In **continuous culture**, used medium drains out as fresh medium goes in.`,
         ],
+        figure: F.bioreactor,
       },
       {
         title: "Downstream processing",
@@ -51,6 +56,7 @@ export const c09: Concept = {
           t`It is **formulated** with preservatives.`,
           t`Drugs go through clinical trials and strict quality control.`,
         ],
+        figure: F.downstream,
       },
     ],
     worked: {
@@ -60,6 +66,7 @@ export const c09: Concept = {
         t`Plant cell walls are cellulose, broken by cellulase.`,
       ],
       answer: t`Lysozyme for the bacterium, cellulase for the leaf`,
+      figure: F.wallEnzymes,
     },
     visualSpec: t`A gel with wells at the cathode end, fragments sliding towards the anode, the small ones farthest.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c07: Concept = {
       t`A **biopatent** covers a biological invention.`,
       t`**Bioethics** asks what is right in using living things.`,
     ],
+    figure: F.patentIdea,
     formal: [
       {
         title: "Biopatents",
@@ -23,6 +25,7 @@ export const c07: Concept = {
           t`The holder can stop others making or selling the invention for a time.`,
           t`A patent has a grant, a specification and claims.`,
         ],
+        figure: F.biopatentParts,
       },
       {
         title: "Biopiracy",
@@ -31,6 +34,7 @@ export const c07: Concept = {
           t`Rich-biodiversity **developing** nations are the usual victims.`,
           t`Cases: **neem** (fungicidal property), **basmati** rice, **turmeric** (patent cancelled after CSIR's challenge).`,
         ],
+        figure: F.biopiracyCases,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c07: Concept = {
         t`CSIR showed this, so it was not new.`,
       ],
       answer: t`It was not a new invention`,
+      figure: F.turmericCase,
     },
     visualSpec: t`A map with arrows from a biodiversity-rich country's plants to a patent office abroad.`,
   },

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Plasmids, the Ti plasmid of *Agrobacterium*, YAC and MAC are vectors.`,
       t`The result is **recombinant DNA** (rDNA).`,
     ],
+    figure: F.vectorIdea,
     formal: [
       {
         title: "A good vector",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`A **marker gene** (e.g. $amp^r$) to select transformed cells.`,
           t`A unique cutting site; **pBR322** is a constructed plasmid.`,
         ],
+        figure: bookFigure({ src: "/figures/biotechnology/cloning-vector.webp", ratio: 1.735, book: BALBHARATI_XII_BIO, fig: "Fig. 12.4", alt: "The textbook's plasmid cloning vector: a ring with a replication origin (ori), an ampicillin-resistance gene (ampr), a region into which foreign DNA can be inserted, and a polylinker of restriction sites from HindIII to EcoRI", marks: [mark([9.12, 5.17], 0.58, 0.43, 1), mark([9.24, 0.4], 0.95, 0.44, 2), mark([3.5, 5.41], 1.9, 0.43, 3)] }),
       },
       {
         title: "Steps of cloning",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`$\ce{Ca^{2+}}$ ions help host cells take up the rDNA: **transformation**.`,
           t`Select transformants, grow them, and harvest the product. *Agrobacterium tumefaciens* (crown gall) carries genes into plants.`,
         ],
+        figure: bookFigure({ src: "/figures/biotechnology/rdna-outline.webp", ratio: 0.68, book: BALBHARATI_XII_BIO, fig: "Fig. 12.5", alt: "The textbook's outline of recombinant DNA technology: target DNA isolated from a donor cell and cut by a restriction enzyme, a vector cut open, the two joined by DNA ligase into rDNA, rDNA put into a host bacterium, transformed cells selected and multiplied, protein made from the cloned gene and harvested", marks: [mark([7.42, 9.255], 4.72, 0.84, 1), mark([7.67, 7.41], 4.46, 1.29, 2), mark([7.98, 4.585], 3.8, 0.84, 3), mark([4.96, 0.46], 2.62, 0.39, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Others are killed.`,
       ],
       answer: t`Transformed cells only`,
+      figure: F.ampPlate,
     },
     visualSpec: t`A plasmid opened by a restriction enzyme, a gene inserted, ligase sealing the ring.`,
   },
