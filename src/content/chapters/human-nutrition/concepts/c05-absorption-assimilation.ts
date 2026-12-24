@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { digestAbsorbUse, stomachAndAfter, sugarAbsorption } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`Sugars are absorbed in the small intestine.`,
       t`Absorbed food is then used by the tissues.`,
     ],
+    figure: digestAbsorbUse,
     formal: [
       {
         title: "Absorption",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`They pass directly into the **blood capillaries of the villi**.`,
           t`**Sucrose**, a disaccharide, is first split by **sucrase** of intestinal juice into glucose and fructose.`,
         ],
+        figure: sugarAbsorption({ left: "monosaccharides", right: "disaccharide", mono: 1, direct: 2, sucrose: 3, sucrase: 3 }),
       },
       {
         title: "Stomach and after",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`The stomach absorbs only some water, electrolytes, alcohol and drugs like aspirin.`,
           t`**Assimilation**: absorbed food is used by the tissues; **egestion** removes undigested food.`,
         ],
+        figure: stomachAndAfter,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`Sucrase must split it before absorption.`,
       ],
       answer: t`Sucrose must be digested first`,
+      figure: sugarAbsorption({ left: "fruit juice", right: "sugarcane juice", sucrose: 1, sucrase: 2 }),
     },
     visualSpec: t`A villus with its blood capillaries taking up glucose from the intestine.`,
   },

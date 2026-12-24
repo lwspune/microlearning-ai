@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { enzymeActions, juiceControl, phScale } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`Some enzymes are made inactive and switched on where needed.`,
       t`Nerves and hormones release each juice at the right time.`,
     ],
+    figure: phScale({}),
     formal: [
       {
         title: "Enzymes and pH",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`Salivary amylase acts at pH 6.8; trypsin and nucleotidase act in the alkaline small intestine.`,
           t`$\ce{HCl}$ activates pepsinogen to pepsin; **enterokinase** activates trypsinogen to trypsin.`,
         ],
+        figure: enzymeActions,
       },
       {
         title: "Neurohormonal control",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`**Secretin** inhibits gastric juice and stimulates bile, pancreatic and intestinal juice.`,
           t`**CCK** acts similarly and induces satiety; **GIP** also inhibits gastric secretion.`,
         ],
+        figure: juiceControl,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`Trypsin acts in an alkaline medium, above 7.`,
       ],
       answer: t`Pepsin, salivary amylase, trypsin`,
+      figure: phScale({ pepsin: 1, amylase: 1, trypsin: 2 }),
     },
     visualSpec: t`A pH scale from 1 to 14 with pepsin near 1.8, salivary amylase at 6.8 and trypsin above 7.`,
   },

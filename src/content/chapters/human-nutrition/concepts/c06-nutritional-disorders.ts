@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { disorderCauses, kwashiorkor, liverDisorders } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`Kwashiorkor comes from too little protein.`,
       t`Jaundice and alcohol damage involve the liver.`,
     ],
+    figure: disorderCauses,
     formal: [
       {
         title: "Kwashiorkor",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`Underweight, stunted growth, protruding belly, slender legs, **oedema** of lower legs and face.`,
           t`Caused by lack of nutritious food; a proper diet can reverse the symptoms.`,
         ],
+        figure: kwashiorkor(false),
       },
       {
         title: "Liver disorders",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`Bilirubin comes from haemoglobin; fat soluble bilirubin is toxic to brain cells.`,
           t`Alcoholism causes **steatosis** (fatty liver), alcoholic hepatitis, fibrosis and cirrhosis.`,
         ],
+        figure: liverDisorders,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`In children of one to three years it is kwashiorkor.`,
       ],
       answer: t`Kwashiorkor`,
+      figure: kwashiorkor(true),
     },
     visualSpec: t`A table of disorders with their cause and two symptoms each.`,
   },

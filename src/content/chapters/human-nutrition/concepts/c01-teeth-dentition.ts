@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { halfJaw, molarsFourHalves } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`A tooth has a **crown** above the gum and a **root** below.`,
       t`We have four kinds of teeth, each with its own job.`,
     ],
+    figure: bookFigure({ src: "/figures/human-nutrition/tooth.webp", ratio: 1.39, book: BALBHARATI_XI_BIO, fig: "Fig. 14.1", alt: "The textbook's tooth cut lengthwise: the crown above the gum and the root below, set in bone", marks: [mark([0.78, 5.28], 1.27, 0.48, 2), mark([0.56, 2.59], 0.83, 0.48, 2), mark([8.6, 3.87], 1.13, 0.48, 2)] }),
     formal: [
       {
         title: "Structure of a tooth",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`**Enamel**, the hardest substance of the body, covers the crown; **dentin** gives the tooth its shape.`,
           t`The **pulp cavity** has blood vessels and nerves; **cementum** attaches the root to its socket.`,
         ],
+        figure: bookFigure({ src: "/figures/human-nutrition/tooth.webp", ratio: 1.39, book: BALBHARATI_XI_BIO, fig: "Fig. 14.1", alt: "The textbook's tooth cut lengthwise: enamel over the crown, dentin beneath it, the pulp in the middle running down the root canal with nerves and blood vessels; the root sits in bone below the gum", marks: [mark([0.78, 5.28], 1.27, 0.48, 1), mark([0.56, 2.59], 0.83, 0.48, 1), mark([8.63, 6.46], 1.44, 0.48, 2), mark([8.45, 5.52], 1.27, 0.48, 2), mark([8.43, 4.72], 0.89, 0.48, 3), mark([8.65, 1.025], 2.4, 0.99, 3)] }),
       },
       {
         title: "Human dentition",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`**Diphyodont**: two sets of teeth, milk and permanent. **Heterodont**: incisors, canines, premolars, molars.`,
           t`Per half-jaw: $\mathrm{I}\,2$, $\mathrm{C}\,1$, $\mathrm{PM}\,2$, $\mathrm{M}\,3$; that is 16 per jaw, 32 in all.`,
         ],
+        figure: halfJaw,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`There are 4 half-jaws: $4 \times 3 = 12$.`,
       ],
       answer: t`12`,
+      figure: molarsFourHalves,
     },
     visualSpec: t`A tooth cut lengthwise: enamel, dentin, pulp cavity, root canal and cementum, with the dental formula beside it.`,
   },
