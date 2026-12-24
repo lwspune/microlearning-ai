@@ -26,7 +26,7 @@ export const c04: Concept = {
           t`The **transverse ligament** divides its foramen: odontoid process in front, spinal cord behind.`,
           t`Facets hold the **occipital condyles**: the **'Yes joint'**, a class I lever for nodding.`,
         ],
-        figure: bookFigure({ src: "/figures/skeleton-movement/atlas.webp", ratio: 1.695, book: BALBHARATI_XI_BIO, fig: "Fig. 16.16", alt: "The textbook's atlas vertebra from above: a ring with an anterior arch and a posterior portion, its foramen split into an anterior and a posterior portion, a facet for the odontoid process of the axis, and facets for the occipital condyles", marks: [mark([7.57, 4.84], 2.6, 0.6, 1), mark([2.85, 5.32], 4.9, 1.0, 2), mark([1.06, 4.04], 1.75, 1.0, 2), mark([4.33, 0.32], 3.05, 0.5, 2), mark([1.3, 1.48], 2.6, 2.1, 3)] }),
+        figure: bookFigure({ src: "/figures/skeleton-movement/atlas.webp", ratio: 1.695, book: BALBHARATI_XI_BIO, fig: "Fig. 16.16", alt: "The textbook's atlas vertebra from above: a ring with an anterior arch and a posterior portion, its foramen split into an anterior and a posterior portion, a facet for the odontoid process of the axis, and facets for the occipital condyles", marks: [mark([7.57, 4.84], 2.6, 0.6, 1), mark([2.85, 5.28], 4.55, 0.8, 2), mark([1.05, 4.0], 1.4, 0.8, 2), mark([4.37, 0.3], 2.85, 0.3, 2), mark([1.3, 1.45], 2.3, 1.75, 3)] }),
       },
       {
         title: "Axis and limb bones",
@@ -35,7 +35,7 @@ export const c04: Concept = {
           t`It forms the pivot **'No joint'**, letting the head turn sideways.`,
           t`Seven **tarsals** form the ankle; metatarsals the sole; carpals and metacarpals the wrist and palm.`,
         ],
-        figure: bookFigure({ src: "/figures/skeleton-movement/axis.webp", ratio: 1.836, book: BALBHARATI_XI_BIO, fig: "Fig. 16.17", alt: "The textbook's axis vertebra: the tooth-like odontoid process rising from its body, a facet for the transverse ligament, facets for the atlas, pedicle, lamina, transverse and spinous processes", marks: [mark([1.65, 4.86], 1.95, 1.0, 1), mark([8.76, 4.53], 1.8, 1.05, 1), mark([1.13, 3.3], 2.1, 1.5, 2)] }),
+        figure: bookFigure({ src: "/figures/skeleton-movement/axis.webp", ratio: 1.836, book: BALBHARATI_XI_BIO, fig: "Fig. 16.17", alt: "The textbook's axis vertebra: the tooth-like odontoid process rising from its body, a facet for the transverse ligament, facets for the atlas, pedicle, lamina, transverse and spinous processes", marks: [mark([1.6, 4.81], 1.6, 0.75, 1), mark([8.76, 4.53], 1.8, 1.05, 1), mark([1.09, 3.3], 1.75, 1.25, 2)] }),
       },
     ],
     worked: {
@@ -45,7 +45,7 @@ export const c04: Concept = {
         t`The peg is the odontoid process, from the centrum of the axis.`,
       ],
       answer: t`The axis`,
-      figure: bookFigure({ src: "/figures/skeleton-movement/pivot.webp", ratio: 1.766, book: BALBHARATI_XI_BIO, fig: "Fig. 16.39", alt: "The textbook's pivot joint: the odontoid process of the axis sits in the ring of the atlas, held in front by the transverse ligament", marks: [mark([2.31, 1.6], 1.5, 0.65, 1), mark([2.39, 0.66], 1.25, 0.65, 1), mark([1.2, 3.98], 2.3, 1.3, 2)] }),
+      figure: bookFigure({ src: "/figures/skeleton-movement/pivot.webp", ratio: 1.766, book: BALBHARATI_XI_BIO, fig: "Fig. 16.39", alt: "The textbook's pivot joint: the odontoid process of the axis sits in the ring of the atlas, held in front by the transverse ligament", marks: [mark([2.31, 1.585], 1.5, 0.4, 1), mark([2.39, 0.665], 1.25, 0.4, 1), mark([1.2, 3.98], 2.3, 1.3, 2)] }),
     },
     visualSpec: t`The atlas seen from above: a ring split by the transverse ligament, the odontoid process in front and the spinal cord behind.`,
   },

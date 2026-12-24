@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { tetanusChart, tetanusFatigue, redWhiteFibres } from "../figures.ts";
+import { tetanusChart, tetanusFatigue, redWhiteFibres, fibresWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -44,6 +44,7 @@ export const c03: Concept = {
         t`They turn anaerobic and lactic acid builds up.`,
       ],
       answer: t`Fast`,
+      figure: fibresWorked,
     },
     visualSpec: t`A row of stimulus marks close together under one flat, sustained contraction curve: tetanus.`,
   },
