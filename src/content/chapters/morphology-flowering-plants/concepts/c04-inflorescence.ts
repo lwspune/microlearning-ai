@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c04: Concept = {
       t`**Racemose**: the axis keeps growing. **Cymose**: the axis ends in a flower.`,
       t`Flowers maturing at different times raise the chances of pollination.`,
     ],
+    figure: F.inflorescenceKinds("Two flowering axes. Racemose: the axis is still growing, with small buds at the top and the oldest, largest flowers at the base. Cymose: the axis ends in the oldest flower, with younger, smaller flowers below it", 2),
     formal: [
       {
         title: "Racemose",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/racemose.webp", ratio: 1.744, book: BALBHARATI_XI_BIO, fig: "Fig. 9.39", alt: "The textbook's racemose inflorescence: a peduncle with a flower bud at its tip and mature flowers lower down, beside a photograph", marks: [mark([1.26, 5.31], 2.11, 0.49, 1), mark([0.8, 2.82], 1.45, 1.0, 2)] }),
         points: [
           t`The peduncle grows without limit; the apical bud stays free.`,
           t`The oldest flowers are at the base: **acropetal** succession.`,
@@ -26,6 +30,7 @@ export const c04: Concept = {
       },
       {
         title: "Cymose",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/cymose.webp", ratio: 2.227, book: BALBHARATI_XI_BIO, fig: "Fig. 9.40", alt: "The textbook's cymose inflorescence: a peduncle ending in a mature flower, with flower buds on the branches below, beside a photograph", marks: [mark([0.62, 3.9], 1.45, 1.0, 1), mark([3.76, 3.68], 1.35, 1.0, 2)] }),
         points: [
           t`The peduncle's growth is limited; the apical meristem ends in a flower.`,
           t`The oldest flower is at the apex: **basipetal** succession.`,

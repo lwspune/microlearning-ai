@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`**Venation** is the arrangement of veins and veinlets in the lamina.`,
       t`Leaves are modified into **tendrils**, **spines** and fleshy **scale leaves**.`,
     ],
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-leaf.webp", ratio: 1.679, book: BALBHARATI_XI_BIO, fig: "Fig. 9.32", alt: "The textbook's typical leaf: lamina with apex, margin, veins and midrib; petiole; leaf base with stipules; an axillary bud in the axil", marks: [mark([2.67, 3.9], 0.89, 0.48, 2), mark([3.18, 2.71], 1.3, 0.48, 2)] }),
     formal: [
       {
         title: "Phyllotaxy and venation",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/phyllotaxy.webp", ratio: 0.709, book: BALBHARATI_XI_BIO, fig: "Fig. 9.38", alt: "The textbook's four types of phyllotaxy: alternate, one leaf per node (mango); whorled, many per node (Nerium); opposite decussate, pairs at right angles (Calotropis); opposite superposed, pairs one above the other (jamun)", marks: [mark([1.46, 9.21], 2.59, 0.52, 1), mark([6.53, 9.25], 2.6, 0.52, 1), mark([2.14, 2.85], 3.95, 0.52, 2), mark([7.47, 2.85], 5.0, 0.52, 2)] }),
         points: [
           t`**Alternate**: one leaf per node (mango); **whorled**: many per node (*Nerium*).`,
           t`**Opposite**: a pair per node; **decussate** (*Calotropis*) or **superposed** (jamun).`,
@@ -26,6 +29,7 @@ export const c03: Concept = {
       },
       {
         title: "Leaf types and modifications",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/leaf-tendrils.webp", ratio: 0.708, book: BALBHARATI_XI_BIO, fig: "Fig. 9.35", alt: "The textbook's leaf tendrils: whole leaf tendril (Lathyrus), leaflet tendril (Pisum sativum), leaf tip tendril (Gloriosa) and stipular tendril (Smilax)", marks: [mark([2.53, 1.25], 3.55, 0.61, 2)] }),
         points: [
           t`A **compound leaf** has its lamina divided into leaflets on a **rachis**, the midrib.`,
           t`**Leaf tendril**: a leaf part coils to climb; the leaf tip in *Gloriosa*.`,
@@ -40,6 +44,7 @@ export const c03: Concept = {
         t`Pairs at right angles lie in two planes: decussate.`,
       ],
       answer: t`Opposite decussate`,
+      figure: bookFigure({ src: "/figures/morphology-flowering-plants/decussate.webp", ratio: 0.651, book: BALBHARATI_XI_BIO, fig: "Fig. 9.38", alt: "The textbook's photograph of opposite decussate phyllotaxy in Calotropis: a pair of leaves at each node, each pair at right angles to the next", marks: [mark([4.29, 5.68], 7.93, 1.05, 2)] }),
     },
     visualSpec: t`Three shoots side by side: one leaf per node, a pair per node, and many leaves per node.`,
   },

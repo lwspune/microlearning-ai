@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`When calyx and corolla look alike, their members are **tepals**.`,
       t`**Aestivation** is how sepals, petals or tepals are arranged in the bud.`,
     ],
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.823, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section: sepal, petal, stamens (anther on filament) and the carpel or pistil (stigma, style, ovary with ovules) on the thalamus, on a pedicel", marks: [mark([9.09, 1.8], 1.12, 0.49, 1), mark([9.13, 2.49], 1.02, 0.49, 1), mark([8.76, 5.31], 1.34, 0.49, 1), mark([0.85, 3.64], 1.55, 1.02, 1), mark([2.59, 2.61], 1.24, 0.49, 1)] }),
     formal: [
       {
         title: "Insertion and perianth",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/insertion.webp", ratio: 2.575, book: BALBHARATI_XI_BIO, fig: "Fig. 9.42", alt: "The textbook's insertion of floral whorls: a hypogynous flower with the ovary on top, perigynous flowers with the ovary at mid level on a cup-shaped thalamus, and an epigynous flower with the ovary sunk below the other whorls", marks: [mark([1.25, 0.27], 2.23, 0.44, 1), mark([4.25, 0.25], 1.91, 0.44, 1), mark([8.66, 0.27], 1.8, 0.44, 2)] }),
         points: [
           t`Ovary highest: **hypogynous**; at about the same level: **perigynous** (half inferior).`,
           t`Ovary enclosed by the thalamus, below the others: **epigynous** (sunflower, guava).`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Vexillary aestivation",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/corolla-opened.webp", ratio: 1.186, book: BALBHARATI_XI_BIO, fig: "Fig. 9.48", alt: "The textbook's pea corolla opened: the large standard petal on top, two wings at the sides and two keel petals below", marks: [mark([2.22, 4.07], 3.6, 1.09, 2), mark([1.45, 7.52], 2.14, 1.09, 2), mark([1.53, 2.52], 1.85, 1.09, 3)] }),
         points: [
           t`The corolla is butterfly shaped, with five unequal petals (pea).`,
           t`The largest outer petal is the **standard** (vexillum); two lateral **wings**.`,

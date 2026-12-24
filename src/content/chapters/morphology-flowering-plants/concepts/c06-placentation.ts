@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`**Placentation** is the way the ovules are arranged on it.`,
       t`Seeds keep the positions their ovules had.`,
     ],
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.823, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section, with the ovary at the base of the carpel holding ovules", marks: [mark([2.59, 2.61], 1.24, 0.49, 1), mark([1.88, 1.14], 1.19, 0.49, 1)] }),
     formal: [
       {
         title: "Many-chambered or walled",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/placentation-top.webp", ratio: 2.332, book: BALBHARATI_XI_BIO, fig: "Fig. 9.45", alt: "The textbook's ovary sections: marginal, ovules in a row along the margin of a pod; axile, ovules on the central axis of a three-chambered ovary; parietal, ovules on the inner wall", marks: [mark([5.05, 0.4], 1.26, 0.57, 1), mark([8.51, 0.38], 1.74, 0.57, 2), mark([1.16, 0.35], 1.91, 0.57, 3)] }),
         points: [
           t`**Axile**: ovules on the central axis of a multilocular ovary (China rose, cotton).`,
           t`**Parietal**: ovules on the inner wall of a unilocular, syncarpous ovary (papaya).`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "One chamber, central or basal",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/placentation-bottom.webp", ratio: 2.039, book: BALBHARATI_XI_BIO, fig: "Fig. 9.45", alt: "The textbook's ovary sections: basal, a single ovule at the base of a one-chambered ovary; free central, ovules on a central axis not joined to the wall", marks: [mark([1.35, 0.5], 1.68, 0.8, 1), mark([7.54, 0.5], 3.45, 0.8, 2)] }),
         points: [
           t`**Basal**: a single ovule at the base of a unilocular ovary.`,
           t`**Free central**: ovules on a central axis not joined to the wall.`,
