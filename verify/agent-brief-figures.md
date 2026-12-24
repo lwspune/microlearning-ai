@@ -69,6 +69,8 @@ The lessons were written without pictures; the owner wants visualisation to be a
   enzyme names). A drawing that stands for a book figure carries every label the book's figure carries.
 - `step` n makes an element appear with the slide's point n (idea slide: intuition point n). Give each element the
   step of the point that names it; elements without a step show from the start.
+  **Never an empty frame:** something must show from point 1 (a title, the setup, the axes); if the whole figure
+  belongs to a later point, leave it without steps rather than showing a blank frame on the earlier points.
 - `alt` says only what the figure draws, element by element. Start a textbook picture's alt with "The textbook's".
 
 ## Check before you report
