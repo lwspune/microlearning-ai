@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { syntheticTheory, genePoolFactors, selectionTypes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c05: Concept = {
       t`A population's genes form its **gene pool**.`,
       t`**Genetic variation** is the raw material; **natural selection** sorts it.`,
     ],
+    figure: syntheticTheory,
     formal: [
       {
         title: "Factors that change the gene pool",
+        figure: genePoolFactors,
         points: [
           t`**Mutation**: sudden heritable change.`,
           t`**Recombination** in sexual reproduction.`,
@@ -27,6 +31,7 @@ export const c05: Concept = {
       },
       {
         title: "Natural selection",
+        figure: selectionTypes,
         points: [
           t`Better-adapted individuals leave more offspring.`,
           t`Industrial melanism in *Biston betularia* is a classic case.`,
@@ -35,6 +40,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/biston.webp", ratio: 1.55, book: BALBHARATI_XII_BIO, fig: "Fig. 5.6", alt: "The textbook's photograph of a pale peppered moth, Biston betularia, and a black one, Biston carbonaria, resting on lichen-covered bark" }),
       prompt: t`After clean-air laws, tree trunks lightened again. What happened to the black moths?`,
       steps: [
         t`White moths were hidden again.`,

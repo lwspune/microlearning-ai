@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { primateTree, cranialCapacity } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c08: Concept = {
       t`Apes are tailless, with no chin and long arms.`,
       t`Fossils trace human ancestors by brain size and posture.`,
     ],
+    figure: primateTree,
     formal: [
       {
         title: "The stages",
+        figure: cranialCapacity,
         points: [
           t`***Australopithecus***: 450–600 cc, upright; the 'man with ape brain', linking ape and man.`,
           t`***Homo habilis***: the handy man, using tools.`,

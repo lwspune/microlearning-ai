@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rockLayers, timeScale } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`Older rock layers lie deeper.`,
       t`So deeper fossils show earlier, simpler life.`,
     ],
+    figure: rockLayers,
     formal: [
       {
         title: "The time scale",
+        figure: timeScale,
         points: [
           t`Earth's history is divided into **eras** and **periods**.`,
           t`Proterozoic: invertebrates.`,

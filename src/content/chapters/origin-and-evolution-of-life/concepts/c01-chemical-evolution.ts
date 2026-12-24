@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { earlyEarth, lifeSequence } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c01: Concept = {
       t`Lightning and UV light supplied energy.`,
       t`**Oparin and Haldane**: life arose by **chemical evolution** in a 'hot dilute soup'.`,
     ],
+    figure: earlyEarth,
     formal: [
       {
         title: "The sequence",
+        figure: lifeSequence,
         points: [
           t`Inorganic molecules → simple organic molecules → complex ones.`,
           t`These gathered into **coacervates**: colloidal drops of proteins and lipids.`,
@@ -26,6 +30,7 @@ export const c01: Concept = {
       },
       {
         title: "Urey and Miller",
+        figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/urey-miller.webp", ratio: 0.867, book: BALBHARATI_XII_BIO, fig: "Fig. 5.2", alt: "The textbook's Urey and Miller apparatus: a flask of gases (CH4, NH3, H2O, H2) with electrodes giving a carbon spark, a condenser with water in and out, water droplets, a water trap holding water containing organic compounds, a flask of boiling water below, and a tap to the vacuum pump", marks: [mark([4.84, 8.06], 0.9, 2.6, 1), mark([2.69, 1.43], 2.5, 0.43, 1), mark([8.92, 9.79], 1.83, 0.43, 2), mark([7.96, 1.95], 3.53, 0.95, 2)] }),
         points: [
           t`A spark-discharge apparatus with $\ce{CH4}$, $\ce{NH3}$ and $\ce{H2}$ in the ratio 1 : 2 : 2, plus steam.`,
           t`Electric sparks for several days produced simple organic compounds such as **amino acids**, urea and lactic acid.`,

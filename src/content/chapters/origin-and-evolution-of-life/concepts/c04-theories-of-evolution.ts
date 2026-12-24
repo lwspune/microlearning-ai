@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { theoryTimeline, theoryTable, weismannRats } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c04: Concept = {
       t`**Darwin**: natural selection.`,
       t`**Hugo de Vries**: mutation.`,
     ],
+    figure: theoryTimeline,
     formal: [
       {
         title: "The theories",
+        figure: theoryTable,
         points: [
           t`Lamarck: use and disuse change organs, and the changes pass on.`,
           t`**Weismann** cut rats' tails for 21 generations: no tailless rats. Germplasm theory.`,
@@ -35,6 +38,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: weismannRats,
       prompt: t`Why did Weismann cut the tails of rats for 21 generations?`,
       steps: [
         t`To test whether acquired changes are inherited.`,
