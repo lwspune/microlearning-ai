@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
+import { zScheme } from "../zScheme.ts";
 
 const t = String.raw;
 
@@ -18,6 +20,7 @@ export const c04: Concept = {
     formal: [
       {
         title: "Cyclic flow",
+        figure: bookFigure({ src: "/figures/photosynthesis/cyclic-photophosphorylation.webp", ratio: 0.702, book: BALBHARATI_XI_BIO, fig: "Fig. 12.7", alt: "The textbook's cyclic photophosphorylation: an electron from PS I passes through ferredoxin, cytochromes and plastocyanin back to PS I, making ATP on the way" }),
         points: [
           t`Only PS-I is involved.`,
           t`No water is split, so no oxygen is evolved.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Non-cyclic flow",
+        figure: zScheme("The Z-scheme of non-cyclic flow: electrons run from water to PS-II, along the carriers to PS-I, and on to NADP+, giving oxygen, ATP and NADPH2", { centres: 0, excite: 0, chain: 1, water: 2, products: 3 }),
         points: [
           t`Both PS-II and PS-I work; electrons from PS-II never return to it.`,
           t`Water refills PS-II, so oxygen is evolved.`,
