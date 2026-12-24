@@ -31,7 +31,7 @@ export const graph: GraphNode[] = [
     prereqs: [], ext: [], sources: [G("Economic Sectors and Government Schemes")],
   },
   {
-    id: "C05", slug: "roads-railways", title: "Roads, Railways and Pipelines", group: "Transport", tier: "core",
+    id: "C05", slug: "roads-railways", title: "Roads and Railways", group: "Transport", tier: "core",
     oneLiner: t`National highways link the country, the Golden Quadrilateral joins Delhi, Mumbai, Chennai and Kolkata, and dedicated freight corridors carry goods by rail`,
     prereqs: [], ext: [], sources: [G("Highways, Railways and Transport Corridors")],
   },
