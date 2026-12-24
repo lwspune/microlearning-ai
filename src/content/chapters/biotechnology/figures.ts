@@ -117,9 +117,9 @@ export const vectorIdea = fig(
   [
     { kind: "circle", centre: [1.9, 2.4], r: 1.0, step: 1 },
     text([1.9, 1.1], "vector (plasmid)", 1, "s"),
-    box([4.4, 2.4], "foreign DNA", 1, "bad"),
+    box([4.55, 2.4], "foreign DNA", 1, "bad"),
     text([2.4, 0.2], "plasmid, Ti, YAC, MAC", 2, "s", "muted"),
-    arrow([5.95, 2.4], [6.9, 2.4], 3),
+    arrow([6.15, 2.4], [7.0, 2.4], 3),
     { kind: "circle", centre: [8.2, 2.4], r: 1.0, step: 3 },
     frame([8.2, 3.4], 0.8, 0.32, 3, "bad"),
     text([8.2, 1.1], "recombinant DNA", 3, "s"),
@@ -190,7 +190,8 @@ export const pcrBars: Figure = {
   elements: [1, 2, 3, 4, 5].flatMap((n): FigureElement[] => {
     const v = 2 ** n;
     const step = n === 5 ? 2 : 1;
-    return [frame([n, v / 2], 0.6, v, step, n === 5 ? "good" : undefined), text([n, v], String(v), step)];
+    const bar: FigureElement = { kind: "area", points: [[n - 0.3, 0], [n + 0.3, 0], [n + 0.3, v], [n - 0.3, v]], step, ...tn(n === 5 ? "good" : undefined) };
+    return [bar, text([n, v], String(v), step)];
   }),
 };
 
@@ -303,8 +304,8 @@ export const plantMore = cropTable(
     ["Oil crops", "Arabidopsis genes", "better oil", 3],
     ["Tobacco", "αAI-Pv gene", "resists bean weevil", 3],
   ],
-  4.6,
-  1.3,
+  5.0,
+  1.55,
 );
 
 export const goldenRice = fig(
@@ -357,21 +358,21 @@ export const lungCells = fig(
 
 export const patentIdea = fig(
   "Step 1: a flowchart: an inventor; the government grants a patent; a sole right for a time. Step 2: for a biological invention it is a biopatent. Step 3: bioethics asks whether the use is right",
-  [0.4, 5.3],
+  [0.2, 5.3],
   [
     ...vflow(5, 4.8, 1.0, [["inventor", 1], ["government grants a patent", 1], ["sole right, for a time", 1, "good"]]),
-    text([5, 1.85], "biological invention: a biopatent", 2, "n", "accent"),
-    box([5, 0.9], "bioethics: is the use right?", 3, "muted"),
+    text([5, 1.6], "biological invention: a biopatent", 2, "n", "accent"),
+    box([5, 0.75], "bioethics: is the use right?", 3, "muted"),
   ],
 );
 
 export const biopatentParts = fig(
   "Step 1: what a biopatent covers: GM strains, cell lines, DNA sequences, processes, products. Step 2: only the holder may make or sell it. Step 3: a patent's three parts: grant, specification, claims",
-  [0.1, 5.6],
+  [-0.3, 5.6],
   [
     text([2.2, 4.75], "covers", 1, "n", "muted"),
     ...["GM strains", "cell lines", "DNA sequences", "processes", "products"].map((l, i) => box([2.2, 4.3 - i * 0.7], l, 1, undefined, 3.4, 0.55)),
-    text([5, 0.5], "only the holder may make or sell it", 2, "n", "good"),
+    text([5, 0.2], "only the holder may make or sell it", 2, "n", "good"),
     text([7.3, 4.85], "a patent has", 3, "n", "muted"),
     frame([7.3, 2.9], 4.0, 3.4, 3, "muted"),
     ...["grant", "specification", "claims"].map((l, i) => box([7.3, 3.8 - i * 0.9], l, 3, undefined, 3.2)),
@@ -402,7 +403,7 @@ export const biopiracyCases = fig(
 );
 
 export const turmericCase = fig(
-  "A flowchart: a US patent on haldi's healing use, 1995; step 1: known in India for centuries; step 2: CSIR asks for re-examination, and the patent is cancelled as not new",
+  "A flowchart: a US patent on haldi's healing use; step 1: known in India for centuries; step 2: CSIR asks for re-examination, and the patent is cancelled as not new",
   [0.1, 4.4],
   vflow(5, 3.9, 1.1, [["US patent on haldi's healing use"], ["known in India for centuries", 1], ["CSIR asks for re-examination", 2], ["patent cancelled: not new", 2, "good"]]),
 );
@@ -579,7 +580,7 @@ export const bioreactor = (() => {
     return [Math.round((5 + 1.8 * Math.cos(t)) * 100) / 100, Math.round((2.2 + 0.9 * Math.sin(t)) * 100) / 100];
   });
   return fig(
-    "A stirred-tank bioreactor. Step 1: a cylindrical vessel with a curved base, 100 to 1000 litres. Step 2: kept at the best temperature, pH, oxygen and nutrients. Step 3: labelled stirred-tank bioreactor. Step 4: a motor turns a stirrer shaft with two blades; sterile air is bubbled in at the bottom. Step 5: fresh medium flows in at the top and used medium out at the side",
+    "A stirred-tank bioreactor. Step 1: a cylindrical vessel with a curved base, 100 to 1000 litres. Step 2: kept at the best temperature, pH, oxygen and nutrients. Step 3: labelled stirred-tank bioreactor. Step 4: a motor turns a stirrer shaft with two blades; sterile air is bubbled in at the bottom. Step 5: fresh medium flows in at the upper left side and used medium out at the right side",
     [0.1, 6.4],
     [
       { kind: "curve", points: [[3.2, 5.4], ...base, [6.8, 5.4]], step: 1 },
@@ -641,7 +642,7 @@ export const rnaiMechanism = fig(
   [0.1, 5.3],
   [
     seg([1, 2.4], [9, 2.4]),
-    text([8.4, 2.4], "mRNA", undefined, "s"),
+    text([8.4, 2.4], "mRNA", undefined, "n"),
     seg([3.0, 4.5], [6.0, 4.5], 1, "bad"),
     seg([3.0, 4.2], [6.0, 4.2], 1, "bad"),
     text([4.5, 4.5], "dsRNA", 1, "n", "bad"),
