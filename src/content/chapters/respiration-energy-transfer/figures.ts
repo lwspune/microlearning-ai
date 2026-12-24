@@ -98,6 +98,23 @@ export const respirationVsPhotosynthesis: Figure = {
   ],
 };
 
+/** Worked: the gas used and the gas given out in aerobic respiration. */
+export const gasesWorked: Figure = {
+  alt: "A cell in which respiration takes place: glucose goes in; oxygen goes in and is used; carbon dioxide is given out",
+  axes: "none",
+  view: { x: [0, 10], y: [0.5, 4.0] },
+  elements: [
+    { kind: "ellipse", centre: [5, 1.9], rx: 1.8, ry: 1.2, tone: "muted" },
+    box([5, 1.9], 3.0, "Respiration", "accent"),
+    arrow([2.6, 3.5], [3.7, 2.8]),
+    text([2.55, 3.5], "Glucose", "w", "accent"),
+    arrow([1.0, 1.9], [3.15, 1.9], "accent", 1),
+    text([2.05, 2.0], "O₂ used", "n", "accent", 1),
+    arrow([6.85, 1.9], [9.4, 1.9], "muted", 2),
+    text([8.15, 2.0], "CO₂ given out", "n", "muted", 2),
+  ],
+};
+
 // ---- C02 Glycolysis -----------------------------------------------------------------------------------------
 
 /** Idea slide: glucose (6C) to two pyruvic acid (3C), 2 ATP spent, 4 ATP earned. */
@@ -121,7 +138,7 @@ export const glycolysisOverview: Figure = {
 
 /** Formal "Two phases": the preparatory phase, steps 1 to 5, as in the book's chart. */
 export const preparatoryPhase: Figure = {
-  alt: "The preparatory phase of glycolysis, steps 1 to 5 in the cytoplasm: glucose (6C) becomes glucose-6-phosphate (ATP to ADP), then fructose-6-phosphate, then fructose 1,6-bisphosphate (ATP to ADP), which splits into glyceraldehyde-3-phosphate and dihydroxyacetone phosphate",
+  alt: "The preparatory phase of glycolysis, steps 1 to 5 in the cytoplasm: glucose (6C) becomes glucose-6-phosphate (ATP to ADP), then fructose-6-phosphate, then fructose 1,6-bisphosphate (ATP to ADP), which splits into glyceraldehyde-3-phosphate and dihydroxyacetone phosphate; an arrow shows dihydroxyacetone phosphate isomerised to glyceraldehyde-3-phosphate",
   axes: "none",
   view: { x: [0, 10], y: [0, 7.6] },
   elements: [
@@ -139,6 +156,8 @@ export const preparatoryPhase: Figure = {
     arrow([5.4, 2.6], [6.9, 0.8], "muted", 3),
     box([3.0, 1.5], 5.8, "Glyceraldehyde-3-phosphate", "good", 3),
     box([7.05, 0.5], 5.8, "Dihydroxyacetone phosphate", "good", 3),
+    arrow([4.05, 0.5], [2.6, 1.15], "muted", 3),
+    text([2.45, 0.6], "isomerised", "w", "muted", 3),
   ],
 };
 
@@ -165,7 +184,7 @@ export const payoffPhase: Figure = {
     arrow([3.6, 2.1], [3.6, 1.5]),
     text([3.85, 1.8], "ADP → ATP", "e", "good", 2),
     box([3.6, 1.2], 3.0, "Pyruvic acid", "accent"),
-    box([5, 0.2], 6.4, "Net: 2 ATP, 2 NADH+H⁺", "good", 3),
+    box([5, 0.2], 8.6, "Net: 2 ATP, 2 NADH+H⁺, 2 pyruvic acid", "good", 3),
   ],
 };
 
@@ -381,11 +400,28 @@ export const rqBars: Figure = {
   ],
 };
 
+/** Worked: RQ from 14 mL CO₂ released and 20 mL O₂ consumed. */
+export const rqWorked: Figure = {
+  alt: "Two bars of gas volume: 14 mL of CO₂ released and 20 mL of O₂ consumed; below, RQ = 14 ÷ 20, then = 0.7",
+  axes: "none",
+  view: { x: [0, 10], y: [0.3, 3.3] },
+  elements: [
+    text([0.1, 2.7], "CO₂ released", "e"),
+    rect(3.4, 2.45, 3.4 + 14 * 0.25, 2.95, "muted"),
+    text([3.4 + 14 * 0.25 + 0.1, 2.7], "14 mL", "e"),
+    text([0.1, 1.9], "O₂ consumed", "e"),
+    rect(3.4, 1.65, 3.4 + 20 * 0.25, 2.15, "accent"),
+    text([3.4 + 20 * 0.25 + 0.1, 1.9], "20 mL", "e", "accent"),
+    box([3.2, 0.8], 4.4, "RQ = 14 ÷ 20", "accent", 1),
+    box([7.2, 0.8], 2.6, "= 0.7", "good", 2),
+  ],
+};
+
 // ---- C06 Anaerobic respiration and fermentation -------------------------------------------------------------
 
 /** Idea slide: without enough O₂, glycolysis then lactic acid or ethanol, freeing NAD⁺ for glycolysis. */
 export const fermentationOverview: Figure = {
-  alt: "With not enough oxygen, glucose goes through glycolysis to pyruvic acid, which becomes lactic acid or ethanol + CO₂; NAD⁺ freed in that step loops back to glycolysis",
+  alt: "With not enough oxygen, glucose goes through glycolysis to pyruvic acid, which becomes lactic acid or ethanol + CO₂; NAD⁺ freed in both of these steps loops back to glycolysis",
   axes: "none",
   view: { x: [0, 10], y: [-0.2, 4.5] },
   elements: [
@@ -398,11 +434,13 @@ export const fermentationOverview: Figure = {
     box([7.2, 3.3], 2.6, "Lactic acid", "good", 2),
     arrow([3.5, 2.1], [5.55, 1.4], "muted", 2),
     box([7.2, 1.3], 3.2, "Ethanol + CO₂", "good", 2),
-    line([4.6, 1.72], [4.6, 0.5], "bad", 3),
-    line([4.6, 0.5], [0.3, 0.5], "bad", 3),
+    line([8.5, 3.3], [9.6, 3.3], "bad", 3),
+    line([8.8, 1.3], [9.6, 1.3], "bad", 3),
+    line([9.6, 3.3], [9.6, 0.5], "bad", 3),
+    line([9.6, 0.5], [0.3, 0.5], "bad", 3),
     line([0.3, 0.5], [0.3, 3.15], "bad", 3),
     arrow([0.3, 3.15], [1.9, 3.15], "bad", 3),
-    text([2.5, 0.45], "NAD⁺ back to glycolysis", "s", "bad", 3),
+    text([5.0, 0.45], "NAD⁺ back to glycolysis", "s", "bad", 3),
   ],
 };
 
@@ -455,7 +493,7 @@ const STAIR = [4.6, 3.6, 2.6, 1.6, 0.6];
 export const stepwiseEnergy: Figure = {
   alt: "Energy falling from glucose down to CO₂ + H₂O: on the left, burning releases it in one big drop as heat and light; on the right, respiration lets it down a staircase of small enzyme steps, ATP forming at each; one step's intermediate is drawn off as building blocks",
   axes: "none",
-  view: { x: [0, 10], y: [0.1, 5.95] },
+  view: { x: [0, 10], y: [-0.1, 5.95] },
   elements: [
     line([0.6, 4.6], [2.6, 4.6], "accent"),
     line([2.6, 4.6], [5.0, 4.6], "muted", undefined, true),
@@ -474,6 +512,30 @@ export const stepwiseEnergy: Figure = {
     line([8.6, 0.6], [9.5, 0.6], "good", 2),
     arrow([6.2, 3.5], [5.4, 2.45], "accent", 3),
     text([5.4, 2.35], "building blocks", "s", "accent", 3),
+  ],
+};
+
+const WS = [4.4, 3.5, 2.6, 1.7, 0.8];
+
+/** Formal "Why steps help": small drops each making ATP, an enzyme step that can be tuned, the ETS's gentle release. */
+export const whyStepsHelp: Figure = {
+  alt: "A staircase of small energy drops from glucose down to CO₂ + H₂O; ATP forms at each drop, so more of the energy is kept as ATP; an arrow marks one enzyme step that can be enhanced or inhibited, so the rate fits the cell's need; the last drops, in the ETS, release energy stepwise with no damage to cells",
+  axes: "none",
+  view: { x: [0, 10], y: [0.2, 5.0] },
+  elements: [
+    text([1.25, 4.45], "Glucose", "n", "accent"),
+    ...WS.slice(0, 4).flatMap((y, i): FigureElement[] => {
+      const x = 0.6 + 1.3 * i;
+      return [line([x, y], [x + 1.3, y], "good"), arrow([x + 1.3, y], [x + 1.3, WS[i + 1]], "good"), text([x + 1.2, (y + WS[i + 1]) / 2], "ATP", "w", "good", 1)];
+    }),
+    line([5.8, 0.8], [7.0, 0.8], "good"),
+    text([6.4, 0.75], "CO₂ + H₂O", "s", "accent"),
+    text([9.8, 4.5], "more of the energy → ATP", "w", "good", 1),
+    box([7.4, 3.4], 4.8, "enhanced or inhibited", "accent", 2),
+    arrow([5.0, 3.25], [3.35, 3.05], "accent", 2),
+    text([7.3, 3.05], "rate fits the cell's need", "s", "accent", 2),
+    text([6.1, 1.9], "ETS: stepwise,", "e", "muted", 3),
+    text([6.1, 1.45], "no damage to cells", "e", "muted", 3),
   ],
 };
 
@@ -503,5 +565,22 @@ export const amphibolic: Figure = {
     arrow([5.85, 1.3], [7.0, 0.75], "good", 3),
     box([7.8, 0.45], 3.0, "Glutamic acid", "good", 3),
     text([5.0, -0.45], "anabolism", "n", "good", 1),
+  ],
+};
+
+/** Worked: oxaloacetate drawn off from the Krebs cycle makes aspartic acid. */
+export const oxaloacetateWorked: Figure = {
+  alt: "The Krebs cycle as a circle with oxaloacetate on it; an arrow draws oxaloacetate off to aspartic acid; the label says the cycle also builds",
+  axes: "none",
+  view: { x: [0, 10], y: [0.4, 3.7] },
+  elements: [
+    { kind: "circle", centre: [2.6, 1.8], r: 1.2, tone: "accent" },
+    text([2.6, 1.6], "Krebs", "n", "accent"),
+    { kind: "point", at: [2.6, 3.0], tone: "accent" },
+    text([2.6, 3.05], "Oxaloacetate", "n", "accent"),
+    arrow([3.6, 2.6], [5.75, 2.6], "good", 1),
+    text([4.7, 2.65], "drawn off", "n", "good", 1),
+    box([7.4, 2.6], 3.2, "Aspartic acid", "good", 1),
+    text([7.4, 2.2], "the cycle also builds", "s", "good", 2),
   ],
 };

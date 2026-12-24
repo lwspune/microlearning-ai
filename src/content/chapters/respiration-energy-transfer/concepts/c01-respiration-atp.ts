@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { respirationCell, respirationVsPhotosynthesis, substrates } from "../figures.ts";
+import { gasesWorked, respirationCell, respirationVsPhotosynthesis, substrates } from "../figures.ts";
 
 const t = String.raw;
 
@@ -44,6 +44,7 @@ export const c01: Concept = {
         t`Its carbon leaves as $\ce{CO2}$.`,
       ],
       answer: t`$\ce{O2}$ used, $\ce{CO2}$ given out`,
+      figure: gasesWorked,
     },
     visualSpec: t`Glucose and O₂ entering a cell, CO₂, water and ATP leaving it.`,
   },

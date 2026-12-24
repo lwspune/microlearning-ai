@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { atpBars, balanceSheet, rqBars } from "../figures.ts";
+import { atpBars, balanceSheet, rqBars, rqWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -44,6 +44,7 @@ export const c05: Concept = {
         t`$14 \div 20 = 0.7$.`,
       ],
       answer: t`0.7`,
+      figure: rqWorked,
     },
     visualSpec: t`A stacked bar: glycolysis 8, link reaction 6, Krebs cycle 24, making 38 ATP.`,
   },

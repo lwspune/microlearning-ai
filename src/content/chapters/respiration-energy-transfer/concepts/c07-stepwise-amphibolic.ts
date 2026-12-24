@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { amphibolic, stepwiseEnergy } from "../figures.ts";
+import { amphibolic, oxaloacetateWorked, stepwiseEnergy, whyStepsHelp } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +25,7 @@ export const c07: Concept = {
           t`Enzymes can be enhanced or inhibited, so the rate fits the cell's need.`,
           t`In the ETS, stepwise release prevents damage to the cells.`,
         ],
+        figure: whyStepsHelp,
       },
       {
         title: "Amphibolic pathway",
@@ -43,6 +44,7 @@ export const c07: Concept = {
         t`So the cycle also builds.`,
       ],
       answer: t`Aspartic acid`,
+      figure: oxaloacetateWorked,
     },
     visualSpec: t`Energy released as one tall drop for combustion beside a staircase of small drops for respiration.`,
   },
