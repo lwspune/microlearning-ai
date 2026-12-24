@@ -1,4 +1,5 @@
 import type { Chapter } from "../../types.ts";
+import { c01 } from "./concepts/c01-nouns-pronouns.ts";
 import { c07 } from "./concepts/c07-conjunctions-connectors.ts";
 import { graph } from "./graph.ts";
 
@@ -10,5 +11,5 @@ export const grammar: Chapter = {
   // Wren and Martin's High School English Grammar and Composition, with Oxford and Cambridge usage guides, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science"). Filed under Std XII, the level NDA tests.
   standard: 12,
   graph,
-  concepts: [c07],
+  concepts: [c01, c07],
 };
