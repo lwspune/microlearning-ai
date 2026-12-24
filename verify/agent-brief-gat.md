@@ -258,7 +258,8 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
     options and points included. Nothing inside is parsed, so asterisks and dollar signs are safe there.
   - **Code blocks:** three backticks and a language (`cpp`, `html` or `asm`) on a line of their own, the code, then
     three backticks on a line of their own. Only where text has paragraphs: the hook, its reveal, the worked
-    example's prompt, an item's stem, a misconception's remediation, and a formal section written as a body. Never in
+    example's prompt, an item's stem and a misconception's remediation (a new concept's formal sections must be points,
+    so a whole program goes in the hook, the worked prompt or a stem, never on a formal slide). Never in
     a point, a worked step, an option or a solution step (those show on one line; the validator refuses it).
   - Keep a block short (about 12 lines, lines under about 40 characters, so a phone shows it without much sideways
     scrolling). Turbo C++ style as the papers print it (`#include <iostream.h>`, `void main()`) only where an item
