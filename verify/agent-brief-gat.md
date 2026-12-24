@@ -42,7 +42,7 @@ are certain; one wrong article number teaches a falsehood to every student.
 - Named answers are plain identifiers (`article_32`, `rajya_sabha`, `both_houses_separately`). Give every option `text=`.
 
 ## Notation and figures
-No maths and no figures: these are text concepts (`visual` still gets its one sentence). Years as plain numbers; article
+No maths. Polity, economics and history have no figures (`visual` still gets its one sentence); geography has them, see "Geography (wave 3)". Years as plain numbers; article
 numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short timeline or comparison may be a
 `$$\begin{array}{l|l} ... \end{array}$$` table: at most 2 columns of short text, at most 6 rows.
 
@@ -104,3 +104,35 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   C, C, D). Reorder options; texts, tags and values stay the same.
 - **The tag's text must cover the option:** if a wrong option's mistake isn't in its misconception's `mistake` text,
   widen the text or change the option.
+
+## Geography (wave 3)
+- **Authority:** NCERT Class 11 "Fundamentals of Physical Geography" and "India: Physical Environment", Class 12
+  "Fundamentals of Human Geography" and "India: People and Economy", then Class 6–10 geography; Balbharati Std XI and
+  XII Geography where they agree. Spell places as NCERT does (Kaveri, Mahanadi, Chilika, Kanchenjunga).
+- **Numbers:** the books round differently (the troposphere's height, peak heights, river lengths, rainfall). Teach the
+  book's round value with "about", or a range; never make a number the key where standard sources differ. Prefer
+  comparisons nobody disputes (the Ganga basin is India's largest; the Nile is the longest river).
+- **Facts that date, leave them out:** production rankings by year ("the largest producer of X" changes), the busiest
+  port, counts of national parks or Ramsar sites, schemes and corridors still being built, population figures without a
+  census year. A census figure with its year (Census 2011) is fixed and may be taught.
+- **Directions and positions:** every "flows west", "lies north of", "crosses" in a slide, key or distractor is checked
+  against a map or the coordinates, never from memory.
+- **Distractors:** places of the same kind and region (another east-flowing river, another Himalayan pass, another
+  strait), each tied to a stated misconception (Narmada flows west in a rift valley, not east to a delta).
+- **Figures: geography is taught with pictures.** Give most formal sections a figure where a picture teaches, and the
+  idea slide one if it helps. Put each figure as a `const` in your concept file. Use the book's labels and terms.
+  - **Draw it yourself** (AUTHORING.md rule 30) when it is a map, a timeline, a flowchart, a layered or banded schematic
+    (the Earth's layers, the atmosphere's layers, pressure belts, a soil profile), a simple geometry (Sun, Moon and
+    Earth for tides; the tilted Earth in four orbit positions) or a data chart. India maps:
+    `indiaFigure(alt, elements, around?)` and `geo(longitude, latitude)` from
+    `../../../../figures/maps/india.ts`; **look up every place's real coordinates, never estimate them**. Timelines:
+    `timeline()` from `../../../../figures/timeline.ts`. Shapes: `box`, `area`, `vector`, `segment`, `circle`,
+    `ellipse`, `label`. Examples: `src/content/chapters/medieval-india/figures.ts` (maps, timelines) and
+    `src/content/chapters/photosynthesis/zScheme.ts` (a labelled schematic). Keep labels short and at most about 12 to a
+    figure: it must read on a 390 px phone. An element's `step` n makes it appear with the slide's point n.
+  - **Ask for the book's figure** for complex pictures: landforms of rivers, groundwater, glaciers, wind and waves,
+    volcanic intrusions, cross sections, cloud types. Don't draw these. Leave that section without a figure and add to
+    your reply: `FIGURE REQUEST: <concept> "<slide title>": <book> Fig. <n> (page <p>): what it shows, the labels the
+    slide's points name`. The lead crops it from the book (Balbharati Std XI/XII Geography PDFs are on disk) and adds it.
+  - You can't see your figures rendered: the lead renders every figure and checks it label by label against the book's
+    figure before approval. Run `check-concept`: it refuses a box label wider than its box.

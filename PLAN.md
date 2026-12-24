@@ -1919,8 +1919,17 @@ kept full), an independent fact-check before approval; I review, register, seed 
    the key and one distractor, keys bunched on one letter); those lessons are in `verify/agent-brief-gat.md`. A Bhoodan
    line went into Modern C17 (four NDA rows, no other home). Four chapters seeded (234 items, 0 problems), 0 phone
    overflows. No before/after sheet (owner, 2026-12-24: "Before after not needed"). 26 PYQ Vault errata (wrong keys,
-   doubtful keys, stem and solution slips) wait in SUGGESTIONS.md for the owner's word to file.
-3. **Geography** (7 chapters, 1,160 questions).
+   doubtful keys, stem and solution slips) were filed on 2026-12-24 (owner: "Proceed").
+3. **Geography** (7 chapters, 1,160 questions; branch `gat-geography`; started 2026-12-24, owner: "Proceed"). New
+   subject `geography`; seven pool chapters, one per PYQ Vault chapter, with short slugs and the course entries titled
+   with PYQ Vault's names (its question refs use those names' slugs): The Earth's Structure and Landforms (9 concepts),
+   Climatology (8), Oceanography (4), The Earth in Space (3), India's Physical Environment (9), all Std XI (NCERT Class
+   11 "Fundamentals of Physical Geography" and "India: Physical Environment"); India's Resources and Economy (6) and
+   World and Human Geography (3), Std XII ("India: People and Economy", "Fundamentals of Human Geography"). 42 concepts.
+   **The first wave with figures** (AUTHORING.md rule 30): drafters draw maps (`indiaFigure`, `geo`), timelines and
+   simple schematics themselves; complex pictures (landforms, volcanic intrusions, cross sections) come from the
+   Balbharati Std XI/XII Geography books, which I crop. I render every figure and check it against the book's figure
+   before approval. Geography rules in `verify/agent-brief-gat.md` "Geography (wave 3)".
 4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
    idioms (~1,070 questions) as practice, not lessons.
 5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
