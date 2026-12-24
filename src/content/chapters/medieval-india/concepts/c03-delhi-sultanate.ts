@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`Alauddin Khalji and Muhammad Tughluq raised huge armies against the Mongols, in very different ways.`,
       t`The Sultanate ended in 1526, when Babur defeated Ibrahim Lodi at Panipat.`,
     ],
+    figure: F.sultanateMap,
     formal: [
       {
         title: "Five dynasties in order",
+        figure: F.sultanateDynasties,
         points: [
           t`Early Turkish rulers, often called the **Mamluk** or Slave dynasty: 1206 to 1290.`,
           t`The Khaljis (also spelt Khilji): 1290 to 1320.`,
@@ -54,6 +57,7 @@ export const c03: Concept = {
       },
       {
         title: "Muhammad Tughluq (1324 to 1351)",
+        figure: F.tughluqCapital,
         points: [
           t`He too faced the Mongols, and kept a large army at Delhi.`,
           t`He moved many of Delhi's people to **Daulatabad** in the Deccan, his new capital; the move was later reversed.`,

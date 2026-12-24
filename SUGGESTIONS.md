@@ -270,6 +270,58 @@ Balbharati book's sections (PYQ Vault's `mh-sb-11`/`mh-sb-12` subtopics) before 
 - Human Nutrition C07 (vitamin names, minerals, diet), Human Health C09–C10 (more diseases, vectors), Plant Growth C09
   (tropisms): NDA general science; probably not the book's, decline unless a section names them.
 
+## Backfill ledger: figures in the text subjects (logged 2026-12-24)
+Owner: "visualization should have been the major component" of the lessons. Count on main: biology 0 figures
+in 245 concepts, history 0 in 39, polity 0 in 26, economics 0 in 3 (maths 6.1 a concept, physics 3.7,
+chemistry 0.6). Cause: the briefs ruled figures out (agent-brief-gat.md "No maths and no figures";
+agent-brief-biology.md "No anatomical drawings", and even its allowed graphs, pyramids, pedigrees and cycles
+were never drawn), and the figure engine draws only coordinate geometry: no boxes, filled shapes, maps or
+pictures. Every concept already has a `visualSpec` sentence saying what it should show (history: 28 of 39
+are maps). Status: review given to the owner 2026-12-24; nothing changed yet.
+Owner, 2026-12-24: use free library images for the complicated biology figures. Checked: PYQ Vault has no image
+library; Digital_Marketing_AI takes Wikimedia Commons photos by hand, Public domain or GODL-India only, each with
+credit and source in code (remotion/src/lib/poem001.ts). A Commons probe found public-domain diagrams for some topics
+(chloroplast 8 of 12, female reproductive system 10 of 12) but mostly CC BY-SA elsewhere (heart 11 of 12, nephron 7 of
+12); Commons answered 429 after about 20 quick queries, so searches must be paced.
+Owner, 2026-12-24: also consider textbook images and PYQ Vault's notes images. PYQ Vault notes hold 577 hand-built
+React SVG diagrams (`Question_Bank/src/app/notes/_components/visualizations/`), our own work: about 91 biology
+(HpHeartChambers, HpNephronSchematic, NeetNeuronStructure, ReproFlowerStructure, ImatSarcomere, NeetZScheme,
+NeetCalvinCycle, NeetEmbryoSac, ...), 29 geography (Clim*, Esl*, Ocn*, Igp*), 3 economics, none for history. Some are
+thin for Std XII (the nephron labels only "Tubule"), so each is a starting point checked against the book. NCERT and
+Balbharati figures are copyrighted ("no part ... reproduced without prior permission"): use the book for which parts
+and labels to show, never copy or crop its picture.
+Owner decision, 2026-12-24 (after that note): "We can use textbook pictures. These are the pictures students actually
+have to draw in exam. Also this is for education." The Balbharati Biology chapter PDFs are local
+(Std XII: `C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\State-Board\04. 12th\Biology\NN_*.pdf`; Std XI: `BIO11` in
+`Question_Bank/scripts/mh-sb-11/config.ts`); their labels are PDF text over the art, so a crop of the page rendered at
+2-3x is sharp (checked on Fig. 8.18/8.19, heart). PYQ Vault's BIOLOGY_FIGURE_BRIEF.md crops by page-fraction boxes,
+about 43 book figures so far (the rendered pages are no longer on disk). Each figure carries its credit ("Balbharati Std
+XII Biology, Fig. 8.18") and a source field, so every textbook figure can be switched off at once if ever needed.
+Owner, 2026-12-24, after the pilot sheet: "draw our own, if they are not good then free publicly available and lastly
+textbook. This will help minimise copyright issues." The Photosynthesis pilot was redrawn on that basis.
+
+Owner, 2026-12-24, after seeing the redrawn Photosynthesis figures next to the book's: "we may have to use books one
+until a better AI model comes which can handle such complex images." The 12 textbook crops are back; our own drawings
+stay for timelines, maps, simple flowcharts and charts (Medieval India, the Z-scheme). Redrawn set kept at `e3cc7ac`.
+**Revisit** when a newer model can draw anatomy and many-label pathways at book quality: retry from `e3cc7ac`.
+
+**Backfill candidate: check shipped drawings against the book (logged 2026-12-24).** The Photosynthesis pilot's
+first drawings were correct but much thinner than the book's figures (9 of 12 short of labels, 2 wrong facts) until
+they were compared side by side; AUTHORING rule 30 now requires that check before a drawing ships. Not yet applied to
+figures already live: physics and chemistry diagrams (ray diagrams, circuits, apparatus, structures) that stand for a
+book figure. Maths coordinate figures are drawn from the question, not from a book figure, so they are out of scope.
+Needs a 360 and the owner's OK before any shipped chapter is touched.
+
+**Future: 3D figures you can turn (owner, 2026-12-24: "We need to think about 3d rotatable images as well in
+future").** Not started; plan and confirm before building. Nothing 3D exists yet in Concept Ladder or PYQ Vault notes
+(no three.js, WebGL or CSS 3D). Where it would help most: maths XII 3D geometry (lines, planes, direction cosines,
+vectors), chemistry shapes (VSEPR, hybrid orbitals, stereo-isomers, crystal lattices), physics (fields, the right-hand
+rule, rotating bodies), biology (DNA helix, the chloroplast, organs). Two routes to weigh: (a) our own figure kind with
+3D points drawn as SVG through a projection you drag to turn, no new package, good for lines, ball-and-stick molecules
+and lattices, with the current labels and steps; (b) WebGL through three.js for shaded solid shapes (a new dependency,
+loaded only on slides that use it). A start view that teaches on its own (phone, print, reduced motion); turn by
+keyboard as well as by drag; alt text as now.
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self

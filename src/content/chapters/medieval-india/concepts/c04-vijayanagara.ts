@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -21,6 +22,7 @@ export const c04: Concept = {
     formal: [
       {
         title: "Founding and four dynasties",
+        figure: F.vijayanagaraDynasties,
         points: [
           t`By tradition and inscriptions, two brothers, Harihara and Bukka, founded Vijayanagara in 1336.`,
           t`Its rulers called themselves **rayas**.`,
@@ -65,6 +67,7 @@ export const c04: Concept = {
       },
       {
         title: "Talikota, 1565",
+        figure: F.talikota,
         points: [
           t`Over time the Deccan Sultanates formed an alliance against Vijayanagara.`,
           t`In 1565 **Rama Raya**, the chief minister, led Vijayanagara's army into battle.`,

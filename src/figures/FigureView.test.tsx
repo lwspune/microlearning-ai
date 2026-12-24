@@ -15,6 +15,50 @@ const fig: Figure = {
 
 const html = (props: Parameters<typeof FigureView>[0]) => renderToStaticMarkup(<FigureView {...props} />);
 
+describe("FigureView: boxes, areas and pictures", () => {
+  const plain: Figure = {
+    alt: "A textbook heart with one part boxed",
+    axes: "none",
+    view: { x: [0, 10], y: [0, 6] }, // 40px a unit, 240px tall
+    credit: { text: "Balbharati Std XII Biology, Fig. 8.18", from: "textbook" },
+    elements: [
+      { kind: "image", src: "/figures/respiration-circulation/heart-dorsal.webp", at: [0, 6], w: 10, h: 6 },
+      { kind: "area", points: [[1, 1], [3, 1], [2, 2]], tone: "good" },
+      { kind: "box", at: [5, 3], w: 4, h: 1, label: "Light reaction", step: 2 },
+    ],
+  };
+
+  it("draws the picture over its rectangle, under everything else", () => {
+    const out = html({ figure: plain });
+    expect(out).toMatch(/<image[^>]*href="\/figures\/respiration-circulation\/heart-dorsal.webp"[^>]*x="0"[^>]*y="0"[^>]*width="400"[^>]*height="240"/);
+    expect(out.indexOf("<image")).toBeLessThan(out.indexOf("<rect"));
+  });
+
+  it("closes and fills an area", () => {
+    expect(html({ figure: plain })).toMatch(/<path[^>]*d="M 40 200 L 120 200 L 80 160 Z"[^>]*fill="var\(--success\)"/);
+  });
+
+  it("draws a box centred on its point with its label inside", () => {
+    const out = html({ figure: plain });
+    expect(out).toMatch(/<rect[^>]*x="120"[^>]*y="100"[^>]*width="160"[^>]*height="40"/);
+    expect(out).toMatch(/<text[^>]*x="200"[^>]*text-anchor="middle"[^>]*>Light reaction<\/text>/);
+  });
+
+  it("opens the picture full size in a new tab when tapped, for small labels on a phone", () => {
+    const out = html({ figure: plain });
+    expect(out).toMatch(/<a[^>]*href="\/figures\/respiration-circulation\/heart-dorsal.webp"[^>]*target="_blank"[^>]*aria-label="Open the figure full size"[^>]*>\s*<image/);
+    expect(out).toContain("tap to enlarge");
+  });
+
+  it("prints the credit under the picture", () => {
+    expect(html({ figure: plain })).toContain("Balbharati Std XII Biology, Fig. 8.18");
+  });
+
+  it("hides a box until its step", () => {
+    expect(html({ figure: plain, upTo: 1 })).not.toContain("Light reaction");
+  });
+});
+
 describe("FigureView", () => {
   it("is an image named by its alt text, for screen readers", () => {
     const out = html({ figure: fig });

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c08: Concept = {
       t`**Sufis** were Muslim mystics who sought to come close to God through love, devotion and a master's guidance.`,
       t`Sufi masters taught their disciples in hospices called **khanqahs**, and orders such as the Chishtis spread across India.`,
     ],
+    figure: F.bhaktiMap,
     formal: [
       {
         title: "The Alvars and Nayanars",

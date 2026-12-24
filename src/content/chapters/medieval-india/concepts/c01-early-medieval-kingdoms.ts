@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -54,6 +55,7 @@ export const c01: Concept = {
       },
       {
         title: "The tripartite struggle",
+        figure: F.tripartiteStruggle,
         points: [
           t`**Kanauj**, in the Ganga valley, had been Harsha's capital and was a prize for ambitious kings.`,
           t`From the eighth century the **Gurjara-Pratiharas**, the **Palas** and the **Rashtrakutas** fought for it.`,

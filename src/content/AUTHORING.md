@@ -118,6 +118,66 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
     view may start at the first class (30, not 0). Never draw your own axes
     with `axes: "none"`, and keep round shapes out of a chart (the validator
     refuses them). A pie diagram is not a chart: `axes: "none"` and sectors.
+30. **[S]** Text subjects are taught with pictures too (owner, 2026-12-24:
+    "visualization should have been the major component"). **Where a figure
+    comes from** depends on the figure (owner, 2026-12-24):
+    - **Draw it ourselves** when the engine draws it well: timelines, maps,
+      flowcharts of a few boxes, comparison tables, data charts, and simple
+      schematics like the Z-scheme. This keeps copyright risk low.
+    - **Use the textbook's figure** (a free public image, public domain or CC
+      BY with credit, if one is as good) for complex figures: anatomy, cell
+      and organelle structure, leaf and tissue sections, and pathways with
+      many labelled compounds (the Calvin cycle, photorespiration, the C4
+      pathway). Owner, after a redrawn Photosynthesis pilot came out thinner
+      than the book: "use books one until a better AI model comes which can
+      handle such complex images." The redrawn version is kept in git
+      (`e3cc7ac`) for when that day comes.
+
+    Three elements, all with `axes: "none"`:
+    - **Textbook pictures.** `{ kind: "image", src, at, w, h }` draws a
+      figure cropped off the book (`python scripts/crop-figure.py <pdf>
+      <page> <x0> <y0> <x1> <y1> public/figures/<chapter>/<name>.webp`,
+      the box in page fractions). Give the view the picture's aspect ratio
+      (the script prints w/h): `view: { x: [0, 10], y: [0, 10 / ratio] }`,
+      `at: [0, 10 / ratio]`, `w: 10`. A figure with a picture needs
+      `credit: { text: "Balbharati Std XII Biology, Fig. 8.18", from:
+      "textbook" }` (or `from: "library"` for a public image), printed under
+      it. Use it whole, with its own labels; add `box` or `point` elements on
+      top, with steps, to point at the part a slide talks about. Draw with the
+      book's labels and terms even when the drawing is ours.
+    - **Check a drawing against the book's figure before it ships** (owner,
+      2026-12-24, after the Photosynthesis pilot shipped drawings thinner than
+      the book's). Students draw and label these figures in the exam, so a
+      drawing carries every label the book's figure carries, and each fact
+      (which organelle a step happens in, the molecule counts, the enzyme
+      names) matches it. Render the book's figure (`crop-figure.py`, into the
+      scratchpad), screenshot ours, put them side by side, and go label by
+      label: missing labels and wrong facts get fixed before the concept is
+      approved. Show the side-by-side sheet to the owner with the chapter.
+    - **Boxes.** `{ kind: "box", at, w, h, label }` is a rectangle centred at
+      `at` with its label inside on one line: flowchart steps (joined by
+      `vector`s), timeline bands, pyramid tiers, comparison columns. The
+      validator refuses a label wider than its box (8.5 px a character, the
+      frame is 400 px wide).
+    - **Areas and maps.** `{ kind: "area", points }` fills a closed shape.
+      For a map, `indiaFigure(alt, elements, around?)`
+      ([figures/maps/india.ts](../figures/maps/india.ts)) gives India's
+      official outline (Natural Earth, India viewpoint) under your elements;
+      place each site with `geo(longitude, latitude)` from its real
+      coordinates, never by eye. `around: { lon: [a, b], lat: [c, d] }`
+      zooms in.
+    - **Helpers.** `bookFigure({ src, ratio, book, fig, alt, marks })` and
+      `mark(at, w, h, step)` ([figures/book.ts](../figures/book.ts)) write a
+      textbook figure and box its labels: crop-figure.py prints each book
+      label's centre and size, so a mark sits exactly on it (a `blank=` box
+      paints over a line of body text that pokes into the crop).
+      `timeline(alt, reigns, { ticks })`
+      ([figures/timeline.ts](../figures/timeline.ts)) draws reigns or
+      dynasties as bars to scale, one row per name; keep tick years at least
+      40 px apart. A textbook figure too small to read on a screen is
+      redrawn with boxes and arrows after the book's figure (Photosynthesis
+      `zScheme.ts`). Give every mark, place and bar the step of the point
+      that names it, and check the slides on `/review/<chapter>/<concept>/slides`.
     (Added 2026-10-21: equal scales had flattened Std X charts and hidden their
     numbers.)
 

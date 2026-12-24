@@ -458,6 +458,64 @@ describe("validateChapter", () => {
       expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 2.*turn/));
       expect(errors).not.toContainEqual(expect.stringMatching(/C3 idea figure element 3/));
     });
+
+    describe("boxes, areas and pictures (text subjects)", () => {
+      const idea = (f: Figure) => errorsAfter((ch) => (c3(ch).explanation.figure = f));
+      // view 10 wide: 40px a unit; a label is 8.5px a character.
+      const plain = (elements: Figure["elements"], extra: Partial<Figure> = {}) =>
+        figure({ axes: "none", view: { x: [0, 10], y: [0, 6] }, elements, ...extra });
+      const credit = { text: "Balbharati Std XII Biology, Fig. 8.18", from: "textbook" as const };
+
+      it("accepts a box whose label fits, an area and a credited picture", () => {
+        expect(
+          idea(
+            plain(
+              [
+                { kind: "image", src: "/figures/respiration-circulation/heart-dorsal.webp", at: [0, 6], w: 10, h: 6 },
+                { kind: "box", at: [5, 3], w: 4, h: 1, label: "Light reaction" },
+                { kind: "area", points: [[1, 1], [3, 1], [2, 2]], label: "Tier" },
+              ],
+              { credit },
+            ),
+          ),
+        ).toEqual([]);
+      });
+
+      it("rejects a box too small for its label, or with no size", () => {
+        const errors = idea(
+          plain([
+            { kind: "box", at: [5, 3], w: 2, h: 1, label: "Light reaction" },
+            { kind: "box", at: [5, 3], w: 0, h: 1 },
+          ]),
+        );
+        expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 1 \(box\).*label.*wider than the box/));
+        expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 2 \(box\).*positive/));
+      });
+
+      it("rejects an area of fewer than three points", () => {
+        expect(idea(plain([{ kind: "area", points: [[1, 1], [2, 2]] }]))).toContainEqual(
+          expect.stringMatching(/C3 idea figure element 1 \(area\).*three points/),
+        );
+      });
+
+      it("requires a picture to have a credit, and to be a .webp, .png or .svg under /figures/", () => {
+        const errors = idea(
+          plain([
+            { kind: "image", src: "/figures/a/heart.webp", at: [0, 6], w: 10, h: 6 },
+            { kind: "image", src: "https://example.com/heart.jpg", at: [0, 6], w: 10, h: 6 },
+          ]),
+        );
+        expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure: a figure with a picture needs a credit/));
+        expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 2 \(image\).*\/figures\//));
+        expect(errors).not.toContainEqual(expect.stringMatching(/C3 idea figure element 1/));
+      });
+
+      it("rejects an empty credit", () => {
+        expect(
+          idea(plain([{ kind: "image", src: "/figures/a/heart.webp", at: [0, 6], w: 10, h: 6 }], { credit: { text: " ", from: "textbook" } })),
+        ).toContainEqual(expect.stringMatching(/C3 idea figure: .*credit/));
+      });
+    });
   });
 
   describe("points (AUTHORING.md 20)", () => {

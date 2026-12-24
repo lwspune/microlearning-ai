@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c02: Concept = {
       t`Village assemblies, such as the **ur** and the **sabha**, ran local affairs.`,
       t`Inscriptions, often on temple walls, record their decisions, land grants and taxes.`,
     ],
+    figure: F.cholaHeartland,
     formal: [
       {
         title: "Rise of the Cholas",
@@ -40,6 +42,7 @@ export const c02: Concept = {
       },
       {
         title: "Rajendra I (1014 to 1044)",
+        figure: F.rajendraRaids,
         points: [
           t`Rajaraja's son **Rajendra I** continued his policies.`,
           t`He raided the Ganga valley and took the title **Gangaikondachola**, the Chola who took the Ganga.`,
