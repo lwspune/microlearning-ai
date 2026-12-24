@@ -81,6 +81,7 @@ export const SUBJECTS: Record<SubjectId, string> = {
   economics: "Economics",
   history: "History",
   geography: "Geography",
+  english: "English",
 };
 
 export const STANDARD_TITLE: Record<Standard, string> = { 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" };
@@ -1196,6 +1197,16 @@ export const courses: Course[] = [
       { chapter: "india-physical", title: "Indian Geography — Physical Features" },
       { chapter: "india-economic", title: "Indian Geography — Economy, Resources and Transport" },
       { chapter: "world-human-geography" },
+      // Wave 4: English. Pool chapters take PYQ Vault's chapter slugs and names, so no titles are needed; the method
+      // lessons (vocabulary, idioms, reading, cloze, rearrangement) teach how to answer, the grammar ones the rules.
+      { chapter: "vocabulary" },
+      { chapter: "idioms-and-phrases" },
+      { chapter: "grammar" },
+      { chapter: "spotting-errors" },
+      { chapter: "reading-comprehension" },
+      { chapter: "cloze-test" },
+      { chapter: "sentence-rearrangement" },
+      { chapter: "fill-in-the-blanks" },
     ],
   },
   { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },
