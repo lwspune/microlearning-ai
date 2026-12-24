@@ -264,8 +264,8 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
     example's prompt, an item's stem and a misconception's remediation (a new concept's formal sections must be points,
     so a whole program goes in the hook, the worked prompt or a stem, never on a formal slide). Never in
     a point, a worked step, an option or a solution step (those show on one line; the validator refuses it).
-  - Keep a block short (about 12 lines, lines under about 40 characters, so a phone shows it without much sideways
-    scrolling). Turbo C++ style as the papers print it (`#include <iostream.h>`, `void main()`) only where an item
+  - Keep a block short: about 12 lines, and **at most 34 characters a line**, indent included (a 35-character line
+    already scrolls sideways at 390 px; measured 2026-12-24). Wrap a long line at a natural break, continuing it indented. Turbo C++ style as the papers print it (`#include <iostream.h>`, `void main()`) only where an item
     rests on it; otherwise standard C++ (`#include <iostream>`, `int main()`, `using namespace std;`), and say once
     that older compilers wrote the other form.
   - A worked example that writes a program builds it a few lines a step, each step quoting its new line inline, and
