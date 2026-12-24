@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c02: Concept = {
       t`Selfing the F₁ gives the F₂: 3 tall : 1 dwarf.`,
       t`The dwarf trait was hidden, not lost.`,
     ],
+    figure: F.monohybridCross,
     formal: [
       {
         title: "The F₂",
+        figure: F.monohybridPunnett,
         points: [
           t`Gametes of $Tt$: half $T$, half $t$.`,
           t`Random fusion gives $TT : Tt : tt = 1 : 2 : 1$.`,
@@ -28,6 +31,7 @@ export const c02: Concept = {
       },
       {
         title: "Mendel's laws",
+        figure: F.segregation,
         points: [
           t`**Dominance**: in a heterozygote one allele shows, the other is hidden.`,
           t`**Segregation**: the two alleles separate into different gametes.`,

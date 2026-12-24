@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c03: Concept = {
       t`The F₁ forms four kinds of gamete: $RY$, $Ry$, $rY$, $ry$.`,
       t`Their 16 combinations give the F₂.`,
     ],
+    figure: F.dihybridCross,
     formal: [
       {
         title: "The F₂",
+        figure: F.dihybridPunnett,
         points: [
           t`Phenotypes $9 : 3 : 3 : 1$.`,
           t`Round yellow 9, round green 3, wrinkled yellow 3, wrinkled green 1.`,
@@ -27,6 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "Independent assortment",
+        figure: F.independentAssortment,
         points: [
           t`The alleles of one pair separate independently of the other pair.`,
           t`It holds for genes on different chromosomes.`,

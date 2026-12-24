@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`Each person still carries only two.`,
       t`**Pleiotropy**: one gene with several unrelated effects.`,
     ],
+    figure: F.allelesAndPleiotropy,
     formal: [
       {
         title: "ABO blood groups",
+        figure: F.aboGroups,
         points: [
           t`Alleles $I^A$ and $I^B$ are codominant; both dominate $i$.`,
           t`Six genotypes: $I^AI^A$, $I^Ai$, $I^BI^B$, $I^Bi$, $I^AI^B$, $ii$.`,
@@ -27,6 +30,7 @@ export const c06: Concept = {
       },
       {
         title: "Pleiotropy",
+        figure: F.sickleCell,
         points: [
           t`Sickle-cell anaemia: one gene alters haemoglobin, red cells and health.`,
           t`$\mathrm{Hb^S}\,\mathrm{Hb^S}$ is lethal, so two carriers' surviving children are 1 normal : 2 carriers, not 3 : 1.`,
@@ -34,6 +38,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.abByO,
       prompt: t`Can parents of groups AB and O have a child of group O?`,
       steps: [
         t`$I^AI^B \times ii$ gives $I^Ai$ or $I^Bi$.`,

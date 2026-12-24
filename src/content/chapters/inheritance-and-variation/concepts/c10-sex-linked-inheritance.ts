@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c10: Concept = {
       t`**X-linked** genes: on the non-homologous part of the X.`,
       t`**Y-linked** (holandric) genes: on the Y, passing father to son.`,
     ],
+    figure: F.xyChromosomes,
     formal: [
       {
         title: "X-linked recessive",
+        figure: F.haemophiliaTable,
         points: [
           t`Colour blindness and haemophilia.`,
           t`A male shows it with one recessive allele.`,
@@ -27,6 +30,7 @@ export const c10: Concept = {
       },
       {
         title: "Criss-cross inheritance",
+        figure: F.crissCross,
         points: [
           t`An affected father passes his X to his daughter.`,
           t`She, a carrier, passes it to half her sons.`,
@@ -36,6 +40,7 @@ export const c10: Concept = {
       },
     ],
     worked: {
+      figure: F.colourBlindFather,
       prompt: t`A colour-blind father has a daughter with normal vision. What is she?`,
       steps: [
         t`She gets her father's X.`,
