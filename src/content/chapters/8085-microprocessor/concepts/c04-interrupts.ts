@@ -1,0 +1,410 @@
+import type { Concept, Figure } from "../../../types.ts";
+
+const t = String.raw;
+
+/** The five hardware interrupt inputs entering the 8085, highest priority at the top, each with its vector address. */
+const inputsFigure: Figure = {
+  alt: "The 8085 drawn as a tall block on the right, with five arrows entering it from the left. From the top: TRAP, priority 1, vector address 0024H; RST 7.5, priority 2, 003CH; RST 6.5, priority 3, 0034H; RST 5.5, priority 4, 002CH; INTR, priority 5, with no vector address of its own.",
+  axes: "none",
+  view: { x: [-0.6, 23], y: [0.6, 12.2] },
+  elements: [
+    { kind: "box", at: [19.5, 6], w: 5, h: 10.4, label: "8085", tone: "muted", step: 1 },
+    { kind: "label", at: [2, 10], label: "TRAP", labelAt: "e", step: 1 },
+    { kind: "label", at: [2, 8], label: "RST 7.5", labelAt: "e", step: 1 },
+    { kind: "label", at: [2, 6], label: "RST 6.5", labelAt: "e", step: 1 },
+    { kind: "label", at: [2, 4], label: "RST 5.5", labelAt: "e", step: 1 },
+    { kind: "label", at: [2, 2], label: "INTR", labelAt: "e", step: 1 },
+    { kind: "vector", from: [11.6, 10], to: [17, 10], step: 1 },
+    { kind: "vector", from: [11.6, 8], to: [17, 8], step: 1 },
+    { kind: "vector", from: [11.6, 6], to: [17, 6], step: 1 },
+    { kind: "vector", from: [11.6, 4], to: [17, 4], step: 1 },
+    { kind: "vector", from: [11.6, 2], to: [17, 2], step: 1 },
+    { kind: "label", at: [-0.4, 11.4], label: "Priority", labelAt: "e", tone: "muted", step: 2 },
+    { kind: "label", at: [0.9, 10], label: "1", labelAt: "w", tone: "accent", step: 2 },
+    { kind: "label", at: [0.9, 8], label: "2", labelAt: "w", tone: "accent", step: 2 },
+    { kind: "label", at: [0.9, 6], label: "3", labelAt: "w", tone: "accent", step: 2 },
+    { kind: "label", at: [0.9, 4], label: "4", labelAt: "w", tone: "accent", step: 2 },
+    { kind: "label", at: [0.9, 2], label: "5", labelAt: "w", tone: "accent", step: 2 },
+    { kind: "label", at: [6.4, 11.4], label: "Vector", labelAt: "e", tone: "muted", step: 4 },
+    { kind: "label", at: [6.4, 10], label: "0024H", labelAt: "e", tone: "good", step: 4 },
+    { kind: "label", at: [6.4, 8], label: "003CH", labelAt: "e", tone: "good", step: 4 },
+    { kind: "label", at: [6.4, 6], label: "0034H", labelAt: "e", tone: "good", step: 4 },
+    { kind: "label", at: [6.4, 4], label: "002CH", labelAt: "e", tone: "good", step: 4 },
+    { kind: "label", at: [6.4, 2], label: "no vector", labelAt: "e", tone: "bad", step: 5 },
+  ],
+};
+
+/** The byte SIM takes from the accumulator: D7 to D0 are SOD, SDE, X, R7.5, MSE, M7.5, M6.5 and M5.5. */
+const simFigure: Figure = {
+  alt: "The accumulator's byte for SIM as eight boxes, bits D7 to D0 from left to right: D7 SOD, D6 SDE, D5 unused (X), D4 R7.5, D3 MSE, D2 M7.5, D1 M6.5 and D0 M5.5. Below, D7 and D6 are marked serial output and D4 to D0 interrupt control.",
+  axes: "none",
+  view: { x: [-1, 19], y: [-0.4, 5] },
+  elements: [
+    { kind: "box", at: [1.125, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [3.375, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [5.625, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [7.875, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [10.125, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [12.375, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [14.625, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "box", at: [16.875, 3], w: 2.25, h: 1.8, tone: "muted", step: 1 },
+    { kind: "label", at: [1.125, 3.9], label: "D7", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [3.375, 3.9], label: "D6", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [5.625, 3.9], label: "D5", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [7.875, 3.9], label: "D4", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [10.125, 3.9], label: "D3", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [12.375, 3.9], label: "D2", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [14.625, 3.9], label: "D1", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "label", at: [16.875, 3.9], label: "D0", labelAt: "n", tone: "muted", step: 1 },
+    { kind: "box", at: [12.375, 3], w: 2.25, h: 1.8, label: "M7.5", tone: "good", step: 2 },
+    { kind: "box", at: [14.625, 3], w: 2.25, h: 1.8, label: "M6.5", tone: "good", step: 2 },
+    { kind: "box", at: [16.875, 3], w: 2.25, h: 1.8, label: "M5.5", tone: "good", step: 2 },
+    { kind: "box", at: [10.125, 3], w: 2.25, h: 1.8, label: "MSE", tone: "accent", step: 3 },
+    { kind: "box", at: [7.875, 3], w: 2.25, h: 1.8, label: "R7.5", tone: "accent", step: 4 },
+    { kind: "box", at: [1.125, 3], w: 2.25, h: 1.8, label: "SOD", step: 5 },
+    { kind: "box", at: [3.375, 3], w: 2.25, h: 1.8, label: "SDE", step: 5 },
+    { kind: "box", at: [5.625, 3], w: 2.25, h: 1.8, label: "X", tone: "muted", step: 5 },
+    { kind: "segment", from: [0.2, 1.7], to: [4.3, 1.7], step: 6 },
+    { kind: "label", at: [2.25, 1.4], label: "Serial output", labelAt: "s", step: 6 },
+    { kind: "segment", from: [6.95, 1.7], to: [17.8, 1.7], step: 6 },
+    { kind: "label", at: [12.375, 1.4], label: "Interrupt control", labelAt: "s", step: 6 },
+  ],
+};
+
+/** A timeline: the main program runs, an interrupt arrives, the 8085 saves PC and runs the service routine, which ends with EI and RET, and the main program resumes. */
+const timelineFigure: Figure = {
+  alt: "A timeline from left to right. The main program runs until an interrupt arrives. The 8085 resets the interrupt enable flip-flop and pushes PC on the stack, then drops down to the service routine at the vector address. The routine ends with EI and RET; RET pops the saved address into PC, and the main program resumes where it left off.",
+  axes: "none",
+  view: { x: [0, 30], y: [-0.6, 10.4] },
+  elements: [
+    { kind: "vector", from: [0.4, 0], to: [29.6, 0], tone: "muted", step: 1 },
+    { kind: "label", at: [29.6, 0.3], label: "time", labelAt: "nw", tone: "muted", step: 1 },
+    { kind: "box", at: [4.8, 7.4], w: 8.8, h: 1.6, label: "Main program", step: 1 },
+    { kind: "vector", from: [8.6, 9.8], to: [8.6, 8.3], tone: "bad", step: 1 },
+    { kind: "label", at: [9.1, 9.6], label: "Interrupt arrives", labelAt: "e", tone: "bad", step: 1 },
+    { kind: "label", at: [9.8, 5.9], label: "IE reset", labelAt: "e", tone: "accent", step: 2 },
+    { kind: "label", at: [10.6, 4.9], label: "PC → stack", labelAt: "e", tone: "accent", step: 3 },
+    { kind: "vector", from: [8.6, 6.5], to: [10.8, 3.9], tone: "accent", step: 4 },
+    { kind: "box", at: [15.8, 3], w: 10.6, h: 1.6, label: "Service routine", tone: "good", step: 4 },
+    { kind: "label", at: [15.8, 2.1], label: "starts at the vector address", labelAt: "s", tone: "muted", step: 4 },
+    { kind: "box", at: [22.3, 3], w: 2.4, h: 1.6, label: "EI", tone: "good", step: 5 },
+    { kind: "box", at: [25.1, 3], w: 3.2, h: 1.6, label: "RET", tone: "good", step: 6 },
+    { kind: "vector", from: [25.7, 3.9], to: [26.3, 6.5], tone: "accent", step: 6 },
+    { kind: "label", at: [25.6, 5.6], label: "stack → PC", labelAt: "w", tone: "accent", step: 6 },
+    { kind: "box", at: [25.3, 7.4], w: 8.8, h: 1.6, label: "Main program", step: 6 },
+  ],
+};
+
+export const c04: Concept = {
+  id: "C04",
+  status: "approved",
+  hook: {
+    prompt: t`An 8085 is adding up a long list of numbers when a key is pressed. If the program stopped after every number to ask the keyboard "any key yet?", the sum would crawl. How can the keyboard get the 8085's attention only when a key is pressed?`,
+    reveal: t`With an interrupt. The keyboard sends a signal to an interrupt pin. The 8085 finishes the instruction it is on, runs a short routine that reads the key, and then returns to the sum exactly where it left off.`,
+  },
+  explanation: {
+    intuition: [
+      t`Devices such as a keyboard need the 8085 now and then, at moments the program cannot predict.`,
+      t`In **polling**, the program keeps checking each device's status, and the time is wasted when nothing is ready.`,
+      t`An **interrupt** is a signal from a device that makes the 8085 pause its program and serve that device.`,
+      t`The routine that serves it is the **interrupt service routine** (ISR).`,
+      t`When the ISR ends, the 8085 returns to its program at the point where it left off.`,
+      t`The program can switch most interrupts off; one, kept for emergencies, it cannot.`,
+    ],
+    formal: [
+      {
+        title: "The five hardware interrupts",
+        points: [
+          t`The 8085 has five hardware interrupt inputs: TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR.`,
+          t`If two arrive together, the higher **priority** is served first: TRAP, RST 7.5, RST 6.5, RST 5.5, then INTR.`,
+          t`A **vectored** interrupt sends the 8085 to a fixed address, its **vector address**, where its ISR begins.`,
+          t`TRAP goes to 0024H, RST 7.5 to 003CH, RST 6.5 to 0034H and RST 5.5 to 002CH.`,
+          t`INTR is **non-vectored**: it has no fixed address, so the device must say where to go.`,
+          t`Each vector is $8 \times$ the number in the name: $8 \times 7.5 = 60$, which is 3CH. TRAP fits as "RST 4.5", a memory aid, not an instruction.`,
+        ],
+        figure: inputsFigure,
+      },
+      {
+        title: "INTR and the RST instructions",
+        points: [
+          t`**RST n** (restart) is a one-byte instruction, n from 0 to 7, that calls a subroutine at address $8 \times n$.`,
+          t`So RST 0 calls 0000H, RST 1 calls 0008H and RST 7 calls 0038H.`,
+          t`When the 8085 accepts INTR, it makes $\overline{\text{INTA}}$ (interrupt acknowledge) low.`,
+          t`While $\overline{\text{INTA}}$ is low, the device puts an RST n opcode, or a 3-byte CALL, on the data bus.`,
+          t`The 8085 runs that instruction, so the device chooses where its ISR starts.`,
+          t`A **software interrupt**, an RST written in the program, ignores EI, DI and SIM, and happens where it is written, not when a device chooses.`,
+        ],
+      },
+      {
+        title: "Maskable and non-maskable",
+        points: [
+          t`A **maskable** interrupt can be disabled by the program; a **non-maskable** one cannot.`,
+          t`TRAP is non-maskable, kept for emergencies such as a power failure; the other four are maskable.`,
+          t`**EI** (enable interrupts) sets the **interrupt enable flip-flop** (IE), a one-bit switch inside the 8085.`,
+          t`**DI** (disable interrupts) resets it; with IE reset, RST 7.5, 6.5, 5.5 and INTR are all refused.`,
+          t`EI and DI have no effect on TRAP, and neither does SIM.`,
+          t`RST 7.5, 6.5 and 5.5 also have **mask bits**, set by SIM; INTR has none, so EI alone enables it.`,
+        ],
+      },
+      {
+        title: "Edge and level triggering",
+        points: [
+          t`On the 8085, a **level-triggered** input acts while it is held high; an **edge-triggered** input acts on the rise from 0 to 1.`,
+          t`RST 6.5, RST 5.5 and INTR are level-triggered: the device holds the line high until it is served.`,
+          t`RST 7.5 is triggered by a **rising edge**; a flip-flop inside the 8085 remembers that edge.`,
+          t`So a short pulse on RST 7.5 stays **pending**, waiting to be served, even after the line falls.`,
+          t`TRAP is both edge- and level-triggered: it needs a rising edge, then a high level held until it is acknowledged.`,
+        ],
+      },
+      {
+        title: "SIM: set interrupt mask",
+        points: [
+          t`**SIM** (set interrupt mask) reads the accumulator, so the program loads a byte into A before SIM.`,
+          t`D2, D1 and D0 are the mask bits M7.5, M6.5 and M5.5: 1 masks that input, 0 unmasks it.`,
+          t`D3 is **MSE** (mask set enable): the mask bits take effect only when MSE is 1.`,
+          t`D4 is **R7.5**: 1 resets the RST 7.5 flip-flop, clearing a pending RST 7.5.`,
+          t`D7 is **SOD**, a bit to send out, and D6 is **SDE** (serial data enable, also called SOE); D5 is unused.`,
+          t`When SDE is 1, SIM sends D7 out on the SOD pin; D7 and D6 do serial output, D4 to D0 interrupt control.`,
+        ],
+        figure: simFigure,
+      },
+      {
+        title: "RIM: read interrupt mask",
+        points: [
+          t`**RIM** (read interrupt mask) loads the accumulator with the interrupt status and the serial input bit.`,
+          t`D2, D1 and D0 show the masks M7.5, M6.5 and M5.5, with 1 for masked, as SIM left them.`,
+          t`D3 is **IE**: 1 means the interrupt enable flip-flop is set.`,
+          t`D6, D5 and D4 are I7.5, I6.5 and I5.5: 1 means that interrupt is pending.`,
+          t`D7 is the bit on the **SID** pin, the serial input data.`,
+          t`For example, RIM giving 2AH, 0010 1010, means RST 6.5 is pending, IE is set and RST 6.5 is masked.`,
+        ],
+      },
+      {
+        title: "Accepting an interrupt",
+        points: [
+          t`The 8085 checks for interrupts during each instruction and always finishes the current instruction first.`,
+          t`It then resets the IE flip-flop, so no maskable interrupt can break into the ISR.`,
+          t`It pushes the PC, the address of the next instruction, onto the stack.`,
+          t`It loads the PC with the vector address (or runs the RST that came during $\overline{\text{INTA}}$), and the ISR runs.`,
+          t`The ISR runs EI again if more interrupts are wanted, since accepting this one turned them off.`,
+          t`RET at the end pops the saved address into the PC, and the main program carries on.`,
+        ],
+        figure: timelineFigure,
+      },
+    ],
+    worked: {
+      prompt: t`A program must unmask RST 6.5 and RST 5.5, keep RST 7.5 masked, clear any pending RST 7.5 and send no serial bit. Which byte goes into A before SIM, and what else must the program run?`,
+      steps: [
+        t`Mask bits: M7.5 = 1, M6.5 = 0 and M5.5 = 0, so D2, D1, D0 are 1, 0, 0.`,
+        t`MSE = 1 so the masks take effect (D3), and R7.5 = 1 clears the pending RST 7.5 (D4).`,
+        t`No serial bit: SDE = 0, so D6 and D7 are 0, and the unused D5 is 0.`,
+        t`D7 to D0 read 0001 1100, which is 1CH: MVI A, 1CH, then SIM.`,
+        t`SIM only sets the masks; EI is still needed to set the IE flip-flop.`,
+      ],
+      answer: t`A must hold 1CH before SIM, and the program must also run EI.`,
+    },
+    visualSpec: t`Raise any of the five interrupt pins while a program runs: the 8085 finishes its instruction, the PC drops onto the stack, the ISR at the vector address lights up, and RET brings the program back; toggle SIM's bits to see which pins are masked.`,
+  },
+  misconceptions: [
+    {
+      id: "C04-M1",
+      mistake: "Reads the priority list upside down: thinks INTR has the highest priority and TRAP the lowest.",
+      remediation: "TRAP has the highest priority, then RST 7.5, RST 6.5 and RST 5.5; INTR has the lowest.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M2",
+      mistake: "Thinks priority follows the vector address, so RST 7.5 (003CH) outranks TRAP (0024H).",
+      remediation: "Priority does not follow the vector address. TRAP comes first, then RST 7.5, RST 6.5, RST 5.5 and INTR.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M3",
+      mistake: "Thinks that among the RST inputs the lower number wins, so RST 5.5 is served before RST 6.5 and RST 7.5.",
+      remediation: "Among the RST inputs the higher number has the higher priority: RST 7.5, then RST 6.5, then RST 5.5.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M4",
+      mistake: "Thinks a mask bit of 1 enables its interrupt and 0 masks it.",
+      remediation: "A mask bit of 1 masks (disables) that RST input; 0 unmasks it. This holds both in the SIM byte and in the RIM byte.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M5",
+      mistake: "Reverses the bit order, putting RST 7.5's bits where RST 5.5's go (M7.5 at D0, I7.5 at D4).",
+      remediation: "RST 7.5's bits sit higher: M7.5 is D2, M6.5 is D1 and M5.5 is D0; in RIM, I7.5 is D6, I6.5 is D5 and I5.5 is D4.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M6",
+      mistake: "Forgets MSE, leaving D3 at 0, as if the mask bits worked on their own.",
+      remediation: "SIM uses the mask bits D2 to D0 only when MSE, D3, is 1. With MSE = 0 the masks stay as they were.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M7",
+      mistake: "Reads a hex byte as a decimal number: takes 49H as forty-nine, which is 0011 0001.",
+      remediation: "The H means hexadecimal: each hex digit stands for four bits, so 49H is 0100 1001.",
+      fallback: { kind: "ext", topic: "hexadecimal and binary numbers" },
+    },
+    {
+      id: "C04-M8",
+      mistake: "Works out 8 × n in decimal and writes the result as hex, so RST 3 gives 0024H.",
+      remediation: "8 × n gives a decimal number: turn it into hex before writing the address. For example, 8 × 3 = 24, which is 18H, and 8 × 6.5 = 52, which is 34H.",
+      fallback: { kind: "ext", topic: "converting decimal to hexadecimal" },
+    },
+    {
+      id: "C04-M9",
+      mistake: "Thinks RST n sends the 8085 to address n itself, so RST 3 calls 0003H.",
+      remediation: "RST n calls the address 8 × n, so the restart addresses are 8 bytes apart: RST 3 calls 0018H.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M10",
+      mistake: "Swaps TRAP and INTR: thinks TRAP is the non-vectored interrupt that needs an instruction from the device.",
+      remediation: t`TRAP is non-maskable but vectored: it always goes to 0024H. INTR is the non-vectored one; its device supplies an RST or CALL while $\overline{\text{INTA}}$ is low.`,
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M11",
+      mistake: "Thinks TRAP is enabled by EI and disabled by DI, like the other interrupts.",
+      remediation: "TRAP is non-maskable: EI, DI and SIM have no effect on it, so it is accepted even after DI.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M12",
+      mistake: "Thinks an interrupt restarts the program at 0000H, as a reset does.",
+      remediation: "Only a reset sends the PC to 0000H. An interrupt goes to its own address: a vector address, or 8 × n for the RST n the device supplies.",
+      fallback: { kind: "concept", id: "C01" },
+    },
+    {
+      id: "C04-M13",
+      mistake: "Thinks the 8085 drops the current instruction the moment an interrupt arrives.",
+      remediation: "The 8085 always finishes the instruction it is running before it accepts an interrupt.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C04-M14",
+      mistake: "Thinks interrupts stay enabled while the ISR runs, so no EI is needed afterwards.",
+      remediation: "Accepting an interrupt resets the IE flip-flop. The ISR must run EI again if further interrupts are to be accepted.",
+      fallback: { kind: "none" },
+    },
+  ],
+  items: [
+    {
+      id: "C04-Q1",
+      source: { kind: "authored" },
+      stem: t`Interrupts are enabled and RST 6.5 is unmasked. RST 6.5 goes high while the 8085 is part-way through an instruction. What does the 8085 do?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "accept" } },
+      options: [
+        { key: "A", text: t`It stops the instruction at once, resets IE, pushes PC and jumps to 0034H`, correct: false, misconceptionId: "C04-M13", value: "stop_di_push_x0034h" },
+        { key: "B", text: t`It finishes the instruction, resets IE, pushes PC and jumps to 0034H`, correct: true, value: "finish_di_push_x0034h" },
+        { key: "C", text: t`It finishes the instruction, pushes PC and jumps to 0034H, keeping IE set`, correct: false, misconceptionId: "C04-M14", value: "finish_push_x0034h_ie_on" },
+        { key: "D", text: t`It finishes the instruction, resets IE, pushes PC and jumps to 0052H`, correct: false, misconceptionId: "C04-M8", value: "finish_di_push_x0052h" },
+      ],
+      solution: {
+        steps: [
+          t`The 8085 always finishes the current instruction before it accepts an interrupt.`,
+          t`It then resets the IE flip-flop and pushes PC, the return address, onto the stack.`,
+          t`RST 6.5's vector is $8 \times 6.5 = 52$, which is 34H, so it jumps to 0034H.`,
+        ],
+      },
+    },
+    {
+      id: "C04-Q2",
+      source: { kind: "pyqvault-practice", ref: "mh-hsc-12/8085-microprocessor/2026 March ad2f104d" },
+      stem: t`Which one of the following is true of TRAP but not of RST 7.5?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "trap" } },
+      options: [
+        { key: "A", text: t`It waits until EI has set the interrupt enable flip-flop`, correct: false, misconceptionId: "C04-M11", value: "waits_for_ei" },
+        { key: "B", text: t`RST 7.5 is served before it if both arrive together`, correct: false, misconceptionId: "C04-M2", value: "below_rst75" },
+        { key: "C", text: t`DI cannot disable it, and SIM cannot mask it`, correct: true, value: "not_masked_by_di_sim" },
+        { key: "D", text: t`It has no vector address, so the device supplies an instruction`, correct: false, misconceptionId: "C04-M10", value: "no_vector_supplied" },
+      ],
+      solution: {
+        steps: [
+          t`TRAP is the 8085's non-maskable interrupt: EI, DI and SIM have no effect on it. RST 7.5 is maskable by both DI and SIM.`,
+          t`TRAP has the highest priority, so it is served before RST 7.5.`,
+          t`TRAP is vectored, to 0024H; the non-vectored interrupt is INTR.`,
+        ],
+      },
+    },
+    {
+      id: "C04-Q3",
+      source: { kind: "authored" },
+      stem: t`The 8085 accepts an interrupt on INTR, and while $\overline{\text{INTA}}$ is low the device puts the instruction RST 3 on the data bus. To which address does the 8085 go?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "rst3" } },
+      options: [
+        { key: "A", text: t`0018H`, correct: true, value: "x0018h" },
+        { key: "B", text: t`0024H`, correct: false, misconceptionId: "C04-M8", value: "x0024h" },
+        { key: "C", text: t`0003H`, correct: false, misconceptionId: "C04-M9", value: "x0003h" },
+        { key: "D", text: t`0000H`, correct: false, misconceptionId: "C04-M12", value: "x0000h" },
+      ],
+      solution: {
+        steps: [
+          t`INTR is non-vectored: the 8085 runs the RST 3 that the device supplied.`,
+          t`RST n calls the address $8 \times n$: $8 \times 3 = 24$, and 24 in hex is 18H.`,
+          t`So the 8085 goes to 0018H. (0024H is TRAP's vector, not RST 3's.)`,
+        ],
+      },
+    },
+    {
+      id: "C04-Q4",
+      source: { kind: "pyqvault-practice", ref: "mh-hsc-12/8085-microprocessor/2023 March c0334643" },
+      stem: t`TRAP, RST 6.5 and RST 5.5 all go high at the same moment. Interrupts are enabled and nothing is masked. In what order are they served?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "priority" } },
+      options: [
+        { key: "A", text: t`RST 5.5, then RST 6.5, then TRAP`, correct: false, misconceptionId: "C04-M1", value: "r55_r65_trap" },
+        { key: "B", text: t`RST 6.5, then RST 5.5, then TRAP`, correct: false, misconceptionId: "C04-M2", value: "r65_r55_trap" },
+        { key: "C", text: t`TRAP, then RST 5.5, then RST 6.5`, correct: false, misconceptionId: "C04-M3", value: "trap_r55_r65" },
+        { key: "D", text: t`TRAP, then RST 6.5, then RST 5.5`, correct: true, value: "trap_r65_r55" },
+      ],
+      solution: {
+        steps: [
+          t`The priority order is TRAP, RST 7.5, RST 6.5, RST 5.5, then INTR.`,
+          t`TRAP is highest, so it is served first; RST 6.5 outranks RST 5.5.`,
+          t`So the order is TRAP, RST 6.5, RST 5.5. The vector addresses play no part in priority.`,
+        ],
+      },
+    },
+    {
+      id: "C04-Q5",
+      source: { kind: "authored" },
+      stem: t`A program must unmask RST 7.5 and mask RST 6.5 and RST 5.5, without clearing a pending RST 7.5 or sending a serial bit. Which byte must A hold before SIM?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "sim" } },
+      options: [
+        { key: "A", text: t`0CH`, correct: false, misconceptionId: "C04-M4", value: "x0ch" },
+        { key: "B", text: t`0BH`, correct: true, value: "x0bh" },
+        { key: "C", text: t`0EH`, correct: false, misconceptionId: "C04-M5", value: "x0eh" },
+        { key: "D", text: t`03H`, correct: false, misconceptionId: "C04-M6", value: "x03h" },
+      ],
+      solution: {
+        steps: [
+          t`Mask bits: M7.5 (D2) = 0, M6.5 (D1) = 1 and M5.5 (D0) = 1.`,
+          t`MSE (D3) = 1 so the masks take effect; R7.5, SDE, SOD and the unused D5 are 0.`,
+          t`D7 to D0 read 0000 1011, which is 0BH.`,
+        ],
+      },
+    },
+    {
+      id: "C04-Q6",
+      source: { kind: "authored" },
+      stem: t`After RIM, the accumulator holds 49H. What does this say?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "rim" } },
+      options: [
+        { key: "A", text: t`RST 5.5 is pending, IE is set, and RST 7.5 is masked`, correct: false, misconceptionId: "C04-M5", value: "p55_ie1_m75" },
+        { key: "B", text: t`RST 7.5 is pending, IE is set, and RST 7.5 and RST 6.5 are masked`, correct: false, misconceptionId: "C04-M4", value: "p75_ie1_m75_65" },
+        { key: "C", text: t`RST 7.5 is pending, IE is set, and RST 5.5 is masked`, correct: true, value: "p75_ie1_m55" },
+        { key: "D", text: t`RST 6.5 and RST 5.5 are pending, IE is reset, and RST 5.5 is masked`, correct: false, misconceptionId: "C04-M7", value: "p65_55_ie0_m55" },
+      ],
+      solution: {
+        steps: [
+          t`49H is 0100 1001, D7 to D0.`,
+          t`D7 (SID) = 0; D6 (I7.5) = 1, so RST 7.5 is pending; D5 and D4 are 0.`,
+          t`D3 (IE) = 1, so interrupts are enabled; D2 and D1 are 0 and D0 (M5.5) = 1, so only RST 5.5 is masked.`,
+        ],
+      },
+    },
+  ],
+};
