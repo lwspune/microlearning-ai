@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { contractionFlow, relaxationFlow, calciumBlocked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Myosin heads use **ATP** to pull actin inward.`,
       t`Removing calcium lets the muscle **relax**.`,
     ],
+    figure: bookFigure({ src: "/figures/skeleton-movement/sliding.webp", ratio: 1.475, book: BALBHARATI_XI_BIO, fig: "Fig. 16.6", alt: "The textbook's sarcomere in relaxation and contraction: thin actin filaments overlap thick myosin filaments between two Z lines; on contraction the actin slides inward and the Z lines come closer", marks: [mark([4.65, 5.55], 3.45, 1.1, 2), mark([8.35, 5.65], 3.0, 1.1, 2), mark([6.35, 2.63], 2.3, 0.6, 2), mark([2.96, 2.58], 2.15, 0.6, 3)] }),
     formal: [
       {
         title: "Contraction",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`$\mathrm{Ca^{2+}}$ from the **sarcoplasmic reticulum** binds troponin; tropomyosin moves off the active sites.`,
           t`Myosin heads split ATP, attach to actin as **actomyosin**, tilt and pull actin inward.`,
         ],
+        figure: contractionFlow,
       },
       {
         title: "Relaxation",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`The troponin-tropomyosin complex covers the active sites again.`,
           t`Actin slides back to its original position and the muscle relaxes.`,
         ],
+        figure: relaxationFlow,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Tropomyosin keeps covering the active sites, so myosin cannot bind.`,
       ],
       answer: t`No`,
+      figure: calciumBlocked,
     },
     visualSpec: t`Two sarcomeres side by side: relaxed with the Z lines far apart, contracted with actin slid inward and the Z lines closer.`,
   },

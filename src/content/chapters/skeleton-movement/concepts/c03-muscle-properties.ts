@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { tetanusChart, tetanusFatigue, redWhiteFibres } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c03: Concept = {
       t`**Lactic acid** from anaerobic work causes **fatigue**.`,
       t`Myoglobin-rich **red fibres** resist fatigue; **white fibres** tire sooner.`,
     ],
+    figure: tetanusChart,
     formal: [
       {
         title: "Tetanus and fatigue",
@@ -23,6 +25,7 @@ export const c03: Concept = {
           t`In strenuous exercise oxygen falls short, so pyruvic acid is reduced to **lactic acid**.`,
           t`Lactic acid causes tiredness, pain and cramps: **muscle fatigue**.`,
         ],
+        figure: tetanusFatigue,
       },
       {
         title: "Red and white fibres",
@@ -31,6 +34,7 @@ export const c03: Concept = {
           t`They get oxygen from myoglobin and haemoglobin, so they keep respiring aerobically.`,
           t`**White fibres** have little myoglobin; they turn anaerobic, make less ATP and lactic acid.`,
         ],
+        figure: redWhiteFibres,
       },
     ],
     worked: {
