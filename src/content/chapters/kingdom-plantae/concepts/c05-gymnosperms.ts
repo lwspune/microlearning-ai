@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
 import { nakedSeed, recordGymnosperms } from "../figures.ts";
 
 const t = String.raw;
@@ -17,7 +17,7 @@ export const c05: Concept = {
       t`Their seeds are **naked**, borne on megasporophylls.`,
       t`There is no ovary and no fruit.`,
     ],
-    figure: bookFigure({ src: "/figures/kingdom-plantae/megasporophyll.webp", ratio: 0.931, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 e", alt: "The textbook's photo of a Cycas megasporophyll: a feathery, leaf-like structure with large naked seeds attached along its lower stalk", marks: [mark([4.98, 0.74], 9.46, 0.9, 2)] }),
+    figure: bookFigure({ src: "/figures/kingdom-plantae/megasporophyll.webp", ratio: 0.630, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 e", alt: "The textbook's photo of a Cycas megasporophyll: a feathery, leaf-like structure with large naked seeds attached along its lower stalk" }),
     formal: [
       {
         title: "Record plants",
@@ -35,7 +35,7 @@ export const c05: Concept = {
           t`Pollen reaches the egg through a pollen tube.`,
           t`Examples: *Cycas*, *Pinus*.`,
         ],
-        figure: bookFigure({ src: "/figures/kingdom-plantae/cycas-plant.webp", ratio: 0.681, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 a", alt: "The textbook's photo of a Cycas plant: a woody, unbranched stem crowned by green foliage leaves", marks: [mark([1.62, 1.96], 1.68, 0.91, 1), mark([3.05, 14.08], 4.78, 0.91, 1)] }),
+        figure: bookFigure({ src: "/figures/kingdom-plantae/cycas-plant.webp", ratio: 0.788, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 a", alt: "The textbook's photo of a Cycas plant: a woody, unbranched stem crowned by green foliage leaves" }),
       },
     ],
     worked: {

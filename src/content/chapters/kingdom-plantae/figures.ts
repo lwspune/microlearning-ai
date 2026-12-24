@@ -274,3 +274,31 @@ export const lifeCycleLoop: Figure = {
     arrow([1.8, 3.35], [3.2, 4.35], "good", 3),
   ],
 };
+
+/**
+ * "Types" slide (Fig. 3.12, the two types the lesson names): a haplontic cycle (point 1), a haplo-diplontic cycle
+ * (point 2) and which phase dominates (point 3).
+ */
+export const lifeCycleTypes: Figure = {
+  alt: "Two life cycles, each a haploid box above a diploid box. Haplontic, in fungi and some algae: an arrow labelled fertilization leads down from the haploid organism (n) to the zygote (2n), the only diploid cell, and an arrow labelled meiosis leads back up. Haplo-diplontic, in land plants and many algae: fertilization leads down from the haploid multicellular organism (n) to the diploid multicellular organism (2n), and meiosis leads back up. Below: in mosses the gametophyte (n) is dominant; in ferns and seed plants the sporophyte (2n)",
+  axes: "none",
+  view: { x: [0, 10], y: [0, 9.0] },
+  elements: [
+    text([5, 8.4], "Haplontic: fungi, some algae", "n", "accent", 1),
+    box([5, 7.9], 7.6, "Haploid organism (n)", "accent", 1),
+    arrow([8.4, 7.6], [8.4, 6.4], "good", 1),
+    text([8.2, 7.0], "fertilization", "w", "good", 1),
+    box([5, 6.1], 7.6, "Zygote (2n): the only diploid cell", "good", 1),
+    arrow([1.6, 6.4], [1.6, 7.6], "accent", 1),
+    text([1.8, 7.0], "meiosis", "e", "accent", 1),
+    text([5, 4.7], "Haplo-diplontic: land plants, many algae", "n", "accent", 2),
+    box([5, 4.2], 7.6, "Haploid multicellular organism (n)", "accent", 2),
+    arrow([8.4, 3.9], [8.4, 2.7], "good", 2),
+    text([8.2, 3.3], "fertilization", "w", "good", 2),
+    box([5, 2.4], 7.6, "Diploid multicellular organism (2n)", "good", 2),
+    arrow([1.6, 2.7], [1.6, 3.9], "accent", 2),
+    text([1.8, 3.3], "meiosis", "e", "accent", 2),
+    box([5, 1.3], 9.0, "Mosses: gametophyte (n) dominant", "muted", 3),
+    box([5, 0.5], 9.0, "Ferns, seed plants: sporophyte (2n) dominant", "muted", 3),
+  ],
+};
