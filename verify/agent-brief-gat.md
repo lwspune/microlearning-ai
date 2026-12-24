@@ -277,6 +277,8 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
   linked list's nodes and pointers, a binary tree, the network topologies, a cable's cross-section, an HTML table as it
   shows on screen. Draw them yourself with `box`, `segment`, `vector`, `area` and `label`, readable at 390 px. No
   textbook crops.
+  Use only the properties the figure types declare (a `vector` has no `dashed`): the renderer ignores an unknown one,
+  so the render looks fine, but `npm run typecheck` rejects it. Run `npx tsc --noEmit` on your file's chapter if unsure.
 - **Lessons from the first CS drafts (2026-12-24):**
   - **Option ids that are sympy names break the verifier:** `field`, `beta`, `gamma`, `pi`, `E`, `I`, `S`, `N`, `O`, `Q`,
     `lambda` and the like parse as sympy objects, not symbols. Add a word (`field_unit`, `beta_ray`).
