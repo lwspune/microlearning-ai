@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`The articles that follow work out these aims in detail, so the Preamble is a key to reading them.`,
       t`So far its words have been changed once, in 1976, when three words were added.`,
     ],
+    figure: F.preambleIdea,
     formal: [
       {
         title: "The text, in order",
+        figure: F.preambleOrder,
         points: [
           t`It opens: “We, the people of India, having solemnly resolved to constitute India into a…”`,
           t`“…sovereign socialist secular democratic republic”: these five words describe the Indian state.`,
@@ -31,6 +34,7 @@ export const c03: Concept = {
       },
       {
         title: "The four ideals",
+        figure: F.fourIdeals,
         points: [
           t`**Justice**: social, economic and political.`,
           t`**Liberty** of thought, expression, belief, faith and worship: five freedoms.`,
@@ -41,6 +45,7 @@ export const c03: Concept = {
       },
       {
         title: "Who gives the Constitution",
+        figure: F.peopleGiveConstitution,
         points: [
           t`“We, the people of India” makes the people the source of the Constitution's authority.`,
           t`The Constituent Assembly adopted it on their behalf: “in our Constituent Assembly”.`,
@@ -51,6 +56,7 @@ export const c03: Concept = {
       },
       {
         title: "Five words for the state",
+        figure: F.fiveWords,
         points: [
           t`**Sovereign**: India decides its own internal and external affairs; no outside power is above it.`,
           t`**Socialist**: the State works to reduce inequality, in a mixed economy of public and private sectors.`,
@@ -62,6 +68,7 @@ export const c03: Concept = {
       },
       {
         title: "The 42nd Amendment (1976)",
+        figure: F.amendment42Preamble,
         points: [
           t`An **amendment** is a formal change to the Constitution's text, made under Article 368.`,
           t`The Preamble of 1949 called India a “sovereign democratic republic”.`,
@@ -73,6 +80,7 @@ export const c03: Concept = {
       },
       {
         title: "Part of the Constitution",
+        figure: F.preambleCases,
         points: [
           t`In the Berubari case (1960), the Supreme Court said the Preamble was not a part of the Constitution.`,
           t`In the Kesavananda Bharati case (1973) it held the Preamble a part of the Constitution; the LIC of India case (1995) said so again.`,
@@ -84,6 +92,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.preambleWorked,
       prompt: t`Split the Preamble into four parts: who gives the Constitution, what kind of state India is, what it aims at, and when it was adopted.`,
       steps: [
         t`Who gives it: “We, the people of India”, acting through “our Constituent Assembly”.`,

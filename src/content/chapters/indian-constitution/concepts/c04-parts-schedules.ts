@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`In 1950 the Constitution had 395 articles in 22 Parts, and 8 Schedules.`,
       t`Amendments have added articles, Parts and Schedules since; there are now 12 Schedules.`,
     ],
+    figure: F.constitutionBook,
     formal: [
       {
         title: "Parts I to IV",
+        figure: F.partsOneToFour,
         points: [
           t`Part I, the Union and its territory, opens with Article 1: “India, that is Bharat, shall be a Union of States”.`,
           t`Ambedkar explained the word “Union”: the States did not form India by an agreement, so no State has a right to secede.`,
@@ -32,6 +35,7 @@ export const c04: Concept = {
       },
       {
         title: "Parts IVA to XX",
+        figure: F.partsIVAtoXX,
         points: [
           t`Part IVA, the **Fundamental Duties** (Article 51A), was added by the 42nd Amendment (1976).`,
           t`Part V is the Union (the President, Parliament, the Supreme Court); Part VI is the States.`,
@@ -43,6 +47,7 @@ export const c04: Concept = {
       },
       {
         title: "The First to Sixth Schedules",
+        figure: F.schedulesOneToSix,
         points: [
           t`First Schedule: the names and territories of the States and Union Territories.`,
           t`Second Schedule: the salaries and allowances of the President, the Governors, judges and others.`,
@@ -54,6 +59,7 @@ export const c04: Concept = {
       },
       {
         title: "The Seventh Schedule's three Lists",
+        figure: F.seventhScheduleLists,
         points: [
           t`Article 246 divides law-making powers by the three Lists of the Seventh Schedule.`,
           t`The **Union List**: subjects on which only Parliament makes laws, such as defence.`,
@@ -63,6 +69,7 @@ export const c04: Concept = {
       },
       {
         title: "Official language and languages",
+        figure: F.officialLanguage,
         points: [
           t`Part XVII deals with the official language; it opens with Article 343.`,
           t`Article 343: the official language of the Union shall be Hindi in Devanagari script.`,
@@ -74,6 +81,7 @@ export const c04: Concept = {
       },
       {
         title: "Schedules added: 8 became 12",
+        figure: F.schedulesAdded,
         points: [
           t`Ninth Schedule: added by the 1st Amendment (1951) to protect land-reform laws from challenge under the Fundamental Rights.`,
           t`Since I.R. Coelho (2007), laws added after 24 April 1973 can still be reviewed against the basic structure.`,
@@ -85,6 +93,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: F.whereToLook,
       prompt: t`Where in the Constitution would you look for: (a) a State's number of Rajya Sabha seats; (b) the oath a new Supreme Court judge takes; (c) the rules for a national emergency?`,
       steps: [
         t`(a) Rajya Sabha seats for each State and Union Territory are set out in the Fourth Schedule.`,

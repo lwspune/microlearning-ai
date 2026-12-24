@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c08: Concept = {
       t`Group them by era: the early years, the Emergency years, the 1980s and 1990s, and after 2000.`,
       t`Several of these changes have lessons of their own; here we tie each one to its amendment.`,
     ],
+    figure: F.landmarkIdea,
     formal: [
       {
         title: "The first years: 1951 and 1956",
+        figure: F.amend1951,
         points: [
           t`The 1st Amendment (1951) added the **Ninth Schedule**, to protect land-reform laws from challenge under the Fundamental Rights.`,
           t`It widened the limits on free speech in Article 19(2), adding grounds such as public order and friendly relations with foreign states.`,
@@ -32,6 +35,7 @@ export const c08: Concept = {
       },
       {
         title: "1971 to 1976: the 42nd",
+        figure: F.amend1971to1976,
         points: [
           t`The 24th Amendment (1971) made it compulsory for the President to assent to an amendment bill.`,
           t`The 36th Amendment (1975) made Sikkim a full state of India.`,
@@ -43,6 +47,7 @@ export const c08: Concept = {
       },
       {
         title: "1978: the 44th",
+        figure: F.amend44,
         points: [
           t`The 44th Amendment (1978) was passed after the Emergency, by the Janata government of Prime Minister Morarji Desai.`,
           t`It undid many of the 42nd's changes, but kept the three new words in the Preamble.`,
@@ -54,6 +59,7 @@ export const c08: Concept = {
       },
       {
         title: "The 1980s and 1990s",
+        figure: F.amend1980s90s,
         points: [
           t`The 52nd Amendment (1985) added the **Tenth Schedule**, the anti-defection law.`,
           t`Under it, a member who **defects**, by giving up their party or defying its direction in a vote, can be disqualified.`,
@@ -64,6 +70,7 @@ export const c08: Concept = {
       },
       {
         title: "2002 and 2003",
+        figure: F.amend2002,
         points: [
           t`The 86th Amendment (2002) added Article 21A: free and compulsory education for children of 6 to 14 became a Fundamental Right.`,
           t`It also rewrote Article 45 to cover children below 6, and added duty (k) to Article 51A.`,
@@ -74,6 +81,7 @@ export const c08: Concept = {
       },
       {
         title: "2016 and 2019",
+        figure: F.amend2016to2019,
         points: [
           t`The 101st Amendment (2016) brought in the **Goods and Services Tax** (GST), a tax on supplies of goods and services that replaced many older taxes.`,
           t`It needed an amendment because the Constitution itself divides taxing powers between the Union and the states.`,
@@ -85,6 +93,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.whichAmendment,
       prompt: t`Which amendment made each change? (a) Panchayats got a Part of the Constitution of their own. (b) Delhi became the National Capital Territory. (c) The nomination of Anglo-Indians to the Lok Sabha ended. (d) Sikkim became a full state.`,
       steps: [
         t`(a) Part IX, on panchayats, came with the 73rd Amendment (1992); the 74th added Part IXA, on municipalities.`,
