@@ -115,7 +115,7 @@ def stored(line, high_first=False, whole_reversed=False, one_location=False):
     return Symbol("b" + "_".join(bytes_))
 
 
-Q1 = ["LDA C040H", "ADC M", "CPI D4H", "ORI 9DH", "XTHL", "LHLD 2060H"]
+Q1 = ["LDA 0C040H", "ADC M", "CPI 0D4H", "ORI 9DH", "XTHL", "LHLD 2060H"]
 Q5 = ["MVI C, 05H", "LXI H, 2600H", "MOV M, C", "HLT"]
 LDAX, LXI, STA = "LDAX B", "LXI H, 2050H", "STA 2400H"
 

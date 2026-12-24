@@ -281,9 +281,9 @@ The opcodes are \`LDA\` 3AH, \`MOV B, A\` 47H, \`CMA\` 2FH, \`STA\` 32H and \`HL
       stem: t`You need not know what each of these instructions does:
 
 \`\`\`asm
-LDA C040H
+LDA 0C040H
 ADC M
-CPI D4H
+CPI 0D4H
 ORI 9DH
 XTHL
 LHLD 2060H
@@ -299,8 +299,8 @@ Together, how many bytes of memory do these six instructions take?`,
       ],
       solution: {
         steps: [
-          t`\`LDA C040H\` and \`LHLD 2060H\` carry a 16-bit address: 3 bytes each.`,
-          t`\`CPI D4H\` and \`ORI 9DH\` carry 8-bit data: 2 bytes each.`,
+          t`\`LDA 0C040H\` and \`LHLD 2060H\` carry a 16-bit address: 3 bytes each.`,
+          t`\`CPI 0D4H\` and \`ORI 9DH\` carry 8-bit data: 2 bytes each.`,
           t`\`ADC M\` and \`XTHL\` are the opcode alone (M is coded in the opcode): 1 byte each.`,
           t`Together: 3 + 3 + 2 + 2 + 1 + 1 = 12 bytes.`,
         ],
