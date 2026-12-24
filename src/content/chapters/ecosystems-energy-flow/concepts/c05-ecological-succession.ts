@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c05: Concept = {
       t`Its stages are **seral** communities.`,
       t`It ends in a stable **climax community**.`,
     ],
+    figure: F.xerarchFlow,
     formal: [
       {
         title: "Primary and secondary",
+        figure: F.primaryVsSecondary,
         points: [
           t`**Primary**: starts where no life existed: bare rock, cooled lava, a **landslide**, a new **volcanic island**.`,
           t`**Secondary**: starts where life was removed but soil remains: abandoned farms, burnt or cut forests.`,
@@ -26,6 +30,7 @@ export const c05: Concept = {
       },
       {
         title: "Pioneers",
+        figure: bookFigure({ src: "/figures/ecosystems-energy-flow/hydrarch-succession.webp", ratio: 0.737, book: BALBHARATI_XII_BIO, fig: "Fig. 14.13", alt: "The textbook's hydrarch succession in seven pictures: 1 phytoplankton stage, 2 submerged plant stage, 3 submerged and free floating plant stage, 4 reed-swamp stage, 5 marsh-meadow stage, 6 scrub stage, 7 climax forest", marks: [mark([2.3, 11.4], 4.2, 0.55, 2), mark([2.64, 8.81], 4.7, 0.55, 2), mark([7.1, 11.45], 3.95, 0.55, 2), mark([5.42, 0.31], 3.1, 0.55, 3)] }),
         points: [
           t`On rock: **lichens** → mosses → herbs → shrubs → trees.`,
           t`In water: **phytoplankton** → submerged plants such as *Hydrilla* → reed swamp → forest.`,
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`Life is returning, not starting.`,
       ],
       answer: t`Secondary`,
+      figure: F.fieldRegrowth,
     },
     visualSpec: t`A timeline from bare rock with lichens to mosses, grasses, shrubs and a climax forest.`,
   },

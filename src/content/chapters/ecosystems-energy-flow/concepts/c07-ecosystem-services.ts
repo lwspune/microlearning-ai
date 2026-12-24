@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`They come from the ecosystem's own processes: forests purify air and water, cycle nutrients, form fertile soil and house pollinators.`,
       t`The **Millennium Ecosystem Assessment** (2005) sorts them into four categories.`,
     ],
+    figure: F.servicesIdea,
     formal: [
       {
         title: "Four categories",
+        figure: F.fourServices,
         points: [
           t`**Provisioning**: products we take, such as food, fresh water, timber, fibre and genetic resources for crop improvement.`,
           t`**Regulating**: control of natural processes, such as climate, floods, purification of air and water, and decomposition and detoxification of wastes.`,
@@ -27,6 +30,7 @@ export const c07: Concept = {
       },
       {
         title: "The services crops need",
+        figure: F.cropServices,
         points: [
           t`**Photosynthesis** fixes $\ce{CO2}$ and releases $\ce{O2}$: the most important service, since all food and oxygen come from it.`,
           t`**Pollination** by insects, birds and bats is needed before crops can form fruits and seeds.`,
@@ -41,6 +45,7 @@ export const c07: Concept = {
         t`Purification controls a natural process, so it is a regulating service.`,
       ],
       answer: t`A regulating service`,
+      figure: F.wetlandWorked,
     },
     visualSpec: t`Four boxes around a forest: provisioning (food, timber), regulating (clean air and water, waste decomposition), cultural (recreation) and supporting (photosynthesis, soil formation).`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`The concept was developed by **C. Elton** (1927).`,
       t`Producers form the base.`,
     ],
+    figure: F.pyramidIdea,
     formal: [
       {
         title: "Numbers and biomass",
+        figure: F.invertedPyramids,
         points: [
           t`Pyramid of numbers is usually upright, but **inverted** for a **single tree** with its insects and parasites.`,
           t`Pyramid of biomass is usually upright, but **inverted** in the **ocean**: small phytoplankton support larger fish.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Energy",
+        figure: F.energyPyramid,
         points: [
           t`Pyramid of energy is **always upright**.`,
           t`Energy falls at each level by the 10% law.`,

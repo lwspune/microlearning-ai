@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c03: Concept = {
       t`Producers → herbivores (primary consumers) → carnivores (secondary consumers).`,
       t`Energy flow is **one-way**; it is not recycled.`,
     ],
+    figure: F.trophicLadder,
     formal: [
       {
         title: "Trophic levels",
+        figure: bookFigure({ src: "/figures/ecosystems-energy-flow/food-web.webp", ratio: 1.011, book: BALBHARATI_XII_BIO, fig: "Fig. 14.5", alt: "The textbook's food web: corn, a flowering plant, lavenders and mangoes at the bottom; grasshopper, butterfly and fruit fly eat them; rat, frog, dragonfly and thrush come next; wolf, python and eagle at the top, with arrows linking many chains", marks: [mark([3.28, 4.42], 1.0, 0.5, 2), mark([8.59, 8.39], 1.1, 0.5, 3)] }),
         points: [
           t`In a lake: phytoplankton (1st) → **zooplankton** (2nd) → fish.`,
           t`Secondary consumers are **carnivores**.`,
@@ -26,6 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "The 10% law",
+        figure: F.tenPercentLaw,
         points: [
           t`About **10%** of energy passes to the next level.`,
           t`Producers 5000 J → herbivores 500 J → carnivores 50 J.`,
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`$10\% \times 10{,}000 = 1000$.`,
       ],
       answer: t`1000 J`,
+      figure: F.tenPercentWorked,
     },
     visualSpec: t`An energy staircase from producers to top carnivores, each step a tenth of the last.`,
   },
