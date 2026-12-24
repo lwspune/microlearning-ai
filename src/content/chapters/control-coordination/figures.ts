@@ -39,7 +39,7 @@ const fig = (src: string, ratio: number, n: string, alt: string, marks: FigureEl
 /** A multipolar neuron (the book has no figure of one): dendrons, cyton, a myelinated axon, end bulbs. */
 export const neuron = own(
   "A neuron drawn left to right: branched dendrons around a round cyton with a nucleus, a long axon wrapped in myelin sheath segments with gaps (nodes of Ranvier) between them, and end bulbs at its branched tip; an arrow below runs from the dendrons to the end bulbs",
-  4.2,
+  4.7,
   [
     { kind: "circle", centre: [2.0, 2.4], r: 0.6, step: 1 },
     { kind: "circle", centre: [2.0, 2.4], r: 0.2, tone: "muted", step: 1 },
@@ -57,7 +57,7 @@ export const neuron = own(
     { kind: "circle", centre: [9.6, 2.9], r: 0.1, step: 1 },
     { kind: "circle", centre: [9.7, 2.4], r: 0.1, step: 1 },
     { kind: "circle", centre: [9.6, 1.9], r: 0.1, step: 1 },
-    text([0.6, 3.95], "Dendrons", "e", 1),
+    text([1.3, 4.05], "Dendrons", "n", 1),
     text([2.0, 1.75], "Cyton", "s", 1),
     text([3.0, 2.6], "Axon", "n", 1),
     text([9.4, 1.7], "End bulbs", "s", 1),
@@ -98,17 +98,17 @@ export const polarisation = fig(
 /** The impulse as a cycle: resting, depolarization, repolarization (after the book's Chart 9.7). */
 export const impulseCycle = own(
   "Three boxes, top to bottom: at rest Na+ is outside and K+ inside; after a stimulus Na+ rushes in, depolarization; K+ moves out, repolarization; an arrow loops from the last box back to the first",
-  5,
+  3.9,
   [
-    box([4.6, 4.3], 7.4, "At rest: Na⁺ outside, K⁺ inside", 1),
-    arrow([4.6, 3.95], [4.6, 3.25], 2),
-    text([4.8, 3.6], "stimulus", "e", 2),
-    box([4.6, 2.9], 7.4, "Na⁺ rushes in: depolarization", 2, "bad"),
-    arrow([4.6, 2.55], [4.6, 1.85], 3),
-    box([4.6, 1.5], 7.4, "K⁺ moves out: repolarization", 3, "good"),
-    line([8.3, 1.5], [9.5, 1.5], 3),
-    line([9.5, 1.5], [9.5, 4.3], 3),
-    arrow([9.5, 4.3], [8.35, 4.3], 3),
+    box([4.6, 3.3], 7.4, "At rest: Na⁺ outside, K⁺ inside", 1),
+    arrow([4.6, 2.95], [4.6, 2.25], 2),
+    text([4.8, 2.6], "stimulus", "e", 2),
+    box([4.6, 1.9], 7.4, "Na⁺ rushes in: depolarization", 2, "bad"),
+    arrow([4.6, 1.55], [4.6, 0.85], 3),
+    box([4.6, 0.5], 7.4, "K⁺ moves out: repolarization", 3, "good"),
+    line([8.3, 0.5], [9.5, 0.5], 3),
+    line([9.5, 0.5], [9.5, 3.3], 3),
+    arrow([9.5, 3.3], [8.35, 3.3], 3),
   ],
 );
 
@@ -117,7 +117,7 @@ export const synapse = fig(
   1.528,
   "Fig. 9.5",
   "The textbook's synapse: a nerve impulse reaches the synaptic end bulb of the presynaptic neuron, Ca2+ enters through voltage-gated channels, synaptic vesicles release neurotransmitter into the synaptic cleft, and it opens ligand-gated channels on the postsynaptic neuron",
-  [mark([7.92, 4.17], 1.94, 0.56, 1), mark([8.41, 3.105], 0.97, 0.56, 2), mark([5.50, 2.44], 1.81, 0.25, 2), mark([0.97, 1.555], 1.81, 0.56, 3)],
+  [mark([7.92, 4.22], 1.94, 0.42, 1), mark([8.41, 3.105], 0.97, 0.56, 2), mark([5.50, 2.44], 1.81, 0.25, 2), mark([0.97, 1.555], 1.81, 0.56, 3)],
 );
 
 // ---- C03 Nervous systems in animals --------------------------------------------------------------------
@@ -144,25 +144,24 @@ export const simpleToComplex = own(
 );
 
 export const humanNervousSystem = own(
-  "A tree: the nervous system splits into the CNS (brain and spinal cord) and the PNS (cranial nerves, spinal nerves and the autonomic system)",
-  4.1,
+  "A tree: the nervous system splits into the CNS (brain and spinal cord) and the PNS, whose three branches are the cranial nerves, the spinal nerves and the autonomic system",
+  3.8,
   [
-    box([5, 3.6], 3.8, "Nervous system"),
-    line([4.0, 3.3], [2.2, 2.7], 1),
-    box([2.2, 2.4], 1.8, "CNS", 1),
-    line([2.0, 2.1], [0.9, 1.3], 1),
-    line([2.4, 2.1], [3.1, 1.3], 1),
-    box([0.9, 1.0], 1.5, "Brain", 1),
-    box([3.1, 1.0], 2.7, "Spinal cord", 1),
-    line([6.0, 3.3], [7.0, 2.7], 2),
-    box([7.0, 2.4], 1.8, "PNS", 2),
-    line([6.8, 2.1], [5.35, 1.3], 2),
-    line([7.0, 2.1], [6.95, 1.3], 2),
-    box([5.35, 1.0], 1.7, "Cranial", 2),
-    box([6.95, 1.0], 1.5, "Spinal", 2),
-    text([6.15, 0.65], "nerves", "s", 2),
-    line([7.2, 2.1], [8.85, 1.3], 3),
-    box([8.85, 1.0], 2.2, "Autonomic", 3, "good"),
+    box([3.9, 3.3], 3.8, "Nervous system"),
+    line([3.2, 3.0], [2.2, 2.3], 1),
+    box([2.0, 2.0], 1.6, "CNS", 1),
+    line([1.8, 1.7], [0.9, 0.8], 1),
+    line([2.2, 1.7], [3.05, 0.8], 1),
+    box([0.9, 0.5], 1.5, "Brain", 1),
+    box([3.05, 0.5], 2.5, "Spinal cord", 1),
+    line([4.6, 3.0], [5.2, 2.3], 2),
+    box([5.4, 2.0], 1.6, "PNS", 2),
+    line([6.2, 2.1], [6.9, 2.7], 2),
+    line([6.2, 2.0], [6.9, 1.7], 2),
+    box([8.4, 2.7], 3.0, "Cranial nerves", 2),
+    box([8.4, 1.7], 3.0, "Spinal nerves", 2),
+    line([6.2, 1.9], [6.9, 0.7], 3),
+    box([8.4, 0.7], 3.0, "Autonomic", 3, "good"),
   ],
 );
 
@@ -197,7 +196,7 @@ export const brainSection = fig(
   2.564,
   "Fig. 9.9",
   "The textbook's sagittal section of the brain: cerebrum, corpus callosum, lateral ventricle, thalamus, hypothalamus and pituitary gland; the brain stem of midbrain, pons varolii and medulla oblongata above the spinal cord; and the cerebellum with its arbor vitae, choroid plexus and pineal gland",
-  [mark([1.20, 2.59], 1.49, 0.22, 1), mark([7.41, 3.31], 0.97, 0.22, 1), mark([1.51, 1.65], 1.31, 0.22, 1), mark([2.37, 1.08], 0.96, 0.22, 2), mark([7.64, 0.93], 1.09, 0.22, 3), mark([2.21, 0.53], 1.76, 0.22, 3)],
+  [mark([1.20, 2.59], 1.49, 0.22, 1), mark([7.41, 3.31], 0.97, 0.22, 1), mark([1.51, 1.65], 1.31, 0.05, 1), mark([2.37, 1.09], 0.96, 0.02, 2), mark([7.64, 0.93], 1.09, 0.22, 3), mark([2.21, 0.55], 1.76, 0.02, 3)],
 );
 
 // ---- C05 Cranial nerves and reflexes -------------------------------------------------------------------
@@ -211,12 +210,12 @@ export const pnsNerves = own(
     line([6.0, 3.3], [7.4, 2.7], 1),
     box([2.6, 2.4], 3.9, "12 pairs cranial", 1),
     box([7.4, 2.4], 3.9, "31 pairs spinal", 1),
-    line([2.2, 2.1], [1.1, 1.3], 2),
+    line([2.2, 2.1], [1.0, 1.3], 2),
     line([2.6, 2.1], [2.85, 1.3], 2),
-    line([3.0, 2.1], [4.4, 1.3], 2),
-    box([1.1, 1.0], 1.8, "Sensory", 2),
+    line([3.0, 2.1], [4.55, 1.3], 2),
+    box([1.0, 1.0], 1.8, "Sensory", 2),
     box([2.85, 1.0], 1.5, "Motor", 2),
-    box([4.4, 1.0], 1.4, "Mixed", 2),
+    box([4.55, 1.0], 1.4, "Mixed", 2),
     line([7.4, 2.1], [7.4, 1.3], 2),
     box([7.4, 1.0], 2.4, "All mixed", 2),
   ],
@@ -224,18 +223,18 @@ export const pnsNerves = own(
 
 export const cranialNerveTypes = own(
   "Three columns of cranial nerves: sensory I olfactory, II optic and VIII auditory; motor III, IV, VI, XI and XII; mixed V, VII, IX and X",
-  3.9,
+  3.1,
   [
-    text([1.7, 3.3], "Sensory", "n", 1),
-    box([1.7, 2.9], 3.1, "I Olfactory", 1),
-    box([1.7, 2.1], 3.1, "II Optic", 1),
-    box([1.7, 1.3], 3.1, "VIII Auditory", 1),
-    text([5.0, 3.3], "Motor", "n", 2),
-    box([5.0, 2.9], 3.1, "III, IV, VI", 2),
-    box([5.0, 2.1], 3.1, "XI, XII", 2),
-    text([8.3, 3.3], "Mixed", "n", 3),
-    box([8.3, 2.9], 3.1, "V, VII", 3),
-    box([8.3, 2.1], 3.1, "IX, X", 3),
+    text([1.7, 2.5], "Sensory", "n", 1),
+    box([1.7, 2.1], 3.1, "I Olfactory", 1),
+    box([1.7, 1.3], 3.1, "II Optic", 1),
+    box([1.7, 0.5], 3.1, "VIII Auditory", 1),
+    text([5.0, 2.5], "Motor", "n", 2),
+    box([5.0, 2.1], 3.1, "III, IV, VI", 2),
+    box([5.0, 1.3], 3.1, "XI, XII", 2),
+    text([8.3, 2.5], "Mixed", "n", 3),
+    box([8.3, 2.1], 3.1, "V, VII", 3),
+    box([8.3, 1.3], 3.1, "IX, X", 3),
   ],
 );
 
@@ -294,7 +293,7 @@ export const ansParasympathetic = fig(
   "ans-parasympathetic",
   0.986,
   "Fig. 9.16",
-  "The textbook's parasympathetic nervous system: cranial nerves III, VII, IX and X from the brain and the sacral nerves constrict the pupil, stimulate saliva, slow the heartbeat, constrict the bronchi, stimulate peristalsis and digestive juices, and contract the bladder wall",
+  "The textbook's parasympathetic nervous system: cranial nerves III, VII, IX and X from the brain and nerves from the lower spinal cord constrict the pupil, stimulate saliva, slow the heartbeat, constrict the bronchi, stimulate peristalsis and digestive juices, and contract the bladder wall",
   [mark([3.46, 6.845], 1.52, 0.83, 1), mark([2.64, 1.15], 4.11, 1.28, 2)],
 );
 
@@ -305,9 +304,9 @@ export const receptorTable = own(
   "A table of receptors: phonoreceptors in the internal ear for sound; photoreceptors in the retina for light; gustatoreceptors in taste buds for taste; olfactory receptors in the nose for smell",
   4.4,
   [
-    text([2.3, 3.75], "Receptor", "n", 1),
-    text([6.1, 3.75], "Location", "n", 1),
-    text([8.8, 3.75], "Stimulus", "n", 1),
+    text([2.25, 3.75], "Receptor", "n", 1),
+    text([6.05, 3.75], "Location", "n", 1),
+    text([8.85, 3.75], "Stimulus", "n", 1),
     ...(
       [
         ["Phonoreceptors", "Internal ear", "Sound"],
@@ -317,7 +316,7 @@ export const receptorTable = own(
       ] as const
     ).flatMap(([r, where, what], i): FigureElement[] => {
       const y = 3.2 - 0.8 * i;
-      return [box([2.3, y], 4.3, r, 1), box([6.1, y], 3.1, where, 1, "muted"), box([8.8, y], 2.2, what, 1, "muted")];
+      return [box([2.25, y], 4.2, r, 1), box([6.05, y], 3.1, where, 1, "muted"), box([8.85, y], 1.9, what, 1, "muted")];
     }),
     frame([5.0, 3.2], 9.9, 2),
     frame([5.0, 1.6], 9.9, 2),
@@ -370,7 +369,7 @@ export const surfaceReceptor = fig(
   1.361,
   "Fig. 9.23",
   "The textbook's protein hormone action: a hormone such as FSH binds a receptor on the ovarian cell membrane; this generates a secondary messenger, cyclic AMP or Ca++, which leads to biochemical and then physiological responses such as ovarian growth",
-  [mark([6.27, 6.53], 1.66, 0.43, 1), mark([5.25, 3.35], 3.87, 0.44, 1)],
+  [mark([6.27, 6.53], 1.66, 0.43, 1), mark([5.2, 3.595], 6.5, 0.78, 1)],
 );
 
 export const intracellularReceptor = fig(
@@ -404,13 +403,13 @@ export const pituitaryControl = own(
     arrow([5, 3.3], [5, 2.75], 1),
     box([5, 2.45], 2.8, "Pituitary", 1),
     arrow([4.2, 2.15], [2.2, 1.32], 2),
-    text([2.9, 1.85], "TSH", "nw", 2),
+    text([3.3, 1.85], "TSH", "nw", 2),
     box([1.6, 1.0], 2.6, "Thyroid", 2, "good"),
     arrow([5, 2.15], [5, 1.32], 1),
     text([5.1, 1.75], "ACTH", "e", 1),
     box([5, 1.0], 3.3, "Adrenal cortex", 1),
     arrow([5.8, 2.15], [7.8, 1.32], 1),
-    text([7.1, 1.85], "FSH, LH", "ne", 1),
+    text([6.8, 1.85], "FSH, LH", "ne", 1),
     box([8.4, 1.0], 2.4, "Gonads", 1),
   ],
 );
@@ -461,29 +460,29 @@ export const glandHormones = own(
 
 export const adrenal = fig(
   "adrenal",
-  2.278,
+  1.52,
   "Fig. 9.32",
-  "The textbook's adrenal gland in section: a capsule over the cortex and the medulla inside; enlarged, the adrenal cortex in three layers, zona glomerulosa, zona fasciculata and zona reticularis, above the adrenal medulla",
-  [mark([5.03, 2.51], 1.37, 0.22, 3), mark([3.28, 3.82], 0.65, 0.22, 3)],
+  "The textbook's enlarged section of the adrenal gland: the capsule over the adrenal cortex in three layers, zona glomerulosa, zona fasciculata and zona reticularis, above the adrenal medulla",
+  [mark([1.66, 3.51], 2.29, 0.37, 3)],
 );
 
 export const gonadHormones = own(
   "Graafian follicle, an arrow marked ovulation, corpus luteum; an arrow down to progesterone; an arrow back to the uterus kept quiet; below, Leydig cells to testosterone to male characters",
-  3.8,
+  3.7,
   [
-    box([2.2, 3.2], 4.0, "Graafian follicle", 1, "muted"),
-    arrow([4.2, 3.2], [5.75, 3.2], 1),
-    text([4.97, 3.3], "ovulation", "n", 1),
-    box([7.6, 3.2], 3.6, "Corpus luteum", 1),
-    arrow([7.6, 2.9], [7.6, 2.35], 1),
-    box([7.6, 2.05], 3.6, "Progesterone", 1, "good"),
-    arrow([5.8, 2.05], [4.25, 2.05], 2),
-    box([2.2, 2.05], 4.0, "Uterus kept quiet", 2),
-    box([1.5, 0.6], 2.8, "Leydig cells", 3, "muted"),
-    arrow([2.9, 0.6], [3.35, 0.6], 3),
-    box([4.8, 0.6], 2.8, "Testosterone", 3, "good"),
-    arrow([6.2, 0.6], [6.55, 0.6], 3),
-    box([8.28, 0.6], 3.4, "Male characters", 3),
+    box([2.0, 3.0], 3.6, "Graafian follicle", 1, "muted"),
+    arrow([3.85, 3.0], [6.15, 3.0], 1),
+    text([5.0, 3.1], "ovulation", "n", 1),
+    box([7.9, 3.0], 3.4, "Corpus luteum", 1),
+    arrow([7.9, 2.7], [7.9, 2.15], 1),
+    box([7.9, 1.85], 3.4, "Progesterone", 1, "good"),
+    arrow([6.15, 1.85], [3.85, 1.85], 2),
+    box([2.0, 1.85], 3.6, "Uterus kept quiet", 2),
+    box([1.3, 0.5], 2.4, "Leydig cells", 3, "muted"),
+    arrow([2.55, 0.5], [3.13, 0.5], 3),
+    box([4.55, 0.5], 2.8, "Testosterone", 3, "good"),
+    arrow([6.0, 0.5], [6.6, 0.5], 3),
+    box([8.25, 0.5], 3.2, "Male characters", 3),
   ],
 );
 
@@ -492,7 +491,7 @@ export const isletCells = own(
   "A table of islet cells: alpha cells, 20 percent, make glucagon, which raises blood glucose; beta cells, 70 percent, make insulin, which lowers it; delta cells, 5 percent, make somatostatin, which inhibits both",
   3.7,
   [
-    text([1.6, 3.05], "Cells", "n"),
+    text([1.55, 3.05], "Cells", "n"),
     text([4.6, 3.05], "Hormone", "n"),
     text([8.0, 3.05], "Effect", "n"),
     ...(
@@ -503,7 +502,7 @@ export const isletCells = own(
       ] as const
     ).flatMap(([cell, hormone, effect], i): FigureElement[] => {
       const y = 2.5 - 0.8 * i;
-      return [box([1.6, y], 2.9, cell), box([4.6, y], 2.9, hormone, undefined, "good"), box([7.95, y], 3.6, effect, undefined, "muted")];
+      return [box([1.55, y], 2.8, cell), box([4.6, y], 2.8, hormone, undefined, "good"), box([8.0, y], 3.5, effect, undefined, "muted")];
     }),
     frame([5.0, 2.5], 9.9, 2),
   ],
@@ -513,7 +512,7 @@ export const isletCells = own(
 
 export const otherOrgans = own(
   "Three rows, each an organ with an arrow to its hormone: heart atria, ANF; kidney JG cells, erythropoietin; gut lining, gastrin, secretin, CCK and GIP; a note says all are peptide hormones",
-  3.5,
+  3.6,
   [
     ...(
       [
@@ -522,10 +521,10 @@ export const otherOrgans = own(
         ["Gut lining", "Gastrin, secretin, CCK, GIP", 4],
       ] as const
     ).flatMap(([organ, hormone, step], i): FigureElement[] => {
-      const y = 3.0 - 0.9 * i;
-      return [box([1.8, y], 3.45, organ, step), arrow([3.53, y], [3.84, y], step), box([6.9, y], 6.1, hormone, step, "good")];
+      const y = 3.1 - 0.9 * i;
+      return [box([1.8, y], 3.4, organ, step), arrow([3.55, y], [4.28, y], step), box([7.1, y], 5.6, hormone, step, "good")];
     }),
-    text([5, 0.35], "All are peptide hormones", "n", 5),
+    text([5, 0.3], "All are peptide hormones", "n", 5),
   ],
 );
 
