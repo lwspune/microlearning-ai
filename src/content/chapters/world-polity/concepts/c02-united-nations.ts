@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`Separate **specialised agencies** deal with health, food, labour, shipping and money, each from its own headquarters.`,
       t`So the UN is based in New York, but its family of bodies is spread across many cities.`,
     ],
+    figure: F.unFamily,
     formal: [
       {
         title: "How the UN began",
+        figure: F.unBegins,
         points: [
           t`The **League of Nations**, set up after the First World War, came before the UN; it failed to prevent the Second World War.`,
           t`The **UN Charter**, the treaty that founds the UN, was signed at San Francisco on 26 June 1945.`,
@@ -32,6 +35,7 @@ export const c02: Concept = {
       },
       {
         title: "The six principal organs",
+        figure: F.sixOrgans,
         points: [
           t`A **principal organ** is one of the six main bodies that the Charter sets up.`,
           t`The **General Assembly**: all the member states, with one vote each.`,
@@ -43,6 +47,7 @@ export const c02: Concept = {
       },
       {
         title: "The General Assembly",
+        figure: F.gaVoting,
         points: [
           t`Every member state has one vote in it, however large or small the state is.`,
           t`**Important questions**, such as peace and security, new members and the budget, need a two-thirds majority of those present and voting.`,
@@ -53,6 +58,7 @@ export const c02: Concept = {
       },
       {
         title: "The Security Council",
+        figure: F.securityCouncilSeats,
         points: [
           t`It has five **permanent members** (the **P5**): China, France, Russia, the United Kingdom and the United States.`,
           t`It has ten **non-permanent members**, elected by the General Assembly for two-year terms.`,
@@ -63,6 +69,7 @@ export const c02: Concept = {
       },
       {
         title: "Voting and the veto",
+        figure: F.vetoRules,
         points: [
           t`A **procedural** decision, about how the Council runs its meetings, needs any nine yes votes of the 15.`,
           t`A **substantive** decision (any other decision) needs nine yes votes, with no permanent member voting no.`,
@@ -74,6 +81,7 @@ export const c02: Concept = {
       },
       {
         title: "The Court and the Secretariat",
+        figure: F.courtSecretariat,
         points: [
           t`The **International Court of Justice** (ICJ) settles legal disputes between states.`,
           t`It sits at The Hague in the Netherlands, the only principal organ based outside New York.`,
@@ -85,6 +93,7 @@ export const c02: Concept = {
       },
       {
         title: "Specialised agencies",
+        figure: F.agencyCities,
         points: [
           t`A **specialised agency** is a separate world body, with its own members and budget, linked to the UN by an agreement.`,
           t`The International Labour Organization (ILO), set up in 1919, is older than the UN; it is in Geneva.`,
@@ -96,6 +105,7 @@ export const c02: Concept = {
       },
       {
         title: "Other bodies and reform",
+        figure: F.otherBodies,
         points: [
           t`UNICEF, the UN's fund for children, is not a specialised agency; it is based in New York.`,
           t`The UN Environment Programme (UNEP) is based in Nairobi.`,
@@ -114,6 +124,7 @@ export const c02: Concept = {
         t`So the resolution is adopted. A no from France, a permanent member, would have been a veto.`,
       ],
       answer: t`It is adopted. Had France voted no, its veto would have blocked it.`,
+      figure: F.vetoWorked,
     },
     visualSpec: t`A world map with a pin at each UN body's headquarters; tapping a pin shows the body, what it does, and whether it is a principal organ, an agency or a fund.`,
   },

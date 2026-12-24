@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`Democracy is about who holds power; republic is about how the head of state is chosen.`,
       t`So the United Kingdom, with an elected government and a hereditary monarch, is a democracy but not a republic.`,
     ],
+    figure: F.democracyRepublic,
     formal: [
       {
         title: "Direct and representative democracy",
+        figure: F.directRepresentative,
         points: [
           t`In a **direct democracy**, citizens meet and decide laws themselves, as in ancient Athens.`,
           t`Some Swiss cantons still hold a **Landsgemeinde**: an open-air assembly where voters decide by a show of hands.`,
@@ -32,6 +35,7 @@ export const c01: Concept = {
       },
       {
         title: "Devices of direct democracy",
+        figure: F.directDevices,
         points: [
           t`A **referendum** is a direct vote of the people on a law or a change in the constitution.`,
           t`An **initiative** lets a set number of voters propose a law or a constitutional change, which then goes to a vote.`,
@@ -43,6 +47,7 @@ export const c01: Concept = {
       },
       {
         title: "Forms of government",
+        figure: F.governmentForms,
         points: [
           t`Plato and then Aristotle classified governments; Aristotle sorted them by whether one, a few or many rule.`,
           t`In an **absolute monarchy** the monarch holds full power, as the King of Saudi Arabia does.`,
@@ -54,6 +59,7 @@ export const c01: Concept = {
       },
       {
         title: "The parliamentary system",
+        figure: F.parliamentarySystem,
         points: [
           t`In a **parliamentary system**, as in the UK and India, the executive comes from the legislature and answers to it.`,
           t`The **head of state** (India's President, the British monarch) is the **nominal executive**: power is used in their name.`,
@@ -65,6 +71,7 @@ export const c01: Concept = {
       },
       {
         title: "The presidential system",
+        figure: F.presidentialSystem,
         points: [
           t`In a **presidential system**, as in the USA, the President is both head of state and the real executive.`,
           t`The US President is elected for a fixed four-year term, separately from Congress, the US legislature.`,
@@ -76,6 +83,7 @@ export const c01: Concept = {
       },
       {
         title: "Unitary and federal states",
+        figure: F.unitaryFederal,
         points: [
           t`In a **unitary** state, one central government holds power and, in law, can give some to regions and take it back: the UK, France.`,
           t`In a **federal** state, the constitution divides power between a national government and the states: the USA.`,
@@ -85,6 +93,7 @@ export const c01: Concept = {
       },
       {
         title: "Thinkers behind democracy",
+        figure: F.democracyThinkers,
         points: [
           t`**Montesquieu**, The Spirit of the Laws (1748): law-making, executing and judging must be in separate hands.`,
           t`**Rousseau**, The Social Contract (1762): the **general will** of the people; sovereignty belongs to the people.`,
@@ -95,6 +104,7 @@ export const c01: Concept = {
       },
       {
         title: "Checks and balances",
+        figure: F.checksBalances,
         points: [
           t`**Separation of powers** keeps the legislature, executive and judiciary apart, so no one organ holds all power.`,
           t`**Checks and balances** let each organ limit the others.`,
@@ -115,6 +125,7 @@ export const c01: Concept = {
         t`The executive in the two systems: $$\begin{array}{l|l} \text{Parliamentary} & \text{Presidential} \\ \hline \text{from the legislature} & \text{kept separate} \\ \text{answers to it} & \text{fixed term} \\ \text{nominal + real heads} & \text{one real head} \end{array}$$`,
       ],
       answer: t`(a) constitutional monarchy, parliamentary; (b) republic, presidential; (c) republic, parliamentary`,
+      figure: F.classifyCountries,
     },
     visualSpec: t`A sorting board of countries: drag each into monarchy or republic, then into parliamentary or presidential, and see why it belongs there.`,
   },
