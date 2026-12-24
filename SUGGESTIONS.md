@@ -242,10 +242,11 @@ Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
 - **Doubtful key** nda/modern-india/2024 Sep 48316262: key "Neither"; statement 1 ("Gandhiji, in 1948, had argued for linguistic reorganisation") is defensible as true (Harijan, 1 February 1948; his remarks of 25 January 1948), so "1 only" is likely right. Check the official UPSC key before filing.
 - **Ambiguous** nda/modern-india/2017 Sep 461714d7: key "Union of States" for the Cabinet Mission plan follows the plan's own wording, but "Confederation" (NCERT: "a loose three-tier confederation") is among the options and defensible. Flag as ambiguous.
 
-## PYQ Vault errata from NDA Geography, TO FILE (logged 2026-12-24)
+## PYQ Vault errata from NDA Geography, FILED 2026-12-24
 
-Found while drafting and fact-checking wave 3 (PLAN.md "NDA General Ability and Computer Science"). 38 rows, not
-filed: filing needs the owner's word. Same row shape as waves 1 and 2 (`question_reports`, open, reported_by null).
+Found while drafting and fact-checking wave 3 (PLAN.md "NDA General Ability and Computer Science"). **Filed
+2026-12-24** (owner: "Yes, file the errata"): 41 `question_reports` rows for these 38 entries (two cover several
+questions), all open. Same row shape as waves 1 and 2 (`question_reports`, open, reported_by null).
 Rows marked "?" or "verify before filing" go in as doubtful keys asking PYQ Vault to check.
 Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
 - nda/climatology-atmosphere-and-weather/practice b122a3e3 (incorrect-solution): keys "decrease in pressure" as the main reason temperature falls with height; NCERT Class 11 Ch. 8: the air is heated from below by the ground (terrestrial radiation), so it is warmest near its heat source.

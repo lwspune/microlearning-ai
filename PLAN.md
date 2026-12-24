@@ -1938,8 +1938,8 @@ kept full), an independent fact-check before approval; I review, register, seed 
    brief. 0 phone overflows; smoke passes except the seven chapters' course and `/learn` pages, which wait for seeding.
    **Not seeded:** the live site (Vercel deploys blocked) cannot draw the new figure kinds; once a production deploy
    of this merge or later succeeds, `npm run content:seed -- earth-structure-landforms climatology oceanography
-   earth-in-space india-physical india-economic world-human-geography` and check them live. 38 PYQ Vault errata wait
-   in SUGGESTIONS.md for the owner's word.
+   earth-in-space india-physical india-economic world-human-geography` and check them live. 38 PYQ Vault errata (41
+   question reports) filed 2026-12-24 (owner: "Yes, file the errata").
 4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
    idioms (~1,070 questions) as practice, not lessons.
 5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
