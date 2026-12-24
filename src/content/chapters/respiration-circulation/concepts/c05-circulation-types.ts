@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { circulationIdea, openClosed, singleDouble } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`Larger animals need a circulatory system.`,
       t`It can be open or closed.`,
     ],
+    figure: circulationIdea,
     formal: [
       {
         title: "Open and closed",
+        figure: openClosed,
         points: [
           t`**Open**: blood flows through body cavities (haemocoels); arthropods such as cockroach and butterfly.`,
           t`**Closed**: blood stays in vessels; annelids and vertebrates.`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Single and double",
+        figure: singleDouble,
         points: [
           t`Fishes: **single** circulation, blood passes the heart once per round.`,
           t`Birds and mammals: **double**, twice per round.`,

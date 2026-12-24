@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { insectTracheae, surfacesIdea, surfacesTable } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c01: Concept = {
       t`Small animals use their body surface; larger ones need special organs.`,
       t`The organ suits the habitat: water or air.`,
     ],
+    figure: surfacesIdea,
     formal: [
       {
         title: "A good surface",
+        figure: bookFigure({ src: "/figures/respiration-circulation/alveolus-exchange.webp", ratio: 1.001, book: BALBHARATI_XII_BIO, fig: "Fig. 8.6", alt: "The textbook's alveolus wrapped in a capillary: oxygen diffuses from the alveolar air into the red blood cells and carbon dioxide diffuses out, across a moist surface fluid and a thin respiratory membrane", marks: [mark([1.25, 2.175], 1.44, 0.9, 1), mark([1.2, 3.775], 2.13, 0.9, 2), mark([1.01, 6.46], 1.75, 0.43, 3)] }),
         points: [
           t`**Moist**: gases dissolve before they diffuse.`,
           t`**Thin** and **large** in area.`,
@@ -26,6 +30,7 @@ export const c01: Concept = {
       },
       {
         title: "Who uses what",
+        figure: surfacesTable,
         points: [
           t`Plasma membrane: *Amoeba* and other protists. Tracheal tubes and spiracles: insects.`,
           t`Book lungs: scorpions. Book gills: *Limulus*.`,
@@ -34,6 +39,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: insectTracheae,
       prompt: t`Why is insect respiration called direct?`,
       steps: [
         t`Tracheal tubes carry air right to the tissues.`,

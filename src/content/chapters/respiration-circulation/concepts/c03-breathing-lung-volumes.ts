@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { breathingMechanics, lungVolumes, vitalCapacityStack } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c03: Concept = {
       t`The **diaphragm** separates the thoracic and abdominal cavities.`,
       t`Lung volumes measure how much air moves.`,
     ],
+    figure: bookFigure({ src: "/figures/respiration-circulation/inspiration.webp", ratio: 1.45, book: BALBHARATI_XII_BIO, fig: "Fig. 8.5", alt: "The textbook's chest during inspiration: air comes in, the rib cage moves up and forward, the diaphragm contracts and moves down, and pressure in the lungs falls so air rushes in", marks: [mark([2.88, 6.37], 2.7, 0.45, 1), mark([6.37, 0.4], 7.1, 0.45, 2)] }),
     formal: [
       {
         title: "Inspiration and expiration",
+        figure: breathingMechanics,
         points: [
           t`Inspiration: the diaphragm contracts and flattens; the external intercostals lift the ribs.`,
           t`The thorax enlarges, lung pressure falls, air flows in.`,
@@ -26,6 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "Lung volumes",
+        figure: lungVolumes,
         points: [
           t`**T.V.** about 500 ml; **I.R.V.** 2000–3000 ml extra in; **E.R.V.** extra out; **R.V.** always left.`,
           t`$\text{V.C.} = \text{T.V.} + \text{I.R.V.} + \text{E.R.V.}$`,
@@ -34,6 +39,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: vitalCapacityStack,
       prompt: t`T.V. 500 ml, I.R.V. 2500 ml, E.R.V. 1000 ml. Find the vital capacity.`,
       steps: [
         t`$\text{V.C.} = 500 + 2500 + 1000$.`,

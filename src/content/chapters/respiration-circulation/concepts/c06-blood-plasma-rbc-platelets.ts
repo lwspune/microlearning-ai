@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { centrifugedBlood, clotting } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c06: Concept = {
       t`It has **plasma** and **formed elements**: RBCs, WBCs and platelets.`,
       t`An adult has about 4–6 litres.`,
     ],
+    figure: bookFigure({ src: "/figures/respiration-circulation/blood-smear.webp", ratio: 0.866, book: BALBHARATI_XII_BIO, fig: "Fig. 8.16", alt: "The textbook's blood smear: many red blood cells, two white blood cells and small platelets", marks: [mark([1.96, 10.82], 2.0, 0.89, 2), mark([5.69, 10.42], 2.25, 0.89, 2), mark([8.13, 8.96], 3.07, 0.89, 2)] }),
     formal: [
       {
         title: "Plasma and RBCs",
+        figure: centrifugedBlood,
         points: [
           t`Plasma is **55%** of blood: 90% water, 7–8% proteins, salts and others.`,
           t`Mature RBCs have **no nucleus** and no mitochondria: more room for haemoglobin.`,
@@ -26,6 +30,7 @@ export const c06: Concept = {
       },
       {
         title: "Platelets and clotting",
+        figure: clotting,
         points: [
           t`Platelets (thrombocytes) are fragments of **megakaryocytes**.`,
           t`Damage → thromboplastin → prothrombin to **thrombin**.`,
