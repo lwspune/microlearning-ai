@@ -46,7 +46,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C07", slug: "social-reform", title: "Social Reform in the Nineteenth Century", group: "Reform movements", tier: "core",
-    oneLiner: t`Rammohun Roy founded the Brahmo Sabha (1828), later the Brahmo Samaj, and campaigned against sati, banned in 1829; Vidyasagar won the widow remarriage law of 1856; Jotirao Phule fought caste`,
+    oneLiner: t`Rammohun Roy founded the Brahmo Sabha (1828), later the Brahmo Samaj, and campaigned against sati, banned in 1829; Vidyasagar won the widow remarriage law of 1856; Jyotirao Phule fought caste`,
     prereqs: [], ext: [], sources: [M("19th Century Social and Religious Reform")],
   },
   {
