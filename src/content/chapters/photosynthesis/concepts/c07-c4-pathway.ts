@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { c4Pathway, kranzAnatomy } from "../figures.ts";
 
 const t = String.raw;
 
@@ -19,7 +19,7 @@ export const c07: Concept = {
     formal: [
       {
         title: "Hatch-Slack pathway",
-        figure: bookFigure({ src: "/figures/photosynthesis/c4-pathway.webp", ratio: 1.965, book: BALBHARATI_XI_BIO, fig: "Fig. 12.13", alt: "The textbook's C4 pathway: in the mesophyll cell PEP takes up CO2 to give oxaloacetate and malate; in the bundle sheath cell malate gives CO2 to the Calvin cycle and pyruvate returns", marks: [mark([1.74, 4.18], 1.37, 0.26, 1), mark([3.7, 3.17], 1.24, 0.26, 1), mark([1.77, 0.63], 1.77, 0.26, 2), mark([5.1, 0.45], 1.17, 0.26, 2), mark([5.93, 1.57], 0.83, 0.26, 3)] }),
+        figure: c4Pathway,
         points: [
           t`Mesophyll: **PEP** accepts $\ce{CO2}$ by PEPCO, giving 4-carbon **OAA**, then malic acid.`,
           t`Bundle sheath: malic acid gives pyruvic acid and $\ce{CO2}$ for the Calvin cycle.`,
@@ -28,7 +28,7 @@ export const c07: Concept = {
       },
       {
         title: "Kranz anatomy and cost",
-        figure: bookFigure({ src: "/figures/photosynthesis/kranz-anatomy.webp", ratio: 1.318, book: BALBHARATI_XI_BIO, fig: "Fig. 12.12", alt: "The textbook's cross section of a C4 leaf: each vascular bundle is ringed by large bundle sheath cells, with mesophyll cells around them" }),
+        figure: kranzAnatomy,
         points: [
           t`Mesophyll chloroplasts are small with well-developed grana; bundle sheath ones are large with poor grana.`,
           t`One glucose costs 30 ATP, against 18 in $\mathrm{C_3}$ plants.`,

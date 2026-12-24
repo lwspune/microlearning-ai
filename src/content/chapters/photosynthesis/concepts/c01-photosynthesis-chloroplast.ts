@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { chloroplastInside, lightAndDark } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,7 +16,7 @@ export const c01: Concept = {
       t`It uses $\ce{CO2}$ and water, and gives out oxygen.`,
       t`It runs in the **chloroplast**: light steps in the thylakoids, dark steps in the stroma.`,
     ],
-    figure: bookFigure({ src: "/figures/photosynthesis/light-dark-relation.webp", ratio: 1.531, book: BALBHARATI_XI_BIO, fig: "Fig. 12.9", alt: "The textbook's chloroplast: light and water enter the light reactions in the grana, which pass ATP and NADPH to the dark reactions in the stroma; oxygen and glucose come out" }),
+    figure: lightAndDark,
     formal: [
       {
         title: "Why it matters",
@@ -28,7 +28,7 @@ export const c01: Concept = {
       },
       {
         title: "Inside the chloroplast",
-        figure: bookFigure({ src: "/figures/photosynthesis/chloroplast.webp", ratio: 1.054, book: BALBHARATI_XI_BIO, fig: "Fig. 12.1", alt: "The textbook's chloroplast cut open: stacks of thylakoids (grana) joined by lamellae, lying in the stroma inside a double membrane", marks: [mark([1.49, 7.37], 1.53, 0.48, 1), mark([8.94, 3.655], 1.93, 0.95, 1), mark([0.99, 5.45], 1.37, 0.48, 2)] }),
+        figure: chloroplastInside,
         points: [
           t`The **light reaction** runs in the **thylakoid membranes** of the grana.`,
           t`The **dark reaction** enzymes lie in the **stroma**, outside the thylakoids.`,

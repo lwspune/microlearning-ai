@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
+import { pigmentSpectra, twoSpectra, visibleLight } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,11 +16,11 @@ export const c02: Concept = {
       t`Chlorophyll a and b absorb blue, violet and red; green passes.`,
       t`**Accessory pigments** (chlorophyll b, carotenes, xanthophylls) catch more light for chlorophyll a.`,
     ],
-    figure: bookFigure({ src: "/figures/photosynthesis/spectrum.webp", ratio: 1.507, book: BALBHARATI_XI_BIO, fig: "Fig. 12.2", alt: "The textbook's electromagnetic spectrum, with visible light from about 400 to 700 nm spread out from violet to red" }),
+    figure: visibleLight,
     formal: [
       {
         title: "Two spectra",
-        figure: bookFigure({ src: "/figures/photosynthesis/action-spectrum.webp", ratio: 1.382, book: BALBHARATI_XI_BIO, fig: "Fig. 12.4", alt: "The textbook's action spectrum: the rate of photosynthesis and the absorption of chlorophyll both peak in blue and red and dip in green" }),
+        figure: twoSpectra,
         points: [
           t`**Absorption spectrum**: light absorbed by each pigment at each wavelength.`,
           t`**Action spectrum**: rate of photosynthesis at each wavelength; mainly red and blue drive it.`,
@@ -29,7 +29,7 @@ export const c02: Concept = {
       },
       {
         title: "Antenna pigments",
-        figure: bookFigure({ src: "/figures/photosynthesis/absorption-spectrum.webp", ratio: 1.658, book: BALBHARATI_XI_BIO, fig: "Fig. 12.3", alt: "The textbook's absorption spectrum: chlorophyll a, chlorophyll b and carotenoids absorb at different wavelengths between 400 and 700 nm" }),
+        figure: pigmentSpectra,
         points: [
           t`Antenna molecules surround each reaction centre, $\mathrm{P_{680}}$ or $\mathrm{P_{700}}$.`,
           t`They absorb many wavelengths and pass the energy to the centre.`,

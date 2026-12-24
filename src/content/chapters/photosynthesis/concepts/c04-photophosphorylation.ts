@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
+import { cyclicFlow } from "../figures.ts";
 import { zScheme } from "../zScheme.ts";
 
 const t = String.raw;
@@ -20,7 +20,7 @@ export const c04: Concept = {
     formal: [
       {
         title: "Cyclic flow",
-        figure: bookFigure({ src: "/figures/photosynthesis/cyclic-photophosphorylation.webp", ratio: 0.702, book: BALBHARATI_XI_BIO, fig: "Fig. 12.7", alt: "The textbook's cyclic photophosphorylation: an electron from PS I passes through ferredoxin, cytochromes and plastocyanin back to PS I, making ATP on the way" }),
+        figure: cyclicFlow,
         points: [
           t`Only PS-I is involved.`,
           t`No water is split, so no oxygen is evolved.`,
