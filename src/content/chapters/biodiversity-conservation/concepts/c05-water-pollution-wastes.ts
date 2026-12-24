@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { waterPollutionSources, wasteTypes, bodCompare } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c05: Concept = {
       t`**BOD** (biochemical oxygen demand) measures organic pollution.`,
       t`Wastes can be biodegradable or not.`,
     ],
+    figure: waterPollutionSources,
     formal: [
       {
         title: "Water pollution",
+        figure: bookFigure({ src: "/figures/biodiversity-conservation/eutrophication.webp", ratio: 0.77, book: BALBHARATI_XII_BIO, fig: "Fig. 15.8", alt: "The textbook's eutrophication flow chart, bottom to top: nutrient enrichment of water; biological enrichment of water (algal bloom, planktonic algae and higher plants); death of submerged plants due to reduced light; increase in organic loading of lake; reduced contents of dissolved oxygen; death of aquatic animals including fish; loss of species diversity; stinking eutrophic lake with coloured and turbid water", marks: [mark([5.03, 7.43], 7.52, 0.48, 1), mark([5.0, 0.77], 5.62, 0.48, 2), mark([5.06, 2.335], 8.91, 1.05, 3)] }),
         points: [
           t`Organic waste raises **BOD**; dissolved oxygen falls; fish die.`,
           t`Extra phosphates and nitrates cause **eutrophication**.`,
@@ -26,6 +30,7 @@ export const c05: Concept = {
       },
       {
         title: "Wastes",
+        figure: wasteTypes,
         points: [
           t`Biodegradable: bagasse and press mud (sugar industry), food waste.`,
           t`**Ecosan** toilets compost excreta into **organic manure** in 8–9 months.`,
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`So microbes need little oxygen.`,
       ],
       answer: t`Little organic matter`,
+      figure: bodCompare,
     },
     visualSpec: t`A river with a sewage outfall and a falling dissolved-oxygen line downstream.`,
   },

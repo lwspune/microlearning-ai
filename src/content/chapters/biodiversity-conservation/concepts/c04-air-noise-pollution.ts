@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { airPollutants, particleSizes, coPoisoning } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`Air pollutants are **particulate** or **gaseous**.`,
       t`Noise counts as an air pollutant in India.`,
     ],
+    figure: airPollutants,
     formal: [
       {
         title: "Air pollution",
+        figure: particleSizes,
         points: [
           t`Particulates: solids (smoke, dust) and liquid droplets (**aerosols**); PM2.5 reaches deep into the lungs.`,
           t`**CO** binds haemoglobin far more readily than oxygen: giddiness, exhaustion.`,
@@ -40,6 +43,7 @@ export const c04: Concept = {
         t`CO blocks haemoglobin.`,
       ],
       answer: t`CO poisoning`,
+      figure: coPoisoning,
     },
     visualSpec: t`A city skyline under smog, with arrows from vehicles and chimneys.`,
   },

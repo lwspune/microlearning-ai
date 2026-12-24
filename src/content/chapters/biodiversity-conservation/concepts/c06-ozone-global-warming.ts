@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { ozoneShield, ozoneDepletion, greenhouseBoon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c06: Concept = {
       t`**CFCs** from industry destroy it.`,
       t`**Greenhouse gases** trap heat and warm the Earth.`,
     ],
+    figure: ozoneShield,
     formal: [
       {
         title: "Ozone depletion",
+        figure: ozoneDepletion,
         points: [
           t`CFCs (refrigerants, aerosol sprays, fire extinguishers) release **chlorine**, a catalyst that breaks ozone.`,
           t`The **ozone hole** is over the **Antarctic**.`,
@@ -26,6 +30,7 @@ export const c06: Concept = {
       },
       {
         title: "Greenhouse effect",
+        figure: bookFigure({ src: "/figures/biodiversity-conservation/greenhouse-effect.webp", ratio: 1.711, book: BALBHARATI_XII_BIO, fig: "Fig. 15.10", alt: "The textbook's greenhouse effect, natural beside human-enhanced: solar radiation passes the greenhouse gases (CO2, CH4, N2O) to the Earth, which re-radiates heat; naturally more heat escapes into space, but with more greenhouse gases less heat escapes and more is re-emitted back to the Earth", marks: [mark([3.69, 2.23], 2.11, 0.3, 1), mark([1.76, 2.88], 0.64, 0.61, 1), mark([7.58, 4.5], 2.3, 0.65, 3)] }),
         points: [
           t`$\ce{CO2}$, $\ce{CH4}$ and others absorb **infrared** re-emitted by the Earth.`,
           t`Naturally a boon: without it the Earth would be −18 °C, not 15 °C.`,
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`Extra gases from humans overheat it.`,
       ],
       answer: t`Natural warmth, but human excess warms the planet`,
+      figure: greenhouseBoon,
     },
     visualSpec: t`The Earth with sunlight coming in and infrared heat partly trapped by a gas layer.`,
   },
