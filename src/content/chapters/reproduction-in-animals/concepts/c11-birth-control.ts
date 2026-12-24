@@ -21,7 +21,7 @@ export const c11: Concept = {
     formal: [
       {
         title: "Temporary methods",
-        figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.265, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([1.73, 2.31], 0.97, 0.48, 3), mark([8.2, 7.04], 1.53, 0.48, 3)] }),
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.002, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([1.73, 2.65], 0.97, 0.48, 3), mark([8.2, 7.38], 1.53, 0.48, 3)] }),
         points: [
           t`Natural: avoiding intercourse around ovulation (the rhythm method).`,
           t`Mechanical (barrier) means: **condoms**, diaphragms and IUDs.`,
@@ -40,7 +40,7 @@ export const c11: Concept = {
     ],
     worked: {
       prompt: t`How does a Copper-T prevent pregnancy?`,
-      figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.265, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([9.21, 2.55], 1.4, 0.48, 1), mark([1.73, 2.31], 0.97, 0.48, 1), mark([8.2, 7.04], 1.53, 0.48, 2)] }),
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.002, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([9.21, 2.89], 1.4, 0.48, 1), mark([1.73, 2.65], 0.97, 0.48, 1), mark([8.2, 7.38], 1.53, 0.48, 2)] }),
       steps: [
         t`It sits in the uterus.`,
         t`Its copper ions reduce sperm movement and fertilizing power.`,

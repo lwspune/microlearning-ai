@@ -22,7 +22,7 @@ const fig = (alt: string, height: number, elements: FigureElement[]): Figure => 
 
 /** C01 Methods: binary fission, budding, gemmules, fragmentation, one row each (steps 1 to 4). */
 export const asexualMethods = fig(
-  "Four rows. Binary fission in Amoeba: one cell becomes two. Budding in Hydra: a bud grows on the parent and separates. Gemmules in sponges: an internal bud of archaeocytes grows into a new sponge. Fragmentation in Planaria: three pieces become three worms",
+  "Four rows. Binary fission in Amoeba: one cell becomes two. Budding in Hydra: a bud grows on the parent and separates. Gemmules in sponges: an internal bud of archaeocytes grows into a new sponge. Fragmentation in Planaria: two pieces become two worms",
   5.3,
   [
     box([2.75, 4.6], 5.2, "Binary fission: Amoeba", 1),
@@ -47,11 +47,10 @@ export const asexualMethods = fig(
     text([7.55, 2.0], "new sponge", "e", 3),
 
     box([2.75, 0.7], 5.2, "Fragmentation: Planaria", 4),
-    box([5.85, 0.7], 0.5, "", 4, "muted", 0.3),
-    box([6.55, 0.7], 0.5, "", 4, "muted", 0.3),
-    box([7.25, 0.7], 0.5, "", 4, "muted", 0.3),
-    arrow([7.7, 0.7], [8.35, 0.7], 4),
-    text([8.45, 0.7], "3 worms", "e", 4),
+    box([6.0, 0.7], 0.7, "", 4, "muted", 0.3),
+    box([6.85, 0.7], 0.7, "", 4, "muted", 0.3),
+    arrow([7.4, 0.7], [8.15, 0.7], 4),
+    text([8.3, 0.7], "2 worms", "e", 4),
   ],
 );
 
@@ -80,11 +79,11 @@ export const semenAndGlands = fig(
   5.4,
   [
     text([5, 5.15], "share of semen (approximate)", "s", 1),
-    box([3.2, 4.2], 6, "Seminal vesicles 60%", 1),
-    text([3.2, 3.75], "fructose: energy for sperms", "s", 1),
-    box([7.7, 4.2], 3, "Prostate 30%", 2, "good"),
-    box([9.6, 4.2], 0.8, "", 2, "muted"),
-    text([9.6, 3.75], "rest", "s", 2),
+    box([3.15, 4.2], 5.7, "Seminal vesicles 60%", 1),
+    text([3.15, 3.75], "fructose: energy for sperms", "s", 1),
+    box([7.425, 4.2], 2.85, "Prostate 30%", 2, "good"),
+    box([9.325, 4.2], 0.95, "", 2, "muted"),
+    text([9.325, 3.75], "rest", "s", 2),
     box([2.0, 2.2], 3.6, "Cowper's glands", 3),
     arrow([3.9, 2.2], [4.7, 2.2], 3),
     box([7.4, 2.2], 5, "lubricating secretion", 3, "muted"),
@@ -138,7 +137,7 @@ export const femaleOrgans = fig(
     ...wallBands(7.3, 4.6, 4.3, 2),
     { kind: "circle", centre: [7.3, 1.25], r: 0.3, step: 3, tone: "good" },
     arrow([7.3, 1.6], [7.3, 2.25], 3, "good"),
-    text([6.9, 1.25], "embryo implants", "w", 3, "good"),
+    text([7.3, 0.85], "embryo implants", "s", 3, "good"),
   ],
 );
 
@@ -159,8 +158,8 @@ export const spermatidCount = fig(
   3.0,
   [
     box([5, 2.4], 7, "30 secondary spermatocytes (n)", 1),
-    arrow([5, 2.05], [5, 1.25], 1),
-    text([5.2, 1.65], "meiosis II: each gives 2", "e", 1),
+    arrow([2.5, 2.05], [2.5, 1.25], 1),
+    text([2.5, 1.65], "meiosis II: each gives 2", "e", 1),
     box([5, 0.9], 7, "30 × 2 = 60 spermatids (n)", 2, "good"),
   ],
 );
@@ -171,20 +170,20 @@ export const unequalDivision = fig(
   7.6,
   [
     text([5, 7.4], "in the ovary: one oocyte → one ovum", "s", 1),
-    { kind: "circle", centre: [2.2, 6.0], r: 0.75, step: 2 },
-    text([3.2, 6.0], "primary oocyte (2n)", "e", 2, "accent"),
-    arrow([2.2, 5.15], [2.2, 4.55], 3),
-    text([2.0, 4.85], "meiosis I", "w", 3),
-    { kind: "circle", centre: [2.2, 3.7], r: 0.75, step: 3 },
-    text([3.2, 3.95], "secondary oocyte (n)", "e", 3, "accent"),
-    { kind: "circle", centre: [3.35, 3.2], r: 0.18, step: 3, tone: "muted" },
-    text([3.75, 3.2], "1st polar body", "e", 3),
-    arrow([2.2, 2.85], [2.2, 2.25], 3),
-    text([2.0, 2.55], "meiosis II", "w", 3),
-    { kind: "circle", centre: [2.2, 1.4], r: 0.75, step: 3, tone: "good" },
-    text([3.2, 1.65], "ovum (n)", "e", 3, "good"),
-    { kind: "circle", centre: [3.35, 0.9], r: 0.18, step: 3, tone: "muted" },
-    text([3.75, 0.9], "2nd polar body", "e", 3),
+    { kind: "circle", centre: [3.0, 6.0], r: 0.75, step: 2 },
+    text([4.0, 6.0], "primary oocyte (2n)", "e", 2, "accent"),
+    arrow([3.0, 5.15], [3.0, 4.55], 3),
+    text([2.75, 4.85], "meiosis I", "w", 3),
+    { kind: "circle", centre: [3.0, 3.7], r: 0.75, step: 3 },
+    text([4.0, 3.95], "secondary oocyte (n)", "e", 3, "accent"),
+    { kind: "circle", centre: [4.15, 3.2], r: 0.18, step: 3, tone: "muted" },
+    text([4.55, 3.2], "1st polar body", "e", 3),
+    arrow([3.0, 2.85], [3.0, 2.25], 3),
+    text([2.75, 2.55], "meiosis II", "w", 3),
+    { kind: "circle", centre: [3.0, 1.4], r: 0.75, step: 3, tone: "good" },
+    text([4.0, 1.65], "ovum (n)", "e", 3, "good"),
+    { kind: "circle", centre: [4.15, 0.9], r: 0.18, step: 3, tone: "muted" },
+    text([4.55, 0.9], "2nd polar body", "e", 3),
   ],
 );
 
@@ -311,8 +310,10 @@ export const contraceptiveTree = fig(
     arrow([6.0, 2.45], [7.1, 1.95], 3),
     box([2.6, 1.6], 3.6, "Temporary", 3, "good"),
     box([7.4, 1.6], 3.6, "Permanent", 3, "bad"),
-    text([2.6, 1.1], "rhythm, barriers, IUDs, pills", "s", 3),
-    text([7.4, 1.1], "vasectomy, tubectomy", "s", 3),
+    text([2.6, 1.15], "rhythm, barriers,", "s", 3),
+    text([2.6, 0.7], "IUDs, pills", "s", 3),
+    text([7.4, 1.15], "vasectomy,", "s", 3),
+    text([7.4, 0.7], "tubectomy", "s", 3),
   ],
 );
 
