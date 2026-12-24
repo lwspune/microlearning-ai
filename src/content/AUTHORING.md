@@ -144,6 +144,18 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
       place each site with `geo(longitude, latitude)` from its real
       coordinates, never by eye. `around: { lon: [a, b], lat: [c, d] }`
       zooms in.
+    - **Helpers.** `bookFigure({ src, ratio, book, fig, alt, marks })` and
+      `mark(at, w, h, step)` ([figures/book.ts](../figures/book.ts)) write a
+      textbook figure and box its labels: crop-figure.py prints each book
+      label's centre and size, so a mark sits exactly on it (a `blank=` box
+      paints over a line of body text that pokes into the crop).
+      `timeline(alt, reigns, { ticks })`
+      ([figures/timeline.ts](../figures/timeline.ts)) draws reigns or
+      dynasties as bars to scale, one row per name; keep tick years at least
+      40 px apart. A textbook figure too small to read on a screen is
+      redrawn with boxes and arrows after the book's figure (Photosynthesis
+      `zScheme.ts`). Give every mark, place and bar the step of the point
+      that names it, and check the slides on `/review/<chapter>/<concept>/slides`.
     (Added 2026-10-21: equal scales had flattened Std X charts and hidden their
     numbers.)
 
