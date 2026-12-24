@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { biodiversityLoss, humanRole, inExSitu, sacredGrove } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`Humans cause most of it, and can stop it.`,
       t`Conservation is in situ or ex situ.`,
     ],
+    figure: biodiversityLoss,
     formal: [
       {
         title: "Two ways",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`**Ex situ**: away from it, e.g. zoos and botanical gardens.`,
           t`In situ protects whole communities.`,
         ],
+        figure: inExSitu,
       },
       {
         title: "Human role",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`Individuals can avoid collecting from the wild.`,
           t`Save water, energy and paper; plant native trees.`,
         ],
+        figure: humanRole,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`That is in its natural habitat.`,
       ],
       answer: t`In situ`,
+      figure: sacredGrove,
     },
     visualSpec: t`Two columns: a sacred grove (in situ) and a zoo (ex situ).`,
   },

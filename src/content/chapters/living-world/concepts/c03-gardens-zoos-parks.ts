@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
+import { biodiversityPark, labelBoard, livingAids } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`They help study, teaching and conservation.`,
       t`Each gives conditions close to the natural habitat.`,
     ],
+    figure: livingAids,
     formal: [
       {
         title: "Gardens and zoos",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`Green houses give plants from other regions controlled conditions.`,
           t`**Zoological parks** keep wild animals in captivity with habitat-like conditions; animals are **acclimatised**.`,
         ],
+        figure: bookFigure({ src: "/figures/living-world/banyan.webp", ratio: 2.535, book: BALBHARATI_XI_BIO, fig: "Fig. 1.2", alt: "The textbook's photographs of the botanical garden at Kolkata: the great banyan tree, more than 255 years old, with its many prop roots, and its label board" }),
       },
       {
         title: "Biodiversity parks",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`It forms a **self-sustaining** community on degraded land.`,
           t`Example: Late Uttamrao Patil biodiversity park, Gureghar, Mahabaleshwar.`,
         ],
+        figure: biodiversityPark,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`That helps visitors identify it.`,
       ],
       answer: t`For identification`,
+      figure: labelBoard,
     },
     visualSpec: t`Three panels: a labelled botanical garden, a zoo enclosure, a biodiversity park on once-barren land.`,
   },

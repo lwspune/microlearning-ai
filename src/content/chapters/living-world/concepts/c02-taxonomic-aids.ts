@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { aidsTree, keyFloraMuseum, yearBars } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Some keep specimens; some help identify them.`,
       t`They let organisms be studied all year.`,
     ],
+    figure: aidsTree,
     formal: [
       {
         title: "Herbarium",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`The **label** at the **lower right corner** records date, place, local name, collector and notes.`,
           t`Useful for seasonal plants, studied all year.`,
         ],
+        figure: bookFigure({ src: "/figures/living-world/herbarium.webp", ratio: 0.984, book: BALBHARATI_XI_BIO, fig: "Fig. 1.1", alt: "The textbook's herbarium sheet: a dried, pressed plant with leaves, a flower and pods mounted on a sheet, with the label of the college herbarium in the lower right corner giving botanical name, common name, family, uses and locality", marks: [mark([7.34, 1.5], 4.2, 2.7, 2)] }),
       },
       {
         title: "Keys, floras and museums",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`A **manual** gives keys to identify the species of an area; a **flora** is the plant life of an area.`,
           t`A **museum** keeps preserved specimens and herbaria.`,
         ],
+        figure: keyFloraMuseum,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`A herbarium specimen lasts all year.`,
       ],
       answer: t`A herbarium`,
+      figure: yearBars,
     },
     visualSpec: t`A herbarium sheet: a pressed plant with its label in the lower right corner.`,
   },

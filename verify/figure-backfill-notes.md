@@ -78,3 +78,4 @@ SHOULD-FIX, all in its `figures.ts`:
 - cell-structure C06: Fig. 5.18 labels "A-C Linder", a misprint for linker (inside the crop; alt says linkers).
 - systematics C05: 3 classes of fungi (lesson) vs 4 in the book (adds Deuteromycetes, e.g. Alternaria).
 - systematics C04: Euglenoids under "plant-like" with Chrysophytes (lesson); the book gives Dinoflagellates and Euglenoids their own headings.
+- living-world C05: examples man/housefly/mango/wheat (lesson, NCERT) vs China-rose/cobra (book Table 2.2); book spells Primates, lesson Primata.

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { animalTaxa, charactersShared, lionCat, plantTaxa, rankLadder, rankTree, sevenRanks } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c05: Concept = {
       t`A group at any rank, such as Mammalia, is a **taxon** (plural taxa).`,
       t`Low ranks hold close relatives; high ranks hold very different organisms.`,
     ],
+    figure: rankLadder,
     formal: [
       {
         title: "The seven ranks",
@@ -25,6 +27,7 @@ export const c05: Concept = {
           t`A **species** is one kind of organism whose members interbreed.`,
           t`These seven are the **obligate categories**: every organism has one of each.`,
         ],
+        figure: sevenRanks,
       },
       {
         title: "Each rank groups the one below",
@@ -35,6 +38,7 @@ export const c05: Concept = {
           t`A **class** groups orders: Mammalia holds Carnivora and Primata.`,
           t`A **phylum** groups classes, and a kingdom groups phyla.`,
         ],
+        figure: rankTree,
       },
       {
         title: "Characters shared",
@@ -43,6 +47,7 @@ export const c05: Concept = {
           t`So the higher the rank, the **fewer characters** its members share.`,
           t`Members of one genus share far more than members of one class.`,
         ],
+        figure: charactersShared,
       },
       {
         title: "Animals: two examples",
@@ -50,6 +55,7 @@ export const c05: Concept = {
           t`Man: *Homo sapiens*, family Hominidae, order Primata, class Mammalia, phylum Chordata.`,
           t`Housefly: *Musca domestica*, family Muscidae, order Diptera, class Insecta, phylum Arthropoda.`,
         ],
+        figure: animalTaxa,
       },
       {
         title: "Plants: two examples",
@@ -58,6 +64,7 @@ export const c05: Concept = {
           t`Wheat: *Triticum aestivum*, family Poaceae, order Poales, class Monocotyledonae, division Angiospermae.`,
           t`Plant family names end in **-aceae**; plant order names end in **-ales**.`,
         ],
+        figure: plantTaxa,
       },
     ],
     worked: {
@@ -67,6 +74,7 @@ export const c05: Concept = {
         t`The next rank up is the family, and both are Felidae.`,
       ],
       answer: t`The family`,
+      figure: lionCat,
     },
     visualSpec: t`A ladder of seven rungs from species to kingdom, with man's taxon on each rung.`,
   },
