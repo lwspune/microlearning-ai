@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c07: Concept = {
       t`Sikh bands fought the Mughals, and Ranjit Singh later united the Punjab under one rule.`,
       t`In Assam, the **Ahoms** built a strong state and resisted Mughal armies.`,
     ],
+    figure: F.regionalPowers,
     formal: [
       {
         title: "Shivaji and his wars",
+        figure: F.shivajiWars,
         points: [
           t`Shivaji (died 1680) built a kingdom with the help of powerful warrior families called **deshmukhs**.`,
           t`Mobile peasant-pastoralists, the **kunbis**, were the backbone of his army.`,

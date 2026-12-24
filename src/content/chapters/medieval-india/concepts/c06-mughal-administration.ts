@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -52,6 +53,7 @@ export const c06: Concept = {
       },
       {
         title: "Provinces and their officers",
+        figure: F.provinceOfficers,
         points: [
           t`Akbar divided his empire into provinces called **subas**, each governed by a **subadar**.`,
           t`The subadar carried out both political and military functions.`,

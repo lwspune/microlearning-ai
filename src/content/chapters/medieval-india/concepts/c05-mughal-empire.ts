@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c05: Concept = {
       t`Jahangir, Shah Jahan and Aurangzeb followed, each the son of the emperor before him.`,
       t`After Aurangzeb died in 1707 the empire weakened, and invaders from Iran and Afghanistan sacked Delhi.`,
     ],
+    figure: F.mughalEmperors,
     formal: [
       {
         title: "Babur (1526 to 1530)",
+        figure: F.baburCampaigns,
         points: [
           t`Babur, a ruler from Central Asia, seized Kabul in 1504.`,
           t`In 1526 he defeated Ibrahim Lodi at the first battle of **Panipat**, and took Delhi and Agra.`,
