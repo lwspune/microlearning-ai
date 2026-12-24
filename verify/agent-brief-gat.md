@@ -168,3 +168,45 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   Typhoon Vamei (1.5° N). Give the range for the whole, then the exception, or say "almost never".
 - **Rectangles in a chart (`axes` set):** a `box` there scales its height on the x scale and draws as a thin pill;
   draw chart rectangles as `area` elements with four corner points.
+
+## English (wave 4)
+- **Authority:** standard written British English as Indian exams teach it: Wren and Martin's "High School English
+  Grammar and Composition", the Oxford and Cambridge learner's grammars and dictionaries. The institute's class notes
+  (`C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\English\Akash\`: "100 English Rules", articles, confusing words,
+  idioms, tenses) show what NDA students are taught; use them for coverage, and check every rule in them against the
+  grammars before teaching it. British spelling (colour, realise, programme).
+- **Teach a rule, then the exceptions the papers ask.** A grammar point is a rule with its common exceptions ("each takes
+  a singular verb; but in *they each have*, *each* follows a plural subject"). No rule is "always" unless the grammars
+  say so.
+- **Usage that varies is never the key.** Where British and American English differ, or careful writers disagree (*different
+  from / to / than*, a collective noun with a plural verb, *in / on the weekend*, split infinitives, *who* for *whom* in
+  speech, the serial comma), don't build an item on it. Teach the form every grammar accepts and mention the variation in
+  one point if the papers ask it. Where a PYQ row's key rests on such a variant, list it under "Errata" as doubtful.
+- **One defensible answer.** English items fail when two options can both be argued. For each wrong option, name the rule
+  it breaks or the sense it misses; if you can't, the option is not wrong enough: replace it. "No error" / "No
+  improvement" is the key only when the sentence is fully correct; check it word by word.
+- **Distractors come from Indian-English habits and stated mix-ups**, each a misconception: *discuss about*, *return back*,
+  *cope up with*, *one of my friend*, *since two years*, *I am knowing*, *each of the boys have*, *he is senior than me*,
+  *the Ganges* vs *Ganges*, a synonym that only looks like the word (*eminent* for *imminent*), the antonym offered as a
+  synonym, a word with the right topic but the wrong sense (*frugal* for *greedy*).
+- **Sentences and passages:** write your own items; a PYQ row's sentence may be used as is and cited. Use Indian names
+  and settings, never a real living person. A reading or cloze item carries its own short passage in the stem (60 to 120
+  words, written by you; it may serve two or three items, each stem repeating it), and the question after it.
+- **Showing the tested part:** bold the word or phrase being tested (`**amiable**`). For spotting errors, write the
+  sentence in the stem with its parts marked `(a) … (b) … (c) …`, and make the options the parts plus "No error"
+  (`a`, `b`, `c`, `no_error`, each with `text=`). For PQRS, give the parts as `P: …`, `Q: …` lines and options as orders
+  (`qprs` with `text="Q P R S"`).
+- **Methods are lessons too.** Vocabulary, idioms, reading, cloze and rearrangement concepts teach a method (break the
+  word into parts, test each option in the sentence, find the pronoun's noun). The hook shows the method winning on a
+  real PYQ; the formal slides give its steps, each with a short example; the items make the student use it on new
+  words or sentences, not recall the lesson's own examples.
+- **Lists to learn:** a concept may teach a short list (roots, idioms, collocations, confusable pairs) of at most about
+  30 entries over its slides, the ones the papers ask most (count them in the pack). No dictionary dumps.
+- **Figures:** few, and only where a picture teaches more than a sentence: a tense timeline (the past, the present and
+  the future as a line, with the action drawn as a point, a span or a span up to now), the chain of a paragraph's
+  links, a word split into its parts. Draw them yourself with `segment`, `vector`, `box`, `area` and `label`; keep them
+  short and readable at 390 px. Shift tables (active to passive, direct to indirect, degrees of comparison) are
+  `$$\begin{array}{l|l} ... \end{array}$$` tables in a point: at most 2 columns, at most 6 rows. No FIGURE REQUESTs:
+  English has no book figures to crop.
+- **Spelling of options:** the options of a vocabulary or spelling item must be real words or the misspellings the
+  papers give; never invent a word.
