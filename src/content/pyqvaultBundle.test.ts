@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { chapters } from "./chapters";
 import { courses, partScope, partsOf, resolveEntry } from "./courses";
-import { PYQVAULT_TARGETS, pyqvaultBundle } from "./pyqvaultBundle";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { PYQVAULT_TARGETS, bundleImages, pyqvaultBundle } from "./pyqvaultBundle";
 import { toSeedPayload } from "./seedPayload";
 
 describe("pyqvaultBundle", () => {
@@ -119,6 +121,14 @@ describe("pyqvaultBundle", () => {
   it("refuses a chapter with no standard when the target takes every standard", () => {
     const noYear = chapters.map((c) => (c.slug === "binary-numbers" ? { ...c, standard: undefined } : c));
     expect(() => pyqvaultBundle([{ course: "nda", exam: "nda", subject: "maths" }], courses, noYear, true)).toThrow(/binary-numbers/);
+  });
+
+  it("lists every image the bundle's figures show, once each, and each file exists under public/", () => {
+    const images = bundleImages(bundle);
+    expect(images).toContain("/figures/photosynthesis/absorption-spectrum.webp");
+    expect(new Set(images).size).toBe(images.length);
+    expect(images).toEqual([...images].sort());
+    for (const src of images) expect(existsSync(join("public", src)), src).toBe(true);
   });
 
   it("refuses a target whose course does not exist", () => {

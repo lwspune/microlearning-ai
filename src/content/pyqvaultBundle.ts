@@ -115,3 +115,21 @@ export function pyqvaultBundle(targets: BundleTarget[], catalog: Course[], chapt
     chapters: chapters.filter((c) => used.has(c.slug)).map((c) => toSeedPayload(c, verified)),
   };
 }
+
+/**
+ * Every image file (`/figures/...` under public/) the bundle's figures show, sorted, once each. PYQ Vault serves no
+ * copy of this app's public/, so the export ships these files beside bundle.json.
+ */
+export function bundleImages(bundle: PyqVaultBundle): string[] {
+  const found = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") {
+      const o = v as Record<string, unknown>;
+      if (o.kind === "image" && typeof o.src === "string") found.add(o.src);
+      Object.values(o).forEach(walk);
+    }
+  };
+  walk(bundle.chapters);
+  return [...found].sort();
+}
