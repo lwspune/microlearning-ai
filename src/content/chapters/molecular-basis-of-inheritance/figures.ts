@@ -55,15 +55,15 @@ export const geneticMaterial = fig(
 
 export const griffith = book("griffith", 1.208, "4.1",
   "The textbook's Griffith experiment: four mice injected with rough strain (alive), smooth strain (dead), heat-killed smooth strain (alive), and rough strain with heat-killed smooth strain (dead)",
-  [mark([1.2, 7.22], 2.11, 0.91, 1), mark([3.36, 7.22], 2.03, 0.91, 1), mark([8.65, 7.42], 2.54, 1.42, 2), mark([8.75, 0.29], 1.9, 0.39, 2)]);
+  [mark([2.28, 7.22], 4.2, 0.91, 1), mark([8.65, 7.42], 2.54, 1.42, 2), mark([8.75, 0.29], 1.9, 0.39, 2)]);
 
 export const avery = book("avery", 1.757, "4.2",
   "The textbook's Avery experiment: rough strain R mixed with heat-killed smooth strain S; with protease added the mouse is dead, with DNase added the mouse is alive",
   [mark([4.35, 4.25], 1.99, 0.44, 1), mark([7.62, 3.22], 2.28, 0.44, 2)]);
 
-export const hersheyChase = book("hershey-chase", 0.812, "4.3",
+export const hersheyChase = book("hershey-chase", 0.84, "4.3",
   "The textbook's Hershey–Chase experiment: phages with sulfur-labelled protein capsules (left) and phosphorus-labelled DNA cores (right) go through infection, blending and centrifugation; phosphorus is found in the cells, sulfur only in the supernatant",
-  [mark([5.05, 10.8], 2.45, 0.93, 1), mark([8.95, 11.27], 2.22, 1.47, 1), mark([7.65, 2.02], 4.64, 0.4, 2)]);
+  [mark([4.94, 10.45], 2.5, 0.95, 1), mark([8.73, 10.91], 2.3, 1.45, 1), mark([7.46, 1.96], 4.6, 0.45, 2)]);
 
 /* ---------- C02 DNA and RNA structure ---------- */
 
@@ -107,7 +107,7 @@ export const nucleotideHelix = (() => {
 
 export const antiparallel = fig(
   "Two DNA strands side by side: the left runs 5′ to 3′ downwards, the right 5′ to 3′ upwards. Rungs A = T, G ≡ C and T = A join them, marked 2, 3 and 2 hydrogen bonds. The sugar is deoxyribose",
-  [-0.9, 6.3],
+  [-1.4, 6.3],
   [
     ...at(1, [
       arrow([3, 5.5], [3, 0.6]),
@@ -122,7 +122,7 @@ export const antiparallel = fig(
       seg([3, 3.0], [7, 3.0], "muted"), box([5, 3.0], 1.8, 0.6, "G ≡ C"), text([7.3, 3.0], "3 H-bonds", "e"),
       seg([3, 1.5], [7, 1.5], "muted"), box([5, 1.5], 1.8, 0.6, "T = A"), text([7.3, 1.5], "2 H-bonds", "e"),
     ]),
-    text([5, -0.45], "amount: A = T and G = C", "n", 3, "accent"),
+    text([5, -1.25], "amount: A = T and G = C", "n", 3, "accent"),
     text([2.7, 3.0], "deoxyribose", "w", 4),
   ],
 );
@@ -173,7 +173,7 @@ export const beadsOnString = book("beads-on-string", 1.811, "4.7 A",
 
 export const nucleosome = book("nucleosome", 1.452, "4.5",
   "The textbook's nucleosome: an octamer of histones H2A, H2B, H3 and H4, with DNA wrapped around it and H1 histone holding the DNA where it enters and leaves",
-  [mark([3.83, 0.37], 4.45, 0.52, 1), mark([9.22, 1.95], 1.12, 0.52, 2), mark([8.77, 4.23], 2.38, 0.52, 3)]);
+  [mark([3.83, 0.37], 4.45, 0.52, 1), mark([9.22, 1.95], 1.12, 0.52, 2), mark([8.68, 4.23], 2.3, 0.52, 3)]);
 
 const tangle = (cx: number, cy: number): FigureElement => {
   const pts: Pt[] = [];
@@ -245,8 +245,8 @@ export const meselson = fig(
       arrow([5.25, 3.6], [7.25, 3.6], "muted"),
       text([6.25, 3.7], "40 min", "n"),
       text([7.9, 5.6], "Generation II", "n"),
-      text([7.9, 1.6], "¹⁴N ¹⁴N  ¹⁴N ¹⁵N", "s", undefined, "accent"),
-      text([7.9, 0.95], "Light   Hybrid", "s"),
+      text([7.9, 1.6], "¹⁴N ¹⁴N, ¹⁴N ¹⁵N", "s", undefined, "accent"),
+      text([7.9, 0.95], "Light, Hybrid", "s"),
     ]),
   ],
 );
@@ -270,12 +270,12 @@ export const forkEnzymes = fig(
     seg([4, 2.7], [9.7, r3(down(9.7))]),
     box([4.4, 3.0], 1.9, 0.55, "Helicase", "accent", 1),
     ...at(2, [box([1.8, 4.4], 3.0, 0.6, "Topoisomerase", "muted"), arrow([1.8, 4.1], [1.8, 3.45], "muted")]),
-    ...lagging(5.0, 6.2),
+    ...lagging(5.3, 6.2),
     ...lagging(6.5, 7.7),
     ...lagging(8.0, 9.2),
     { ...seg([9.4, r3(down(9.4) + 0.35)], [9.05, r3(down(9.05) + 0.35)], "bad"), step: 3 },
     { ...arrow([9.05, r3(down(9.05) + 0.35)], [5.4, r3(down(5.4) + 0.35)], "good"), step: 4 },
-    ...at(3, [text([5.5, 4.75], "RNA primer", "n"), seg([5.4, 4.75], [5.15, r3(up(5.15) - 0.25)], "muted")]),
+    ...at(3, [text([5.5, 4.75], "RNA primer", "n"), seg([5.5, 4.75], [5.45, r3(up(5.45) - 0.25)], "muted")]),
     box([7.4, 3.0], 3.3, 0.55, "DNA polymerase", "good", 4),
     ...at(5, [text([8.1, 5.55], "Ligase", "n"), seg([8.0, 5.55], [7.85, r3(up(7.85) - 0.3)], "muted")]),
   ],
@@ -283,7 +283,7 @@ export const forkEnzymes = fig(
 
 export const replicationFork = book("replication-fork", 1.194, "4.8",
   "The textbook's replication fork: the leading strand is built continuously along the leading template; the lagging strand is built discontinuously as Okazaki fragments, each started by an RNA primer",
-  [mark([7.68, 2.05], 2.5, 2.3, 1), mark([8.18, 4.63], 2.82, 2.48, 2), mark([8.97, 7.55], 1.92, 1.03, 2)]);
+  [mark([7.68, 2.05], 2.5, 2.3, 1), mark([8.18, 4.72], 2.82, 2.3, 2), mark([8.97, 7.55], 1.92, 1.03, 2)]);
 
 export const primer = fig(
   "A template strand, 3′ to 5′. DNA polymerase sits on it but cannot start a strand alone. An RNA primer pairs with the template and gives a free 3′ end; DNA polymerase extends new DNA from it",
@@ -305,9 +305,9 @@ export const primer = fig(
 
 /* ---------- C05 Transcription ---------- */
 
-export const templateCoding = book("template-coding", 1.157, "4.11",
+export const templateCoding = book("template-coding", 1.097, "4.11",
   "The textbook's template and coding strands: mRNA 5′ AGUCAGUACAUG 3′ is complementary to the template strand of DNA (antisense strand) and has the same sequence as the coding strand (sense strand), with U in place of T",
-  [mark([4.48, 0.8], 3.26, 1.4, 2), mark([0.95, 1.12], 1.56, 0.46, 3)]);
+  [mark([4.48, 0.92], 3.35, 1.55, 2), mark([0.95, 1.31], 1.6, 0.5, 3)]);
 
 export const transcriptionUnit = book("transcription-unit", 3.642, "4.10",
   "The textbook's transcription unit: a promoter, the structural gene and a terminator, along the template strand and the coding strand of DNA",
@@ -365,18 +365,44 @@ export const codeFeatures = fig(
     text([5, 5.05], "commaless: no gaps between codons", "n", 2),
     text([5, 3.05], "non-overlapping: each base in one codon", "s", 3),
     ...at(4, [
-      arrow([2.3, 2.3], [4.2, 1.5], "good"),
+      arrow([2.3, 2.3], [4.3, 1.6], "good"),
       arrow([5.0, 2.3], [5.0, 1.6], "good"),
-      arrow([7.7, 2.3], [5.8, 1.5], "good"),
+      arrow([7.7, 2.3], [5.7, 1.6], "good"),
       box([5.0, 1.25], 1.4, 0.55, "Ala", "good"),
       text([5.9, 1.25], "degenerate", "e", undefined, "good"),
     ]),
   ],
 );
 
-export const geneticCode = book("genetic-code", 1.331, "4.13",
-  "The textbook's dictionary of the genetic code: 64 codons by first, second and third letter, with their amino acids; AUG codes for Met, and UAA, UAG and UGA are stop codons",
-  [mark([1.93, 1.865], 1.55, 0.3, 1), mark([5.87, 5.3], 1.59, 0.7, 2), mark([7.84, 5.5], 1.59, 0.3, 2)]);
+const codonBox = (x: number, y: number, label: string, tone?: Tone): FigureElement => box([x, y], 1.4, 0.6, label, tone);
+
+export const geneticCode = fig(
+  "Top: the start codon AUG, with an arrow to methionine (Met). Middle: the three stop codons UAA, UAG and UGA, which code for no amino acid, so the chain ends. Bottom: the DNA codogen TAC on the template strand, with an arrow to the mRNA codon AUG copied from it",
+  [0.2, 5.8],
+  [
+    ...at(1, [
+      text([0.3, 5.0], "start codon", "e", undefined, "accent"),
+      codonBox(4.0, 5.0, "AUG", "good"),
+      arrow([4.8, 5.0], [5.9, 5.0], "good"),
+      codonBox(6.7, 5.0, "Met", "good"),
+    ]),
+    ...at(2, [
+      text([0.3, 3.3], "stop codons", "e", undefined, "accent"),
+      codonBox(4.0, 3.3, "UAA", "bad"),
+      codonBox(5.6, 3.3, "UAG", "bad"),
+      codonBox(7.2, 3.3, "UGA", "bad"),
+      text([5.6, 2.85], "no amino acid: the chain ends", "s"),
+    ]),
+    ...at(3, [
+      text([0.3, 1.2], "DNA codogen", "e", undefined, "accent"),
+      codonBox(4.0, 1.2, "TAC"),
+      arrow([4.8, 1.2], [5.9, 1.2]),
+      codonBox(6.7, 1.2, "AUG"),
+      text([4.0, 0.85], "template DNA", "s"),
+      text([6.7, 0.85], "mRNA codon", "s"),
+    ]),
+  ],
+);
 
 export const hundredCodons = fig(
   "A row of codons, codon 1, codon 2, and so on up to codon 100, each of 3 bases and each for one amino acid; 100 × 3 = 300 bases",
@@ -399,7 +425,7 @@ export const hundredCodons = fig(
 
 export const trna = book("trna", 1.255, "4.14",
   "The textbook's tRNA, the adapter molecule: its cloverleaf carries an amino acid (glutamic acid) at the amino acid attachment site, and its anticodon loop pairs with the codon on mRNA",
-  [mark([5.92, 7.56], 2.61, 0.43, 3), mark([4.02, 1.04], 1.84, 0.43, 3)]);
+  [mark([5.92, 7.56], 2.61, 0.43, 3), mark([4.02, 1.07], 1.84, 0.36, 3)]);
 
 export const translation = book("translation", 0.717, "4.15",
   "The textbook's translation: a. initiation, the initiator tRNA on the smaller sub unit at the start codon, then the larger sub unit joins, with E, P and A sites; b. elongation, a peptide link forms; c. termination, the polypeptide chain and the mRNA are released",
@@ -435,12 +461,12 @@ export const operonMap = fig(
   [
     seg([0.3, 3], [9.7, 3]),
     box([1.3, 3], 1.0, 0.7, "i", "muted"),
-    box([3.55, 3], 1.9, 0.7, "Promoter"),
-    box([5.45, 3], 1.9, 0.7, "Operator"),
-    box([6.9, 3], 1.0, 0.7, "z", "good"),
-    box([7.9, 3], 1.0, 0.7, "y", "good"),
-    box([8.9, 3], 1.0, 0.7, "a", "good"),
-    ...at(2, [seg([2.6, 2.3], [9.4, 2.3], "accent"), seg([2.6, 2.3], [2.6, 2.5], "accent"), seg([9.4, 2.3], [9.4, 2.5], "accent"), text([6.0, 2.1], "lac operon", "s", undefined, "accent")]),
+    box([3.15, 3], 2.3, 0.7, "Promoter"),
+    box([5.45, 3], 2.3, 0.7, "Operator"),
+    box([7.1, 3], 1.0, 0.7, "z", "good"),
+    box([8.1, 3], 1.0, 0.7, "y", "good"),
+    box([9.1, 3], 1.0, 0.7, "a", "good"),
+    ...at(2, [seg([2.0, 2.3], [9.6, 2.3], "accent"), seg([2.0, 2.3], [2.0, 2.5], "accent"), seg([9.6, 2.3], [9.6, 2.5], "accent"), text([5.8, 2.1], "lac operon", "s", undefined, "accent")]),
     text([5, 3.75], "E. coli", "n", 3),
   ],
 );
@@ -451,9 +477,9 @@ export const operonParts = fig(
   [
     seg([0.3, 3], [9.7, 3]),
     ...at(1, [box([1.3, 3], 1.0, 0.7, "i", "muted"), text([1.3, 2.5], "regulator", "s"), arrow([1.3, 3.4], [1.3, 4.05], "muted"), box([1.3, 4.4], 2.2, 0.6, "repressor", "bad")]),
-    ...at(2, [box([3.55, 3], 1.9, 0.7, "Promoter"), box([3.85, 5.15], 3.3, 0.6, "RNA polymerase", "muted"), arrow([3.55, 4.85], [3.55, 3.45], "muted")]),
-    box([5.45, 3], 1.9, 0.7, "Operator", "accent", 3),
-    ...at(4, [box([6.9, 3], 1.0, 0.7, "z", "good"), box([7.9, 3], 1.0, 0.7, "y", "good"), box([8.9, 3], 1.0, 0.7, "a", "good"), text([7.9, 2.5], "structural genes", "s")]),
+    ...at(2, [box([3.15, 3], 2.3, 0.7, "Promoter"), box([3.4, 5.15], 3.3, 0.6, "RNA polymerase", "muted"), arrow([3.15, 4.85], [3.15, 3.45], "muted")]),
+    box([5.45, 3], 2.3, 0.7, "Operator", "accent", 3),
+    ...at(4, [box([7.1, 3], 1.0, 0.7, "z", "good"), box([8.1, 3], 1.0, 0.7, "y", "good"), box([9.1, 3], 1.0, 0.7, "a", "good"), text([8.1, 2.5], "structural genes", "s")]),
   ],
 );
 
@@ -482,10 +508,10 @@ export const operonSwitch = fig(
       box([2.5, 3.9], 4.8, 0.55, "Inactivated repressor", "muted"),
       box([5.0, 2.95], 3.3, 0.55, "RNA polymerase", "accent"),
       arrow([4.0, 1.45], [7.0, 1.45], "good"),
-      text([5.5, 1.2], "mRNA", "s", undefined, "good"),
+      text([7.1, 1.45], "mRNA", "e", undefined, "good"),
       text([7.6, 2.2], "genes on", "e", undefined, "good"),
     ]),
-    text([5, 0.15], "lac: inducible   trp: repressible", "n", 3, "accent"),
+    text([5, 0.15], "lac: inducible; trp: repressible", "n", 3, "accent"),
   ],
 );
 
@@ -498,8 +524,8 @@ export const operonMutant = fig(
     ...at(1, [seg([3.0, 3.6], [4.0, 2.7], "bad"), seg([3.0, 2.7], [4.0, 3.6], "bad"), text([3.5, 1.7], "operator free", "s")]),
     ...at(2, [
       box([6.0, 2.95], 3.3, 0.55, "RNA polymerase", "accent"),
-      arrow([4.0, 1.1], [7.0, 1.1], "good"),
-      text([7.1, 1.1], "mRNA", "e", undefined, "good"),
+      arrow([4.6, 0.85], [7.0, 0.85], "good"),
+      text([7.1, 0.85], "mRNA", "e", undefined, "good"),
       text([7.6, 2.2], "always on", "e", undefined, "good"),
     ]),
   ],
@@ -556,10 +582,10 @@ export const codingShare = fig(
 
 const vntrRow = (y: number, name: string, n: number): FigureElement[] => [
   text([0.2, y], name, "e"),
-  box([2.4, y], 0.8, 0.55, undefined, "muted"),
-  ...Array.from({ length: n }, (_, i): FigureElement => box([r3(3.15 + i * 0.7), y], 0.7, 0.55, undefined, "accent", 2)),
-  box([r3(2.8 + n * 0.7 + 0.4), y], 0.8, 0.55, undefined, "muted"),
-  text([r3(2.8 + n * 0.7 + 1.0), y], `${n} repeats`, "e", 2),
+  box([2.8, y], 0.8, 0.55, undefined, "muted"),
+  ...Array.from({ length: n }, (_, i): FigureElement => box([r3(3.55 + i * 0.7), y], 0.7, 0.55, undefined, "accent", 2)),
+  box([r3(3.2 + n * 0.7 + 0.4), y], 0.8, 0.55, undefined, "muted"),
+  text([r3(3.2 + n * 0.7 + 1.0), y], `${n} repeats`, "e", 2),
 ];
 
 export const vntr = fig(
