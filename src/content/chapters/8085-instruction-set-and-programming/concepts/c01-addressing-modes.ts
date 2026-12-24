@@ -188,7 +188,7 @@ STA 2406H
 HLT
 \`\`\`
 
-The opcodes are LDA 3AH, \`MOV B, A\` 47H, CMA 2FH, STA 32H and HLT 76H. Name each mode and size, and give the bytes from 2100H on.`,
+The opcodes are \`LDA\` 3AH, \`MOV B, A\` 47H, \`CMA\` 2FH, \`STA\` 32H and \`HLT\` 76H. Name each mode and size, and give the bytes from 2100H on.`,
       steps: [
         t`\`LDA 2405H\`: direct, 3 bytes, at 2100H to 2102H: 3AH, then 05H, then 24H (low byte first).`,
         t`\`MOV B, A\`: register, 1 byte: 47H at 2103H.`,
