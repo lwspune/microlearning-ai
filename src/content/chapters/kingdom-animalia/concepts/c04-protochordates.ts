@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { protochordateNotochord } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`A **notochord**, a **dorsal hollow nerve cord**, and **pharyngeal gill slits**.`,
       t`**Protochordates** are chordates without a backbone.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-animalia/amphioxus.webp", ratio: 1.183, book: BALBHARATI_XI_BIO, fig: "Fig. 4.18", alt: "The textbook's Amphioxus half buried in sand: buccal cirri, vestibule, pharynx with gill slits, notochord and dorsal hollow nerve cord along the back, midgut, midgut diverticulum, atriopore, myotomes, anus and caudal fin", marks: [mark([8.39, 6.28], 1.96, 0.48, 2), mark([8.45, 5.39], 2.6, 1.0, 2), mark([3.68, 5.84], 1.59, 0.48, 2)] }),
     formal: [
       {
         title: "Protochordates",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Cephalochordata** (*Amphioxus*): notochord from **head to tail, throughout life**.`,
           t`Both are marine.`,
         ],
+        figure: protochordateNotochord,
       },
       {
         title: "Hemichordata",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`Grouped as a non-chordate phylum.`,
           t`It has gill slits but no true notochord.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/balanoglossus.webp", ratio: 0.895, book: BALBHARATI_XI_BIO, fig: "Fig. 4.16 a", alt: "The textbook's Balanoglossus: a worm-like body of proboscis, collar and a trunk with branchial, genital and hepatic regions, ending at the anus", marks: [mark([6.54, 10.65], 2.18, 0.59, 1), mark([7.09, 8.4], 1.48, 0.59, 1), mark([8.06, 6.07], 3.72, 0.59, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`Those define chordates.`,
       ],
       answer: t`It has all three chordate features`,
+      figure: bookFigure({ src: "/figures/kingdom-animalia/chordate-plan.webp", ratio: 1.657, book: BALBHARATI_XI_BIO, fig: "Chordate and Non-chordate (p. 36)", alt: "The textbook's non-chordate, with an exoskeleton, a pulsating dorsal blood vessel and a ventral nerve cord, above a chordate with a dorsal nerve cord, a notochord, gill slits, a heart, a digestive tube, an anus and a post-anal tail", marks: [mark([8.93, 2.88], 1.87, 0.49, 1), mark([1.08, 3.25], 1.95, 0.4, 1), mark([0.81, 0.59], 1.49, 0.49, 1)] }),
     },
     visualSpec: t`Amphioxus with its notochord, dorsal nerve cord and gill slits labelled.`,
   },

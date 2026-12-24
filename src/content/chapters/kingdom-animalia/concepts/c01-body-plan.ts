@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { bodyPlanLadder, earthwormPlane } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`Key features: symmetry, germ layers, body cavity.`,
       t`These sort the phyla from simple to complex.`,
     ],
+    figure: bodyPlanLadder,
     formal: [
       {
         title: "Symmetry",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`**Radial**: any plane through the central axis (jelly fish).`,
           t`**Bilateral**: only one plane, giving left and right halves (most animals).`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/symmetry.webp", ratio: 1.393, book: BALBHARATI_XI_BIO, fig: "Types of Symmetry (p. 29)", alt: "The textbook's types of symmetry: an asymmetrical sponge that no plane cuts into like halves; a radial jelly fish with two planes through its central axis; a bilateral insect with one plane down its middle", marks: [mark([1.62, 0.53], 2.8, 0.62, 1), mark([5.25, 0.49], 1.59, 0.62, 2), mark([8.72, 0.53], 2.09, 0.62, 3)] }),
       },
       {
         title: "Layers and cavity",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`**Triploblastic**: three germ layers.`,
           t`**Pseudocoelomate**: mesoderm in patches, as in *Ascaris*; acoelomates (flatworms) have no cavity.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/germ-layers.webp", ratio: 2.07, book: BALBHARATI_XI_BIO, fig: "Diploblast and Triploblast (p. 29)", alt: "The textbook's germ layers in section: a diploblast with ectoderm outside, endoderm inside around the digestive cavity and a non-living layer between them; a triploblast with mesoderm between ectoderm and endoderm", marks: [mark([1.61, 4.32], 2.11, 0.54, 1), mark([1.72, 0.49], 3.22, 0.54, 1), mark([8.1, 4.49], 2.27, 0.54, 2), mark([8.2, 0.39], 2.06, 0.54, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`That is bilateral symmetry.`,
       ],
       answer: t`Bilateral`,
+      figure: earthwormPlane,
     },
     visualSpec: t`Three outlines: an asymmetrical sponge, a radial jelly fish, a bilateral worm with its one plane.`,
   },

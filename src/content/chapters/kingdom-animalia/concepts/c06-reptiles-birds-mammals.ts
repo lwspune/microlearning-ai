@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { amnioteClasses, reptileBird, dolphinMammal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`Birds evolved for flight.`,
       t`Mammals feed young on milk.`,
     ],
+    figure: amnioteClasses,
     formal: [
       {
         title: "Reptiles and birds",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`No pinna: only a tympanum.`,
           t`**Aves**: feathers, **beak without teeth**, **hollow (pneumatic) bones**, air sacs; scales on the legs; nucleated RBCs.`,
         ],
+        figure: reptileBird,
       },
       {
         title: "Mammals",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`Hair, and an external ear (**pinna**).`,
           t`Aquatic mammals include the dolphin and whale.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/mammals.webp", ratio: 2.951, book: BALBHARATI_XI_BIO, fig: "Fig. 4.25", alt: "The textbook's mammals: Camelus, Ornithorhynchus (the duck-billed platypus) and Trachypithecus, a monkey" }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`It breathes air with lungs.`,
       ],
       answer: t`It has mammary glands`,
+      figure: dolphinMammal,
     },
     visualSpec: t`A bird's hollow bone cut open beside a mammal's solid bone.`,
   },
