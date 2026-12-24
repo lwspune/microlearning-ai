@@ -323,6 +323,13 @@ and lattices, with the current labels and steps; (b) WebGL through three.js for 
 loaded only on slides that use it). A start view that teaches on its own (phone, print, reduced motion); turn by
 keyboard as well as by drag; alt text as now.
 
+## Figure toolkit: `box` height in charts (logged 2026-12-24)
+`FigureView.tsx` draws a `box` with one scale for both sides (`[el.w * f.scale, el.h * f.scale]`). With `axes` set and
+a y range unlike the x range (a chart with years across and per cent up), the box comes out a thin pill. Found in NDA
+geography (wave 3); the lessons drew chart rectangles as four-corner `area`s instead (agent-brief-gat.md). Fix: scale
+`h` by the y scale when the figure has axes, with a test, then check every live figure that uses `box` with `axes`
+(none known; the free-layout diagrams use equal scales and are unaffected).
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
