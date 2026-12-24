@@ -210,3 +210,8 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   English has no book figures to crop.
 - **Spelling of options:** the options of a vocabulary or spelling item must be real words or the misspellings the
   papers give; never invent a word.
+- **Lessons from the first English drafts and fact-checks (2026-12-24):**
+  - **Shifted keys in PYQ Vault:** in NDA's 2019 Sep grammar rows (and at least one 2019 Apr spotting row) the options were stored with "No error" moved to the front but the key letter was left where it was, so the starred option is the one *before* the right one. The row's own solution names the right option. Before citing a row, check that its solution names the starred option; where they disagree, re-derive and list it under Errata.
+  - **Four versions of one sentence:** when the options are four versions of the same sentence, taking the most common wording at each point across the options must not spell out the key. Let each point split 2-2 (or make two distractors share a change) so no majority reading leads to the key.
+  - **"Which is correct" needs one reading:** a blank whose clue fits two options ("so we must save every drop" fits *a little* as well as *little*) has two answers. Give the clue a direction only one option fits.
+  - **Direction words:** *because, since, due to* come before the cause; *so, as a result, therefore* before the effect. Never list them together as "reason words".
