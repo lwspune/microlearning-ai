@@ -288,9 +288,9 @@ Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
 - nda/indian-geography-economy-resources-and-transport/2023 Sep 71b784cf (second-wrong-statement): option C "Salem steel plant is on the bank of the Kaveri": Salem lies on the Thirumanimutharu, not the Kaveri; key B still stands.
 - nda/indian-geography-economy-resources-and-transport/practice 85372aae (wrong-solution): key C (Kolkata) right, but the solution puts the South Eastern Railway headquarters at Bilaspur; Bilaspur is the South East Central Railway's, South Eastern is at Kolkata (Garden Reach).
 
-## PYQ Vault errata from NDA English, NOT filed (logged 2026-12-24)
+## PYQ Vault errata from NDA English, FILED 2026-12-24
 
-Found while drafting and fact-checking wave 4 (PLAN.md "NDA General Ability and Computer Science"). Waiting for the owner's word to file as `question_reports` (org 5d528776…, status open; "doubtful" rows go in as "Doubtful key, please verify:"). 10 certain shifted keys plus 94 other rows: wrong keys, doubtful keys (mostly usages the grammars disagree on), solution and formatting slips, misfiled rows. Grouped by the concept that found them.
+Found while drafting and fact-checking wave 4 (PLAN.md "NDA General Ability and Computer Science"). Waiting for the owner's word to file as `question_reports` (org 5d528776…, status open; "doubtful" rows go in as "Doubtful key, please verify:"). 10 certain shifted keys plus 94 other rows: wrong keys, doubtful keys (mostly usages the grammars disagree on), solution and formatting slips, misfiled rows. Grouped by the concept that found them. **Filed 2026-12-24** (owner: "Yes, file the errata"): 96 `question_reports` rows, one per question (duplicates merged; ea03c380, which keys its sentence correctly, left out).
 
 **Certain wrong keys: "No error" moved to option A, key letter not moved (10 rows; each row's own solution names the right option).**
 - nda/grammar/2019 Sep 2108bb2c: starred C, right D.
