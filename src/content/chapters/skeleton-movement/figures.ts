@@ -72,7 +72,7 @@ export const sarcomereWorked: Figure = sarcomere(
 
 // ---- C02 Muscle contraction --------------------------------------------------------------------------------
 
-const L = 2.5, R = 7.5, CW = 4.8, FW = 4.5;
+const L = 2.5, R = 7.5, CW = 4.8, FW = 4.7;
 
 /** Formal "Contraction": the book's Chart 16.5, down the left column and up the right. */
 export const contractionFlow: Figure = {
@@ -322,19 +322,19 @@ export const osteoporosisCauses: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0.5, 4.7] },
   elements: [
-    box([2.25, OY[0]], 4.3, "Ageing", "muted", 2),
-    box([2.25, OY[1]], 4.3, "Less estrogen", "muted", 2),
-    box([2.25, OY[2]], 4.3, "Low calcium", "muted", 2),
-    box([2.25, OY[3]], 4.3, "Vitamin D deficiency", "muted", 2),
-    box([2.25, OY[4]], 4.3, "Excess parathormone", "muted", 3),
-    ...OY.slice(0, 4).map((y) => line([4.4, y], [4.65, y], "muted", 2)),
-    line([4.4, OY[4]], [4.65, OY[4]], "muted", 3),
+    box([2.3, OY[0]], 4.5, "Ageing", "muted", 2),
+    box([2.3, OY[1]], 4.5, "Less estrogen", "muted", 2),
+    box([2.3, OY[2]], 4.5, "Low calcium", "muted", 2),
+    box([2.3, OY[3]], 4.5, "Vitamin D deficiency", "muted", 2),
+    box([2.3, OY[4]], 4.5, "Excess parathormone", "muted", 3),
+    ...OY.slice(0, 4).map((y) => line([4.55, y], [4.65, y], "muted", 2)),
+    line([4.55, OY[4]], [4.65, OY[4]], "muted", 3),
     line([4.65, OY[3]], [4.65, OY[0]], "muted", 2),
     line([4.65, OY[4]], [4.65, OY[3]], "muted", 3),
-    box([7.55, 3.3], 4.5, "Resorption > formation", "accent", 1),
-    arrow([4.65, 3.3], [5.3, 3.3], "muted", 2),
-    arrow([7.55, 3.0], [7.55, 2.2], "muted", 1),
-    box([7.55, 1.9], 4.5, "Porous, brittle bones", "bad", 1),
+    box([7.45, 3.3], 4.85, "Resorption > formation", "accent", 1),
+    arrow([4.65, 3.3], [5.0, 3.3], "muted", 2),
+    arrow([7.45, 3.0], [7.45, 2.2], "muted", 1),
+    box([7.45, 1.9], 4.85, "Porous, brittle bones", "bad", 1),
   ],
 };
 
