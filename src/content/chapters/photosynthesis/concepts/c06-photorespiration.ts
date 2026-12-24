@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { photorespiration } from "../figures.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -19,7 +19,7 @@ export const c06: Concept = {
     formal: [
       {
         title: "What happens",
-        figure: photorespiration,
+        figure: bookFigure({ src: "/figures/photosynthesis/photorespiration.webp", ratio: 0.81, book: BALBHARATI_XI_BIO, fig: "Fig. 12.11", alt: "The textbook's photorespiration: phosphoglycolate from the chloroplast becomes glycine in the peroxisome, and two glycines give serine and CO2 in the mitochondrion", marks: [mark([0.49, 10.09], 0.47, 2.04, 2), mark([0.5, 5.13], 0.43, 1.98, 2), mark([0.5, 1.42], 0.43, 2.57, 2)] }),
         points: [
           t`RuBP and $\ce{O2}$ give one PGA and one 2-carbon **phosphoglycolate**.`,
           t`It involves the chloroplasts, peroxisomes and mitochondria of green cells.`,

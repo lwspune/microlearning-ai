@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { calvinCycle } from "../figures.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -19,7 +19,7 @@ export const c05: Concept = {
     formal: [
       {
         title: "Three phases",
-        figure: calvinCycle,
+        figure: bookFigure({ src: "/figures/photosynthesis/calvin-cycle.webp", ratio: 1.331, book: BALBHARATI_XI_BIO, fig: "Fig. 12.10", alt: "The textbook's Calvin cycle: RuBisCO joins CO2 to RuBP, 3-phosphoglycerate is reduced to 3-phosphoglyceraldehyde, and RuBP is regenerated", marks: [mark([4.76, 5.21], 1.09, 0.28, 1), mark([8.06, 3.08], 3.35, 0.28, 1), mark([5.13, 0.51], 2.61, 0.28, 2), mark([3.49, 4.95], 2.02, 0.72, 3)] }),
         points: [
           t`**Carboxylation**: RuBisCO joins $\ce{CO2}$ to RuBP; two **3-PGA** form.`,
           t`**Glycolytic reversal**: ATP and $\ce{NADPH2}$ reduce 3-PGA to **3-PGAL**.`,

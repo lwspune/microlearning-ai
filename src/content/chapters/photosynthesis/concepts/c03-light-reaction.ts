@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { photoexcitation, thylakoidMembrane } from "../figures.ts";
+import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
 import { zScheme } from "../zScheme.ts";
 
 const t = String.raw;
@@ -17,7 +17,7 @@ export const c03: Concept = {
       t`The lost electron is replaced by splitting water; oxygen is a byproduct.`,
       t`The energy is stored in **ATP** and $\ce{NADPH2}$, the assimilatory power.`,
     ],
-    figure: photoexcitation,
+    figure: bookFigure({ src: "/figures/photosynthesis/photoexcitation.webp", ratio: 2.13, book: BALBHARATI_XI_BIO, fig: "Fig. 12.5", alt: "The textbook's photoexcitation of chlorophyll a: a photon lifts an electron from its original orbit, and the excited chlorophyll loses it and becomes ionised" }),
     formal: [
       {
         title: "Photosystems",
@@ -30,7 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "Photolysis and products",
-        figure: thylakoidMembrane,
+        figure: bookFigure({ src: "/figures/photosynthesis/chemiosmosis.webp", ratio: 1.228, book: BALBHARATI_XI_BIO, fig: "Fig. 12.6", alt: "The textbook's thylakoid membrane: water is split at photosystem II, NADPH forms after photosystem I, and protons flowing through ATP synthase make ATP" }),
         points: [
           t`Oxidised $\mathrm{P_{680}}$ splits water, releasing protons, electrons and oxygen.`,
           t`Electrons from excited PS-I reduce $\ce{NADP+}$ to $\ce{NADPH2}$, the reducing power.`,
