@@ -64,3 +64,20 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   alone. Name the article each line belongs to.
 - **Near-duplicate pairs and the one hedged option:** when two options differ in one phrase and the rest are absolutes
   ("every", "all", "can"), the key stands out. Give every option the same shape and hedge a wrong one too.
+
+## History (wave 2)
+- **Authority:** NCERT Class 12 "Themes in Indian History" Parts I–III and Class 11 "Themes in World History", then
+  Class 6–8 "Our Pasts" and Class 9–10 "India and the Contemporary World". Spell names as NCERT does (Rammohun Roy,
+  Faxian, Xuanzang, Brihadeshvara, Ibn Battuta). BCE/CE, as NCERT writes them.
+- **Dates:** teach a date only where the books agree (1526, 1757, 1857, 1885, 1905, 1919, 1942). Where historians
+  differ (the Buddha's life, early dynasties), write "c." or teach the century, and never make a disputed date the key.
+- **Chronology items:** at most 4 events; the key is the right order, and each wrong order swaps the pair a stated
+  mix-up confuses (Non-Cooperation before Civil Disobedience, Simon Commission before Lahore 1929). Put the years in
+  the solution, not the stem.
+- **Who founded / wrote / led:** wrong options are contemporaries from the same movement or age (Gokhale for Tilak,
+  Abul Fazl for Badauni), never names from another era a student can rule out by period alone.
+- **Leave out:** "the first" and "the youngest" claims the books don't make, quotation-identification unless the quote
+  and its speaker are in NCERT or beyond dispute, and trivia such as a jail's or a newspaper's founding year unless the
+  pack asks it in several papers.
+- **"Founded" vs "led" vs "revived":** say which (Rammohun Roy founded the Brahmo Sabha; Debendranath Tagore led the
+  Brahmo Samaj later; Dayananda founded the Arya Samaj). Mixing these is the most common slip in history keys.

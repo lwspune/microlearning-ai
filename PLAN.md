@@ -1907,7 +1907,12 @@ kept full), an independent fact-check before approval; I review, register, seed 
    `screenshots/2026-12-24-nda-gat/before-after.png` (tagline and home card). PYQ Vault errata (5 wrong keys, 20
    solution or stem slips) wait in SUGGESTIONS.md for the owner's word to file. Two tests already failing on main
    (`seed.db.test.ts` translations, golden path's MHT-CET subjects) logged there too.
-2. **History** (Modern 253, Ancient 132, Medieval 99, World 47 questions).
+2. **History** (Modern 253, Ancient 132, Medieval 99, World 47 questions; branch `gat-history`). New subject
+   `history`; four pool chapters, one per PYQ Vault chapter and carrying its name: Ancient India (9 concepts),
+   Medieval India (9), Modern India (17), all Std XII (Class 12 Themes in Indian History I–III); World History (4,
+   Std XI: Themes in World History). 39 concepts for 531 questions. History rules (dates only where the books agree,
+   chronology items, founded vs led) in `verify/agent-brief-gat.md`. Wave 1's 25 errata were filed in PYQ Vault on
+   2026-12-24 (owner: "Yes").
 3. **Geography** (7 chapters, 1,160 questions).
 4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
    idioms (~1,070 questions) as practice, not lessons.

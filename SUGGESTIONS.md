@@ -177,12 +177,13 @@ then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biolog
 **Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
 names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
 
-## PYQ Vault errata from NDA Polity and Economics, not yet filed (logged 2026-12-24)
+## PYQ Vault errata from NDA Polity and Economics, filed 2026-12-24
 
-Found while drafting and fact-checking wave 1 (PLAN.md "NDA General Ability and Computer Science"); waiting for the
-owner's word before filing them as PYQ Vault `question_reports`. Five wrong keys (marked); the rest are solutions,
+Found while drafting and fact-checking wave 1 (PLAN.md "NDA General Ability and Computer Science"). Filed on the
+owner's word ("Yes", 2026-12-24) as 25 PYQ Vault `question_reports`, all open; the five wrong keys are 2361d7e9,
+7c89fb1a, ad28154c, ef733826 and 5d48a9d4. The constituent-assembly symbol row was checked (Laxmikanth: elephant). Five wrong keys (marked); the rest are solutions,
 stems or options. Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
-- nda/indian-constitution-making-foundation-and-amendments/practice 0e06b12f: solution says the Constituent Assembly's symbol was the Ashoka Chakra; standard answer (Laxmikanth) is the elephant. Unverified: check before filing.
+- nda/indian-constitution-making-foundation-and-amendments/practice 0e06b12f: solution says the Constituent Assembly's symbol was the Ashoka Chakra; standard answer (Laxmikanth) is the elephant.
 - nda/indian-constitution-making-foundation-and-amendments/practice 2134518b: statement 3 says the Preamble was "considered the basic structure" in Kesavananda (the case held it is part of the Constitution); statement 4 credits the three kinds of justice to the Russian Revolution. Key rests on loose statements.
 - nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 433a792a: solution says only Delhi and Puducherry among UTs have Rajya Sabha seats; Jammu and Kashmir has had seats since 2019. Key still right.
 - nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 8b12fe38: key "relinquish his seat as soon as he is elected"; Article 59(1) vacates the seat on the date he enters office. Best of the four options, but loose.
