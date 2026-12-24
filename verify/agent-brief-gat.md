@@ -206,7 +206,8 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   the future as a line, with the action drawn as a point, a span or a span up to now), the chain of a paragraph's
   links, a word split into its parts. Draw them yourself with `segment`, `vector`, `box`, `area` and `label`; keep them
   short and readable at 390 px. Shift tables (active to passive, direct to indirect, degrees of comparison) are
-  `$$\begin{array}{l|l} ... \end{array}$$` tables in a point: at most 2 columns, at most 6 rows. No FIGURE REQUESTs:
+  `$$\begin{array}{l|l} ... \end{array}$$` tables (at most 2 columns, at most 6 rows) in a worked step or a
+  solution step: the validator refuses display maths in a slide point, so a slide gives the shifts one per point. No FIGURE REQUESTs:
   English has no book figures to crop.
 - **Spelling of options:** the options of a vocabulary or spelling item must be real words or the misspellings the
   papers give; never invent a word.
