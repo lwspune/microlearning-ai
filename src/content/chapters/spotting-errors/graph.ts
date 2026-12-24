@@ -27,7 +27,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C04", slug: "article-pronoun-errors", title: "Errors with Articles and Pronouns", group: "Errors", tier: "core",
-    oneLiner: t`Errors hide in a missing or extra article (the Ganga, a European, an MLA), in a pronoun in the wrong case (between you and me) and in one-word quantifiers such as each other and one another`,
+    oneLiner: t`Errors hide in a missing or extra article (the Ganga, a European, an MLA), in a pronoun in the wrong case (between you and me) and in quantifiers such as much and many, few and a few`,
     prereqs: ["C01"], ext: [], sources: [G("Articles, Determiners and Pronouns")],
   },
   {
