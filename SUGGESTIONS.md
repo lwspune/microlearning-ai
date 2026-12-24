@@ -209,10 +209,11 @@ stems or options. Refs are `<exam>/<chapter>/<year month | practice> <question i
 - nda/world-polity-democracy-and-international-relations/practice 175dc3ea: key D (all three monarchy features) holds only for an absolute monarchy; the stem should say "absolute monarchy".
 - nda/world-polity-democracy-and-international-relations/practice 4cd00266: key right; solution says the 1954 India–China agreement was "signed by Nehru and Zhou Enlai"; it was signed by their envoys (N. Raghavan and Chang Han-fu).
 
-## PYQ Vault errata from NDA History, NOT filed (logged 2026-12-24)
+## PYQ Vault errata from NDA History, FILED 2026-12-24
 
-Found while drafting and fact-checking wave 2 (PLAN.md "NDA General Ability and Computer Science"). Not filed: filing
-needs the owner's word. Rows marked "verify before filing" are the drafter's doubts that no fact-check confirmed.
+Found while drafting and fact-checking wave 2 (PLAN.md "NDA General Ability and Computer Science"). **Filed
+2026-12-24** (owner: "Proceed"): 26 `question_reports` rows, all open, reported_by null; rows marked "verify before
+filing" went in as doubtful keys asking PYQ Vault to check.
 Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
 - nda/medieval-india/practice 310ccf50: stem names the Sultan "Nasiruddin Muhammad Tughlaq"; he is Nasiruddin Mahmud (its own solution says so). Key (Timur) right.
 - nda/medieval-india/practice 89b1b04b: keys "first Delhi Sultan to fix land revenue in cash" (Alauddin) as true; doubtful (Alauddin took much of the doab's revenue in kind). Verify before filing.
