@@ -54,7 +54,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C09", slug: "medieval-sources", title: "Travellers and Texts", group: "Religion and culture", tier: "core",
-    oneLiner: t`Al-Biruni, Ibn Battuta and François Bernier wrote about India; court histories (the Akbarnama, the Badshahnama) and memoirs (the Baburnama) record the Mughal age`,
+    oneLiner: t`Al-Biruni, Ibn Battuta and François Bernier wrote about India; court histories (the Akbar Nama, the Badshah Nama) and memoirs (the Baburnama) record the Mughal age`,
     prereqs: [], ext: [], sources: [M("Medieval Travellers, Trade and Crops"), M("Medieval Literature and Texts")],
   },
 ];
