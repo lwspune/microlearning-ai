@@ -300,6 +300,13 @@ XII Biology, Fig. 8.18") and a source field, so every textbook figure can be swi
 Owner, 2026-12-24, after the pilot sheet: "draw our own, if they are not good then free publicly available and lastly
 textbook. This will help minimise copyright issues." The Photosynthesis pilot was redrawn on that basis.
 
+**Backfill candidate: check shipped drawings against the book (logged 2026-12-24).** The Photosynthesis pilot's
+first drawings were correct but much thinner than the book's figures (9 of 12 short of labels, 2 wrong facts) until
+they were compared side by side; AUTHORING rule 30 now requires that check before a drawing ships. Not yet applied to
+figures already live: physics and chemistry diagrams (ray diagrams, circuits, apparatus, structures) that stand for a
+book figure. Maths coordinate figures are drawn from the question, not from a book figure, so they are out of scope.
+Needs a 360 and the owner's OK before any shipped chapter is touched.
+
 **Future: 3D figures you can turn (owner, 2026-12-24: "We need to think about 3d rotatable images as well in
 future").** Not started; plan and confirm before building. Nothing 3D exists yet in Concept Ladder or PYQ Vault notes
 (no three.js, WebGL or CSS 3D). Where it would help most: maths XII 3D geometry (lines, planes, direction cosines,

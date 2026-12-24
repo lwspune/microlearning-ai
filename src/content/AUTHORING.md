@@ -136,6 +136,15 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
       it. Use it whole, with its own labels; add `box` or `point` elements on
       top, with steps, to point at the part a slide talks about. Draw with the
       book's labels and terms even when the drawing is ours.
+    - **Check a drawing against the book's figure before it ships** (owner,
+      2026-12-24, after the Photosynthesis pilot shipped drawings thinner than
+      the book's). Students draw and label these figures in the exam, so a
+      drawing carries every label the book's figure carries, and each fact
+      (which organelle a step happens in, the molecule counts, the enzyme
+      names) matches it. Render the book's figure (`crop-figure.py`, into the
+      scratchpad), screenshot ours, put them side by side, and go label by
+      label: missing labels and wrong facts get fixed before the concept is
+      approved. Show the side-by-side sheet to the owner with the chapter.
     - **Boxes.** `{ kind: "box", at, w, h, label }` is a rectangle centred at
       `at` with its label inside on one line: flowchart steps (joined by
       `vector`s), timeline bands, pyramid tiers, comparison columns. The
