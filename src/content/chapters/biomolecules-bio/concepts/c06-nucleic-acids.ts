@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { chargaffBars, nucleotideParts } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`A **nucleotide**: a pentose sugar, phosphoric acid and a nitrogen base.`,
       t`DNA and RNA differ in sugar and one base.`,
     ],
+    figure: nucleotideParts,
     formal: [
       {
         title: "DNA",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`**A pairs with T** (two H bonds), **G with C** (**three H bonds**).`,
           t`Chargaff: A = T and G = C, so $\%A = 50 - \%C$.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/dna.webp", ratio: 1.044, book: BALBHARATI_XI_BIO, fig: "Fig. 6.11", alt: "The textbook's DNA double helix: two strands with base pairs A-T and G-C joined by hydrogen bonds, the major and minor grooves, a width mark of 1 nm, 3.4 nm for one turn and 0.34 nm between base pairs", marks: [mark([1.69, 1.68], 3.07, 0.55, 2)] }),
       },
       {
         title: "RNA",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`**mRNA**: carries the code for the amino acid sequence.`,
           t`**tRNA** brings amino acids; **rRNA** forms ribosomes.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/trna.webp", ratio: 0.814, book: BALBHARATI_XI_BIO, fig: "Fig. 6.15", alt: "The textbook's tRNA clover leaf: the 3' and 5' ends, the amino acid attachment side on the acceptor stem, the D-loop, the T loop, the variable loop, and the anticodon loop with the anticodon", marks: [mark([6.94, 1.6], 2.44, 1.27, 3), mark([7.21, 11.46], 3.47, 1.27, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`G + C = 60%, so G = 30%.`,
       ],
       answer: t`30%`,
+      figure: chargaffBars,
     },
     visualSpec: t`A short DNA ladder with A–T rungs (two lines) and G–C rungs (three lines).`,
   },

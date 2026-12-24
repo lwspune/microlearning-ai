@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { bilayerWorked, lipidTypes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`They are fatty acids and their derivatives.`,
       t`Types: simple, compound and derived lipids.`,
     ],
+    figure: lipidTypes,
     formal: [
       {
         title: "Fatty acids",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Unsaturated**: one or more double bonds (oleic, linoleic).`,
           t`**Essential**: linoleic, linolenic, **arachidonic**; must come from the diet. Omega-3s from **flax seeds**.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/fatty-acids.webp", ratio: 1.203, book: BALBHARATI_XI_BIO, fig: "Fig. 6.6", alt: "The textbook's saturated fatty acid, a straight chain of carbons with single bonds ending in a COOH group, and unsaturated fatty acid, its chain bent at a double bond", marks: [mark([4.98, 7.83], 4.17, 0.45, 1), mark([5.46, 4.3], 4.6, 0.45, 2), mark([5.43, 1.09], 0.96, 0.72, 2)] }),
       },
       {
         title: "Phospholipids",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`A polar head and non-polar tails.`,
           t`They form the bilayer of cell membranes.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/lipid-bilayer.webp", ratio: 2.126, book: BALBHARATI_XI_BIO, fig: "Fig. 6.9", alt: "The textbook's lipid bilayer in an aqueous medium: two rows of phospholipid molecules, polar head groups facing the water on both sides and nonpolar tails pointing inwards", marks: [mark([8.65, 1.59], 2.05, 0.98, 2), mark([8.61, 2.66], 2.58, 0.49, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`Tails are non-polar and hide inside.`,
       ],
       answer: t`Heads face out, tails face in`,
+      figure: bilayerWorked,
     },
     visualSpec: t`A phospholipid with a round polar head and two fatty-acid tails, in a bilayer.`,
   },

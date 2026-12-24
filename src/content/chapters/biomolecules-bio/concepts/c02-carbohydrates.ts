@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { benedictTest, sugarClasses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Classes: mono-, oligo- (di-) and polysaccharides.`,
       t`Sugar units are joined by **glycosidic bonds**.`,
     ],
+    figure: sugarClasses,
     formal: [
       {
         title: "Sugars",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Reducing sugars** have a free aldehyde or ketone group and reduce **Benedict's reagent**.`,
           t`Plants transport carbohydrate as **sucrose**.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/glucose.webp", ratio: 1.355, book: BALBHARATI_XI_BIO, fig: "Fig. 6.3", alt: "The textbook's ring structure of glucose: a six-sided ring of five carbons and one oxygen, with a CH2OH group at the top and H and OH groups on the ring carbons" }),
       },
       {
         title: "Polysaccharides",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`**Heteropolysaccharides**: more than one kind of unit.`,
           t`Glycosidic bonds also link sugar to base in nucleosides.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/starch.webp", ratio: 1.31, book: BALBHARATI_XI_BIO, fig: "Fig. 6.5", alt: "The textbook's starch: amylose, an unbranched chain of glucose rings, and amylopectin, a chain with a side branch joined to a ring of the main chain", marks: [mark([1.09, 6.6], 1.84, 0.52, 1), mark([8.58, 4.07], 2.68, 0.52, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`The colour change shows this.`,
       ],
       answer: t`A reducing sugar`,
+      figure: benedictTest,
     },
     visualSpec: t`Glucose units joined by glycosidic bonds into a branching chain.`,
   },

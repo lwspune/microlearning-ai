@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { haemoglobinParts, peptideBond, proteinLevels, proteinTypes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c03: Concept = {
       t`Amino acids are joined by **peptide bonds** (–CO–NH–), with water removed.`,
       t`Structure decides function.`,
     ],
+    figure: peptideBond,
     formal: [
       {
         title: "Structure",
@@ -23,6 +25,7 @@ export const c03: Concept = {
           t`**Secondary**: helix or pleated sheet held by **hydrogen bonds**.`,
           t`Tertiary and quaternary: folding, held partly by **disulphide** bonds of **cysteine**.`,
         ],
+        figure: proteinLevels,
       },
       {
         title: "Types and roles",
@@ -31,6 +34,7 @@ export const c03: Concept = {
           t`Collagen: strength of connective tissue.`,
           t`**Myosin**: muscle contraction. IgG: antibody.`,
         ],
+        figure: proteinTypes,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c03: Concept = {
         t`It has a non-protein haem group.`,
       ],
       answer: t`It carries a prosthetic group`,
+      figure: haemoglobinParts,
     },
     visualSpec: t`Two amino acids joining by a peptide bond, losing a water molecule.`,
   },
