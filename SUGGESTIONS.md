@@ -270,6 +270,34 @@ Balbharati book's sections (PYQ Vault's `mh-sb-11`/`mh-sb-12` subtopics) before 
 - Human Nutrition C07 (vitamin names, minerals, diet), Human Health C09–C10 (more diseases, vectors), Plant Growth C09
   (tropisms): NDA general science; probably not the book's, decline unless a section names them.
 
+## Backfill ledger: figures in the text subjects (logged 2026-12-24)
+Owner: "visualization should have been the major component" of the lessons. Count on main: biology 0 figures
+in 245 concepts, history 0 in 39, polity 0 in 26, economics 0 in 3 (maths 6.1 a concept, physics 3.7,
+chemistry 0.6). Cause: the briefs ruled figures out (agent-brief-gat.md "No maths and no figures";
+agent-brief-biology.md "No anatomical drawings", and even its allowed graphs, pyramids, pedigrees and cycles
+were never drawn), and the figure engine draws only coordinate geometry: no boxes, filled shapes, maps or
+pictures. Every concept already has a `visualSpec` sentence saying what it should show (history: 28 of 39
+are maps). Status: review given to the owner 2026-12-24; nothing changed yet.
+Owner, 2026-12-24: use free library images for the complicated biology figures. Checked: PYQ Vault has no image
+library; Digital_Marketing_AI takes Wikimedia Commons photos by hand, Public domain or GODL-India only, each with
+credit and source in code (remotion/src/lib/poem001.ts). A Commons probe found public-domain diagrams for some topics
+(chloroplast 8 of 12, female reproductive system 10 of 12) but mostly CC BY-SA elsewhere (heart 11 of 12, nephron 7 of
+12); Commons answered 429 after about 20 quick queries, so searches must be paced.
+Owner, 2026-12-24: also consider textbook images and PYQ Vault's notes images. PYQ Vault notes hold 577 hand-built
+React SVG diagrams (`Question_Bank/src/app/notes/_components/visualizations/`), our own work: about 91 biology
+(HpHeartChambers, HpNephronSchematic, NeetNeuronStructure, ReproFlowerStructure, ImatSarcomere, NeetZScheme,
+NeetCalvinCycle, NeetEmbryoSac, ...), 29 geography (Clim*, Esl*, Ocn*, Igp*), 3 economics, none for history. Some are
+thin for Std XII (the nephron labels only "Tubule"), so each is a starting point checked against the book. NCERT and
+Balbharati figures are copyrighted ("no part ... reproduced without prior permission"): use the book for which parts
+and labels to show, never copy or crop its picture.
+Owner decision, 2026-12-24 (after that note): "We can use textbook pictures. These are the pictures students actually
+have to draw in exam. Also this is for education." The Balbharati Biology chapter PDFs are local
+(Std XII: `C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\State-Board\04. 12th\Biology\NN_*.pdf`; Std XI: `BIO11` in
+`Question_Bank/scripts/mh-sb-11/config.ts`); their labels are PDF text over the art, so a crop of the page rendered at
+2-3x is sharp (checked on Fig. 8.18/8.19, heart). PYQ Vault's BIOLOGY_FIGURE_BRIEF.md crops by page-fraction boxes,
+about 43 book figures so far (the rendered pages are no longer on disk). Each figure carries its credit ("Balbharati Std
+XII Biology, Fig. 8.18") and a source field, so every textbook figure can be switched off at once if ever needed.
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
