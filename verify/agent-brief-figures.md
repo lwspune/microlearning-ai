@@ -144,7 +144,8 @@ book and **fix what is wrong in the figures**, then report. **Keep tool output s
 5. **Steps:** an element with step n belongs to point n of its slide (idea slide: intuition points from 1).
 6. **Alt:** says only what is drawn.
 7. **Fix** every wrong fact, wrong mark, clash, cut-off label and unreadable crop; then render the changed slugs again
-   (at most 3 runs in all) and `node scripts/check-concept.ts <chapter> <file>` on each changed file: 0 problems.
+   (at most 3 runs in all) and `node scripts/check-concept.ts <chapter> <file>` on EVERY concept file of the chapter, not only the ones
+   you edited (a figures.ts change reaches every file that uses that drawing): 0 problems.
 8. Delete your page renders; keep the final sheets.
 
 ## Report (final message, brief)
