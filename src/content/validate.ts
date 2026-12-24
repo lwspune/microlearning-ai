@@ -2,6 +2,7 @@ import katex from "katex";
 // The same \ce and \pu the app renders (src/lib/richText.ts).
 import "katex/contrib/mhchem";
 import { type Inline, parseRichText } from "../lib/richText.ts";
+import { CODE_LANGS } from "../lib/renderedText.ts";
 import { LABEL_CHAR_PX, WIDTH } from "../figures/geometry.ts";
 import { leadIn } from "./leadIn.ts";
 import { translateConcept, validateTranslations } from "./translate.ts";
@@ -74,7 +75,7 @@ const SINGLE_BREAK = /(?<!\\)\\ /;
 function mathOf(src: string): string[] {
   const inline = (nodes: Inline[]) => nodes.flatMap((n) => (n.type === "math" ? [n.tex] : []));
   return parseRichText(src).flatMap((b) =>
-    b.type === "math" ? [b.tex] : b.type === "list" ? b.items.flatMap(inline) : inline(b.inline),
+    b.type === "math" ? [b.tex] : b.type === "code" ? [] : b.type === "list" ? b.items.flatMap(inline) : inline(b.inline),
   );
 }
 
@@ -94,10 +95,26 @@ function katexError(tex: string): string | null {
   return err;
 }
 
+/** The fields shown as paragraphs (renderRichText); every other text field shows on one line, where a code block can't go. */
+const RICH_PATH = /^(hook\.(prompt|reveal)|explanation\.(intuition|formal|formal\.\d+\.body|worked\.prompt)|items\.\d+\.stem|misconceptions\.\d+\.remediation)$/;
+
+/** Code in lesson text (computer science): written with rawText.ts's t, in blocks only where text has paragraphs. */
+function codeProblems(v: string, at: string): string[] {
+  const errors: string[] = [];
+  if (v.includes("\\`")) errors.push(`${at}: a backslash before a backtick (String.raw keeps it): write this text with t from content/rawText.ts`);
+  for (const b of parseRichText(v)) {
+    if (b.type !== "code") continue;
+    if (!RICH_PATH.test(at.slice(at.indexOf(" ") + 1))) errors.push(`${at}: a code block cannot go here (this text shows on one line)`);
+    if (b.lang && !(b.lang in CODE_LANGS)) errors.push(`${at}: code block language "${b.lang}" is not ${Object.keys(CODE_LANGS).join(", ").replace(/, (?=[^,]*$)/, " or ")}`);
+  }
+  return errors;
+}
+
 function validateText(c: Concept): string[] {
   const errors: string[] = [];
   const walk = (v: unknown, path: string) => {
     if (typeof v === "string") {
+      errors.push(...codeProblems(v, `${c.id} ${path}`));
       const m = CONTROL.exec(v);
       if (m) errors.push(`${c.id} ${path}: control character U+${m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`);
       for (const [, env, body] of v.matchAll(ROWS)) {

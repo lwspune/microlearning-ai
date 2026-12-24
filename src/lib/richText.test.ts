@@ -37,6 +37,18 @@ describe("parseInline", () => {
   it("does not treat * inside math as emphasis", () => {
     expect(parseInline("$a*b$")).toEqual([{ type: "math", tex: "a*b", bold: false }]);
   });
+
+  it("reads `code` as code, with no emphasis or math inside it", () => {
+    expect(parseInline("write `int *p; $x$` here")).toEqual([
+      { type: "text", text: "write ", bold: false, italic: false },
+      { type: "code", text: "int *p; $x$" },
+      { type: "text", text: " here", bold: false, italic: false },
+    ]);
+  });
+
+  it("leaves an unclosed backtick as literal text", () => {
+    expect(parseInline("a ` b")).toEqual([{ type: "text", text: "a ` b", bold: false, italic: false }]);
+  });
 });
 
 describe("parseRichText", () => {
@@ -60,6 +72,28 @@ describe("parseRichText", () => {
       { type: "paragraph", inline: parseInline("With:") },
       { type: "list", items: [parseInline("one"), parseInline("two $x$")] },
     ]);
+  });
+
+  it("keeps a fenced block as code: its lines, blank lines and indents, nothing parsed inside", () => {
+    const fence = "`".repeat(3);
+    const blocks = parseRichText(`Run this:\n${fence}cpp\nint main() {\n\n  int *p = 0; // $5\n- not a list\n}\n${fence}\nThen **stop**.`);
+    expect(blocks).toEqual([
+      { type: "paragraph", inline: parseInline("Run this:") },
+      { type: "code", lang: "cpp", text: "int main() {\n\n  int *p = 0; // $5\n- not a list\n}" },
+      { type: "paragraph", inline: parseInline("Then **stop**.") },
+    ]);
+  });
+
+  it("drops the indent every line of a fenced block shares", () => {
+    const fence = "`".repeat(3);
+    expect(parseRichText(`${fence}asm\n    MVI A, 05H\n    LOOP: DCR A\n      JNZ LOOP\n${fence}`)).toEqual([
+      { type: "code", lang: "asm", text: "MVI A, 05H\nLOOP: DCR A\n  JNZ LOOP" },
+    ]);
+  });
+
+  it("leaves an unclosed fence as text", () => {
+    const fence = "`".repeat(3);
+    expect(parseRichText(`${fence}cpp\nint x;`).map((b) => b.type)).toEqual(["paragraph"]);
   });
 });
 
@@ -134,6 +168,13 @@ describe("renderRichText", () => {
       const [l] = renderRichText("- $x$.");
       expect(l.type === "list" && l.items[0][0]).toMatchObject({ type: "math", after: "." });
     });
+  });
+
+  it("passes code through as text, inline and in blocks", () => {
+    const fence = "`".repeat(3);
+    const blocks = renderRichText(`Use \`<br>\`:\n${fence}html\n<p>a</p>\n${fence}`);
+    expect(blocks[0].type === "paragraph" && blocks[0].inline[1]).toEqual({ type: "code", text: "<br>" });
+    expect(blocks[1]).toEqual({ type: "code", lang: "html", text: "<p>a</p>" });
   });
 
   it("produces plain data that survives JSON (safe to pass to client components)", () => {
