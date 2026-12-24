@@ -242,7 +242,8 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
   (`run(program, mem=...)`, `hx(n)` for "3CH" style values): call it in the model, never write the value by hand. An
   instruction's byte count comes from `size()`. C++ output, an array element's address (Base + w(K − LB)), a traversal
   order, a search's comparisons or a sort's pass are re-computed in the model in Python. A named answer is an identifier
-  (`paging`, `star_topology`, `x3ch`); a hex value shown in an option is `text="3CH"`.
+  (`paging`, `star_topology`, `x3ch`); a hex value shown in an option has id `x3ch`,
+  `text="3CH"`, and its model returns `ans(value)` from `i8085`.
 - **Facts that date:** teach what the syllabus and references teach (HTML 4 tags such as `font` and `center`, Turbo
   C++'s 16-bit `int`, the 8085), and say once, where it matters, what changed since (HTML5 leaves presentation to CSS; a
   32- or 64-bit compiler makes `int` 4 bytes). Never key an item on a value that depends on the compiler or version

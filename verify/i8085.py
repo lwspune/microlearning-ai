@@ -8,6 +8,8 @@ end, stops it. `hx(n)` writes a value the way the books and papers do: "3CH", "0
 import re
 from collections import defaultdict
 
+from sympy import Symbol
+
 REGS = "BCDEHLMA"  # the 3-bit register codes' order; M is memory at HL
 PAIRS = {"B": ("B", "C"), "D": ("D", "E"), "H": ("H", "L")}
 CONDS = {"NZ": lambda f: not f["Z"], "Z": lambda f: f["Z"], "NC": lambda f: not f["CY"], "C": lambda f: f["CY"],
@@ -21,6 +23,11 @@ ONE = {"MOV", "ADD", "ADC", "SUB", "SBB", "INR", "DCR", "INX", "DCX", "DAD", "DA
 
 def hx(n, width=2):
     return f"{n:0{width}X}H"
+
+
+def ans(n, width=2):
+    """The option id for a value shown as hx(n): 3CH is `x3ch` (give the option text="3CH")."""
+    return Symbol("x" + hx(n, width).lower())
 
 
 def size(line):

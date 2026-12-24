@@ -5,7 +5,9 @@ Run: python -m unittest discover -s verify -p "test_*.py"
 """
 import unittest
 
-from i8085 import CPU, hx, run, size
+from sympy import Symbol
+
+from i8085 import CPU, ans, hx, run, size
 
 
 class Literals(unittest.TestCase):
@@ -15,6 +17,9 @@ class Literals(unittest.TestCase):
 
     def test_hx_writes_book_style_hex(self):
         self.assertEqual([hx(0x3C), hx(5), hx(0x2050, 4)], ["3CH", "05H", "2050H"])
+
+    def test_ans_names_a_value_as_its_option_id(self):
+        self.assertEqual([ans(0x3C), ans(0x2050, 4)], [Symbol("x3ch"), Symbol("x2050h")])
 
 
 class DataTransfer(unittest.TestCase):
