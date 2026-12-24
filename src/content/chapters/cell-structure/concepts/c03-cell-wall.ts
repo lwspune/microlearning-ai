@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { wallGrowth } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`Plant, algal and prokaryotic cells have one.`,
       t`Plant cells stay connected through it.`,
     ],
+    figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall labelled just outside its cell membrane", marks: [mark([8.56, 7.11], 1.70, 0.48, 1), mark([8.56, 6.67], 2.77, 0.48, 1)] }),
     formal: [
       {
         title: "Make-up",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`Algae: cellulose, galactans, mannans, minerals.`,
           t`Prokaryotes: **peptidoglycan**.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/cell-wall.webp", ratio: 1.699, book: BALBHARATI_XI_BIO, fig: "Fig. 5.6", alt: "The textbook's plant cell wall in layers: the middle lamella, the primary cell wall of cellulose microfibrils with hemicellulose and pectin, and below it the lipid bilayer of the plasma membrane with its proteins", marks: [mark([8.87, 3.855], 1.88, 0.95, 1)] }),
       },
       {
         title: "Growth and links",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Apposition**: new layers laid on the old; **thickness** grows.`,
           t`**Plasmodesmata**: cytoplasmic bridges through the walls link neighbouring cells.`,
         ],
+        figure: wallGrowth,
       },
     ],
     worked: {

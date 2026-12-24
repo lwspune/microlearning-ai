@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { selectiveMembrane } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`It controls transport in and out.`,
       t`It is **selectively permeable**.`,
     ],
+    figure: selectiveMembrane,
     formal: [
       {
         title: "Fluid mosaic model",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`Proteins float like icebergs in a sea of **lipid** (mostly phospholipid) bilayer.`,
           t`The lipid's fluidity lets proteins move sideways.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/fluid-mosaic.webp", ratio: 1.501, book: BALBHARATI_XI_BIO, fig: "Fig. 5.7", alt: "The textbook's fluid mosaic model: a phospholipid bilayer with peripheral and integral membrane proteins and protein channels set in it, glycoproteins and glycolipids on the outer face, cholesterol, and cytoskeletal filaments beneath", marks: [mark([5.50, 6.07], 2.51, 0.98, 2), mark([3.24, 0.945], 2.05, 1.47, 2)] }),
       },
       {
         title: "Carbohydrates",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`On RBCs, these surface molecules decide the **blood group**.`,
           t`They help cells recognise each other.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/fluid-mosaic.webp", ratio: 1.501, book: BALBHARATI_XI_BIO, fig: "Fig. 5.7", alt: "The textbook's fluid mosaic model, its glycoproteins and glycolipids, the sugar chains on the outer face, labelled", marks: [mark([1.90, 6.17], 2.50, 0.50, 1), mark([8.83, 6.20], 2.05, 0.50, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Like tiles in a mosaic.`,
       ],
       answer: t`Proteins are scattered through the lipid`,
+      figure: bookFigure({ src: "/figures/cell-structure/fluid-mosaic.webp", ratio: 1.501, book: BALBHARATI_XI_BIO, fig: "Fig. 5.7", alt: "The textbook's fluid mosaic model, its peripheral proteins, integral proteins and protein channels labelled among the lipids", marks: [mark([1.20, 1.21], 2.05, 1.50, 1), mark([3.24, 0.945], 2.05, 1.47, 1), mark([8.73, 1.32], 1.55, 0.98, 1)] }),
     },
     visualSpec: t`A lipid bilayer with proteins floating in it and sugar chains on the outer surface.`,
   },

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { mitoPlastidTable } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`Both have a **double membrane**.`,
       t`Both have their own DNA and 70S ribosomes.`,
     ],
+    figure: mitoPlastidTable,
     formal: [
       {
         title: "Mitochondria",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`Inner folds (**cristae**) carry **oxysomes** (F1–F0 particles, ATP synthase); the matrix holds Krebs cycle enzymes.`,
           t`DNA: **naked, circular, double-stranded**.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/mitochondrion.webp", ratio: 1.873, book: BALBHARATI_XI_BIO, fig: "Fig. 5.12", alt: "The textbook's mitochondrion cut open: outer and inner membranes with the intermembrane space between, the inner one folded into cristae carrying F0-F1 particles, and the matrix holding DNA and ribosomes", marks: [mark([5.12, 4.42], 1.25, 0.48, 2), mark([4.13, 0.41], 1.35, 0.48, 2), mark([1.12, 0.645], 1.83, 1.31, 2), mark([1.18, 4.90], 1.02, 0.48, 3)] }),
       },
       {
         title: "Plastids",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`**Chromoplasts**: carotene and xanthophyll colour flowers and fruits.`,
           t`**Chloroplasts**: chlorophyll; **photosynthesis**.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/chloroplast.webp", ratio: 1.419, book: BALBHARATI_XI_BIO, fig: "Fig. 5.13", alt: "The textbook's chloroplast cut open: external and internal membranes, stacks of thylakoids called grana joined by lamellae in the stroma, with chloroplast DNA, ribosomes and plastoglobules", marks: [mark([1.45, 4.70], 1.54, 0.48, 3), mark([8.93, 1.74], 1.90, 0.48, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`Starch-storing ones are amyloplasts, a leucoplast.`,
       ],
       answer: t`Leucoplasts (amyloplasts)`,
+      figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its amyloplast (starch grain) labelled", marks: [mark([1.39, 1.215], 2.46, 0.91, 2)] }),
     },
     visualSpec: t`A mitochondrion cut open showing cristae, beside a chloroplast showing grana.`,
   },

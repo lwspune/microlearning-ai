@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { centrioleVsAxoneme, cytoskeletonParts } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c07: Concept = {
       t`Cilia and flagella move cells or fluids; centrioles organise them.`,
       t`Microbodies are tiny membrane-bound vesicles of enzymes, in plant and animal cells.`,
     ],
+    figure: bookFigure({ src: "/figures/cell-structure/animal-cell.webp", ratio: 1.288, book: BALBHARATI_XI_BIO, fig: "Fig. 5.5", alt: "The textbook's animal cell, its ribosomes, microtubules and centrioles labelled", marks: [mark([8.66, 0.68], 1.56, 0.43, 2), mark([8.82, 1.96], 2.15, 0.43, 2), mark([9.01, 3.22], 1.68, 0.43, 3)] }),
     formal: [
       {
         title: "Ribosomes",
@@ -26,6 +29,7 @@ export const c07: Concept = {
           t`Prokaryotic: **70S**, of **50S** and **30S** subunits; mitochondria and plastids also have 70S ribosomes.`,
           t`S is the **Svedberg unit**, a sedimentation coefficient: a measure of density and size.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/ribosome.webp", ratio: 1.254, book: BALBHARATI_XI_BIO, fig: "Fig. 5.14", alt: "The textbook's ribosome: a small and a large subunit that join into a complete ribosome; prokaryotes, 30S and 50S subunits making 70S; eukaryotes, 40S and 60S subunits making 80S, each subunit listed with its rRNA and proteins", marks: [mark([4.91, 7.17], 0.97, 0.68, 2), mark([4.95, 5.325], 1.25, 0.91, 2), mark([8.47, 1.26], 0.54, 0.39, 3), mark([9.34, 3.585], 1.11, 0.82, 3), mark([9.34, 6.00], 1.11, 0.83, 3), mark([1.07, 1.26], 0.63, 0.39, 4), mark([0.70, 3.735], 1.11, 0.82, 4), mark([0.72, 6.17], 1.20, 0.83, 4)] }),
       },
       {
         title: "The cytoskeleton",
@@ -34,6 +38,7 @@ export const c07: Concept = {
           t`Its parts: **microtubules**, **microfilaments** and **intermediate filaments**.`,
           t`Its jobs: mechanical support, motility and keeping the cell's shape.`,
         ],
+        figure: cytoskeletonParts,
       },
       {
         title: "Cilia and flagella",
@@ -44,6 +49,7 @@ export const c07: Concept = {
           t`They grow from a centriole-like **basal body**.`,
           t`Prokaryotic flagella are built differently.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/cilia.webp", ratio: 1.342, book: BALBHARATI_XI_BIO, fig: "Fig. 5.17", alt: "The textbook's cilium in cross-section: inside the plasma membrane, nine doublet microtubules (A and B tubules) with dynein arms, joined by nexin, around two central microtubules in an inner sheath, with radial spokes between", marks: [mark([1.19, 5.95], 2.05, 1.00, 1), mark([8.10, 0.27], 3.87, 0.50, 2), mark([2.92, 7.10], 3.95, 0.50, 2), mark([6.61, 7.19], 2.69, 0.50, 3), mark([7.54, 6.58], 2.36, 0.50, 3), mark([8.23, 5.53], 1.22, 0.50, 3)] }),
       },
       {
         title: "Centrosome and centrioles",
@@ -53,6 +59,7 @@ export const c07: Concept = {
           t`A central protein **hub** joins the triplets by radial spokes; no central tubules.`,
           t`Centrioles form the basal bodies of cilia and the spindle fibres of animal cells.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/centriole.webp", ratio: 0.898, book: BALBHARATI_XI_BIO, fig: "Fig. 5.18", alt: "The textbook's centriole: a cylinder of microtubule triplets held by connecting fibres, and in cross-section a cartwheel of nine triplets joined by A-C linkers, each with a foot and a radial fibre (spoke) to the centre", marks: [mark([2.68, 10.81], 3.38, 0.48, 2), mark([8.63, 5.36], 2.62, 1.06, 2), mark([4.88, 1.01], 1.64, 1.68, 3)] }),
       },
     ],
     worked: {
@@ -62,6 +69,7 @@ export const c07: Concept = {
         t`An axoneme would show doublets and two central singlets.`,
       ],
       answer: t`A centriole (or a basal body)`,
+      figure: centrioleVsAxoneme,
     },
     visualSpec: t`Cross-sections of an axoneme (9 + 2) and a centriole (nine triplets), tapping a ring to count its tubules.`,
   },
