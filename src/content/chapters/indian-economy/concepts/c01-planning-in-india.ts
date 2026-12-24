@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`The Commission drew up India's Five-Year Plans, the first of them starting in 1951.`,
       t`In 2015 **NITI Aayog**, an advisory body, replaced the Planning Commission.`,
     ],
+    figure: F.planningPath,
     formal: [
       {
         title: "Early plans, 1934 to 1950",
+        figure: F.earlyPlans,
         points: [
           t`In 1934 the engineer M. Visvesvaraya wrote Planned Economy for India, an early call for planning.`,
           t`In 1938 the Congress set up the **National Planning Committee**, with Jawaharlal Nehru as its chairman.`,
@@ -32,6 +35,7 @@ export const c01: Concept = {
       },
       {
         title: "Why India planned",
+        figure: F.whyPlan,
         points: [
           t`At independence India was poor, with stagnant farming and little industry, after long colonial rule.`,
           t`India chose a **mixed economy**: a **public sector** owned by the State, alongside private firms.`,
@@ -43,6 +47,7 @@ export const c01: Concept = {
       },
       {
         title: "The Planning Commission",
+        figure: F.planningCommission,
         points: [
           t`It was set up on 15 March 1950 by a resolution of the Union Cabinet.`,
           t`So it was **extra-constitutional** (not set up by the Constitution) and **non-statutory** (not set up by an Act).`,
@@ -54,6 +59,7 @@ export const c01: Concept = {
       },
       {
         title: "The National Development Council",
+        figure: F.ndc,
         points: [
           t`The **National Development Council** (NDC) was set up in 1952 by a government resolution, not by the Constitution.`,
           t`The Prime Minister chaired it; its members included the Union Cabinet ministers and the chief ministers of all states.`,
@@ -64,6 +70,7 @@ export const c01: Concept = {
       },
       {
         title: "NITI Aayog",
+        figure: F.niti,
         points: [
           t`On 1 January 2015 a Cabinet resolution replaced the Planning Commission with **NITI Aayog**.`,
           t`NITI stands for National Institution for Transforming India; aayog is Hindi for commission.`,
@@ -75,6 +82,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.c01Worked,
       prompt: t`Name the body for each task: (a) drawing up a Five-Year Plan; (b) approving that plan, with the chief ministers present; (c) advising the Centre and the states as a think tank since 2015.`,
       steps: [
         t`(a) The Planning Commission, chaired by the Prime Minister, drew up the Five-Year Plans.`,

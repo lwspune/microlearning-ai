@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`Between some plans came breaks, filled by **Annual Plans**: plans made for one year at a time.`,
       t`Learn each plan as three things: its years, its focus and, for the first two, its model.`,
     ],
+    figure: F.planTimeline,
     formal: [
       {
         title: "The First Plan (1951–56)",
+        figure: F.firstPlan,
         points: [
           t`The First Plan came soon after Independence, to repair the damage of the Second World War and Partition.`,
           t`It gave top priority to agriculture, with irrigation and power projects such as dams.`,
@@ -31,6 +34,7 @@ export const c02: Concept = {
       },
       {
         title: "The Second Plan (1956–61)",
+        figure: F.secondPlan,
         points: [
           t`It was based on the **Mahalanobis model**, designed by the statistician P. C. Mahalanobis, often called the architect of Indian planning.`,
           t`It aimed at rapid industrialisation, putting **heavy and basic industries** first: steel, machines, chemicals.`,
@@ -42,6 +46,7 @@ export const c02: Concept = {
       },
       {
         title: "The Third Plan and a break",
+        figure: F.thirdPlan,
         points: [
           t`The Third Plan (1961–66) aimed at a self-reliant, **self-generating** economy: one that grows on its own savings.`,
           t`It kept the stress on industry and also sought self-sufficiency in food grains.`,
@@ -53,6 +58,7 @@ export const c02: Concept = {
       },
       {
         title: "The Fourth and Fifth Plans",
+        figure: F.fourthFifth,
         points: [
           t`The Fourth Plan (1969–74) aimed at 'growth with stability and progressive achievement of self-reliance'.`,
           t`In 1969, its first year, 14 major private banks were **nationalised**: taken over by the government.`,
@@ -63,6 +69,7 @@ export const c02: Concept = {
       },
       {
         title: "The Sixth and Seventh Plans",
+        figure: F.sixthSeventh,
         points: [
           t`The Sixth Plan (1980–85) aimed at removing poverty.`,
           t`Its chief anti-poverty programme was the **IRDP** (Integrated Rural Development Programme): loans and subsidies for poor rural families to buy assets.`,
@@ -74,6 +81,7 @@ export const c02: Concept = {
       },
       {
         title: "Plans after the 1991 reforms",
+        figure: F.reforms1991,
         points: [
           t`The **1991 reforms** opened up the economy: **liberalisation** (fewer controls) and **privatisation** (a bigger role for private firms).`,
           t`They also brought **globalisation**, closer links with world trade; the three together are called **LPG**.`,
@@ -85,6 +93,7 @@ export const c02: Concept = {
       },
       {
         title: "The last two plans",
+        figure: F.lastPlans,
         points: [
           t`The Eleventh Plan (2007–12) was titled 'Towards Faster and More Inclusive Growth'.`,
           t`**Inclusive growth** is growth whose gains reach the poor and the regions left behind.`,
@@ -96,6 +105,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.c02Worked,
       prompt: t`A Five-Year Plan began in 1969, the year 14 major banks were nationalised. Which plan was it, what was its aim, and what came just before it?`,
       steps: [
         t`The First, Second and Third Plans ran from 1951 to 1966.`,
