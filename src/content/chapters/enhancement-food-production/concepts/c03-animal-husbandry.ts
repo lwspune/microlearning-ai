@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`A **breed** is a group related by descent and alike in most characters.`,
       t`Breeding aims at higher yield and quality.`,
     ],
+    figure: F.husbandryIdea,
     formal: [
       {
         title: "Breeding",
+        figure: F.breedingTypes,
         points: [
           t`**Inbreeding**: mating closely related animals of one breed.`,
           t`**Outbreeding**: unrelated animals; crossing two species is **interspecific hybridization** (mule = horse × donkey).`,
@@ -26,6 +29,7 @@ export const c03: Concept = {
       },
       {
         title: "Poultry diseases",
+        figure: F.poultryDiseases,
         points: [
           t`Viral: **Ranikhet**, bronchitis, bird flu.`,
           t`Bacterial: pullorum, cholera, typhoid.`,
@@ -34,6 +38,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.muleWorked,
       prompt: t`A horse is crossed with a donkey. What kind of breeding is this?`,
       steps: [
         t`Horse and donkey are different species.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c02: Concept = {
       t`Every plant cell can form a whole plant (totipotency).`,
       t`Microbes can also be grown for food: **single cell protein** (SCP).`,
     ],
+    figure: F.tissueIdea,
     formal: [
       {
         title: "Tissue culture",
+        figure: F.tissueCulture,
         points: [
           t`**Explant**: the plant part placed on the medium.`,
           t`**Callus**: an unorganised mass of cells on a solid medium.`,
@@ -26,6 +29,7 @@ export const c02: Concept = {
       },
       {
         title: "Single cell protein",
+        figure: F.scpSources,
         points: [
           t`Algae: ***Spirulina***, *Chlorella*.`,
           t`Fungi: yeast *Candida utilis*, *Aspergillus niger*, *Trichoderma viride*.`,
@@ -34,6 +38,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.clonesWorked,
       prompt: t`Why are micropropagated plants all alike?`,
       steps: [
         t`They come from one explant by mitosis.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c01: Concept = {
       t`**Hybridization** is the chief method.`,
       t`**Mutation breeding** creates new variation.`,
     ],
+    figure: F.breedingIdea,
     formal: [
       {
         title: "Steps of hybridization",
+        figure: F.hybridSteps,
         points: [
           t`Collect variability: all the alleles of a crop form its **germplasm**.`,
           t`Choose parents, cross them, and select the best offspring.`,
@@ -26,6 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "Results",
+        figure: F.breedingResults,
         points: [
           t`Semi-dwarf rice: Jaya, Padma, **Ratna**. Hybrids: **Ganga-3** (maize), CO-12 (jowar), Niphad (bajra).`,
           t`Sugarcane: *S. barberi* (North India) and high-sugar *S. officinarum* (South), crossed at Coimbatore.`,
@@ -34,6 +38,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.germplasmWorked,
       prompt: t`A breeder wants a rust-resistant wheat. Where should she look for the gene first?`,
       steps: [
         t`Wild relatives carry useful alleles.`,

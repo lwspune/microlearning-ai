@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c10: Concept = {
       t`**Biofortification** breeds crops with more vitamins, minerals, protein or healthier fats.`,
       t`The nutrient is bred into the plant, not added to the food after harvest.`,
     ],
+    figure: F.biofortIdea,
     formal: [
       {
         title: "What breeders improve",
+        figure: F.breedAims,
         points: [
           t`Protein content and quality.`,
           t`Oil content and quality.`,
@@ -27,6 +30,7 @@ export const c10: Concept = {
       },
       {
         title: "Cereals",
+        figure: F.cerealsChart,
         points: [
           t`**Atlas 66**, a wheat variety, has a high protein content.`,
           t`New **maize** hybrids have twice the amino acids **lysine and tryptophan** of existing hybrids.`,
@@ -35,6 +39,7 @@ export const c10: Concept = {
       },
       {
         title: "Vegetables from IARI",
+        figure: F.iariVegetables,
         points: [
           t`The Indian Agricultural Research Institute, New Delhi, released biofortified vegetables.`,
           t`Vitamin A: carrots, spinach and pumpkin.`,
