@@ -24,7 +24,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C03", slug: "delhi-sultanate", title: "The Delhi Sultanate", group: "Kingdoms", tier: "core",
-    oneLiner: t`Five dynasties ruled from Delhi between 1206 and 1526: the Mamluks, Khaljis, Tughlaqs, Sayyids and Lodis; Alauddin Khalji controlled markets, Firoz Shah Tughlaq dug canals`,
+    oneLiner: t`Five dynasties ruled from Delhi between 1206 and 1526: the Mamluks, Khaljis, Tughluqs, Sayyids and Lodis; Alauddin Khalji controlled markets, Firuz Shah Tughluq dug canals`,
     prereqs: [], ext: [], sources: [M("Other Medieval Kingdoms (Chola, Rajput, Ahom, Sikh)")],
   },
   {

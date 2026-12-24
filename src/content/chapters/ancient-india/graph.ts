@@ -13,7 +13,7 @@ const A = (sub: string) => `nda/ancient-india#${sub}`;
 export const graph: GraphNode[] = [
   {
     id: "C01", slug: "harappan-civilisation", title: "The Harappan Civilisation", group: "Earliest India", tier: "core",
-    oneLiner: t`A Bronze Age civilisation of the Indus and beyond (mature phase c. 2600–1900 BCE): planned cities with drains (Harappa, Mohenjo-daro, Dholavira, Lothal), standard weights and a script still undeciphered`,
+    oneLiner: t`A Bronze Age civilisation of the Indus and beyond (mature phase c. 2600–1900 BCE): planned cities with drains (Harappa, Mohenjodaro, Dholavira, Lothal), standard weights and a script still undeciphered`,
     prereqs: [], ext: [], sources: [A("Harappan and Indus Valley Civilization")],
   },
   {
