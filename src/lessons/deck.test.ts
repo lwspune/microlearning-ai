@@ -50,6 +50,13 @@ describe("buildDeck", () => {
     expect(formal.map((s) => s.kind === "text" && s.body)).toEqual(["Para one.", "Lead-in:\n- a\n- b", "Last."]);
   });
 
+  it("keeps a code block whole, blank lines and all, with the paragraph it belongs to", () => {
+    const fence = "`".repeat(3);
+    const deck = buildDeck(fake(`Run it\n${fence}cpp\nint a;\n\nint b;\n${fence}\n\nNext.`, ["s"]));
+    const formal = deck.filter((s) => s.kind === "text" && s.id.startsWith("formal-"));
+    expect(formal.map((s) => s.kind === "text" && s.body)).toEqual([`Run it\n${fence}cpp\nint a;\n\nint b;\n${fence}`, "Next."]);
+  });
+
   it("keeps display math with the paragraph it belongs to", () => {
     const deck = buildDeck(fake("For $c$:\n$$x$$\nSpecial case.", ["s"]));
     expect(deck.filter((s) => s.id.startsWith("formal-"))).toHaveLength(1);

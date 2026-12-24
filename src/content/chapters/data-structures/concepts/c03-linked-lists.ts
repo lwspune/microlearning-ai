@@ -1,0 +1,512 @@
+import type { Concept, Figure } from "../../../types.ts";
+
+const t = String.raw;
+
+/** A three-node list: START points to the first node; each node is split into INFO and LINK; the last LINK is NULL. */
+const nodesFigure: Figure = {
+  alt: "A linked list of three nodes in a row, holding 23, 47 and 61. Each node is a box split in two: the left part, INFO, holds the data, and the right part, LINK, holds a dot with an arrow to the next node. A small box labelled START, on the left, has an arrow to the first node. The last node's LINK holds a cross, the null pointer, labelled NULL.",
+  axes: "none",
+  view: { x: [0, 20.6], y: [2.6, 7.6] },
+  elements: [
+    { kind: "box", at: [5.4, 5], w: 2.8, h: 1.6, label: "23", step: 1 },
+    { kind: "box", at: [7.5, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [7.5, 5], step: 1 },
+    { kind: "vector", from: [7.5, 5], to: [10, 5], step: 1 },
+    { kind: "box", at: [11.4, 5], w: 2.8, h: 1.6, label: "47", step: 1 },
+    { kind: "box", at: [13.5, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [13.5, 5], step: 1 },
+    { kind: "vector", from: [13.5, 5], to: [16, 5], step: 1 },
+    { kind: "box", at: [17.4, 5], w: 2.8, h: 1.6, label: "61", step: 1 },
+    { kind: "box", at: [19.5, 5], w: 1.4, h: 1.6, label: "×", step: 1 },
+    { kind: "label", at: [6.1, 4.2], label: "a node", labelAt: "s", step: 1 },
+    { kind: "label", at: [5.1, 5.8], label: "INFO", labelAt: "n", tone: "accent", step: 3 },
+    { kind: "label", at: [7.8, 5.8], label: "LINK", labelAt: "n", tone: "accent", step: 3 },
+    { kind: "box", at: [1.3, 5], w: 1.6, h: 1.6, step: 4 },
+    { kind: "point", at: [1.3, 5], step: 4 },
+    { kind: "vector", from: [1.3, 5], to: [4, 5], step: 4 },
+    { kind: "label", at: [1.3, 5.8], label: "START", labelAt: "n", tone: "good", step: 4 },
+    { kind: "label", at: [19.5, 4.2], label: "NULL", labelAt: "s", tone: "bad", step: 5 },
+  ],
+};
+
+/** The list P, L, A, N kept in parallel arrays INFO and LINK at locations 1 to 4, with START = 3. */
+const memoryFigure: Figure = {
+  alt: "Two arrays side by side, INFO and LINK, with locations K = 1 to 4. Row 1 holds L and 4, row 2 holds N and 0, row 3 holds P and 1, row 4 holds A and 2. A box START holding 3 has an arrow to row 3, which is highlighted. Below, the list read by following the links: P, L, A, N.",
+  axes: "none",
+  view: { x: [0, 20], y: [0.4, 9.4] },
+  elements: [
+    { kind: "label", at: [3, 8.2], label: "K", labelAt: "n", step: 1 },
+    { kind: "label", at: [8, 8.2], label: "INFO", labelAt: "n", step: 1 },
+    { kind: "label", at: [12.5, 8.2], label: "LINK", labelAt: "n", step: 1 },
+    { kind: "label", at: [3.4, 7.3], label: "1", labelAt: "w", step: 1 },
+    { kind: "label", at: [3.4, 5.9], label: "2", labelAt: "w", step: 1 },
+    { kind: "label", at: [3.4, 4.5], label: "3", labelAt: "w", step: 1 },
+    { kind: "label", at: [3.4, 3.1], label: "4", labelAt: "w", step: 1 },
+    { kind: "box", at: [8, 7.3], w: 3, h: 1.4, label: "L", step: 1 },
+    { kind: "box", at: [8, 5.9], w: 3, h: 1.4, label: "N", step: 1 },
+    { kind: "box", at: [8, 4.5], w: 3, h: 1.4, label: "P", step: 1 },
+    { kind: "box", at: [8, 3.1], w: 3, h: 1.4, label: "A", step: 1 },
+    { kind: "box", at: [12.5, 7.3], w: 3, h: 1.4, label: "4", step: 1 },
+    { kind: "box", at: [12.5, 5.9], w: 3, h: 1.4, label: "0", step: 1 },
+    { kind: "box", at: [12.5, 4.5], w: 3, h: 1.4, label: "1", step: 1 },
+    { kind: "box", at: [12.5, 3.1], w: 3, h: 1.4, label: "2", step: 1 },
+    { kind: "box", at: [17.6, 4.5], w: 2.4, h: 1.4, label: "3", step: 3 },
+    { kind: "label", at: [17.6, 5.3], label: "START", labelAt: "n", tone: "good", step: 3 },
+    { kind: "vector", from: [16.4, 4.5], to: [14.1, 4.5], tone: "good", step: 3 },
+    { kind: "box", at: [8, 4.5], w: 3, h: 1.4, tone: "good", step: 3 },
+    { kind: "box", at: [12.5, 4.5], w: 3, h: 1.4, tone: "good", step: 3 },
+    { kind: "label", at: [10, 1.8], label: "List: P, L, A, N", labelAt: "s", tone: "good", step: 6 },
+  ],
+};
+
+/** The same list drawn as a chain, with the value PTR takes at each node, and the 3rd node highlighted. */
+const traverseFigure: Figure = {
+  alt: "The list P, L, A, N drawn as a chain of four nodes, the last LINK a cross. Under each node is the value PTR has while that node is processed: PTR = 3 under P, PTR = 1 under L, PTR = 4 under A and PTR = 2 under N. Below the end, PTR = 0 is NULL, so the traversal stops. The third node, A, is highlighted.",
+  axes: "none",
+  view: { x: [0, 20.4], y: [1.2, 7.4] },
+  elements: [
+    { kind: "box", at: [1.7, 5], w: 2.6, h: 1.6, label: "P", step: 1 },
+    { kind: "box", at: [3.7, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [3.7, 5], step: 1 },
+    { kind: "vector", from: [3.7, 5], to: [5.6, 5], step: 1 },
+    { kind: "box", at: [6.9, 5], w: 2.6, h: 1.6, label: "L", step: 1 },
+    { kind: "box", at: [8.9, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [8.9, 5], step: 1 },
+    { kind: "vector", from: [8.9, 5], to: [10.8, 5], step: 1 },
+    { kind: "box", at: [12.1, 5], w: 2.6, h: 1.6, label: "A", step: 1 },
+    { kind: "box", at: [14.1, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [14.1, 5], step: 1 },
+    { kind: "vector", from: [14.1, 5], to: [16, 5], step: 1 },
+    { kind: "box", at: [17.3, 5], w: 2.6, h: 1.6, label: "N", step: 1 },
+    { kind: "box", at: [19.3, 5], w: 1.4, h: 1.6, label: "×", step: 1 },
+    { kind: "label", at: [2.4, 4.2], label: "PTR = 3", labelAt: "s", tone: "accent", step: 2 },
+    { kind: "label", at: [7.6, 4.2], label: "PTR = 1", labelAt: "s", tone: "accent", step: 3 },
+    { kind: "label", at: [12.8, 4.2], label: "PTR = 4", labelAt: "s", tone: "accent", step: 3 },
+    { kind: "label", at: [18, 4.2], label: "PTR = 2", labelAt: "s", tone: "accent", step: 3 },
+    { kind: "label", at: [16.4, 2.6], label: "PTR = 0 = NULL: stop", labelAt: "s", tone: "bad", step: 4 },
+    { kind: "box", at: [12.1, 5], w: 2.6, h: 1.6, tone: "good", step: 5 },
+    { kind: "label", at: [12.8, 5.8], label: "3rd node", labelAt: "n", tone: "good", step: 5 },
+  ],
+};
+
+/** Two lists in the same arrays: the list from START, and the free nodes from AVAIL; the first free node becomes NEW. */
+const availFigure: Figure = {
+  alt: "Two chains of nodes in the same arrays. On top, the list: START points to a node holding 61, which points to a node holding 74, whose LINK is NULL. Below, the free-storage list: AVAIL points to three empty nodes, linked one to the next, the last LINK NULL. The first free node is labelled NEW, and the second is labelled as the next AVAIL.",
+  axes: "none",
+  view: { x: [0, 20.6], y: [1, 8.4] },
+  elements: [
+    { kind: "box", at: [1.3, 6.4], w: 1.6, h: 1.6, step: 1 },
+    { kind: "point", at: [1.3, 6.4], step: 1 },
+    { kind: "vector", from: [1.3, 6.4], to: [4, 6.4], step: 1 },
+    { kind: "label", at: [1.3, 7.2], label: "START", labelAt: "n", step: 1 },
+    { kind: "box", at: [5.4, 6.4], w: 2.8, h: 1.6, label: "61", step: 1 },
+    { kind: "box", at: [7.5, 6.4], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [7.5, 6.4], step: 1 },
+    { kind: "vector", from: [7.5, 6.4], to: [10, 6.4], step: 1 },
+    { kind: "box", at: [11.4, 6.4], w: 2.8, h: 1.6, label: "74", step: 1 },
+    { kind: "box", at: [13.5, 6.4], w: 1.4, h: 1.6, label: "×", step: 1 },
+    { kind: "box", at: [5.4, 3], w: 2.8, h: 1.6, tone: "muted", step: 1 },
+    { kind: "box", at: [7.5, 3], w: 1.4, h: 1.6, tone: "muted", step: 1 },
+    { kind: "point", at: [7.5, 3], step: 1 },
+    { kind: "vector", from: [7.5, 3], to: [10, 3], tone: "muted", step: 1 },
+    { kind: "box", at: [11.4, 3], w: 2.8, h: 1.6, tone: "muted", step: 1 },
+    { kind: "box", at: [13.5, 3], w: 1.4, h: 1.6, tone: "muted", step: 1 },
+    { kind: "point", at: [13.5, 3], step: 1 },
+    { kind: "vector", from: [13.5, 3], to: [16, 3], tone: "muted", step: 1 },
+    { kind: "box", at: [17.4, 3], w: 2.8, h: 1.6, tone: "muted", step: 1 },
+    { kind: "box", at: [19.5, 3], w: 1.4, h: 1.6, label: "×", tone: "muted", step: 1 },
+    { kind: "label", at: [12.4, 2.2], label: "free nodes", labelAt: "s", tone: "muted", step: 1 },
+    { kind: "box", at: [1.3, 3], w: 1.6, h: 1.6, step: 2 },
+    { kind: "point", at: [1.3, 3], step: 2 },
+    { kind: "vector", from: [1.3, 3], to: [4, 3], step: 2 },
+    { kind: "label", at: [1.3, 3.8], label: "AVAIL", labelAt: "n", tone: "accent", step: 2 },
+    { kind: "label", at: [6.1, 3.8], label: "NEW", labelAt: "n", tone: "good", step: 3 },
+    { kind: "label", at: [12.1, 3.8], label: "next AVAIL", labelAt: "n", tone: "good", step: 3 },
+  ],
+};
+
+/** Inserting NEW (25) after LOC (20): NEW points to 30 first, then LOC points to NEW; the old link is crossed out. */
+const insertFigure: Figure = {
+  alt: "A list 10, 20, 30, with the node holding 20 labelled LOC. Below it, a new node NEW holds 25. First a green arrow is drawn from NEW's LINK to the node holding 30: LINK[NEW] := LINK[LOC]. Then a green arrow is drawn from LOC's LINK down to NEW, LINK[LOC] := NEW, and the old arrow from 20 to 30 is crossed out. The list now reads 10, 20, 25, 30.",
+  axes: "none",
+  view: { x: [0, 20.4], y: [-0.2, 8] },
+  elements: [
+    { kind: "box", at: [2.2, 6], w: 2.8, h: 1.6, label: "10", step: 1 },
+    { kind: "box", at: [4.3, 6], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [4.3, 6], step: 1 },
+    { kind: "vector", from: [4.3, 6], to: [6.8, 6], step: 1 },
+    { kind: "box", at: [8.2, 6], w: 2.8, h: 1.6, label: "20", step: 1 },
+    { kind: "box", at: [10.3, 6], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [10.3, 6], step: 1 },
+    { kind: "vector", from: [10.3, 6], to: [14, 6], step: 1 },
+    { kind: "box", at: [15.4, 6], w: 2.8, h: 1.6, label: "30", step: 1 },
+    { kind: "box", at: [17.5, 6], w: 1.4, h: 1.6, label: "×", step: 1 },
+    { kind: "label", at: [8.9, 6.8], label: "LOC", labelAt: "n", step: 1 },
+    { kind: "box", at: [12, 2], w: 2.8, h: 1.6, label: "25", step: 1 },
+    { kind: "box", at: [14.1, 2], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [14.1, 2], step: 1 },
+    { kind: "label", at: [12.7, 1.2], label: "NEW", labelAt: "s", step: 1 },
+    { kind: "vector", from: [14.1, 2], to: [15.4, 5.2], tone: "good", step: 3 },
+    { kind: "label", at: [4.6, 2.9], label: "1. LINK[NEW] := LINK[LOC]", labelAt: "n", tone: "good", step: 3 },
+    { kind: "vector", from: [10.3, 5.2], to: [11.4, 2.8], tone: "good", step: 4 },
+    { kind: "label", at: [12.4, 5.3], label: "✕", tone: "bad", step: 4 },
+    { kind: "label", at: [4.6, 1.5], label: "2. LINK[LOC] := NEW", labelAt: "n", tone: "good", step: 4 },
+  ],
+};
+
+/** Deleting LOC (26): LOCP's link is redirected over it to the next node, and LOC goes back to AVAIL. */
+const deleteFigure: Figure = {
+  alt: "A list 18, 26, 35. The node holding 18 is labelled LOCP and the node holding 26 is labelled LOC. A green path runs from LOCP's LINK up, over the node LOC, and down to the node holding 35: LINK[LOCP] := LINK[LOC]. The old arrow from 18 to 26 is crossed out. The node LOC, now out of the list, is labelled as going back to AVAIL.",
+  axes: "none",
+  view: { x: [0, 20.4], y: [2.2, 9.4] },
+  elements: [
+    { kind: "box", at: [2.2, 5], w: 2.8, h: 1.6, label: "18", step: 1 },
+    { kind: "box", at: [4.3, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [4.3, 5], step: 1 },
+    { kind: "vector", from: [4.3, 5], to: [7.4, 5], step: 1 },
+    { kind: "box", at: [8.8, 5], w: 2.8, h: 1.6, label: "26", step: 1 },
+    { kind: "box", at: [10.9, 5], w: 1.4, h: 1.6, step: 1 },
+    { kind: "point", at: [10.9, 5], step: 1 },
+    { kind: "vector", from: [10.9, 5], to: [14, 5], step: 1 },
+    { kind: "box", at: [15.4, 5], w: 2.8, h: 1.6, label: "35", step: 1 },
+    { kind: "box", at: [17.5, 5], w: 1.4, h: 1.6, label: "×", step: 1 },
+    { kind: "label", at: [2.9, 4.2], label: "LOCP", labelAt: "s", step: 1 },
+    { kind: "label", at: [9.5, 4.2], label: "LOC", labelAt: "s", step: 1 },
+    { kind: "segment", from: [4.3, 5], to: [4.3, 7.2], tone: "good", step: 2 },
+    { kind: "segment", from: [4.3, 7.2], to: [15.4, 7.2], tone: "good", step: 2 },
+    { kind: "vector", from: [15.4, 7.2], to: [15.4, 5.8], tone: "good", step: 2 },
+    { kind: "label", at: [6.2, 4.3], label: "✕", tone: "bad", step: 2 },
+    { kind: "label", at: [9.8, 7.4], label: "LINK[LOCP] := LINK[LOC]", labelAt: "n", tone: "good", step: 2 },
+    { kind: "label", at: [9.5, 3.2], label: "back to AVAIL", labelAt: "s", tone: "muted", step: 4 },
+  ],
+};
+
+export const c03: Concept = {
+  id: "C03",
+  status: "approved",
+  hook: {
+    prompt: t`A class register keeps 60 names in alphabetical order in a linear array. A new student, Aarav, joins, and his name must come first. How many names must move to make room? Could he be fitted in without moving any name?`,
+    reveal: t`In the array, all 60 names move one place down. In a linked list each name is kept with the address of the next name, so Aarav's node is made to point to the old first name, and START to Aarav's node: two pointers change, and no name moves.`,
+  },
+  explanation: {
+    intuition: [
+      t`Inserting into an array in order moves every later element one place, and an array's size is fixed when it is declared.`,
+      t`A **linked list** keeps each element in a **node**, which may sit anywhere in memory.`,
+      t`Each node holds its data and the address of the next node, like a treasure-hunt clue that says where the next clue is.`,
+      t`A pointer called START holds the address of the first node.`,
+      t`The last node holds a null pointer, which points to no node, to mark the end of the list.`,
+      t`To insert or delete a node, a link or two is changed; no element moves.`,
+    ],
+    formal: [
+      {
+        title: "Nodes, START and NULL",
+        points: [
+          t`A **linked list**, or one-way list, is a linear collection of data elements called **nodes**, whose order is given by pointers.`,
+          t`A **pointer** is a variable or field that holds the address, or location, of a node.`,
+          t`Each node has two parts: the **INFO** field holds the data, and the **LINK** field holds the address of the next node.`,
+          t`The list pointer **START** holds the address of the first node.`,
+          t`The last node's LINK holds the **null pointer**, NULL, which is not the address of any node: the list ends there.`,
+          t`If START = NULL, the list is **empty**: it has no nodes.`,
+        ],
+        figure: nodesFigure,
+      },
+      {
+        title: "Linked lists in memory",
+        points: [
+          t`A list can be stored in two linear arrays, **INFO** and **LINK**, and a variable START.`,
+          t`For the node at location K, INFO[K] holds its data and LINK[K] holds the location of the next node.`,
+          t`START holds the first node's location. NULL is 0 here, as locations start at 1; where they start at 0, −1 may be used.`,
+          t`The nodes need not lie in list order: the links, not the subscripts, give the order.`,
+          t`Here START = 3, so the first node is P; LINK[3] = 1 gives L, then LINK[1] = 4 gives A.`,
+          t`LINK[4] = 2 gives N, and LINK[2] = 0, so N is the last node: the list is P, L, A, N.`,
+        ],
+        figure: memoryFigure,
+      },
+      {
+        title: "Traversing a linked list",
+        points: [
+          t`To **traverse** a list is to process each node exactly once, in list order, such as printing every INFO.`,
+          t`A pointer variable PTR first takes the location of the first node: PTR := START.`,
+          t`While PTR ≠ NULL, process INFO[PTR], then move to the next node with PTR := LINK[PTR].`,
+          t`When PTR becomes NULL, every node has been processed, and the traversal stops.`,
+          t`To reach the 3rd node, start at START and follow LINK twice: reaching the 1st node needs no link.`,
+          t`**Searching** a list for ITEM compares INFO[PTR] with ITEM at each node, stopping at a match, or at NULL if ITEM is not there.`,
+        ],
+        figure: traverseFigure,
+      },
+      {
+        title: "Free nodes: the AVAIL list",
+        points: [
+          t`The unused nodes of the arrays INFO and LINK are kept in a list of their own, the **free-storage list**.`,
+          t`Its list pointer is **AVAIL**, so it is also called the **AVAIL list**.`,
+          t`An insertion takes the first free node: NEW := AVAIL, then AVAIL := LINK[AVAIL].`,
+          t`If AVAIL = NULL, no node is free and nothing can be inserted: this is called **overflow**.`,
+          t`A deleted node is given back: it becomes the first node of the AVAIL list.`,
+          t`Trying to delete from an empty list, where START = NULL, is called **underflow**.`,
+        ],
+        figure: availFigure,
+      },
+      {
+        title: "Inserting a node",
+        points: [
+          t`Each insertion first takes a node NEW from the AVAIL list and sets INFO[NEW] := ITEM.`,
+          t`**At the beginning:** LINK[NEW] := START, then START := NEW, so NEW becomes the first node.`,
+          t`**After the node at LOC:** first LINK[NEW] := LINK[LOC], so NEW points to the node that followed LOC.`,
+          t`Then LINK[LOC] := NEW, so the node at LOC now points to NEW.`,
+          t`The order matters: doing LINK[LOC] := NEW first would lose the location of the rest of the list.`,
+          t`No node moves, so once LOC is known an insertion takes the same few steps however long the list is.`,
+        ],
+        figure: insertFigure,
+      },
+      {
+        title: "Deleting a node",
+        points: [
+          t`To delete the node at LOC, whatever points to it must point past it: LINK[LOCP], or START if LOC is first.`,
+          t`**Not the first node:** LINK[LOCP] := LINK[LOC], so the node at LOCP now points to the node after LOC.`,
+          t`**The first node:** no node comes before it, so START := LINK[START].`,
+          t`The deleted node then goes back to the AVAIL list: LINK[LOC] := AVAIL, then AVAIL := LOC.`,
+          t`As with inserting, no other node moves: one link in the list changes.`,
+        ],
+        figure: deleteFigure,
+      },
+      {
+        title: "Arrays and linked lists compared",
+        points: [
+          t`**Storage:** an array's elements are in consecutive memory locations; a linked list's nodes may be anywhere.`,
+          t`**Size:** an array's size is fixed when declared; a linked list's length changes as nodes are inserted and deleted, limited only by the free nodes.`,
+          t`**Access:** an array element is reached directly by its subscript (**random access**); a node only through the links (**sequential access**).`,
+          t`**Inserting and deleting:** an array shifts every later element; a linked list changes a link or two instead.`,
+          t`**Memory:** an array needs no space for links; a linked list needs a LINK field in every node.`,
+        ],
+      },
+    ],
+    worked: {
+      prompt: t`A linked list of cities is stored in the arrays INFO and LINK below, with START = 2. In what order does a traversal print the cities, and which city is in the 3rd node?
+$$\begin{array}{c|c|c} K & \text{INFO} & \text{LINK} \\ \hline 1 & \text{Pune} & 3 \\ 2 & \text{Akola} & 4 \\ 3 & \text{Thane} & 0 \\ 4 & \text{Latur} & 5 \\ 5 & \text{Nashik} & 1 \end{array}$$`,
+      steps: [
+        t`PTR := START = 2, so the first node is INFO[2] = Akola.`,
+        t`PTR := LINK[2] = 4 gives Latur; then PTR := LINK[4] = 5 gives Nashik, the 3rd node.`,
+        t`PTR := LINK[5] = 1 gives Pune; then PTR := LINK[1] = 3 gives Thane.`,
+        t`LINK[3] = 0 is NULL, so Thane is the last node and the traversal stops.`,
+      ],
+      answer: t`The traversal prints Akola, Latur, Nashik, Pune, Thane, in alphabetical order though the rows are not, and the 3rd node holds Nashik.`,
+    },
+    visualSpec: t`Tap a node to insert after it or delete it, and watch which LINK fields and which of START and AVAIL change, step by step, while the INFO and LINK arrays update beside the chain.`,
+  },
+  misconceptions: [
+    {
+      id: "C03-M1",
+      mistake: "Changes the pointers in the wrong order, writing over a link before its old value has been used (LINK[LOC] := NEW before LINK[NEW] := LINK[LOC], or LINK[NEW] := START before AVAIL := LINK[AVAIL]).",
+      remediation: "Use a link's old value before you write over it. After LOC: first LINK[NEW] := LINK[LOC], then LINK[LOC] := NEW. Taking a node: AVAIL := LINK[AVAIL] comes before NEW's LINK changes.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M2",
+      mistake: "Thinks the list's order follows the array locations 1, 2, 3, ..., so the Kth node is at location K and the last node is at the highest location.",
+      remediation: "The links, not the subscripts, give the order. Start at the location in START and follow LINK from node to node; the last node is the one whose LINK is NULL.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M3",
+      mistake: "Starts a traversal at location 1 instead of at the location held in START.",
+      remediation: "The first node is the one at location START, wherever that is. PTR := START, then PTR := LINK[PTR] for each next node.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M4",
+      mistake: "Follows LINK one time too many, taking three links to reach the 3rd node.",
+      remediation: "START already gives the 1st node. The 2nd node needs one link and the 3rd needs two: the Kth node is K − 1 links from START.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M5",
+      mistake: "Thinks START is itself the first node, with INFO and LINK fields, rather than a pointer to it.",
+      remediation: "START is a pointer variable: it holds only the location of the first node. The first node, with its INFO and LINK, is stored at that location.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M6",
+      mistake: "Thinks a node whose LINK is NULL is an empty node that holds no data.",
+      remediation: "NULL in a node's LINK means no node follows: it marks the last node, which still holds its data in INFO. An empty list is one where START is NULL.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M7",
+      mistake: "Thinks a newly inserted node's LINK is always NULL, so a node put after LOC is joined to nothing beyond it.",
+      remediation: "Only the last node's LINK is NULL. A node inserted after LOC must point to the node that followed LOC: LINK[NEW] := LINK[LOC].",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M8",
+      mistake: "Thinks every insertion changes START, using the insert-at-the-beginning steps even for an insertion after a given node.",
+      remediation: "START changes only when the new node becomes the first. After the node at LOC, the steps are LINK[NEW] := LINK[LOC], then LINK[LOC] := NEW.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M9",
+      mistake: "Takes a free node for an insertion but leaves AVAIL pointing to it, as if it were still free.",
+      remediation: "Taking the first free node removes it from the AVAIL list: NEW := AVAIL, then AVAIL := LINK[AVAIL], the next free node.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M10",
+      mistake: "Thinks the free nodes lie in consecutive locations, so the next free node after AVAIL is at AVAIL + 1.",
+      remediation: "The free nodes form a linked list too, and may be anywhere. The next free node is the one AVAIL's LINK points to: AVAIL := LINK[AVAIL].",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M11",
+      mistake: "Thinks a node is deleted by setting its own LINK to NULL.",
+      remediation: "Setting LINK[LOC] := NULL cuts the list after LOC and loses every later node. To delete LOC, the node before it must point past it: LINK[LOCP] := LINK[LOC].",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M12",
+      mistake: "Uses the delete-the-first-node step, START := LINK[START], for every deletion.",
+      remediation: "START := LINK[START] deletes only the first node. For any other node, change the link of the node before it: LINK[LOCP] := LINK[LOC].",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M13",
+      mistake: "Changes the deleted node's own LINK instead of its predecessor's (LINK[LOC] := LINK[LINK[LOC]]), so the node after it is skipped instead.",
+      remediation: "The list reaches LOC through the LINK of the node before it, so that link must change: LINK[LOCP] := LINK[LOC]. Changing LINK[LOC] leaves LOC in the list.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M14",
+      mistake: "Thinks any node of a linked list can be reached directly by its position, as an array element is by its subscript.",
+      remediation: "Of the two, only an array has random access, since its elements lie in consecutive locations of equal size. A linked list's node is reached by following the links from START, one node at a time.",
+      fallback: { kind: "none" },
+    },
+    {
+      id: "C03-M15",
+      mistake: "Thinks a linked list's nodes, like an array's elements, must lie in consecutive memory locations.",
+      remediation: "An array needs consecutive locations; a linked list does not. Each node holds the location of the next, so the nodes may be anywhere in memory.",
+      fallback: { kind: "concept", id: "C01" },
+    },
+    {
+      id: "C03-M16",
+      mistake: "Thinks a linked list's size, like an array's, is fixed when it is declared.",
+      remediation: "An array's size is fixed when it is declared. A linked list grows and shrinks while the program runs as nodes are inserted and deleted, until no free node is left (overflow).",
+      fallback: { kind: "none" },
+    },
+  ],
+  items: [
+    {
+      id: "C03-Q1",
+      source: { kind: "pyqvault-practice", ref: "mh-hsc-12/data-structures/2024 March 342ddd08" },
+      stem: t`Which one of the following statements about arrays and linked lists is correct?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "compare" } },
+      options: [
+        { key: "A", text: t`A linked list's nodes must lie in consecutive memory locations`, correct: false, misconceptionId: "C03-M15", value: "consecutive_nodes" },
+        { key: "B", text: t`Inserting a node into a linked list moves no other node`, correct: true, value: "insert_moves_none" },
+        { key: "C", text: t`A linked list's size is fixed when it is declared, like an array's`, correct: false, misconceptionId: "C03-M16", value: "size_fixed" },
+        { key: "D", text: t`Any node of a linked list is reached directly by its position, as LA[K] is`, correct: false, misconceptionId: "C03-M14", value: "direct_by_position" },
+      ],
+      solution: {
+        steps: [
+          t`Inserting into a linked list changes a link or two, so no other node moves: correct. In an array, later elements must shift.`,
+          t`A linked list's nodes may be anywhere in memory, and the list can grow or shrink while the program runs, up to the free nodes available.`,
+          t`A node is reached only by following the links from START (sequential access); only an array element is reached directly.`,
+        ],
+      },
+    },
+    {
+      id: "C03-Q2",
+      source: { kind: "authored" },
+      stem: t`A linked list is stored in the arrays INFO and LINK below, with START = 4. What is the INFO of the 3rd node of the list?
+$$\begin{array}{c|c|c} K & \text{INFO} & \text{LINK} \\ \hline 1 & 27 & 5 \\ 2 & 45 & 0 \\ 3 & 50 & 1 \\ 4 & 12 & 3 \\ 5 & 38 & 2 \end{array}$$`,
+      verify: { kind: "value", inputs: {  }, params: { q: "third" } },
+      options: [
+        { key: "A", text: t`$50$`, correct: false, misconceptionId: "C03-M2", value: "50" },
+        { key: "B", text: t`$38$`, correct: false, misconceptionId: "C03-M4", value: "38" },
+        { key: "C", text: t`$27$`, correct: true, value: "27" },
+        { key: "D", text: t`$45$`, correct: false, misconceptionId: "C03-M3", value: "45" },
+      ],
+      solution: {
+        steps: [
+          t`The 1st node is at START = 4: INFO[4] = 12.`,
+          t`The 2nd is at LINK[4] = 3: INFO[3] = 50. The 3rd is at LINK[3] = 1.`,
+          t`So the 3rd node holds INFO[1] = 27; the list's order comes from the links, not the subscripts.`,
+        ],
+      },
+    },
+    {
+      id: "C03-Q3",
+      source: { kind: "authored" },
+      stem: t`A linked list has START = 3, and its free nodes form the AVAIL list: AVAIL = 6, LINK[6] = 2 and LINK[2] = 0. A new node is inserted at the beginning of the list. What does AVAIL hold afterwards?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "avail" } },
+      options: [
+        { key: "A", text: t`$6$`, correct: false, misconceptionId: "C03-M9", value: "6" },
+        { key: "B", text: t`$3$`, correct: false, misconceptionId: "C03-M1", value: "3" },
+        { key: "C", text: t`$7$`, correct: false, misconceptionId: "C03-M10", value: "7" },
+        { key: "D", text: t`$2$`, correct: true, value: "2" },
+      ],
+      solution: {
+        steps: [
+          t`The new node is the first free node: NEW := AVAIL = 6.`,
+          t`It leaves the AVAIL list at once: AVAIL := LINK[6] = 2, read before LINK[6] is changed.`,
+          t`Then LINK[6] := START = 3 and START := 6. AVAIL now holds 2.`,
+        ],
+      },
+    },
+    {
+      id: "C03-Q4",
+      source: { kind: "authored" },
+      stem: t`A node NEW, taken from the AVAIL list, is to be inserted after the node at location LOC, which is not the last node. Which steps, in this order, do it?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "insert_after" } },
+      options: [
+        { key: "A", text: t`LINK[LOC] := NEW, then LINK[NEW] := LINK[LOC]`, correct: false, misconceptionId: "C03-M1", value: "loc_link_first" },
+        { key: "B", text: t`LINK[NEW] := START, then START := NEW`, correct: false, misconceptionId: "C03-M8", value: "start_steps" },
+        { key: "C", text: t`LINK[NEW] := LINK[LOC], then LINK[LOC] := NEW`, correct: true, value: "new_link_first" },
+        { key: "D", text: t`LINK[LOC] := NEW, then LINK[NEW] := NULL`, correct: false, misconceptionId: "C03-M7", value: "new_link_null" },
+      ],
+      solution: {
+        steps: [
+          t`NEW must point to the node that followed LOC, so LINK[NEW] := LINK[LOC] comes first, while LINK[LOC] still holds that location.`,
+          t`Then LINK[LOC] := NEW joins LOC to NEW. Doing this first would make NEW point to itself.`,
+          t`START changes only for an insertion at the beginning, and NEW's LINK is NULL only if it becomes the last node.`,
+        ],
+      },
+    },
+    {
+      id: "C03-Q5",
+      source: { kind: "authored" },
+      stem: t`A linked list is stored in the arrays INFO and LINK below, with START = 2. The node at LOC = 3 is deleted; the node before it is at LOCP = 5. What does a traversal print afterwards?
+$$\begin{array}{c|c|c} K & \text{INFO} & \text{LINK} \\ \hline 1 & 58 & 4 \\ 2 & 15 & 5 \\ 3 & 31 & 1 \\ 4 & 24 & 0 \\ 5 & 42 & 3 \end{array}$$`,
+      verify: { kind: "value", inputs: {  }, params: { q: "delete" } },
+      options: [
+        { key: "A", text: t`15, 42, 58, 24`, correct: true, value: "seq_15_42_58_24" },
+        { key: "B", text: t`15, 42, 31`, correct: false, misconceptionId: "C03-M11", value: "seq_15_42_31" },
+        { key: "C", text: t`42, 31, 58, 24`, correct: false, misconceptionId: "C03-M12", value: "seq_42_31_58_24" },
+        { key: "D", text: t`15, 42, 31, 24`, correct: false, misconceptionId: "C03-M13", value: "seq_15_42_31_24" },
+      ],
+      solution: {
+        steps: [
+          t`Before the deletion the list is 15 (at 2), 42 (at 5), 31 (at 3), 58 (at 1), 24 (at 4).`,
+          t`Deleting LOC = 3: LINK[LOCP] := LINK[LOC], so LINK[5] := LINK[3] = 1.`,
+          t`Now 42 points past 31 to 58, and the traversal prints 15, 42, 58, 24.`,
+        ],
+      },
+    },
+    {
+      id: "C03-Q6",
+      source: { kind: "authored" },
+      stem: t`Which one of the following statements about a linked list is correct?`,
+      verify: { kind: "value", inputs: {  }, params: { q: "start_null" } },
+      options: [
+        { key: "A", text: t`START is the first node of the list, with its own INFO and LINK fields`, correct: false, misconceptionId: "C03-M5", value: "start_is_node" },
+        { key: "B", text: t`The last node of a list is the one at the highest location in the arrays`, correct: false, misconceptionId: "C03-M2", value: "last_at_highest" },
+        { key: "C", text: t`A node whose LINK holds NULL holds no data in its INFO field`, correct: false, misconceptionId: "C03-M6", value: "null_link_no_data" },
+        { key: "D", text: t`If START holds NULL, the list has no nodes at all`, correct: true, value: "start_null_empty" },
+      ],
+      solution: {
+        steps: [
+          t`START is a pointer: it holds the location of the first node. If it holds NULL, there is no first node, so the list is empty: correct.`,
+          t`A node whose LINK is NULL is the last node, and it still holds its data in INFO.`,
+          t`The last node is found by the links, not by the highest location in the arrays.`,
+        ],
+      },
+    },
+  ],
+};

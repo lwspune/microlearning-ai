@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { renderInlineText } from "@/lib/richText";
-import { RenderedInlineNodes } from "./RenderedRichText";
+import { renderInlineText, renderRichText } from "@/lib/richText";
+import { RenderedInlineNodes, RenderedRichText } from "./RenderedRichText";
 
 describe("RenderedInlineNodes", () => {
   it("keeps math and the punctuation touching it on one line", () => {
@@ -16,5 +16,28 @@ describe("RenderedInlineNodes", () => {
     if (nodes[0].type !== "math") throw new Error("expected math");
     nodes[0].after = "<b>";
     expect(renderToStaticMarkup(<RenderedInlineNodes nodes={nodes} />)).toContain("&lt;b&gt;");
+  });
+
+  it("shows inline code in a code element, escaped", () => {
+    const out = renderToStaticMarkup(<RenderedInlineNodes nodes={renderInlineText("the `<br>` tag")} />);
+    expect(out).toMatch(/<code class="[^"]*font-mono[^"]*">&lt;br&gt;<\/code>/);
+  });
+});
+
+describe("RenderedRichText", () => {
+  const fence = "`".repeat(3);
+
+  it("shows a code block as preformatted text, escaped, its line breaks kept", () => {
+    const out = renderToStaticMarkup(<RenderedRichText blocks={renderRichText(`${fence}html\n<p>\n  a & b\n</p>\n${fence}`)} />);
+    expect(out).toContain("<code>&lt;p&gt;\n  a &amp; b\n&lt;/p&gt;</code>");
+    expect(out).toMatch(/<pre [^>]*class="[^"]*overflow-x-auto/);
+  });
+
+  it("lets a keyboard reach a code block that scrolls, and names its language", () => {
+    const out = renderToStaticMarkup(<RenderedRichText blocks={renderRichText(`${fence}asm\nHLT\n${fence}`)} />);
+    expect(out).toMatch(/<pre [^>]*tabindex="0"/);
+    expect(out).toMatch(/<pre [^>]*role="region"/);
+    expect(out).toMatch(/<pre [^>]*aria-label="8085 assembly code"/);
+    expect(out).toMatch(/<pre [^>]*focus-visible:outline/);
   });
 });

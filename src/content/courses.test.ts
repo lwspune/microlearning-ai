@@ -340,6 +340,7 @@ describe("lookups", () => {
       history: "History",
       geography: "Geography",
       english: "English",
+      "computer-science": "Computer Science",
     });
   });
 
@@ -2222,6 +2223,52 @@ describe("the catalog", () => {
     });
   });
 
+  // Wave 5 (PLAN.md "NDA General Ability and Computer Science"): MH Board Std XII Computer Science, from the MSBSHSE
+  // syllabus and standard references, one pool chapter per PYQ Vault chapter.
+  describe("computer science for MH Board", () => {
+    const board = findCourse("mh-board")!;
+    const rows = board.chapters.map((e) => resolveEntry(e, chapters));
+    const of = (subject: string) => rows.filter((r) => r.subject === subject);
+    // Pool chapter slug and PYQ Vault's chapter name; its question refs use the same slug.
+    const pool: [slug: string, pyqVault: string][] = [
+      ["operating-system", "Operating System"],
+      ["data-structures", "Data Structures"],
+      ["c-programming", "C++ Programming"],
+      ["html", "HTML"],
+      ["8085-microprocessor", "8085 Microprocessor"],
+      ["8085-instruction-set-and-programming", "8085 Instruction Set and Programming"],
+      ["8051-microcontroller", "8051 Microcontroller"],
+      ["intel-microprocessors", "Intel Microprocessors"],
+      ["networking", "Networking"],
+    ];
+
+    it("names the subject", () => {
+      expect(SUBJECTS["computer-science"]).toBe("Computer Science");
+      expect(parseSubject("computer-science")).toBe("computer-science");
+    });
+
+    it("comes after biology, in the syllabus order and with PYQ Vault's chapter names", () => {
+      const subjects = rows.map((r) => r.subject);
+      expect(subjects.slice(subjects.lastIndexOf("biology") + 1)).toEqual(pool.map(() => "computer-science"));
+      expect(of("computer-science").map((r) => [r.slug, r.title])).toEqual(pool);
+      for (const r of of("computer-science")) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
+    });
+
+    it("files every chapter under Std XII", () => {
+      expect(byStandard(of("computer-science")).map((g) => [g.standard, g.chapters.length])).toEqual([[12, pool.length]]);
+    });
+
+    it("keeps the pool chapters in the school group, sourced from the HSC papers, in MH Board alone", () => {
+      for (const [slug] of pool) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        expect([ch.group, ch.subject], slug).toEqual(["school", "computer-science"]);
+        expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith(`mh-hsc-12/${slug}#`))), slug).toBe(true);
+        const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
+        expect(have, slug).toEqual(["mh-board"]);
+      }
+    });
+  });
+
   // Wave 4 of NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   describe("english for NDA", () => {
     const nda = findCourse("nda")!;
@@ -2452,7 +2499,7 @@ describe("the catalog", () => {
     it("puts biology after chemistry and covers each chapter's book concepts", () => {
       const subjects = resolved.map((r) => r.subject);
       expect(subjects.lastIndexOf("chemistry")).toBeLessThan(subjects.indexOf("biology"));
-      expect(subjects.slice(subjects.indexOf("biology")).every((s) => s === "biology")).toBe(true);
+      expect(subjects.slice(subjects.indexOf("biology"), subjects.indexOf("computer-science")).every((s) => s === "biology")).toBe(true);
       for (const ch of chapters.filter((c) => c.subject === "biology")) {
         const book = ch.graph.filter((n) => n.sources.some((s) => s.startsWith("mh-sb-"))).map((n) => n.id);
         expect([...coveredIds(findCourse("mh-board")!, ch)].sort(), ch.slug).toEqual(book.sort());

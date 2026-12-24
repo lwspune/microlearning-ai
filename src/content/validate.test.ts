@@ -220,6 +220,38 @@ describe("validateChapter", () => {
       expect(errors).toContainEqual(expect.stringMatching(/C3 hook\.prompt: maths does not parse: KaTeX parse error/));
     });
 
+    describe("code (computer science lessons)", () => {
+      const fence = "`".repeat(3);
+
+      it("accepts inline code anywhere and a code block where text has paragraphs", () => {
+        const errors = errorsAfter((ch) => {
+          c3(ch).hook.prompt = `What does this print?\n${fence}cpp\nint a = 5;\ncout << a * 2;\n${fence}`;
+          c3(ch).items[0].stem = `After this, what is in A?\n${fence}asm\nMVI A, 05H\nHLT\n${fence}`;
+          c3(ch).explanation.worked.steps[0] = "Load the count with `MVI C, 04H`.";
+        });
+        expect(errors).toEqual([]);
+      });
+
+      it("rejects a backslash before a backtick, which String.raw keeps (write such text with content/rawText.ts's t)", () => {
+        const errors = errorsAfter((ch) => (c3(ch).hook.reveal = String.raw`Use \`cout\` to print.`));
+        expect(errors).toContainEqual(expect.stringMatching(/C3 hook\.reveal: a backslash before a backtick/));
+      });
+
+      it("rejects a code block in text shown on one line (a step, an option, a point)", () => {
+        const errors = errorsAfter((ch) => {
+          c3(ch).explanation.worked.steps[0] = `Run:\n${fence}asm\nHLT\n${fence}`;
+          c3(ch).items[0].options[0].text = `${fence}html\n<br>\n${fence}`;
+        });
+        expect(errors).toContainEqual(expect.stringMatching(/C3 explanation\.worked\.steps\.0: a code block cannot go here/));
+        expect(errors).toContainEqual(expect.stringMatching(/C3 items\.0\.options\.0\.text: a code block cannot go here/));
+      });
+
+      it("names a code block's language as cpp, html or asm", () => {
+        const errors = errorsAfter((ch) => (c3(ch).hook.prompt = `See:\n${fence}python\nprint(1)\n${fence}`));
+        expect(errors).toContainEqual(expect.stringMatching(/C3 hook\.prompt: code block language "python" is not cpp, html or asm/));
+      });
+    });
+
     it("parses chemical notation written with mhchem (ce and pu commands)", () => {
       const errors = errorsAfter((ch) => {
         c3(ch).hook.reveal = String.raw`So $\ce{2H2 + O2 -> 2H2O}$ and $\ce{N2 + 3H2 <=> 2NH3}$ with $\pu{8.314 J K-1 mol-1}$.`;

@@ -219,3 +219,66 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   - **A hook or slide example counts as a key:** a PYQ whose key rests on a variant (cut a *sad* figure, singular *their*, *different to*) is not used to teach the rule, even in the hook; pick a clean row, or report the variant as a variant. Check idioms with an open slot (cut a ___ figure) in Merriam-Webster or Oxford before calling one word the only form.
   - **Hedge a rule everywhere it appears:** when a slide says *usually*, its solution steps, remediation and feedback say it too; fact-checks keep finding the hedge on the slide and the absolute in the solution.
   - **The worked example gets the item checks too:** one defensible answer, and no majority-letter or majority-wording cue. In ordering tasks, test every option as a full paragraph; a time word (*within days*) can count from a sentence two places back.
+
+## Computer Science (wave 5)
+MH Board Std XII Computer Science (Papers I and II), not NDA: write for a Maharashtra HSC science student. Same
+pipeline as the GAT waves (draft, independent fact-check, review); this section overrides the NDA-specific lines above.
+- **Authority:** the MSBSHSE Std XII Computer Science syllabus for what to teach, and the standard references for what is
+  true: Galvin, Gagne and Silberschatz (operating systems), Lipschutz's Schaum's Outline (data structures), Balagurusamy
+  (object-oriented programming with C++), the W3C HTML 4.01 specification (HTML), Gaonkar (8085), Mazidi (8051), Intel's
+  manuals (80286, 80486, Pentium), Tanenbaum (networks). There is no MH textbook on disk; where the references word a
+  definition differently, teach the plain common core and never key an item on one book's wording.
+- **Sources:** `<scratch>/gat/packs-cs/<pyqvault-chapter-slug>.md`, PYQ Vault's Maharashtra HSC papers (2023 to 2026,
+  March and July). Cite a row as `{ kind: "pyqvault-practice", ref: "mh-hsc-12/<slug>/<year month> <id8>" }` from its
+  `###` line. Most rows are subjective (define, list, explain, write a program); PYQ Vault's solutions are drafts:
+  re-derive every fact and list a wrong one under "Errata".
+- **Turning HSC questions into one-answer MCQs:** "Define X" becomes "which term is…" or "which statement describes X";
+  "List the features" becomes "which is NOT a feature" (the three true ones from the syllabus, the false one a stated
+  mix-up); "Explain the difference" becomes a comparison item; "Write a program" becomes the worked example, and the items
+  ask what a line does, what a register, flag or memory byte holds after it, or which line is wrong. Distractors are the
+  classic confusions (paging vs segmentation, preorder vs postorder, hub vs switch, RLC vs RAL, CMP vs SUB, MVI vs LXI,
+  private vs protected, overloading vs overriding, `<ol>` vs `<ul>`, colspan vs rowspan), each a stated misconception.
+- **Computed answers are computed.** A register, flag or memory value after an 8085 program comes from `verify/i8085.py`
+  (`run(program, mem=...)`, `hx(n)` for "3CH" style values): call it in the model, never write the value by hand. An
+  instruction's byte count comes from `size()`. C++ output, an array element's address (Base + w(K − LB)), a traversal
+  order, a search's comparisons or a sort's pass are re-computed in the model in Python. A named answer is an identifier
+  (`paging`, `star_topology`, `x3ch`); a hex value shown in an option has id `x3ch`,
+  `text="3CH"`, and its model returns `ans(value)` from `i8085`.
+- **Facts that date:** teach what the syllabus and references teach (HTML 4 tags such as `font` and `center`, Turbo
+  C++'s 16-bit `int`, the 8085), and say once, where it matters, what changed since (HTML5 leaves presentation to CSS; a
+  32- or 64-bit compiler makes `int` 4 bytes). Never key an item on a value that depends on the compiler or version
+  unless the stem fixes it ("on a 16-bit compiler such as Turbo C++").
+- **Where code formatting applies:** the C++, HTML and 8085 instruction-set chapters use it. The hardware and theory
+  chapters (8085 microprocessor, 8051, Intel processors, operating systems, data structures, networking) write
+  mnemonics and commands as plain text and keep `const t = String.raw;`, so each chapter reads one way throughout.
+- **Hex constants in assembly code:** inside code (inline or a block), a hex constant that starts with a letter gets a
+  leading 0 (`ANI 0F0H`, `LDA 0C040H`), as an assembler and `verify/i8085.py` require; a value in plain prose may stay as
+  the paper prints it (FFH).
+- **Code in text:** write the concept file's text with `import { t } from "../../../rawText.ts";` instead of
+  `const t = String.raw;` (it keeps TeX backslashes and turns an escaped backtick into a backtick).
+  - **Inline code:** a backtick span, written `\`MVI A, 05H\`` in the file, shows in a fixed-width font: use it for
+    an instruction, a register pair, a tag (`\`<td>\``), a keyword or a short expression (`\`a * b\``) in any field,
+    options and points included. Nothing inside is parsed, so asterisks and dollar signs are safe there.
+  - **Code blocks:** three backticks and a language (`cpp`, `html` or `asm`) on a line of their own, the code, then
+    three backticks on a line of their own. Only where text has paragraphs: the hook, its reveal, the worked
+    example's prompt, an item's stem and a misconception's remediation (a new concept's formal sections must be points,
+    so a whole program goes in the hook, the worked prompt or a stem, never on a formal slide). Never in
+    a point, a worked step, an option or a solution step (those show on one line; the validator refuses it).
+  - Keep a block short: about 12 lines, and **at most 34 characters a line**, indent included (a 35-character line
+    already scrolls sideways at 390 px; measured 2026-12-24). Wrap a long line at a natural break, continuing it indented. Turbo C++ style as the papers print it (`#include <iostream.h>`, `void main()`) only where an item
+    rests on it; otherwise standard C++ (`#include <iostream>`, `int main()`, `using namespace std;`), and say once
+    that older compilers wrote the other form.
+  - A worked example that writes a program builds it a few lines a step, each step quoting its new line inline, and
+    shows the whole program in the prompt or the next item's stem only when it is short.
+- **Tables:** a comparison may be a 3-column `array` (feature, X, Y) of short cells when it fits 390 px (check its
+  render); otherwise 2 columns, as above.
+- **Figures:** computer science is taught with pictures where a picture teaches: the 8085 block diagram and pin groups,
+  the flag register's bits, a machine cycle's T-states, memory partitions and pages, a disk's tracks and sectors, a
+  linked list's nodes and pointers, a binary tree, the network topologies, a cable's cross-section, an HTML table as it
+  shows on screen. Draw them yourself with `box`, `segment`, `vector`, `area` and `label`, readable at 390 px. No
+  textbook crops.
+  Use only the properties the figure types declare (a `vector` has no `dashed`): the renderer ignores an unknown one,
+  so the render looks fine, but `npm run typecheck` rejects it. Run `npx tsc --noEmit` on your file's chapter if unsure.
+- **Lessons from the first CS drafts (2026-12-24):**
+  - **Option ids that are sympy names break the verifier:** `field`, `beta`, `gamma`, `pi`, `E`, `I`, `S`, `N`, `O`, `Q`,
+    `lambda` and the like parse as sympy objects, not symbols. Add a word (`field_unit`, `beta_ray`).
