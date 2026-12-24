@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { chemiosmosis, etsStaircase, threeNadh } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`The **ETS** passes their electrons down a chain to oxygen.`,
       t`The energy released is used to make ATP.`,
     ],
+    figure: etsStaircase,
     formal: [
       {
         title: "The chain",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`Complex I oxidises NADH, complex II $\ce{FADH2}$; electrons go to ubiquinone.`,
           t`Complex III passes them to **cytochrome c**; complex IV hands them to **oxygen**, forming water.`,
         ],
+        figure: bookFigure({ src: "/figures/respiration-energy-transfer/ets.webp", ratio: 0.6, book: BALBHARATI_XI_BIO, fig: "Fig. 13.2", alt: "The textbook's electron transport system on the inner mitochondrial membrane, between the intermembrane space and the matrix: complex I (NADH dehydrogenase) takes electrons from NADH+H⁺ to ubiquinone (UQ); complex II (succinate dehydrogenase) passes electrons from FADH₂ via FAD to UQ; complex III (cytochrome bc1) passes them to cytochrome c; complex IV (cytochrome c oxidase) hands them to oxygen, forming water; protons (4H, 4H, 2H) go to the intermembrane space and return through F0 of complex V, whose F1 ATP synthase makes ATP from ADP and P", marks: [mark([4.05, 16.1], 2.9, 0.8, 1), mark([8.37, 12.87], 3.1, 0.9, 2), mark([8.14, 7.83], 3.4, 0.9, 2), mark([8.17, 9.16], 2.5, 0.9, 3), mark([2.47, 7.96], 0.9, 0.5, 3), mark([8.88, 3.14], 3.0, 0.9, 3)] }),
       },
       {
         title: "Making ATP",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`$\ce{F1}$ makes ATP from ADP and phosphate: **oxidative phosphorylation** (chemiosmosis, Peter Mitchell).`,
           t`Each $\ce{NADH + H+}$ gives 3 ATP; each $\ce{FADH2}$ gives 2 ATP.`,
         ],
+        figure: chemiosmosis,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`$3 \times 3 = 9$.`,
       ],
       answer: t`9`,
+      figure: threeNadh,
     },
     visualSpec: t`A membrane with complexes I to IV in a row, electrons passing to O₂, and protons returning through complex V.`,
   },

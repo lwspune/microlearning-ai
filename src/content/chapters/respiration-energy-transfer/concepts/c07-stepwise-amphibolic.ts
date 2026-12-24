@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amphibolic, stepwiseEnergy } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c07: Concept = {
       t`Respiration releases it **step by step**, using enzymes.`,
       t`The steps also supply building blocks for the cell.`,
     ],
+    figure: stepwiseEnergy,
     formal: [
       {
         title: "Why steps help",
@@ -31,6 +33,7 @@ export const c07: Concept = {
           t`Carbohydrates, fats and proteins all enter through acetyl CoA.`,
           t`Acetyl CoA makes fatty acids; α-ketoglutarate, glutamic acid; oxaloacetate, aspartic acid.`,
         ],
+        figure: amphibolic,
       },
     ],
     worked: {

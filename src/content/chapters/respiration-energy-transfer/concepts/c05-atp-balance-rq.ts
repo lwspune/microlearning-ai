@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { atpBars, balanceSheet, rqBars } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`Take 3 ATP per NADH and 2 per $\ce{FADH2}$.`,
       t`The **respiratory quotient** compares gases to tell the substrate.`,
     ],
+    figure: atpBars,
     formal: [
       {
         title: "Balance sheet",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`Glycolysis: 2 ATP + 2 NADH, net **8**; Krebs cycle: 6 NADH, 2 $\ce{FADH2}$, 2 GTP, **24**.`,
           t`The actual number can vary with physiological conditions and the respiratory substrate.`,
         ],
+        figure: balanceSheet,
       },
       {
         title: "Respiratory quotient",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`Its value depends on the respiratory substrate.`,
           t`For fats it is less than 1, mostly about **0.7**.`,
         ],
+        figure: rqBars,
       },
     ],
     worked: {
