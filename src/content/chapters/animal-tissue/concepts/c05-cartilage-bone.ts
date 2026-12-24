@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`**Bone** is hard and rigid.`,
       t`Each is wrapped in its own fibrous sheath.`,
     ],
+    figure: F.cartilageVsBone,
     formal: [
       {
         title: "Cartilage",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`**Chondroblasts** are immature cells that mature into chondrocytes.`,
           t`**Elastic cartilage** has elastic fibres: the pinna bends; a **perichondrium** encloses the matrix.`,
         ],
+        figure: F.elasticCartilage,
       },
       {
         title: "Bone",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`A tough **periosteum** encloses the bone.`,
           t`Long bones have **spongy bone** with **red bone marrow**, where blood cells form.`,
         ],
+        figure: F.bone,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`Bone is enclosed by the periosteum.`,
       ],
       answer: t`Perichondrium; periosteum`,
+      figure: F.hyalineCartilage,
     },
     visualSpec: t`Two side-by-side panels: cartilage cells in lacunae within chondrin, and a long bone with spongy bone and marrow.`,
   },

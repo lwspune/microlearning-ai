@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c02: Concept = {
       t`Its cell shape and layers match its work.`,
       t`Glands are made of epithelial cells that secrete.`,
     ],
+    figure: F.squamous,
     formal: [
       {
         title: "Kinds of epithelium",
@@ -23,6 +25,7 @@ export const c02: Concept = {
           t`**Stratified**: many layers; forms the epidermis of the skin; protects.`,
           t`**Ciliated**: cilia move material one way, as in the frog's buccal cavity.`,
         ],
+        figure: F.columnar,
       },
       {
         title: "Glands",
@@ -31,6 +34,7 @@ export const c02: Concept = {
           t`**Endocrine** glands are ductless; hormones go into the blood: thyroid, pituitary, adrenal.`,
           t`The **pancreas** is both: pancreatic juice by a duct, insulin and glucagon into the blood.`,
         ],
+        figure: F.glands,
       },
     ],
     worked: {

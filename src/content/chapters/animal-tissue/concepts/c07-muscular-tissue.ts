@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c07: Concept = {
       t`There are three kinds: **smooth**, **skeletal** and **cardiac**.`,
       t`Each muscle fibre is covered by a **sarcolemma**.`,
     ],
+    figure: F.muscleTable,
     formal: [
       {
         title: "Smooth vs skeletal",
@@ -23,6 +25,7 @@ export const c07: Concept = {
           t`Smooth muscle is slow and involuntary; the autonomic nervous system controls it.`,
           t`**Skeletal**: long syncytial fibre, peripheral nuclei, striated; attached to bones; quick and voluntary.`,
         ],
+        figure: F.smoothAndSkeletal,
       },
       {
         title: "Cardiac muscle",
@@ -31,6 +34,7 @@ export const c07: Concept = {
           t`Striated and involuntary; **intercalated discs** pass the stimulus quickly.`,
           t`Some cardiac muscles make their own impulses: the heart is **myogenic**.`,
         ],
+        figure: F.cardiacMuscle,
       },
     ],
     worked: {

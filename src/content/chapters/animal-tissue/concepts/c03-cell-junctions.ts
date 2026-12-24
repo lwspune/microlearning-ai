@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c03: Concept = {
       t`They join cells sideways and to the **basement membrane**.`,
       t`There are five types, each with its own job.`,
     ],
+    figure: F.junctionsAll,
     formal: [
       {
         title: "Sealing and passing",
@@ -23,6 +25,7 @@ export const c03: Concept = {
           t`**Gap junctions**: let ions and small molecules pass between cells.`,
           t`**Adherens junctions**: work in signalling pathways and transcriptional regulation.`,
         ],
+        figure: F.junctionsSeal,
       },
       {
         title: "Anchoring",
@@ -31,6 +34,7 @@ export const c03: Concept = {
           t`**Hemidesmosomes**: fix cells firmly to the basement membrane.`,
           t`Hemidesmosomes are mediated by **integrin**.`,
         ],
+        figure: F.junctionsAnchor,
       },
     ],
     worked: {

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`**Areolar** tissue is loose packing between organs.`,
       t`**Adipose** tissue stores fat; **tendons** are dense and strong.`,
     ],
+    figure: F.connectiveTree,
     formal: [
       {
         title: "Areolar tissue",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`**Fibroblasts** make the fibres; **mast cells** secrete **heparin** and **histamine**.`,
           t`**Macrophages** are phagocytic; **fat cells** store fat.`,
         ],
+        figure: F.areolar,
       },
       {
         title: "Adipose and dense",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`It also acts as a shock absorber.`,
           t`**Tendons** are dense regular tissue; they connect skeletal muscles to bones.`,
         ],
+        figure: F.adipose,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`Macrophages are amoeboid and phagocytic.`,
       ],
       answer: t`Macrophage`,
+      figure: F.areolarMacrophage,
     },
     visualSpec: t`Areolar tissue: a jelly matrix crossed by white and yellow fibres, with four labelled cell types.`,
   },

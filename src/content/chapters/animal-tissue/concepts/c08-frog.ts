@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -17,6 +18,7 @@ export const c08: Concept = {
       t`It lives on land and in fresh water, and changes colour to hide (camouflage).`,
       t`It sleeps through peak summer (**aestivation**) and winter (**hibernation**) in burrows.`,
     ],
+    figure: F.frogLevels,
     formal: [
       {
         title: "The body outside",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`On land, it uses skin, **buccal cavity** and **lungs** (pulmonary respiration).`,
           t`In aestivation and hibernation, gases are exchanged through the skin.`,
         ],
+        figure: F.frogBreathing,
       },
       {
         title: "Blood and circulation",
@@ -48,6 +51,7 @@ export const c08: Concept = {
           t`**Hepatic portal system**: liver and intestine; **renal portal system**: kidneys and lower body.`,
           t`Red blood cells are nucleated and carry haemoglobin.`,
         ],
+        figure: F.frogHeart,
       },
       {
         title: "Wastes and nerves",
@@ -57,6 +61,7 @@ export const c08: Concept = {
           t`**Ten pairs** of cranial nerves arise from the brain.`,
           t`Fore-brain, mid-brain (optic lobes) and hind-brain (cerebellum and medulla oblongata).`,
         ],
+        figure: F.frogWastesBrain,
       },
       {
         title: "Reproduction",
@@ -65,6 +70,7 @@ export const c08: Concept = {
           t`A female lays 2500 to 3000 eggs at a time.`,
           t`The egg hatches into a **tadpole**, which changes into an adult by metamorphosis.`,
         ],
+        figure: F.frogLifeCycle,
       },
     ],
     worked: {
