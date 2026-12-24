@@ -248,6 +248,9 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
   C++'s 16-bit `int`, the 8085), and say once, where it matters, what changed since (HTML5 leaves presentation to CSS; a
   32- or 64-bit compiler makes `int` 4 bytes). Never key an item on a value that depends on the compiler or version
   unless the stem fixes it ("on a 16-bit compiler such as Turbo C++").
+- **Where code formatting applies:** the C++, HTML and 8085 instruction-set chapters use it. The hardware and theory
+  chapters (8085 microprocessor, 8051, Intel processors, operating systems, data structures, networking) write
+  mnemonics and commands as plain text and keep `const t = String.raw;`, so each chapter reads one way throughout.
 - **Code in text:** write the concept file's text with `import { t } from "../../../rawText.ts";` instead of
   `const t = String.raw;` (it keeps TeX backslashes and turns an escaped backtick into a backtick).
   - **Inline code:** a backtick span, written `\`MVI A, 05H\`` in the file, shows in a fixed-width font: use it for
