@@ -1,4 +1,5 @@
 import type { Chapter } from "../../types.ts";
+import { c01 } from "./concepts/c01-renaissance-exploration.ts";
 import { graph } from "./graph.ts";
 
 export const worldHistory: Chapter = {
@@ -9,5 +10,5 @@ export const worldHistory: Chapter = {
   // NCERT Class 11 Themes in World History, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 11,
   graph,
-  concepts: [],
+  concepts: [c01],
 };

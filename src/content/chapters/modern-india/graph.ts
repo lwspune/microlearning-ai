@@ -56,7 +56,7 @@ export const graph: GraphNode[] = [
   },
   {
     id: "C09", slug: "early-congress", title: "The Early Congress and the Moderates", group: "National movement", tier: "core",
-    oneLiner: t`The Indian National Congress first met at Bombay in 1885 under W. C. Bonnerjee; Moderates such as Dadabhai Naoroji and Gokhale sought reform through petitions and debate`,
+    oneLiner: t`The Indian National Congress first met at Bombay in 1885 under W. C. Bonnerji; Moderates such as Dadabhai Naoroji and Gokhale sought reform through petitions and debate`,
     prereqs: [], ext: [], sources: [FREEDOM],
   },
   {

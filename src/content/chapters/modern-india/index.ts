@@ -7,6 +7,7 @@ import { c05 } from "./concepts/c05-crown-acts.ts";
 import { c06 } from "./concepts/c06-revolt-of-1857.ts";
 import { c07 } from "./concepts/c07-social-reform.ts";
 import { c08 } from "./concepts/c08-religious-reform.ts";
+import { c09 } from "./concepts/c09-early-congress.ts";
 import { graph } from "./graph.ts";
 
 export const modernIndia: Chapter = {
@@ -17,5 +18,5 @@ export const modernIndia: Chapter = {
   // NCERT Class 12 Themes in Indian History, Part III, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 12,
   graph,
-  concepts: [c01, c02, c03, c04, c05, c06, c07, c08],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09],
 };
