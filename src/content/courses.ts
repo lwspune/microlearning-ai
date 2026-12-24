@@ -82,6 +82,7 @@ export const SUBJECTS: Record<SubjectId, string> = {
   history: "History",
   geography: "Geography",
   english: "English",
+  "computer-science": "Computer Science",
 };
 
 export const STANDARD_TITLE: Record<Standard, string> = { 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" };
@@ -587,6 +588,17 @@ export const courses: Course[] = [
       { chapter: "organisms-populations" },
       { chapter: "ecosystems-energy-flow" },
       { chapter: "biodiversity-conservation" },
+      // Std XII Computer Science, MSBSHSE syllabus order (Paper I, then Paper II), from the standard references (PLAN.md
+      // "NDA General Ability and Computer Science", wave 5). Pool chapters take PYQ Vault's chapter slugs and names.
+      { chapter: "operating-system" },
+      { chapter: "data-structures" },
+      { chapter: "c-programming" },
+      { chapter: "html" },
+      { chapter: "8085-microprocessor" },
+      { chapter: "8085-instruction-set-and-programming" },
+      { chapter: "8051-microcontroller" },
+      { chapter: "intel-microprocessors" },
+      { chapter: "networking" },
     ],
   },
   {
