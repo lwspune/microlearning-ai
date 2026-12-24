@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`Vascular bundles pair xylem with phloem in set patterns.`,
       t`The pattern tells root, stem and leaf, and monocot from dicot.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-tissues/epidermis-stoma.webp", ratio: 1.811, book: BALBHARATI_XI_BIO, fig: "Fig. 8.10 A", alt: "The textbook's leaf epidermis in section: a row of epidermal cells under the cuticle, a stoma between two guard cells, the sub-stomatal chamber below it and mesophyll cells", marks: [mark([0.73, 1.34], 1.15, 0.49, 1), mark([1.76, 5.18], 1.93, 0.49, 1)] }),
     formal: [
       {
         title: "Stomata",
+        figure: bookFigure({ src: "/figures/plant-tissues/epidermal-cells.webp", ratio: 1.848, book: BALBHARATI_XI_BIO, fig: "Fig. 8.11", alt: "The textbook's stoma seen from above: two kidney-shaped guard cells with an inner thick wall and nuclei around the stomatal pore, ringed by subsidiary cells and epidermal cells", marks: [mark([8.28, 0.4], 1.95, 0.48, 1), mark([8.05, 3.74], 2.0, 1.0, 2), mark([7.91, 4.97], 2.73, 0.48, 3)] }),
         points: [
           t`Two **guard cells**: kidney shaped in dicots, dumbbell shaped in monocots.`,
           t`Guard cells have an inner thick wall and a few chloroplasts.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Vascular bundles",
+        figure: bookFigure({ src: "/figures/plant-tissues/vascular-bundles.webp", ratio: 1.499, book: BALBHARATI_XI_BIO, fig: "Fig. 8.12", alt: "The textbook's vascular bundles: collateral closed, collateral open with cambium, bicollateral open, hadrocentric with xylem inside, leptocentric with phloem inside, and radial", marks: [mark([8.33, 0.4], 1.36, 0.49, 1), mark([1.67, 3.45], 2.95, 0.4, 2), mark([4.92, 3.1], 2.75, 0.4, 2), mark([1.64, 0.4], 2.62, 0.49, 3), mark([4.89, 0.4], 2.5, 0.49, 3)] }),
         points: [
           t`**Radial**: xylem and phloem on different radii, as in roots.`,
           t`**Conjoint collateral**: on one radius; **open** with cambium, **closed** without.`,
@@ -34,6 +38,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: bookFigure({ src: "/figures/plant-tissues/vascular-bundles.webp", ratio: 1.499, book: BALBHARATI_XI_BIO, fig: "Fig. 8.12", alt: "The textbook's vascular bundles: collateral closed, collateral open, bicollateral open, hadrocentric, leptocentric with phloem in the centre ringed by xylem, and radial", marks: [mark([4.89, 0.4], 2.5, 0.49, 2)] }),
       prompt: t`A bundle has phloem in the centre, surrounded by xylem. Name it.`,
       steps: [
         t`One tissue encircles the other: concentric.`,

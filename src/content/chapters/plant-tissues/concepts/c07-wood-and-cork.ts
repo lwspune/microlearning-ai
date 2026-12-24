@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`The cambium works faster in good seasons.`,
       t`**Cork** from a cork cambium replaces the broken epidermis.`,
     ],
+    figure: F.logSection,
     formal: [
       {
         title: "Wood",
+        figure: F.springAutumnWood,
         points: [
           t`**Spring wood** (favourable season): broad, light, thin-walled, low density.`,
           t`**Autumn wood** (unfavourable season): narrow, dark, thick-walled, high density.`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Cork cambium",
+        figure: F.periderm,
         points: [
           t`Outer cortex forms the **cork cambium** (phellogen).`,
           t`It forms **cork** (phellem) outside and **phelloderm** inside; with the phellogen, these three form the **periderm**.`,
