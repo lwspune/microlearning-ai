@@ -91,7 +91,7 @@ export const auxinDiscoveryBook = bookFigure({
   book: BALBHARATI_XII_BIO,
   fig: "p. 139",
   alt: "The textbook's coleoptile experiments in four columns. Darwin: the coleoptile bends to light, does not bend with its top removed or with a light-proof cap on the tip. Boysen-Jensen: tip removed, gelatine inserted, still bends towards light. Paal: tip removed and placed on one side, bending in the absence of light. Went: coleoptile tips on agar, agar cut into blocks, an agar block placed on one side and bending occurs",
-  marks: [mark([8.52, 1.31], 3.04, 1.32, 3)],
+  marks: [mark([8.47, 1.31], 2.75, 1.32, 3)],
 });
 
 /** Fig. 7.9: photoperiodism, day and night bars for short day (a) and long day (b) plants. */
@@ -114,10 +114,10 @@ export const nitrogenCycleBook = bookFigure({
   marks: [
     mark([7.71, 6.8], 2.29, 0.5, 1),
     mark([1.87, 5.865], 2.71, 0.85, 1),
-    mark([2.12, 7.905], 2.51, 0.85, 2),
+    mark([2.12, 7.92], 2.3, 0.6, 2),
     mark([1.88, 4.305], 3.12, 0.85, 2),
     mark([2.45, 1.915], 3.1, 0.85, 2),
-    mark([4.26, 8.705], 3.24, 0.85, 3),
+    mark([4.3, 8.72], 3.24, 0.65, 3),
   ],
 });
 
@@ -233,8 +233,8 @@ export const auxinFlow = fig(
     box([2.0, 4.4], 2.8, "Tryptophan", 1, "muted"),
     arrow([3.45, 4.4], [5.0, 4.4], 1),
     box([6.2, 4.4], 2.2, "IAA", 1, "good"),
-    arrow([5.9, 4.05], [4.4, 2.97], 2),
-    box([3.8, 2.6], 3.7, "Cell elongation", 2),
+    arrow([5.9, 4.05], [4.2, 2.97], 2),
+    box([3.5, 2.6], 3.6, "Cell elongation", 2),
     arrow([6.5, 4.05], [7.3, 2.97], 2),
     box([7.6, 2.6], 3.9, "Apical dominance", 2),
     text([2.2, 1.2], "synthetic auxins", "n", 3),
@@ -373,7 +373,7 @@ const dayBar = (y: number, dayH: number, dayLabel: string, nightLabel: string, s
 
 /** Short day, long day and day neutral plants as 24-hour bars against a critical day length. */
 export const dayLengthBars = fig(
-  "Three 24-hour bars against a dashed critical day length of 12 hours. Short day plant: 10 hours of day and a long night. Long day plant: a long day of 16 hours and a short night. Day neutral plant: flowers at any day length",
+  "Three 24-hour bars against a dashed line marked critical. Short day: a short day and a long night. Long day: a long day and a short night. Day neutral: a bar for any day length",
   [0.4, 4.5],
   [
     line([6.3, 1.75], [6.3, 3.85], undefined, "bad", true),
@@ -399,18 +399,18 @@ export const vernalizationFlow = fig(
     text([2.1, 3.2], "cereals, crucifers", "s", 2),
     box([2.1, 1.2], 3.0, "Gibberellins", 3, "good"),
     arrow([3.65, 1.35], [7.4, 3.2], 3),
-    text([6.3, 1.6], "no cold needed", "e", 3),
+    text([6.4, 2.2], "no cold needed", "e", 3),
   ],
 );
 
 /** A short day plant's 24 hours, with a flash of light breaking its long night. */
 export const nightBreak = fig(
-  "A 24-hour bar for a short day plant: 10 hours of day, then a long night of 14 hours; a flash of light in the middle of the night breaks it, so the plant does not flower",
+  "A 24-hour bar for a short day plant: a day, then a long night, which it needs; a flash of light in the middle of the night breaks it: no flowering",
   [0.0, 2.9],
   [
     box([2.375, 1.5], 3.75, "day", undefined, "good"),
     blank([6.875, 1.5], 5.25, 0.7, undefined, "muted"),
-    text([6.875, 2.0], "long night (14 h) needed", "n", 1, "accent"),
+    text([6.875, 2.0], "long night needed", "n", 1, "accent"),
     blank([6.875, 1.5], 0.25, 0.7, 2, "bad"),
     text([6.875, 1.0], "flash: no flowering", "s", 2, "bad"),
   ],
@@ -471,7 +471,7 @@ const leaf = (cx: number, base: number, len: number, wid: number, tone: Tone, st
 
 /** Three deficiency symptoms: a yellowed leaf, a leaf with dead patches, and a stunted plant beside a normal one. */
 export const deficiencySymptoms = fig(
-  "Three panels. Chlorosis: a pale yellowed leaf. Necrosis: a green leaf with dead patches. Stunting: a short, condensed plant beside a normal tall one",
+  "Three panels. Chlorosis: a pale leaf without green. Necrosis: a green leaf with dead patches. Stunting: a short plant, labelled stunted, beside a tall one labelled normal",
   [-0.1, 5.0],
   [
     leaf(1.7, 1.3, 3.4, 2.0, "muted", 1),
@@ -489,6 +489,8 @@ export const deficiencySymptoms = fig(
     leaf(7.8, 4.3, 0.7, 0.4, "good", 3),
     line([9.0, 1.3], [9.0, 2.2], 3, "good"),
     leaf(9.0, 2.0, 0.5, 0.4, "good", 3),
+    text([7.5, 4.0], "normal", "w", 3),
+    text([9.0, 2.6], "stunted", "n", 3),
     text([8.4, 0.9], "stunting", "s", 3, "accent"),
   ],
 );
@@ -585,7 +587,7 @@ export const seedlingLight = fig(
 
 /** The five tropisms: stimulus and example. */
 export const tropismTable = fig(
-  "A table of tropisms with their stimulus and an example: phototropism, light, shoot to light; geotropism, gravity, roots down; hydrotropism, water, root to water; chemotropism, a chemical, pollen tube to ovule; thigmotropism, touch, tendril coils",
+  "A table of tropisms with their stimulus and an example: phototropism, light, shoot to light; geotropism, gravity, roots down; hydrotropism, water, root to water; chemotropism, chemical, pollen tube; thigmotropism, touch, tendril coils",
   [0.1, 6.4],
   [
     text([1.85, 5.6], "tropism"),
