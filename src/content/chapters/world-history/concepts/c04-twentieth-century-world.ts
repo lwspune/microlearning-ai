@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`After the second war, the **United Nations** and the Bretton Woods institutions were set up.`,
       t`The USA and the USSR then faced each other in a **Cold War** until the USSR broke up in 1991.`,
     ],
+    figure: F.twentiethIdea,
     formal: [
       {
         title: "The First World War",
+        figure: F.firstWorldWar,
         points: [
           t`The **First World War** (1914 to 1918) was fought mainly in Europe, between two groups of allied powers.`,
           t`The **Triple Entente** joined Britain, France and Russia; the **Triple Alliance** joined Germany, Austria-Hungary and Italy.`,
@@ -32,6 +35,7 @@ export const c04: Concept = {
       },
       {
         title: "The peace of 1919",
+        figure: F.peace1919,
         points: [
           t`US President **Woodrow Wilson**'s **Fourteen Points** (1918) proposed a league of nations to keep the peace.`,
           t`The **Treaty of Versailles** (1919) took Germany's colonies, limited its army and blamed it for the war.`,
@@ -43,6 +47,7 @@ export const c04: Concept = {
       },
       {
         title: "Russia before 1917",
+        figure: F.russiaBefore,
         points: [
           t`Tsar **Nicholas II** ruled Russia as an **autocrat**: a ruler whose power no parliament limited.`,
           t`Russia's **Social Democratic Workers Party** split: **Lenin**'s **Bolsheviks** wanted a disciplined party that controlled its membership.`,
@@ -54,6 +59,7 @@ export const c04: Concept = {
       },
       {
         title: "1917: two revolutions",
+        figure: F.revolutions1917,
         points: [
           t`In February 1917 food shortages and war losses led to strikes and mutinies in Petrograd.`,
           t`Tsar Nicholas II gave up his throne, and a **Provisional Government**, a temporary one, took over.`,
@@ -65,6 +71,7 @@ export const c04: Concept = {
       },
       {
         title: "Building the Soviet Union",
+        figure: F.sovietUnion,
         points: [
           t`By the **Treaty of Brest-Litovsk** (1918), the Bolsheviks made peace with Germany.`,
           t`A civil war followed, which the Bolsheviks' Red Army won by the early 1920s.`,
@@ -76,6 +83,7 @@ export const c04: Concept = {
       },
       {
         title: "Depression and dictators",
+        figure: F.depressionDictators,
         points: [
           t`The **Great Depression**, a deep world slump, began around 1929, with the Wall Street crash; in the USA, Roosevelt's **New Deal** answered it.`,
           t`**Fascism** is rule by one leader and party that crush opposition and glorify the nation and war.`,
@@ -87,6 +95,7 @@ export const c04: Concept = {
       },
       {
         title: "The Second World War",
+        figure: F.secondWorldWar,
         points: [
           t`Germany invaded Poland on 1 September 1939; Britain and France then declared war on Germany.`,
           t`The **Axis** powers, Germany, Italy and Japan, fought the **Allies**, led by Britain, the USSR and the USA.`,
@@ -98,6 +107,7 @@ export const c04: Concept = {
       },
       {
         title: "New world institutions",
+        figure: F.institutions,
         points: [
           t`In July 1944 the Allies met at **Bretton Woods**, USA, to plan the post-war world economy.`,
           t`They set up the **International Monetary Fund** and the **International Bank for Reconstruction and Development**, the World Bank.`,
@@ -108,6 +118,7 @@ export const c04: Concept = {
       },
       {
         title: "The Cold War",
+        figure: F.coldWar,
         points: [
           t`The **Cold War** was a rivalry between the USA and the USSR, without a direct war between the two.`,
           t`The **Truman Doctrine** (1947) offered US help to countries resisting communism: a policy of **containment**.`,
@@ -119,6 +130,7 @@ export const c04: Concept = {
       },
       {
         title: "A new map, an ending",
+        figure: F.newMap,
         points: [
           t`In the decades after 1945 most colonies in Asia and Africa won independence: India in 1947, Algeria from France in 1962.`,
           t`Many new states, India among them, joined neither bloc and formed the **Non-Aligned Movement**.`,
@@ -138,6 +150,7 @@ export const c04: Concept = {
         t`The atomic bombs fell in August 1945, months after Germany had surrendered: **(c)** comes last.`,
       ],
       answer: t`(b), (d), (a), (c).`,
+      figure: F.twentiethWorked,
     },
     visualSpec: t`A timeline from 1905 to 1991 with tracks for wars, revolutions and institutions; tapping an event shows who led it and what it changed.`,
   },

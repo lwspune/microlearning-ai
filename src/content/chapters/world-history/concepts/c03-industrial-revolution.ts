@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`Canals and then railways moved coal and goods faster and more cheaply.`,
       t`Towns grew, workers protested and organised, and thinkers argued about who should own the machines.`,
     ],
+    figure: F.industrialIdea,
     formal: [
       {
         title: "Naming the change",
+        figure: F.namingChange,
         points: [
           t`The **Industrial Revolution** was the shift from hand tools at home to power-driven machines in factories.`,
           t`In Britain the main changes came between about 1780 and 1850.`,
@@ -32,6 +35,7 @@ export const c03: Concept = {
       },
       {
         title: "Why Britain came first",
+        figure: F.whyBritain,
         points: [
           t`Britain had been politically stable since the seventeenth century, with one set of laws and one currency.`,
           t`An **enclosure** fenced open fields and common land into large private farms.`,
@@ -43,6 +47,7 @@ export const c03: Concept = {
       },
       {
         title: "Coal and iron",
+        figure: F.coalIron,
         points: [
           t`Britain had plenty of coal and iron ore, often found in the same basins.`,
           t`**Coke** is coal heated to drive off its impurities; it burns hotter and cleaner.`,
@@ -54,6 +59,7 @@ export const c03: Concept = {
       },
       {
         title: "The cotton machines",
+        figure: F.cottonMachines,
         points: [
           t`**John Kay**'s **flying shuttle** (1733) let a weaver weave wider cloth, faster.`,
           t`**James Hargreaves**'s **spinning jenny** (around 1765) let one worker, turning a wheel by hand, spin many threads at once.`,
@@ -65,6 +71,7 @@ export const c03: Concept = {
       },
       {
         title: "Steam power",
+        figure: F.steamPower,
         points: [
           t`In 1698 **Thomas Savery** built a steam engine called the Miner's Friend, to pump water out of mines.`,
           t`In 1712 **Thomas Newcomen** built a better engine, but it too mainly pumped water from mines.`,
@@ -76,6 +83,7 @@ export const c03: Concept = {
       },
       {
         title: "Canals and railways",
+        figure: F.canalsRailways,
         points: [
           t`Canals came first: **James Brindley**'s **Bridgewater Canal** (1761) carried coal from the mines at Worsley to Manchester.`,
           t`In 1804 **Richard Trevithick** ran one of the first steam locomotives on rails, in Wales.`,
@@ -87,6 +95,7 @@ export const c03: Concept = {
       },
       {
         title: "Factories, towns and children",
+        figure: F.factoriesTowns,
         points: [
           t`A **factory** is a building where workers run machines under one roof, for fixed hours.`,
           t`Towns such as Manchester grew fast, with crowded, unhealthy housing.`,
@@ -98,6 +107,7 @@ export const c03: Concept = {
       },
       {
         title: "Workers protest and organise",
+        figure: F.workersOrganise,
         points: [
           t`**Luddism**, from 1811, was a protest named after a probably legendary leader, General Ned Ludd.`,
           t`Luddites broke machines, but they also demanded a minimum wage and work for those whom machines had replaced.`,
@@ -109,6 +119,7 @@ export const c03: Concept = {
       },
       {
         title: "Free markets and early socialists",
+        figure: F.marketsSocialists,
         points: [
           t`**Adam Smith**'s The Wealth of Nations (1776) argued for **laissez-faire**: the state should leave trade and industry alone.`,
           t`**Socialists** opposed private property in the means of production and wanted it owned by society.`,
@@ -120,6 +131,7 @@ export const c03: Concept = {
       },
       {
         title: "Marx, Engels and the spread",
+        figure: F.marxSpread,
         points: [
           t`**Capitalism** is a system in which private owners hold the factories and hire workers for wages.`,
           t`**Friedrich Engels** described factory workers' lives in The Condition of the Working Class in England (1845).`,
@@ -139,6 +151,7 @@ export const c03: Concept = {
         t`(d) **Karl Marx** and **Friedrich Engels** wrote The Communist Manifesto in 1848.`,
       ],
       answer: t`(a) Crompton, (b) Cartwright, (c) George Stephenson, (d) Marx and Engels.`,
+      figure: F.industrialWorked,
     },
     visualSpec: t`A timeline from 1698 to 1848 with a British map; tapping a machine shows its inventor, what it did and what problem it answered.`,
   },
