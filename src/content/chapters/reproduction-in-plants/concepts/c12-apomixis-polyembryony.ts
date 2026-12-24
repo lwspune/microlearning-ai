@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { apomixisFormal, apomixisIdea, parthenocarpy } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c12: Concept = {
       t`**Polyembryony**: more than one embryo in a seed.`,
       t`**Parthenocarpy**: a fruit without fertilization, so it is seedless.`,
     ],
+    figure: apomixisIdea,
     formal: [
       {
         title: "Apomixis and polyembryony",
@@ -25,6 +27,7 @@ export const c12: Concept = {
           t`**Adventive polyembryony**: extra embryos grow from nucellus or integument cells (*Citrus*).`,
           t`Such nucellar embryos are true to type: used to raise uniform plants.`,
         ],
+        figure: apomixisFormal,
       },
       {
         title: "Parthenocarpy",
@@ -33,6 +36,7 @@ export const c12: Concept = {
           t`Examples: some bananas, pineapple and papaya.`,
           t`Hormone sprays can induce it.`,
         ],
+        figure: parthenocarpy,
       },
     ],
     worked: {

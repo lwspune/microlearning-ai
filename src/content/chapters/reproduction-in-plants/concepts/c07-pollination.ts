@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { pollinationAgents, pollinationKinds, pollinationTable } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c07: Concept = {
       t`**Geitonogamy**: to another flower on the same plant.`,
       t`**Xenogamy**: to a flower on another plant of the same species.`,
     ],
+    figure: pollinationKinds,
     formal: [
       {
         title: "Kinds of pollination",
@@ -24,6 +27,7 @@ export const c07: Concept = {
           t`So genetically it is like self-pollination.`,
           t`Only xenogamy brings new genes from another plant.`,
         ],
+        figure: pollinationTable,
       },
       {
         title: "Agents and adaptations",
@@ -33,6 +37,7 @@ export const c07: Concept = {
           t`**Entomophily** (insects): bright petals, scent, nectar; sticky, rough pollen.`,
           t`Birds (**ornithophily**) and bats carry pollen too.`,
         ],
+        figure: pollinationAgents,
       },
     ],
     worked: {
@@ -42,6 +47,7 @@ export const c07: Concept = {
         t`Hanging anthers and a feathery stigma catch wind.`,
       ],
       answer: t`Wind (anemophily)`,
+      figure: bookFigure({ src: "/figures/reproduction-in-plants/maize-wind.webp", ratio: 0.945, book: BALBHARATI_XII_BIO, fig: "Fig. 1.8", alt: "The textbook's maize plant, pollinated by wind: the male inflorescence (tassel) at the top; lower down the female inflorescence (ear) with its styles (silks); flag leaf, tassel internode, grain, leaf, stalk, prop roots and roots", marks: [mark([2.2, 9.97], 4.07, 1.13, 2), mark([1.91, 6.57], 2.79, 0.51, 2)] }),
     },
     visualSpec: t`Pollen travelling by wind, water and insect, each to a flower suited to it.`,
   },

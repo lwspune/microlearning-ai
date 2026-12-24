@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { herkogamyFlower, outbreedingDevices, outbreedingIdea, pollenPistil } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c08: Concept = {
       t`Flowers have **outbreeding devices** that favour cross-pollination.`,
       t`The pistil can also tell compatible pollen from incompatible pollen.`,
     ],
+    figure: outbreedingIdea,
     formal: [
       {
         title: "Outbreeding devices",
@@ -24,6 +26,7 @@ export const c08: Concept = {
           t`**Herkogamy**: a physical barrier keeps anthers and stigma apart.`,
           t`**Self-incompatibility**: a genetic block stops a plant's own pollen fertilizing it.`,
         ],
+        figure: outbreedingDevices,
       },
       {
         title: "Pollen–pistil interaction",
@@ -32,6 +35,7 @@ export const c08: Concept = {
           t`Proteins on pollen and stigma decide compatibility.`,
           t`Compatible pollen germinates and grows a tube; incompatible pollen is rejected.`,
         ],
+        figure: pollenPistil,
       },
     ],
     worked: {
@@ -41,6 +45,7 @@ export const c08: Concept = {
         t`A positional barrier is herkogamy.`,
       ],
       answer: t`Herkogamy`,
+      figure: herkogamyFlower,
     },
     visualSpec: t`A flower timeline where the stigma opens only after its own anthers have shed their pollen.`,
   },

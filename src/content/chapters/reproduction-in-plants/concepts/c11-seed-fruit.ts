@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { ovuleToSeed, seedFruitIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c11: Concept = {
       t`The **ovary** becomes the **fruit**; its wall becomes the pericarp.`,
       t`Pollination and fertilization are needed for seeds and, usually, for the fruit.`,
     ],
+    figure: seedFruitIdea,
     formal: [
       {
         title: "From ovule to seed",
@@ -25,6 +28,7 @@ export const c11: Concept = {
           t`Funicle → stalk of the seed; its scar → **hilum**.`,
           t`Micropyle stays as a pore in the seed coat.`,
         ],
+        figure: ovuleToSeed,
       },
       {
         title: "Seed types",
@@ -32,6 +36,7 @@ export const c11: Concept = {
           t`**Non-endospermic**: food stored in the cotyledons, as in bean and pea.`,
           t`**Endospermic**: endosperm remains, as in maize, castor and coconut.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/bean-seed.webp", ratio: 1.777, book: BALBHARATI_XII_BIO, fig: "Fig. 1.17", alt: "The textbook's bean seed (dicot), opened: two large cotyledons inside the seed coat, with the embryo's plumule, hypocotyl and radicle", marks: [mark([9.07, 2.1], 1.98, 0.45, 1)] }),
       },
     ],
     worked: {
