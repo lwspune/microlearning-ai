@@ -401,7 +401,8 @@ Yet the table shows two full rows, with no gap. Where is the second row's missin
 <tr><td rowspan="2">A</td>
     <td>B</td><td>C</td></tr>
 <tr><td colspan="2">D</td></tr>
-<tr><td>E</td><td>F</td><td>G</td></tr>
+<tr><td>E</td><td>F</td>
+    <td>G</td></tr>
 </table>
 \`\`\``,
       verify: { kind: "value", inputs: {  }, params: { q: "below" } },

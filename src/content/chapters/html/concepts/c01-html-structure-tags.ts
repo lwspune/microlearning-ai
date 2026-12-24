@@ -82,7 +82,9 @@ export const c01: Concept = {
 
 \`\`\`html
 <html>
-<head><title>Address</title></head>
+<head>
+<title>Address</title>
+</head>
 <body>
 Asha Patil
 12 MG Road

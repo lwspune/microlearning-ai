@@ -321,9 +321,11 @@ class T {
   int n;
 public:
   T(int x) {
-    n = x; cout << "C" << n << " ";
+    n = x;
+    cout << "C" << n << " ";
   }
-  ~T() { cout << "D" << n << " "; }
+  ~T()
+    { cout << "D" << n << " "; }
 };
 int main() {
   T a(1), b(2);

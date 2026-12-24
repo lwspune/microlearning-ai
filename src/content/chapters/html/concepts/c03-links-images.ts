@@ -150,7 +150,8 @@ export const c03: Concept = {
   hook: {
     prompt: t`Asha's page is \`pages/asha.html\`. Her map is \`pics/india.gif\`, in a folder \`pics\` that sits beside \`pages\`. She writes:
 \`\`\`html
-<img src="india.gif" alt="Map of India">
+<img src="india.gif"
+     alt="Map of India">
 \`\`\`
 The page shows only the words Map of India. Why, and what one change fixes it?`,
     reveal: t`\`src\` is read from the page's own folder, so the browser looks for \`pages/india.gif\`. It finds nothing there, so it shows the \`alt\` text instead. Writing \`src="../pics/india.gif"\` climbs out of \`pages\` and goes into \`pics\`, and the map appears.`,
@@ -423,8 +424,10 @@ The page shows only the words Map of India. Why, and what one change fixes it?`,
       source: { kind: "pyqvault-practice", ref: "mh-hsc-12/html/2023 March 467d8af7" },
       stem: t`A page, saved in the same folder as \`logo.gif\`, has this tag:
 \`\`\`html
-<img src="logo.gif" alt="School logo"
-     width="120" height="80" align="right">
+<img src="logo.gif"
+     alt="School logo"
+     width="120" height="80"
+     align="right">
 \`\`\`
 Which statement about it is correct?`,
       verify: { kind: "value", inputs: {}, params: { q: "img_tag" } },

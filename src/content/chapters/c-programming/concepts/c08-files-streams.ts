@@ -457,7 +457,8 @@ int main() {
 
 \`\`\`cpp
 int main() {
-  ifstream fin("w.txt", ios::binary);
+  ifstream fin("w.txt",
+               ios::binary);
   char a, b;
   fin.seekg(2);
   fin.get(a);

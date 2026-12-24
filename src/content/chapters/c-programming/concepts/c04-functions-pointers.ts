@@ -426,7 +426,8 @@ void f(int a, int &b, int *c) {
 int main() {
   int x = 5, y = 5, z = 5;
   f(x, y, &z);
-  cout << x << " " << y << " " << z;
+  cout << x << " " << y
+       << " " << z;
 }
 \`\`\``,
       verify: { kind: "value", inputs: {}, params: { q: "three_ways" } },
@@ -554,11 +555,13 @@ int main() {
 \`\`\`cpp
 #include <iostream>
 using namespace std;
-int vol(int l, int b = 2, int h = 3) {
+int vol(int l, int b = 2,
+        int h = 3) {
   return l * b * h;
 }
 int main() {
-  cout << vol(5) << " " << vol(5, 4);
+  cout << vol(5) << " "
+       << vol(5, 4);
 }
 \`\`\``,
       verify: { kind: "value", inputs: {}, params: { q: "defaults" } },

@@ -423,7 +423,8 @@ cout << 7 + 12 % 5 * 3 - 8 / 3;
 char grade = 'B';
 int marks = 75;
 double avg = 75.5;
-int s = sizeof(grade) + sizeof(marks);
+int s = sizeof(grade)
+      + sizeof(marks);
 cout << s + sizeof(avg);
 \`\`\``,
       verify: { kind: "value", inputs: {}, params: { q: "sizeof" } },

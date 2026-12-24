@@ -336,7 +336,8 @@ public:
 int item::count;
 int main() {
   item a, b, c;
-  a.add(); b.add(); c.add(); a.add();
+  a.add(); b.add();
+  c.add(); a.add();
   cout << b.get();
 }
 \`\`\``,
@@ -422,7 +423,8 @@ class acct {
   int bal;
 public:
   void put(int x) { bal = x; }
-  void add(acct a) { bal += a.bal; }
+  void add(acct a)
+    { bal += a.bal; }
   int get() { return bal; }
 };
 int main() {

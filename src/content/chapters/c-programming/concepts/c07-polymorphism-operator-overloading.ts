@@ -107,11 +107,13 @@ export const c07: Concept = {
 \`\`\`cpp
 class animal {
 public:
-  void sound() { cout << "Sound"; }
+  void sound()
+    { cout << "Sound"; }
 };
 class dog : public animal {
 public:
-  void sound() { cout << "Woof"; }
+  void sound()
+    { cout << "Woof"; }
 };
 int main() {
   dog d;
@@ -484,7 +486,8 @@ cout << d.get() << " " << c.get();
 class base {
 public:
   void who() { cout << "B"; }
-  virtual void say() { cout << "b"; }
+  virtual void say()
+    { cout << "b"; }
 };
 class kid : public base {
 public:
