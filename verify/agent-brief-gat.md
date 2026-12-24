@@ -87,3 +87,8 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
 - **Hedge what the books hedge:** a "standard ratio", not "one ratio"; "had once been slaves", not "began life as
   slaves" (Iltutmish and Balban were born free and enslaved later). A key that is the one hedged, longest option among
   absolutes gives itself away: trim it to the others' length.
+- **Statement items, balanced (caught in four history drafts):** in "which statements are correct", every statement must
+  appear in the same number of options (with three statements: "1 and 2", "2 and 3", "1 and 3", "1, 2 and 3", each
+  statement three times). If one statement shows up less often, counting gives the key.
+- **The odd one out:** if every wrong option shares a word or frame ("…alone", "from the very start", "only under…")
+  and the key doesn't, the key stands out. Vary the wrong options' wording, or give the key the shared frame too.
