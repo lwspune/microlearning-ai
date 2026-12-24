@@ -331,10 +331,10 @@ export const osteoporosisCauses: Figure = {
     line([4.55, OY[4]], [4.65, OY[4]], "muted", 3),
     line([4.65, OY[3]], [4.65, OY[0]], "muted", 2),
     line([4.65, OY[4]], [4.65, OY[3]], "muted", 3),
-    box([7.45, 3.3], 4.85, "Resorption > formation", "accent", 1),
+    box([7.45, 3.3], 4.9, "Resorption > formation", "accent", 1),
     arrow([4.65, 3.3], [5.0, 3.3], "muted", 2),
     arrow([7.45, 3.0], [7.45, 2.2], "muted", 1),
-    box([7.45, 1.9], 4.85, "Porous, brittle bones", "bad", 1),
+    box([7.45, 1.9], 4.9, "Porous, brittle bones", "bad", 1),
   ],
 };
 
