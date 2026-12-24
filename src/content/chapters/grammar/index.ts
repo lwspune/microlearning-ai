@@ -5,6 +5,8 @@ import { c04 } from "./concepts/c04-adjectives-adverbs.ts";
 import { c05 } from "./concepts/c05-articles-determiners.ts";
 import { c06 } from "./concepts/c06-prepositions.ts";
 import { c07 } from "./concepts/c07-conjunctions-connectors.ts";
+import { c08 } from "./concepts/c08-subject-verb-agreement.ts";
+import { c09 } from "./concepts/c09-active-passive-voice.ts";
 import { c12 } from "./concepts/c12-clauses-correct-sentences.ts";
 import { graph } from "./graph.ts";
 
@@ -16,5 +18,5 @@ export const grammar: Chapter = {
   // Wren and Martin's High School English Grammar and Composition, with Oxford and Cambridge usage guides, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science"). Filed under Std XII, the level NDA tests.
   standard: 12,
   graph,
-  concepts: [c01, c02, c04, c05, c06, c07, c12],
+  concepts: [c01, c02, c04, c05, c06, c07, c08, c09, c12],
 };
