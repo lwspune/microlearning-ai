@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`Simple animals have scattered nerve cells.`,
       t`Complex animals have a brain and nerve cords.`,
     ],
+    figure: F.nervousSystems,
     formal: [
       {
         title: "Simple to complex",
+        figure: F.simpleToComplex,
         points: [
           t`*Hydra*: a **nerve net** with no centre.`,
           t`*Planaria* (flatworm): cerebral ganglia and two **ventral** nerve cords joined like a **ladder**.`,
@@ -26,6 +29,7 @@ export const c03: Concept = {
       },
       {
         title: "Humans",
+        figure: F.humanNervousSystem,
         points: [
           t`**CNS**: brain and spinal cord.`,
           t`**PNS**: cranial and spinal nerves.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`Cranial nerves are sensory, motor or mixed.`,
       t`A **reflex** is a quick, automatic, involuntary response.`,
     ],
+    figure: F.pnsNerves,
     formal: [
       {
         title: "Cranial nerves",
+        figure: F.cranialNerveTypes,
         points: [
           t`**Sensory**: I (olfactory), II (optic), VIII (auditory).`,
           t`**Motor**: III (oculomotor), IV, VI, XI, XII.`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Reflexes",
+        figure: F.reflexArc,
         points: [
           t`Path: receptor → sensory neuron → **spinal cord** → motor neuron → effector.`,
           t`**Unconditioned** reflexes are inborn, such as blinking.`,

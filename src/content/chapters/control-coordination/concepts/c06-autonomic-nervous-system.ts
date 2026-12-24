@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`It has two parts that work against each other.`,
       t`Together they keep balance.`,
     ],
+    figure: F.ansTable,
     formal: [
       {
         title: "Sympathetic",
+        figure: F.ansSympathetic,
         points: [
           t`**Fight or flight**: faster heart beat, more blood to muscles.`,
           t`Relaxes the urinary bladder.`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "Parasympathetic",
+        figure: F.ansParasympathetic,
         points: [
           t`**Rest and digest**: slower heart beat.`,
           t`**Contracts** the urinary bladder.`,

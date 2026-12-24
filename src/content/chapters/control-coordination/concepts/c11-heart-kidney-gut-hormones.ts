@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -17,6 +18,7 @@ export const c11: Concept = {
       t`Endocrine cells scattered in the gut lining release hormones that control the digestive juices.`,
       t`All of these are **peptide hormones**, so they bind receptors on the surface of their target cells.`,
     ],
+    figure: F.otherOrgans,
     formal: [
       {
         title: "Hormones beyond endocrine glands",
@@ -28,6 +30,7 @@ export const c11: Concept = {
       },
       {
         title: "Heart and kidney hormones",
+        figure: F.heartKidneyHormones,
         points: [
           t`The atrial wall of the heart secretes **atrial natriuretic factor** (ANF).`,
           t`ANF is secreted when blood pressure rises.`,
@@ -38,6 +41,7 @@ export const c11: Concept = {
       },
       {
         title: "Hormones of the gut",
+        figure: F.gutHormones,
         points: [
           t`Endocrine cells of the gastrointestinal tract secrete four major peptide hormones.`,
           t`**Gastrin** acts on the gastric glands: they secrete hydrochloric acid and pepsinogen.`,

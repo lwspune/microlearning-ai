@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c09: Concept = {
       t`The **thyroid** sets the metabolic rate.`,
       t`Too much or too little of a hormone causes disease.`,
     ],
+    figure: F.pituitaryControl,
     formal: [
       {
         title: "Pituitary",
+        figure: F.pituitary,
         points: [
           t`Excess **GH**: gigantism in children, **acromegaly** in adults.`,
           t`Lack of **ADH**: **diabetes insipidus**, much dilute urine.`,
@@ -26,6 +29,7 @@ export const c09: Concept = {
       },
       {
         title: "Thyroid, parathyroid, thymus, pineal",
+        figure: F.parathyroid,
         points: [
           t`Low thyroxine: **cretinism** (infants), **myxoedema** (adults); high: **exophthalmic goitre**; iodine lack: simple goitre.`,
           t`**Parathormone** keeps blood $\ce{Ca^{2+}}$ up.`,
@@ -34,6 +38,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: F.thyroid,
       prompt: t`A child in an iodine-poor hill area has a swollen neck. What is it?`,
       steps: [
         t`Iodine is needed to make thyroxine.`,

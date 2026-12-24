@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c02: Concept = {
       t`A stimulus reverses this: an **action potential**.`,
       t`Neurons meet at a **synapse** with a narrow cleft.`,
     ],
+    figure: F.polarisation,
     formal: [
       {
         title: "The impulse",
+        figure: F.impulseCycle,
         points: [
           t`At rest: more $\ce{Na+}$ outside, more $\ce{K+}$ inside; the $\ce{Na+}$–$\ce{K+}$ pump keeps it so.`,
           t`Stimulus: $\ce{Na+}$ channels open and $\ce{Na+}$ rushes **in**: **depolarization**.`,
@@ -26,6 +29,7 @@ export const c02: Concept = {
       },
       {
         title: "The synapse",
+        figure: F.synapse,
         points: [
           t`The impulse opens $\ce{Ca^{2+}}$ channels; $\ce{Ca^{2+}}$ enters the end bulb.`,
           t`Vesicles release a transmitter such as **acetylcholine** by **exocytosis**.`,
