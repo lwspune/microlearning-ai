@@ -28,7 +28,7 @@ export const c05: Concept = {
           t`One or two **integuments** cover the **nucellus**, the inner tissue.`,
           t`The **chalaza** is the base of the ovule, opposite the micropyle.`,
         ],
-        figure: bookFigure({ src: "/figures/reproduction-in-plants/anatropous-ovule.webp", ratio: 1.114, book: BALBHARATI_XII_BIO, fig: "Fig. 1.6", alt: "The textbook's anatropous ovule: turned over on its funicle so the micropyle lies beside it; outer and inner integuments around the nucellus; the embryo sac with egg, synergids, secondary nucleus and antipodals; the chalaza at the top; hilum and placenta", marks: [mark([3.14, 1.47], 2.0, 0.45, 2), mark([8.23, 1.97], 1.47, 0.45, 2), mark([8.42, 4.07], 3.3, 0.45, 3), mark([8.22, 3.45], 3.22, 0.45, 3), mark([0.94, 2.78], 1.61, 0.45, 3), mark([8.3, 8.65], 1.65, 0.45, 4)] }),
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/anatropous-ovule.webp", ratio: 1.114, book: BALBHARATI_XII_BIO, fig: "Fig. 1.6", alt: "The textbook's anatropous ovule: turned over on its funicle so the micropyle lies beside it; outer and inner integuments around the nucellus; the embryo sac with egg, synergids, secondary nucleus and antipodals; the chalaza at the top; hilum and placenta", marks: [mark([3.14, 1.47], 2.0, 0.45, 2), mark([8.23, 1.97], 1.47, 0.45, 2), mark([8.42, 4.07], 3.1, 0.45, 3), mark([8.22, 3.45], 3.22, 0.45, 3), mark([0.94, 2.78], 1.61, 0.45, 3), mark([8.3, 8.65], 1.65, 0.45, 4)] }),
       },
       {
         title: "Counting meioses for seeds",

@@ -47,7 +47,7 @@ export const c07: Concept = {
         t`Hanging anthers and a feathery stigma catch wind.`,
       ],
       answer: t`Wind (anemophily)`,
-      figure: bookFigure({ src: "/figures/reproduction-in-plants/maize-wind.webp", ratio: 0.945, book: BALBHARATI_XII_BIO, fig: "Fig. 1.8", alt: "The textbook's maize plant, pollinated by wind: the male inflorescence (tassel) at the top; lower down the female inflorescence (ear) with its styles (silks); flag leaf, tassel internode, grain, leaf, stalk, prop roots and roots", marks: [mark([2.2, 9.97], 4.07, 1.13, 2), mark([1.91, 6.57], 2.79, 0.51, 2)] }),
+      figure: bookFigure({ src: "/figures/reproduction-in-plants/maize-wind.webp", ratio: 0.973, book: BALBHARATI_XII_BIO, fig: "Fig. 1.8", alt: "The textbook's maize plant, pollinated by wind: the male inflorescence (tassel) at the top; lower down the female inflorescence (ear) with its styles (silks); flag leaf, tassel internode, grain, leaf, stalk, prop roots and roots", marks: [mark([2.44, 9.565], 4.07, 1.1, 2), mark([2.16, 6.27], 2.79, 0.51, 2)] }),
     },
     visualSpec: t`Pollen travelling by wind, water and insect, each to a flower suited to it.`,
   },

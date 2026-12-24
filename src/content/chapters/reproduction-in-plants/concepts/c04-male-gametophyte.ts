@@ -18,7 +18,7 @@ export const c04: Concept = {
       t`The large **vegetative (tube) cell** will grow the pollen tube.`,
       t`The small **generative cell** divides again to form **two male gametes**.`,
     ],
-    figure: bookFigure({ src: "/figures/reproduction-in-plants/male-gametophyte.webp", ratio: 0.919, book: BALBHARATI_XII_BIO, fig: "Fig. 1.5", alt: "The textbook's development of the male gametophyte, A to F: the pollen grain with exine, intine and germ pore; its division into a vegetative cell and a generative cell; the generative cell dividing into two male gametes; the pollen tube with the tube nucleus and the male gametes", marks: [mark([1.28, 10.55], 2.28, 0.44, 1), mark([6.11, 8.05], 0.4, 0.44, 2), mark([4.91, 10.55], 2.74, 0.44, 3), mark([4.95, 7.26], 2.9, 0.44, 4), mark([4.58, 2.7], 2.62, 0.44, 4)] }),
+    figure: bookFigure({ src: "/figures/reproduction-in-plants/male-gametophyte.webp", ratio: 0.919, book: BALBHARATI_XII_BIO, fig: "Fig. 1.5", alt: "The textbook's development of the male gametophyte, A to F: the pollen grain with exine, intine and germ pore; its division into a vegetative cell and a generative cell; the generative cell dividing into two male gametes; the pollen tube with the tube nucleus and the male gametes", marks: [mark([1.28, 10.55], 2.28, 0.44, 1), mark([6.11, 8.05], 0.4, 0.44, 2), mark([4.91, 10.55], 2.74, 0.44, 3), mark([4.88, 7.26], 2.6, 0.44, 4), mark([4.58, 2.7], 2.62, 0.44, 4)] }),
     formal: [
       {
         title: "Development",

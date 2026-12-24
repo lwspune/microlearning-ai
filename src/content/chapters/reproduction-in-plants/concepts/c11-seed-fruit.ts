@@ -36,7 +36,7 @@ export const c11: Concept = {
           t`**Non-endospermic**: food stored in the cotyledons, as in bean and pea.`,
           t`**Endospermic**: endosperm remains, as in maize, castor and coconut.`,
         ],
-        figure: bookFigure({ src: "/figures/reproduction-in-plants/bean-seed.webp", ratio: 1.777, book: BALBHARATI_XII_BIO, fig: "Fig. 1.17", alt: "The textbook's bean seed (dicot), opened: two large cotyledons inside the seed coat, with the embryo's plumule, hypocotyl and radicle", marks: [mark([9.07, 2.1], 1.98, 0.45, 1)] }),
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/bean-seed.webp", ratio: 1.854, book: BALBHARATI_XII_BIO, fig: "Fig. 1.17", alt: "The textbook's bean seed (dicot), opened: two large cotyledons inside the seed coat, with the embryo's plumule, hypocotyl and radicle", marks: [mark([8.97, 2.01], 1.98, 0.45, 1)] }),
       },
     ],
     worked: {
