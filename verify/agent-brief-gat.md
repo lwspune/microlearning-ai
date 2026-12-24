@@ -157,5 +157,9 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   - Anchor a river label ON the river, at a point you have looked up (a town on its bank), then set it `"n"` or `"s"`:
     an anchor a degree off puts the text on the next river (a "Krishna" over the Tungabhadra, a "Yamuna" over the
     Ganga). Every river you draw and the slide names gets a label.
+- **A figure's alt says only what it draws:** read the alt against the render, element by element. Two fact-checks
+  found an alt naming clouds that were never drawn and a slump top "tilting back" that still sloped downhill.
+- **A definition must fit the lesson's own examples:** "a warm current flows polewards" is broken by the westward
+  equatorial currents the same lesson names. Define by the essential property and say "usually" for the rest.
 - **Match questions:** list the descriptions out of step with the items, so that the key is not (i) a, (ii) b,
   (iii) c, (iv) d. Keep each letter's count balanced in each position across the options.
