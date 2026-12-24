@@ -248,11 +248,28 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
   C++'s 16-bit `int`, the 8085), and say once, where it matters, what changed since (HTML5 leaves presentation to CSS; a
   32- or 64-bit compiler makes `int` 4 bytes). Never key an item on a value that depends on the compiler or version
   unless the stem fixes it ("on a 16-bit compiler such as Turbo C++").
-- **Mnemonics, tags and code in text:** write instruction mnemonics, registers, tags and C++ keywords as plain text
-  (MOV A, B; the `a` tag as "the a tag" or "<a>"; cout). An asterisk starts italics in lesson text, so write a pointer
-  as "pointer p" or "the dereference operator (asterisk)" in prose, never a bare `*p`, until the code format lands.
+- **Code in text:** write the concept file's text with `import { t } from "../../../rawText.ts";` instead of
+  `const t = String.raw;` (it keeps TeX backslashes and turns an escaped backtick into a backtick).
+  - **Inline code:** a backtick span, written `\`MVI A, 05H\`` in the file, shows in a fixed-width font: use it for
+    an instruction, a register pair, a tag (`\`<td>\``), a keyword or a short expression (`\`a * b\``) in any field,
+    options and points included. Nothing inside is parsed, so asterisks and dollar signs are safe there.
+  - **Code blocks:** three backticks and a language (`cpp`, `html` or `asm`) on a line of their own, the code, then
+    three backticks on a line of their own. Only where text has paragraphs: the hook, its reveal, the worked
+    example's prompt, an item's stem, a misconception's remediation, and a formal section written as a body. Never in
+    a point, a worked step, an option or a solution step (those show on one line; the validator refuses it).
+  - Keep a block short (about 12 lines, lines under about 40 characters, so a phone shows it without much sideways
+    scrolling). Turbo C++ style as the papers print it (`#include <iostream.h>`, `void main()`) only where an item
+    rests on it; otherwise standard C++ (`#include <iostream>`, `int main()`, `using namespace std;`), and say once
+    that older compilers wrote the other form.
+  - A worked example that writes a program builds it a few lines a step, each step quoting its new line inline, and
+    shows the whole program in the prompt or the next item's stem only when it is short.
+- **Tables:** a comparison may be a 3-column `array` (feature, X, Y) of short cells when it fits 390 px (check its
+  render); otherwise 2 columns, as above.
 - **Figures:** computer science is taught with pictures where a picture teaches: the 8085 block diagram and pin groups,
   the flag register's bits, a machine cycle's T-states, memory partitions and pages, a disk's tracks and sectors, a
   linked list's nodes and pointers, a binary tree, the network topologies, a cable's cross-section, an HTML table as it
   shows on screen. Draw them yourself with `box`, `segment`, `vector`, `area` and `label`, readable at 390 px. No
   textbook crops.
+- **Lessons from the first CS drafts (2026-12-24):**
+  - **Option ids that are sympy names break the verifier:** `field`, `beta`, `gamma`, `pi`, `E`, `I`, `S`, `N`, `O`, `Q`,
+    `lambda` and the like parse as sympy objects, not symbols. Add a word (`field_unit`, `beta_ray`).
