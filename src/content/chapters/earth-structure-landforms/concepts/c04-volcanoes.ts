@@ -248,7 +248,7 @@ export const c04: Concept = {
           t`The shapes that magma takes as it cools inside the crust are called **intrusive forms**.`,
           t`A **batholith** is a huge body of granite that cools deep in the crust; it is the cooled part of a magma chamber.`,
           t`Batholiths cover large areas, may reach several kilometres down, and appear at the surface only after erosion strips the rocks above.`,
-          t`A **laccolith** is a dome of intrusive rock, smaller than a batholith, with a level base, fed from below by a pipe-like conduit (NCERT spells it 'lacolith').`,
+          t`A **laccolith** is a dome of intrusive rock, smaller than a batholith, with a level base, fed from below by a pipe-like conduit.`,
           t`Many granite domes of the Karnataka plateau, now peeled by weathering (exfoliated), are laccoliths or batholiths.`,
         ],
       },
