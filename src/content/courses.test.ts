@@ -338,6 +338,7 @@ describe("lookups", () => {
       polity: "Polity",
       economics: "Economics",
       history: "History",
+      geography: "Geography",
     });
   });
 
@@ -2159,7 +2160,7 @@ describe("the catalog", () => {
 
     it("comes after economics, each chapter teaching its whole pool chapter", () => {
       const subjects = rows.map((r) => r.subject);
-      expect(subjects.slice(subjects.lastIndexOf("economics") + 1)).toEqual(["history", "history", "history", "history"]);
+      expect(subjects.slice(subjects.lastIndexOf("economics") + 1, subjects.indexOf("geography"))).toEqual(["history", "history", "history", "history"]);
       for (const r of of("history")) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
     });
 
@@ -2168,6 +2169,52 @@ describe("the catalog", () => {
         const ch = chapters.find((c) => c.slug === slug)!;
         expect([ch.group, ch.subject], slug).toEqual(["school", "history"]);
         expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith(`nda/${slug}#`))), slug).toBe(true);
+        const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
+        expect(have, slug).toEqual(["nda"]);
+      }
+    });
+  });
+
+  // Wave 3 of NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
+  describe("geography for NDA", () => {
+    const nda = findCourse("nda")!;
+    const rows = nda.chapters.map((e) => resolveEntry(e, chapters));
+    const of = (subject: string) => rows.filter((r) => r.subject === subject);
+    // Pool chapter slug, PYQ Vault's chapter (the course entry's title) and the slug its question refs use.
+    const pool: [slug: string, pyqVault: string, ref: string][] = [
+      ["earth-structure-landforms", "Earth's Structure, Landforms and Geological Time", "earth-s-structure-landforms-and-geological-time"],
+      ["climatology", "Climatology, Atmosphere and Weather", "climatology-atmosphere-and-weather"],
+      ["oceanography", "Oceanography", "oceanography"],
+      ["earth-in-space", "Earth in Space, Maps and Coordinates", "earth-in-space-maps-and-coordinates"],
+      ["india-physical", "Indian Geography — Physical Features", "indian-geography-physical-features"],
+      ["india-economic", "Indian Geography — Economy, Resources and Transport", "indian-geography-economy-resources-and-transport"],
+      ["world-human-geography", "World and Human Geography", "world-and-human-geography"],
+    ];
+
+    it("names the subject", () => {
+      expect(SUBJECTS.geography).toBe("Geography");
+      expect(parseSubject("geography")).toBe("geography");
+    });
+
+    it("comes after history, in PYQ Vault's order and with its chapter names", () => {
+      const subjects = rows.map((r) => r.subject);
+      expect(subjects.slice(subjects.lastIndexOf("history") + 1)).toEqual(pool.map(() => "geography"));
+      expect(of("geography").map((r) => [r.slug, r.title])).toEqual(pool.map(([slug, title]) => [slug, title]));
+      for (const r of of("geography")) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
+    });
+
+    it("files physical geography and India's physical environment under Std XI, India's economy and human geography under Std XII, as NCERT teaches them", () => {
+      expect(byStandard(of("geography")).map((g) => [g.standard, g.chapters.map((c) => c.slug)])).toEqual([
+        [11, ["earth-structure-landforms", "climatology", "oceanography", "earth-in-space", "india-physical"]],
+        [12, ["india-economic", "world-human-geography"]],
+      ]);
+    });
+
+    it("keeps the pool chapters in the school group, sourced from NDA's papers, in NDA alone", () => {
+      for (const [slug, , ref] of pool) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        expect([ch.group, ch.subject], slug).toEqual(["school", "geography"]);
+        expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith(`nda/${ref}#`))), slug).toBe(true);
         const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
         expect(have, slug).toEqual(["nda"]);
       }

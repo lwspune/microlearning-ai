@@ -80,6 +80,7 @@ export const SUBJECTS: Record<SubjectId, string> = {
   polity: "Polity",
   economics: "Economics",
   history: "History",
+  geography: "Geography",
 };
 
 export const STANDARD_TITLE: Record<Standard, string> = { 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" };
@@ -1185,6 +1186,16 @@ export const courses: Course[] = [
       { chapter: "medieval-india" },
       { chapter: "modern-india" },
       { chapter: "world-history" },
+      // Wave 3: Geography. Course titles are PYQ Vault's chapter names (its question refs use their slugs); NCERT
+      // teaches physical geography and India's physical environment in Class 11, India's economy and human geography
+      // in Class 12.
+      { chapter: "earth-structure-landforms", title: "Earth's Structure, Landforms and Geological Time" },
+      { chapter: "climatology", title: "Climatology, Atmosphere and Weather" },
+      { chapter: "oceanography" },
+      { chapter: "earth-in-space", title: "Earth in Space, Maps and Coordinates" },
+      { chapter: "india-physical", title: "Indian Geography — Physical Features" },
+      { chapter: "india-economic", title: "Indian Geography — Economy, Resources and Transport" },
+      { chapter: "world-human-geography" },
     ],
   },
   { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },
