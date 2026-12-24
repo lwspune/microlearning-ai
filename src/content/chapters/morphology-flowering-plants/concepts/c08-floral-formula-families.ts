@@ -44,7 +44,7 @@ export const c08: Concept = {
       },
       {
         title: "Fabaceae",
-        figure: bookFigure({ src: "/figures/morphology-flowering-plants/pea-plant.webp", ratio: 1.377, book: BALBHARATI_XI_BIO, fig: "Fig. 9.48", alt: "The textbook's pea plant: L.S. of the flower with petal, stigma, style, ovary and sepal; the corolla opened into standard, wings and keel; a habit sketch with leaflets, tendrils, foliaceous stipules and a flower", marks: [mark([0.99, 1.86], 1.58, 0.48, 2), mark([0.65, 3.37], 0.94, 0.48, 2), mark([0.69, 1.18], 0.81, 0.48, 2), mark([0.71, 6.01], 1.1, 0.48, 4)] }),
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/pea-plant.webp", ratio: 1.321, book: BALBHARATI_XI_BIO, fig: "Fig. 9.48", alt: "The textbook's pea plant: L.S. of the flower with petal, stigma, style, ovary and sepal; the corolla opened into standard, wings and keel; a habit sketch with leaflets, tendrils, foliaceous stipules and a flower", marks: [mark([0.97, 1.9], 1.59, 0.48, 2), mark([0.63, 3.43], 0.95, 0.48, 2), mark([0.67, 1.21], 0.82, 0.48, 2), mark([0.69, 6.08], 1.11, 0.48, 4)] }),
         points: [
           t`Pea, gram, soybean and groundnut; zygomorphic, bisexual flowers.`,
           t`Petals in **vexillary** aestivation: a large standard, two wings and two keel petals.`,
@@ -55,7 +55,7 @@ export const c08: Concept = {
       },
       {
         title: "Solanaceae",
-        figure: bookFigure({ src: "/figures/morphology-flowering-plants/datura.webp", ratio: 0.852, book: BALBHARATI_XI_BIO, fig: "Fig. 9.49", alt: "The textbook's Datura, of the family Solanaceae: a floral diagram with five sepals, five petals, five stamens and a two-chambered ovary; a twig with a funnel-shaped flower and a spiny capsule fruit", marks: [mark([9.18, 1.32], 1.18, 0.67, 4)] }),
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/datura.webp", ratio: 0.852, book: BALBHARATI_XI_BIO, fig: "Fig. 9.49", alt: "The textbook's Datura, of the family Solanaceae: a floral diagram with five sepals, five petals, five stamens and the ovary at the centre; a twig with a funnel-shaped flower and a spiny capsule fruit", marks: [mark([9.18, 1.32], 1.18, 0.67, 4)] }),
         points: [
           t`Potato, brinjal, tomato and chilli; actinomorphic, bisexual flowers.`,
           t`Five united sepals (persistent), five united petals.`,

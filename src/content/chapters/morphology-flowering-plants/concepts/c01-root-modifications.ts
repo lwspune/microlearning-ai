@@ -29,7 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "Modifications",
-        figure: bookFigure({ src: "/figures/morphology-flowering-plants/swollen-tap-roots.webp", ratio: 1.556, book: BALBHARATI_XI_BIO, fig: "Fig. 9.5", alt: "The textbook's swollen tap roots: a conical root, a fusiform root and a napiform root, almost round with a thin tail", marks: [mark([8.47, 0.46], 2.82, 0.52, 1)] }),
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/swollen-tap-roots.webp", ratio: 1.556, book: BALBHARATI_XI_BIO, fig: "Fig. 9.5", alt: "The textbook's swollen tap roots: a conical root, a fusiform root and a napiform root, almost round with a thin tail", marks: [mark([4.6, 0.46], 2.7, 0.52, 1), mark([8.47, 0.46], 2.82, 0.52, 1)] }),
         points: [
           t`Food storage: **fusiform** (radish), **napiform** (beet), **fasciculated tuberous** (*Dahlia*).`,
           t`Support: **stilt roots** from lower nodes (maize, sugarcane, *Pandanus*).`,

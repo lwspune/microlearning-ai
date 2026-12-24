@@ -72,7 +72,7 @@ export function inflorescenceKinds(alt: string, labelStep?: number): Figure {
       ...pair(7.5, 2.1, 0.75, 0.2),
       text([7.5, 5.75], "Cymose", "n", undefined, "accent"),
       text([8.1, 4.85], "oldest", "e", labelStep),
-      text([8.5, 2.4], "youngest", "e", labelStep),
+      text([6.4, 2.4], "youngest", "w", labelStep),
     ],
   };
 }
@@ -186,7 +186,7 @@ export function formulaSymbols(alt: string): Figure {
     ["K  C  P  A  G", "the whorls, outside in"],
     ["G̲  /  G̅", "superior / inferior ovary"],
     ["K(5)", "five fused sepals"],
-    ["C̅  A̅", "stamens joined to petals"],
+    ["C  A", "stamens joined to petals"],
   ];
   return {
     alt,
@@ -195,6 +195,9 @@ export function formulaSymbols(alt: string): Figure {
     elements: rows.flatMap(([k, v], i): FigureElement[] => {
       const y = 6.35 - i * 1.1;
       return [box([1.85, y], 3.1, k, i + 1, "accent"), box([6.55, y], 6.1, v, i + 1)];
-    }),
+    }).concat(
+      // One line over both letters of the last row (stamens joined to petals), as the slide's point 6 says.
+      line([1.45, 6.35 - 5 * 1.1 + 0.24], [2.25, 6.35 - 5 * 1.1 + 0.24], rows.length, "accent"),
+    ),
   };
 }

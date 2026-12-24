@@ -30,7 +30,7 @@ export const c04: Concept = {
       },
       {
         title: "Cymose",
-        figure: bookFigure({ src: "/figures/morphology-flowering-plants/cymose.webp", ratio: 2.227, book: BALBHARATI_XI_BIO, fig: "Fig. 9.40", alt: "The textbook's cymose inflorescence: a peduncle ending in a mature flower, with flower buds on the branches below, beside a photograph", marks: [mark([0.62, 3.9], 1.45, 1.0, 1), mark([3.76, 3.68], 1.35, 1.0, 2)] }),
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/cymose.webp", ratio: 1.95, book: BALBHARATI_XI_BIO, fig: "Fig. 9.40", alt: "The textbook's cymose inflorescence: a peduncle ending in a mature flower, with flower buds on the branches below, beside a photograph", marks: [mark([0.83, 4.47], 1.5, 1.0, 1), mark([3.91, 4.25], 1.45, 1.0, 2)] }),
         points: [
           t`The peduncle's growth is limited; the apical meristem ends in a flower.`,
           t`The oldest flower is at the apex: **basipetal** succession.`,

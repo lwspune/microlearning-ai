@@ -16,7 +16,7 @@ export const c06: Concept = {
       t`**Placentation** is the way the ovules are arranged on it.`,
       t`Seeds keep the positions their ovules had.`,
     ],
-    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.823, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section, with the ovary at the base of the carpel holding ovules", marks: [mark([2.59, 2.61], 1.24, 0.49, 1), mark([1.88, 1.14], 1.19, 0.49, 1)] }),
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.762, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section, with the ovary at the base of the carpel holding ovules", marks: [mark([2.61, 2.61], 1.25, 0.5, 1), mark([1.89, 1.13], 1.2, 0.5, 1)] }),
     formal: [
       {
         title: "Many-chambered or walled",
@@ -29,7 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "One chamber, central or basal",
-        figure: bookFigure({ src: "/figures/morphology-flowering-plants/placentation-bottom.webp", ratio: 2.039, book: BALBHARATI_XI_BIO, fig: "Fig. 9.45", alt: "The textbook's ovary sections: basal, a single ovule at the base of a one-chambered ovary; free central, ovules on a central axis not joined to the wall", marks: [mark([1.35, 0.5], 1.68, 0.8, 1), mark([7.54, 0.5], 3.45, 0.8, 2)] }),
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/placentation-bottom.webp", ratio: 1.849, book: BALBHARATI_XI_BIO, fig: "Fig. 9.45", alt: "The textbook's ovary sections: basal, a single ovule at the base of a one-chambered ovary; free central, ovules on a central axis not joined to the wall", marks: [mark([1.35, 0.55], 1.68, 0.8, 1), mark([7.58, 0.55], 3.46, 0.8, 2)] }),
         points: [
           t`**Basal**: a single ovule at the base of a unilocular ovary.`,
           t`**Free central**: ovules on a central axis not joined to the wall.`,

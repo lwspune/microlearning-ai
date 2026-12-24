@@ -16,7 +16,7 @@ export const c05: Concept = {
       t`When calyx and corolla look alike, their members are **tepals**.`,
       t`**Aestivation** is how sepals, petals or tepals are arranged in the bud.`,
     ],
-    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.823, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section: sepal, petal, stamens (anther on filament) and the carpel or pistil (stigma, style, ovary with ovules) on the thalamus, on a pedicel", marks: [mark([9.09, 1.8], 1.12, 0.49, 1), mark([9.13, 2.49], 1.02, 0.49, 1), mark([8.76, 5.31], 1.34, 0.49, 1), mark([0.85, 3.64], 1.55, 1.02, 1), mark([2.59, 2.61], 1.24, 0.49, 1)] }),
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/typical-flower.webp", ratio: 1.762, book: BALBHARATI_XI_BIO, fig: "Fig. 9.41", alt: "The textbook's typical flower in section: sepal, petal, stamens (anther on filament) and the carpel or pistil (stigma, style, ovary with ovules) on the thalamus, on a pedicel", marks: [mark([9.15, 1.79], 1.13, 0.5, 1), mark([9.19, 2.49], 1.03, 0.5, 1), mark([8.82, 5.33], 1.35, 0.5, 1), mark([0.85, 3.64], 1.55, 1.04, 1), mark([2.61, 2.61], 1.25, 0.5, 1)] }),
     formal: [
       {
         title: "Insertion and perianth",

@@ -44,7 +44,7 @@ export const c07: Concept = {
         t`The axis is plumule and radicle: the embryonal axis.`,
       ],
       answer: t`Cotyledons; embryonal axis`,
-      figure: F.seedInside("An opened bean seed: two cotyledons with the embryonal axis between them, plumule up and radicle down", { cotyledons: 1, axis: 2 }),
+      figure: F.seedInside("An opened bean seed: two cotyledons with the embryonal axis between them, plumule up and radicle down", { cotyledons: 1, axis: 2, plumule: 2, radicle: 2 }),
     },
     visualSpec: t`A whole bean seed with hilum and micropyle, beside an opened one showing cotyledons, plumule and radicle.`,
   },
