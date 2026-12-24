@@ -87,3 +87,4 @@ SHOULD-FIX, all in its `figures.ts`:
 - skeleton-movement C04: atlas "spinal cord behind" (lesson, right) vs book p. 203 "spinal cord passes through anterior compartment" (book contradicts its own Fig. 16.39).
 - skeleton-movement C06: "excess parathormone draws calcium out of bone" (lesson) is not in the book's osteoporosis causes (estrogen, vitamin D, calcium, sex hormones, thyrocalcitonin).
 - excretion-osmoregulation C03: book Fig. 15.6 labels blood pressure 75 mm Hg; book text p.182 and lesson give GHP 55 (figure slip). Fig. 15.8 captioned 17.8.
+- human-nutrition: the book prints two figures as Fig. 14.3 (histology of alimentary canal p.164; liver and pancreas p.165).

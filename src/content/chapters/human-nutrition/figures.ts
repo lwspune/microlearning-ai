@@ -78,16 +78,16 @@ export const molarsFourHalves: Figure = {
 
 // ---- C02 Alimentary canal -----------------------------------------------------------------------------------
 
-/** The book's "Label the diagram" picture (p. 161), 488 × 853 px, shown 4.8 wide with its arrows labelled. */
-const DS_W = 4.8;
+/** The book's "Label the diagram" picture (p. 161), 488 × 853 px, shown 4.5 wide with its arrows labelled. */
+const DS_W = 4.5;
 const DS_S = DS_W / 488;
 const DS_H = r2(853 * DS_S);
 const DS_X = 2.55;
 const dsY = (py: number) => r2(DS_H - py * DS_S);
 const dsX = (px: number) => r2(DS_X + px * DS_S);
 const rightTag = (px: number, py: number, words: string[]): FigureElement[] => [
-  line([dsX(px), dsY(py)], [7.55, dsY(py)], "muted"),
-  ...words.map((w, i) => text([7.6, r2(dsY(py) + (words.length - 1) * 0.22 - i * 0.44)], w, "e", "accent")),
+  line([dsX(px), dsY(py)], [7.3, dsY(py)], "muted"),
+  ...words.map((w, i) => text([7.35, r2(dsY(py) + (words.length - 1) * 0.22 - i * 0.44)], w, "e", "accent")),
 ];
 const leftTag = (py: number, words: string[]): FigureElement[] => [
   line([dsX(12), dsY(py)], [2.4, dsY(py)], "muted"),
@@ -244,14 +244,15 @@ export const enzymeActions: Figure = {
 
 /** Formal "Neurohormonal control": what starts and what stops each juice. */
 export const juiceControl: Figure = {
-  alt: "A table of triggers and their effects. Sight, smell or thought of food: saliva. The vagus nerve and gastrin: gastric juice. Secretin stops gastric juice and starts bile, pancreatic juice and intestinal juice. CCK acts like secretin and brings satiety. GIP stops gastric juice",
+  alt: "A table of triggers and their effects. Sight, smell or thought of food: saliva. The tenth cranial nerve and gastrin: gastric juice. Secretin stops gastric juice and starts bile, pancreatic juice and intestinal juice. CCK acts like secretin and brings satiety. GIP stops gastric juice",
   axes: "none",
-  view: { x: [0, 10], y: [0, 4.95] },
+  view: { x: [0, 10], y: [0, 5.65] },
   elements: [
-    box([2.4, 4.6], 4.7, "Sight, smell, thought", "accent", 1),
-    box([7.35, 4.6], 5.1, "saliva", "good", 1),
-    box([2.4, 3.9], 4.7, "Vagus nerve, gastrin", "accent", 1),
-    box([7.35, 3.9], 5.1, "gastric juice", "good", 1),
+    box([2.4, 5.3], 4.7, "Sight, smell, thought", "accent", 1),
+    box([7.35, 5.3], 5.1, "saliva", "good", 1),
+    box([2.4, 4.6], 4.7, "Tenth cranial nerve", "accent", 1),
+    box([2.4, 3.9], 4.7, "Gastrin", "accent", 1),
+    box([7.35, 4.25], 5.1, "gastric juice", "good", 1, 1.3),
     box([2.4, 2.5], 4.7, "Secretin", "accent", 2, 2.0),
     box([7.35, 3.2], 5.1, "stops gastric juice", "bad", 2),
     box([7.35, 2.5], 5.1, "bile, pancreatic juice", "good", 2),
@@ -363,7 +364,8 @@ export function kwashiorkor(worked: boolean): Figure {
     view: { x: [0, 10], y: [0, 4.4] },
     elements: [
       box([5, 4.05], 3.4, "Kwashiorkor", "accent", name),
-      text([5, 3.65], worked ? "protein deficiency, age 1 to 3" : "Protein Energy Malnutrition, age 1 to 3", "s", "muted", sub),
+      text([5, 3.65], worked ? "protein deficiency" : "Protein Energy Malnutrition, age 1 to 3", "s", "muted", sub),
+      ...(worked ? [text([6.85, 4.05], "age 1 to 3", "e", "muted", 2)] : []),
       box([2.6, 2.55], 4.4, "underweight", "bad", signs),
       box([7.4, 2.55], 4.4, "stunted growth", "bad", signs),
       box([2.6, 1.85], 4.4, "protruding belly", "bad", signs),
