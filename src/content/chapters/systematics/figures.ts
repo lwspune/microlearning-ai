@@ -299,7 +299,7 @@ export const fungiUses: Figure = {
 
 /** Worked: fungal hyphae around a plant root bring it minerals: mycorrhiza. */
 export const mycorrhiza: Figure = {
-  alt: "A plant root running down through the soil with fungal hyphae spreading out from it on both sides; an arrow carries minerals along a hypha into the root; mycorrhiza is the fungus with the root",
+  alt: "A plant root, drawn upright, with fungal hyphae spreading out from it on both sides; an arrow between the hyphae on the right carries minerals into the root; mycorrhiza is the fungus with the root",
   axes: "none",
   view: { x: [0, 10], y: [0, 4.4] },
   elements: [
@@ -308,8 +308,9 @@ export const mycorrhiza: Figure = {
     { kind: "curve", points: [[5.4, 2.5], [6.4, 2.75], [7.4, 2.8], [8.3, 2.6], [9.2, 2.3]], tone: "accent", step: 1 },
     { kind: "curve", points: [[4.6, 2.4], [3.7, 2.7], [2.8, 2.8], [1.9, 2.6], [1.0, 2.3]], tone: "accent", step: 1 },
     { kind: "curve", points: [[4.6, 1.2], [3.7, 0.9], [2.8, 0.8], [1.9, 0.95], [1.0, 1.2]], tone: "accent", step: 1 },
-    arrow([8.8, 1.2], [5.5, 1.2], "good", 1),
-    text([7.15, 0.95], "minerals", "s", "good", 1),
+    { kind: "curve", points: [[5.4, 1.2], [6.4, 0.9], [7.4, 0.8], [8.3, 0.95], [9.2, 1.2]], tone: "accent", step: 1 },
+    arrow([8.6, 1.4], [5.55, 1.4], "good", 1),
+    text([7.15, 1.6], "minerals", "n", "good", 1),
     text([0.4, 3.35], "fungal hyphae", "e", "accent", 1),
     text([5, 3.9], "mycorrhiza: fungus + root", "n", "good", 2),
   ],
@@ -328,7 +329,8 @@ export const virusViroid: Figure = {
     text([8.25, 3.1], "viroid", "n"),
     ...row(2.6, [[1.7, 3.2, "nucleic acid", "accent"], [5.0, 3.1, "DNA or RNA"], [8.25, 3.2, "ss RNA", "good"]], 2),
     ...row(1.6, [[1.7, 3.2, "protein coat", "accent"], [5.0, 3.1, "capsid"], [8.25, 3.2, "none", "bad"]], 2),
-    ...row(0.6, [[1.7, 3.2, "disease", "accent"], [5.0, 3.1, "mumps, mosaic"], [8.25, 3.2, "spindle tuber"]], 3),
+    ...row(0.6, [[1.7, 3.2, "disease", "accent"], [8.25, 3.2, "spindle tuber"]], 1),
+    ...row(0.6, [[5.0, 3.1, "mumps, mosaic"]], 3),
   ],
 };
 

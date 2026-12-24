@@ -26,7 +26,7 @@ export const c03: Concept = {
           t`Cell wall of **peptidoglycan**; *Mycoplasma* has **no wall**.`,
           t`**70S** ribosomes; no mitochondria or chloroplasts. Reproduction by binary fission.`,
         ],
-        figure: bookFigure({ src: "/figures/systematics/prokaryotic-cell.webp", ratio: 1.483, book: BALBHARATI_XI_BIO, fig: "Fig. 5.3", alt: "The textbook's prokaryotic cell (from its Cell Structure chapter): a rod with a flagellum and pili, wrapped in a capsule or slime layer, cell wall and plasma membrane; inside, the chromosome in a nucleoid region, a plasmid (DNA), ribosomes, food granules and cytosol", marks: [mark([6.1, 6.42], 5.5, 0.49, 1), mark([3.96, 0.31], 2.79, 0.49, 1), mark([8.35, 2.03], 1.62, 0.49, 2), mark([3.01, 5.4], 1.95, 0.49, 3)] }),
+        figure: bookFigure({ src: "/figures/cell-structure/prokaryotic-cell.webp", ratio: 1.436, book: BALBHARATI_XI_BIO, fig: "Fig. 5.3", alt: "The textbook's prokaryotic cell (from its Cell Structure chapter): a rod with a flagellum and pili, wrapped in a capsule or slime layer, cell wall and plasma membrane; inside, the chromosome in a nucleoid region, a plasmid (DNA), ribosomes, food granules and cytosol", marks: [mark([6.10, 6.35], 5.50, 0.49, 1), mark([3.96, 0.24], 2.79, 0.49, 1), mark([8.35, 1.96], 1.62, 0.49, 2), mark([3.01, 5.33], 1.95, 0.49, 3)] }),
       },
       {
         title: "Shapes and roles",

@@ -79,3 +79,6 @@ SHOULD-FIX, all in its `figures.ts`:
 - systematics C05: 3 classes of fungi (lesson) vs 4 in the book (adds Deuteromycetes, e.g. Alternaria).
 - systematics C04: Euglenoids under "plant-like" with Chrysophytes (lesson); the book gives Dinoflagellates and Euglenoids their own headings.
 - living-world C05: examples man/housefly/mango/wheat (lesson, NCERT) vs China-rose/cobra (book Table 2.2); book spells Primates, lesson Primata.
+- systematics C04: Euglenoids "a flagellum" (lesson) vs two flagella, one short one long (book); book also has fungus-like protists (Myxomycetes).
+- systematics C03: Monera reproduce by binary fission (lesson) vs binary fission or budding, rarely conjugation (book).
+- kingdom-animalia C02: the book never states Cnidaria's grade; the drawing says "tissue level" (standard, lesson implies it).
