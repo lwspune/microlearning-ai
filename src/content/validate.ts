@@ -2,6 +2,7 @@ import katex from "katex";
 // The same \ce and \pu the app renders (src/lib/richText.ts).
 import "katex/contrib/mhchem";
 import { type Inline, parseRichText } from "../lib/richText.ts";
+import { LABEL_CHAR_PX, WIDTH } from "../figures/geometry.ts";
 import { leadIn } from "./leadIn.ts";
 import { translateConcept, validateTranslations } from "./translate.ts";
 import type { Chapter, Concept, ConceptId, Figure, FigureElement, GraphNode, Item, Pt, Shape } from "./types";
@@ -350,6 +351,10 @@ export function validateFigure(fig: Figure, where: string, maxStep?: number): st
     errors.push(`${where}: view must run from a smaller to a larger value on both axes`);
   }
   if (fig.chart && !(fig.chart.x > 0 && fig.chart.y > 0)) errors.push(`${where}: chart steps must be positive numbers`);
+  const pictured = fig.elements.some((el) => el.kind === "image");
+  if (pictured && !fig.credit) errors.push(`${where}: a figure with a picture needs a credit (its book and figure number)`);
+  if (fig.credit && fig.credit.text.trim() === "") errors.push(`${where}: the credit must name the picture's source`);
+  const scale = WIDTH / (x[1] - x[0]);
   fig.elements.forEach((el, i) => {
     const at = `${where} element ${i + 1} (${el.kind})`;
     if (fig.chart && isRound(el)) errors.push(`${at}: round shapes don't belong in a chart (its x and y scales differ)`);
@@ -361,6 +366,9 @@ export function validateFigure(fig: Figure, where: string, maxStep?: number): st
       errors.push(`${at}: label must be non-empty plain text (no LaTeX)`);
     }
     errors.push(...elementProblems(el).map((p) => `${at}: ${p}`));
+    if (el.kind === "box" && el.label && el.label.length * LABEL_CHAR_PX + 8 > el.w * scale) {
+      errors.push(`${at}: its label is wider than the box (${el.label.length} characters need ${Math.ceil((el.label.length * LABEL_CHAR_PX + 8) / scale * 100) / 100} units)`);
+    }
   });
   return errors;
 }
@@ -415,6 +423,18 @@ function elementProblems(el: FigureElement): string[] {
     case "region":
       if (el.within.length === 0) return ["a region needs at least one shape"];
       return el.within.flatMap(shapeProblems);
+    case "box":
+      if (!finitePts(el.at) || !finite(el.w, el.h)) return ["coordinates must be finite numbers"];
+      return el.w > 0 && el.h > 0 ? [] : ["width and height must be positive"];
+    case "area":
+      if (el.points.length < 3) return ["an area needs at least three points"];
+      return finitePts(...el.points) ? [] : ["coordinates must be finite numbers"];
+    case "image":
+      if (!finitePts(el.at) || !finite(el.w, el.h)) return ["coordinates must be finite numbers"];
+      if (!(el.w > 0 && el.h > 0)) return ["width and height must be positive"];
+      return /^\/figures\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|png|svg)$/.test(el.src)
+        ? []
+        : ["src must be a .webp, .png or .svg file under /figures/<chapter>/, in lower case with hyphens"];
   }
 }
 

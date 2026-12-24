@@ -8,6 +8,7 @@ import {
   clipRay,
   fmt,
   frameFor,
+  LABEL_CHAR_PX,
   halfPlanePolygon,
   hyperbolaPoints,
   outsideDiscPath,
@@ -50,9 +51,8 @@ const LABEL_OFFSET = {
   sw: [-7, 16, "end"],
 } as const;
 
-/** Label font size, and a generous per-character width estimate used to keep labels in frame. */
+/** Label font size (LABEL_CHAR_PX, in geometry.ts, estimates its width per character). */
 const LABEL_PX = 15;
-const LABEL_CHAR_PX = 8.5;
 
 /** Angle marks are drawn at a fixed size on screen: the arc's radius, the right angle's side, a tick's half-length and spacing. */
 const ANGLE_MARK_PX = 22;
@@ -145,6 +145,12 @@ function labelAnchor(el: FigureElement, view: View, f: Frame): Pt | null {
       return polar(el.at, (ANGLE_MARK_PX * 1.5) / f.scale, (el.from + el.to) / 2);
     case "rightAngle":
       return polar(el.at, (RIGHT_MARK_PX * 2) / f.scale, el.from + 45);
+    case "box":
+      return el.at;
+    case "area":
+      return [el.points.reduce((a, p) => a + p[0], 0) / el.points.length, el.points.reduce((a, p) => a + p[1], 0) / el.points.length];
+    case "image":
+      return null;
     case "region":
       return null; // label a region with a separate label element
   }
@@ -152,6 +158,8 @@ function labelAnchor(el: FigureElement, view: View, f: Frame): Pt | null {
 
 /** Room around a chart's plot for its numbers and titles. */
 const CHART_PAD = { left: 40, top: 20, right: 12, bottom: 38 } as const;
+/** Room under a figure for its credit line. */
+const CREDIT_PAD = 16;
 
 const num = (v: number) => `${v < 0 ? "−" : ""}${Math.abs(v)}`;
 
@@ -387,6 +395,25 @@ function ElementView({ el, id, view, f, motion, start }: { el: FigureElement; id
       return null; // drawn with the labels
     case "region":
       return <Region el={el} id={id} view={view} f={f} color={color} motion={motion} />;
+    case "box": {
+      const [cx, cy] = f.px(el.at);
+      const [w, h] = [el.w * f.scale, el.h * f.scale];
+      return (
+        <rect {...motion} x={fmt(cx - w / 2)} y={fmt(cy - h / 2)} width={fmt(w)} height={fmt(h)} rx={6}
+          fill={color} fillOpacity={0.12} stroke={color} strokeWidth={1.75} />
+      );
+    }
+    case "area": {
+      const d = `${el.points.map((p, i) => `${i === 0 ? "M" : "L"} ${f.px(p).map(fmt).join(" ")}`).join(" ")} Z`;
+      return <path {...motion} d={d} fill={color} fillOpacity={0.18} stroke={color} strokeWidth={1.5} strokeLinejoin="round" />;
+    }
+    case "image": {
+      const [x, y] = f.px(el.at);
+      return (
+        <image {...motion} href={el.src} x={fmt(x)} y={fmt(y)} width={fmt(el.w * f.scale)} height={fmt(el.h * f.scale)}
+          preserveAspectRatio="xMidYMid meet" />
+      );
+    }
   }
 }
 
@@ -492,7 +519,9 @@ function Label({ el, view, f, motion }: { el: FigureElement; view: View; f: Fram
   const anchor = labelAnchor(el, view, f);
   if (!anchor) return null;
   const [ax, ay] = f.px(anchor);
-  const [dx, dy, textAnchor] = LABEL_OFFSET[el.labelAt ?? (el.kind === "label" ? "n" : "ne")];
+  // A box or an area holds its label at its middle.
+  const inside = el.kind === "box" || el.kind === "area";
+  const [dx, dy, textAnchor] = inside ? ([0, 5, "middle"] as const) : LABEL_OFFSET[el.labelAt ?? (el.kind === "label" ? "n" : "ne")];
   // Clamp into the frame: a label anchored near an edge would otherwise be cut off.
   const w = el.label.length * LABEL_CHAR_PX;
   const lead = textAnchor === "start" ? 0 : textAnchor === "end" ? w : w / 2;
@@ -521,16 +550,18 @@ export function FigureView(props: Props) {
   const { figure, className } = props;
   const id = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const f = frameFor(figure.view, figure.chart);
-  const pad = figure.chart ? CHART_PAD : { left: 0, top: 0, right: 0, bottom: 0 };
+  const pad = figure.chart ? { ...CHART_PAD } : { left: 0, top: 0, right: 0, bottom: 0 };
+  if (figure.credit) pad.bottom += CREDIT_PAD;
   const starts = stepStarts(figure, props.stagger ?? 0);
   const visible = figure.elements
     .flatMap((el, i) => {
       const t = timingFor(el, props, starts);
       return t ? [{ el, i, ...t }] : [];
     });
-  // Regions underneath the axes; everything else above; labels on top.
-  const regions = visible.filter((v) => v.el.kind === "region");
-  const others = visible.filter((v) => v.el.kind !== "region");
+  // Pictures at the bottom, then regions and areas, under the axes; everything else above; labels on top.
+  const UNDER = new Set(["image", "region", "area"]);
+  const regions = [...visible.filter((v) => v.el.kind === "image"), ...visible.filter((v) => v.el.kind === "region" || v.el.kind === "area")];
+  const others = visible.filter((v) => !UNDER.has(v.el.kind));
 
   return (
     <svg
@@ -555,6 +586,11 @@ export function FigureView(props: Props) {
       {visible.map(({ el, i, motion, start }) => (
         <Label key={`l${i}`} el={el} view={figure.view} f={f} motion={labelMotion(el, { motion, start })} />
       ))}
+      {figure.credit && (
+        <text x={fmt(f.width + pad.right)} y={fmt(f.height + pad.bottom - 4)} textAnchor="end" fontSize={10} fill="var(--muted)">
+          {figure.credit.text}
+        </text>
+      )}
     </svg>
   );
 }
