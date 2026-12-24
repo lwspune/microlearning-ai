@@ -1,5 +1,6 @@
 import type { Chapter } from "../../types.ts";
 import { c01 } from "./concepts/c01-early-medieval-kingdoms.ts";
+import { c02 } from "./concepts/c02-cholas.ts";
 import { c03 } from "./concepts/c03-delhi-sultanate.ts";
 import { c04 } from "./concepts/c04-vijayanagara.ts";
 import { c05 } from "./concepts/c05-mughal-empire.ts";
@@ -16,5 +17,5 @@ export const medievalIndia: Chapter = {
   // NCERT Class 12 Themes in Indian History, Part II, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 12,
   graph,
-  concepts: [c01, c03, c04, c05, c06, c07, c08],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08],
 };
