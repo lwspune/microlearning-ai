@@ -159,32 +159,54 @@ export const mitosisIdea: Figure = {
   ],
 };
 
-/** Formal "Stages": the book's prophase, metaphase, anaphase and telophase (Figs. 7.2 to 7.5), two columns. */
-const PRO_H = 5 / 1.207, META_H = 5 / 1.756, ANA_H = 5 / 1.678, TELO_H = 5 / 1.172;
-const ST_H = Math.round((0.6 + ANA_H + 0.6 + TELO_H) * 1000) / 1000;
-const PRO_Y = ST_H - PRO_H; // bottom of the prophase picture
-const META_Y = PRO_Y - 0.6 - META_H;
-const ANA_Y = ST_H - 0.6 - ANA_H;
-/** A label of the book's picture (crop-figure.py's numbers for a picture 10 wide), placed in a half-width picture. */
-const half = (x0: number, y0: number, at: Pt, w: number, h: number, step: number) => mark([r2(x0 + at[0] / 2), r2(y0 + at[1] / 2)], w / 2, h / 2, step);
+/**
+ * Formal "Stages": the book's late prophase, metaphase, anaphase and telophase pictures (Figs. 7.2 to 7.5, the
+ * drawings without the book's small labels) in a 2 x 2 grid. Each stage has its name, and the parts its point
+ * names are labelled at full size with leader lines: a half-width crop would shrink the book's own labels to
+ * about 6 px on a phone.
+ */
+const STAGE_H = 3.2; // picture height in each grid cell
+/** A stage picture of wPx x hPx pixels, h tall, centred on x = cx, its top at y = top; `at` maps a pixel to the view. */
+const stagePic = (name: string, wPx: number, hPx: number, cx: number, top: number, h = STAGE_H) => {
+  const w = r2((h * wPx) / hPx), x0 = r2(cx - w / 2);
+  return {
+    image: { kind: "image", src: `/figures/cell-division/stage-${name}.webp`, at: [x0, top], w, h: r2(h) } as FigureElement,
+    at: (px: number, py: number): Pt => [r2(x0 + (px / wPx) * w), r2(top - (py / hPx) * h)],
+  };
+};
+const ROW1 = 10, ROW2 = 4.85; // top of each grid row
+const PRO = stagePic("prophase", 398, 400, 2.5, ROW1 - 1.2);
+const META = stagePic("metaphase", 432, 420, 7.5, ROW1 - 1.2);
+const ANA = stagePic("anaphase", 414, 426, 2.5, ROW2 - 1.2);
+const TELO_H = r2((4.8 * 424) / 700);
+const TELO = stagePic("telophase", 700, 424, 7.5, r2(ROW2 - 1.2 - (STAGE_H - TELO_H) / 2), TELO_H);
+/** A part's label above (y = row top - 1.1) or below (row top - 4.45) its picture, with its leader lines. */
+const partLabel = (cx: number, rowTop: number, above: boolean, label: string, step: number, to: Pt[]): FigureElement[] => {
+  const y = r2(above ? rowTop - 1.1 : rowTop - 4.45), y0 = r2(above ? rowTop - 1.0 : rowTop - 4.55);
+  const xs = to.length === 1 ? [to[0][0]] : [cx - 0.2, cx + 0.2];
+  return [text([cx, y], label, above ? "n" : "s", "bad", step), ...to.map((p, i) => line([r2(xs[i]), y0], p, "bad", step))];
+};
 export const mitosisStages: Figure = {
-  alt: "The textbook's four stages of mitosis. Left, early prophase (centrioles, nucleolus, chromosome, nuclear membrane) and late prophase (condensed chromosomes, nuclear membrane disappears); below it metaphase, chromosomes on the metaphase plate with spindle fibres. Right, anaphase, chromatids moving to opposite poles; below it telophase, newly formed daughter nuclei in two daughter cells",
+  alt: "The textbook's four stages of mitosis in a grid. Prophase: condensed chromosomes inside a fading, dashed nuclear membrane. Metaphase: chromosomes in a line across the middle, the metaphase plate, with spindle fibres from the two poles. Anaphase: two groups of chromatids near the two poles, arrows showing them moving to opposite poles. Telophase: two daughter nuclei in two daughter cells",
   axes: "none",
-  view: { x: [0, 10], y: [0, ST_H] },
+  view: { x: [0, 10], y: [-0.2, 10] },
   credit: { text: `${BALBHARATI_XI_BIO}, Figs. 7.2 to 7.5`, from: "textbook" },
   elements: [
-    { kind: "image", src: "/figures/cell-division/prophase.webp", at: [0, ST_H], w: 5, h: PRO_H },
-    { kind: "image", src: "/figures/cell-division/metaphase.webp", at: [0, META_Y + META_H], w: 5, h: META_H },
-    { kind: "image", src: "/figures/cell-division/anaphase.webp", at: [5, ANA_Y + ANA_H], w: 5, h: ANA_H },
-    { kind: "image", src: "/figures/cell-division/telophase.webp", at: [5, TELO_H], w: 5, h: TELO_H },
-    text([0.1, r2(PRO_Y - 0.3)], "Metaphase", "e", "accent"),
-    text([5.1, r2(ST_H - 0.3)], "Anaphase", "e", "accent"),
-    text([5.1, r2(TELO_H + 0.35)], "Telophase", "e", "accent"),
-    half(0, PRO_Y, [1.38, 1.02], 2.51, 1.0, 1),
-    half(0, PRO_Y, [8.8, 2.05], 2.0, 1.52, 1),
-    half(0, META_Y, [8.14, 5.44], 3.57, 0.57, 2),
-    half(5, ANA_Y, [8.42, 2.62], 2.95, 2.8, 3),
-    half(5, 0, [4.95, 8.09], 7.38, 0.65, 3),
+    PRO.image, META.image, ANA.image, TELO.image,
+    text([0, ROW1 - 0.25], "Prophase", "e", "accent"),
+    text([5, ROW1 - 0.25], "Metaphase", "e", "accent"),
+    text([0, ROW2 - 0.25], "Anaphase", "e", "accent"),
+    text([5, ROW2 - 0.25], "Telophase", "e", "accent"),
+    ...partLabel(2.5, ROW1, true, "condensed chromosomes", 1, [PRO.at(160, 138)]),
+    ...partLabel(2.5, ROW1, false, "nuclear membrane fades", 1, [PRO.at(276, 284)]),
+    ...partLabel(7.5, ROW1, true, "spindle fibres", 2, [META.at(122, 105)]),
+    ...partLabel(7.5, ROW1, false, "metaphase plate", 2, [META.at(220, 385)]),
+    ...partLabel(2.5, ROW2, true, "chromatids separate", 3, [ANA.at(250, 132)]),
+    arrow([4.45, 2.35], [4.45, 3.3], "bad", 3),
+    arrow([4.45, 1.75], [4.45, 0.8], "bad", 3),
+    text([2.5, r2(ROW2 - 4.45)], "move to opposite poles", "s", "bad", 3),
+    ...partLabel(7.5, ROW2, true, "daughter nuclei", 3, [TELO.at(200, 150), TELO.at(485, 150)]),
+    ...partLabel(7.5, ROW2, false, "daughter cells", 3, [TELO.at(126, 360), TELO.at(576, 360)]),
   ],
 };
 
@@ -277,16 +299,16 @@ const chromosome = (cen: Pt, dir: 1 | -1): FigureElement[] => [
   { kind: "point", at: cen, tone: "accent" },
 ];
 export const anaphaseOneCount: Figure = {
-  alt: "A cell in anaphase I: six chromosomes moving to the left pole and six to the right, each drawn as two chromatids joined at the centromere. Labels: 6 + 6 = 12 chromosomes, each has 2 chromatids; then 12 × 2 = 24",
+  alt: "A cell in anaphase I: six chromosomes moving to the left pole and six to the right, each drawn as two chromatids joined at the centromere. Labels: 12 chromosomes (6 at each pole), each with 2 chromatids; then 12 × 2 = 24",
   axes: "none",
   view: { x: [0, 10], y: [0.5, 4.9] },
   elements: [
-    { kind: "ellipse", centre: [3.4, 2.7], rx: 3.1, ry: 2.0, tone: "muted" },
-    ...[4.0, 3.5, 3.0, 2.5, 2.0, 1.5].flatMap((y) => [...chromosome([1.6, y], 1), ...chromosome([5.2, y], -1)]),
-    text([6.8, 4.1], "6 + 6 = 12", "e", "accent", 1),
-    text([6.8, 3.6], "chromosomes,", "e", "accent", 1),
-    text([6.8, 2.9], "each has", "e", "accent", 1),
-    text([6.8, 2.4], "2 chromatids", "e", "accent", 1),
+    { kind: "ellipse", centre: [3.0, 2.7], rx: 2.8, ry: 2.0, tone: "muted" },
+    ...[4.0, 3.5, 3.0, 2.5, 2.0, 1.5].flatMap((y) => [...chromosome([1.4, y], 1), ...chromosome([4.6, y], -1)]),
+    text([6.0, 4.1], "12 chromosomes", "e", "accent", 1),
+    text([6.0, 3.6], "(6 at each pole),", "e", "muted", 1),
+    text([6.0, 2.9], "each with", "e", "accent", 1),
+    text([6.0, 2.4], "2 chromatids", "e", "accent", 1),
     box([8.3, 1.4], 2.7, "12 × 2 = 24", "good", 2),
   ],
 };
@@ -315,6 +337,32 @@ export const meiosisTwoIdea: Figure = {
     text([8.0, 2.6], "four", "e", "good", 3),
     text([8.0, 2.2], "haploid", "e", "good", 3),
     text([8.0, 1.8], "cells", "e", "good", 3),
+  ],
+};
+
+/**
+ * Formal "Meiosis II": the book's Fig. 7.11 picture (without its small labels, which come out about 6 px on a
+ * phone) with the stage names at full size, alternating above and below the columns so that they fit.
+ */
+const M2_H = r2(10 / (782 / 263));
+const M2_TOP = r2(0.55 + M2_H);
+/** A label's box (text about 0.2125 wide a character), shown from `step`. */
+const labelBox = (cx: number, cy: number, chars: number, step: number) => mark([r2(cx), cy], r2(chars * 0.2125), 0.25, step);
+export const meiosisTwoStages: Figure = {
+  alt: "The textbook's meiosis II: at the left, the two cells of telophase I; each goes through prophase II, metaphase II, anaphase II, where the chromatids move to opposite poles, and telophase II, which gives two cells, so four in all. Stage names label the columns; telophase I, then anaphase II, then telophase II are boxed in turn",
+  axes: "none",
+  view: { x: [0, 10], y: [-0.15, 4.65] },
+  credit: { text: `${BALBHARATI_XI_BIO}, Fig. 7.11`, from: "textbook" },
+  elements: [
+    { kind: "image", src: "/figures/cell-division/meiosis-two.webp", at: [0, M2_TOP], w: 10, h: M2_H },
+    text([3.0, r2(M2_TOP + 0.04)], "Prophase II", "n", "muted"),
+    text([6.84, r2(M2_TOP + 0.04)], "Anaphase II", "n", "muted"),
+    text([0, 0.175], "Telophase I", "e", "muted"),
+    text([4.92, 0.5], "Metaphase II", "s", "muted"),
+    text([10, 0.175], "Telophase II", "w", "muted"),
+    labelBox(1.39, 0.17, 11, 1),
+    labelBox(6.84, r2(M2_TOP + 0.41), 11, 2),
+    labelBox(8.5, 0.17, 12, 3),
   ],
 };
 

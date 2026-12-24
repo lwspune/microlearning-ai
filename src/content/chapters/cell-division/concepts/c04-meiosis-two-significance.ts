@@ -1,6 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
-import { halveNumber, meiosisTwoIdea, meiosisUses } from "../figures.ts";
+import { halveNumber, meiosisTwoIdea, meiosisTwoStages, meiosisUses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,7 +25,7 @@ export const c04: Concept = {
           t`Chromatids of each chromosome separate.`,
           t`Cells formed by meiosis have half the body cells' number: an onion with 16 in its leaf has **8** in its pollen.`,
         ],
-        figure: bookFigure({ src: "/figures/cell-division/meiosis-two.webp", ratio: 2.903, book: BALBHARATI_XI_BIO, fig: "Fig. 7.11", alt: "The textbook's meiosis II: the two cells from telophase I (and cytokinesis) each go through prophase II, metaphase II, anaphase II, where the chromatids separate to opposite poles, and telophase II, giving two cells each, four in all", marks: [mark([0.88, 0.59], 1.70, 0.63, 1), mark([7.17, 0.18], 1.22, 0.27, 2), mark([9.12, 0.19], 1.23, 0.27, 3)] }),
+        figure: meiosisTwoStages,
       },
       {
         title: "Significance",
