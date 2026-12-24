@@ -409,9 +409,12 @@ function ElementView({ el, id, view, f, motion, start }: { el: FigureElement; id
     }
     case "image": {
       const [x, y] = f.px(el.at);
+      // A textbook figure's labels are small on a phone: a tap opens it full size.
       return (
-        <image {...motion} href={el.src} x={fmt(x)} y={fmt(y)} width={fmt(el.w * f.scale)} height={fmt(el.h * f.scale)}
-          preserveAspectRatio="xMidYMid meet" />
+        <a href={el.src} target="_blank" rel="noopener" aria-label="Open the figure full size">
+          <image {...motion} href={el.src} x={fmt(x)} y={fmt(y)} width={fmt(el.w * f.scale)} height={fmt(el.h * f.scale)}
+            preserveAspectRatio="xMidYMid meet" />
+        </a>
       );
     }
   }
@@ -589,6 +592,7 @@ export function FigureView(props: Props) {
       {figure.credit && (
         <text x={fmt(f.width + pad.right)} y={fmt(f.height + pad.bottom - 4)} textAnchor="end" fontSize={10} fill="var(--muted)">
           {figure.credit.text}
+          {figure.elements.some((el) => el.kind === "image") && " · tap to enlarge"}
         </text>
       )}
     </svg>

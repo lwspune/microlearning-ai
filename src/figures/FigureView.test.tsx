@@ -44,6 +44,12 @@ describe("FigureView: boxes, areas and pictures", () => {
     expect(out).toMatch(/<text[^>]*x="200"[^>]*text-anchor="middle"[^>]*>Light reaction<\/text>/);
   });
 
+  it("opens the picture full size in a new tab when tapped, for small labels on a phone", () => {
+    const out = html({ figure: plain });
+    expect(out).toMatch(/<a[^>]*href="\/figures\/respiration-circulation\/heart-dorsal.webp"[^>]*target="_blank"[^>]*aria-label="Open the figure full size"[^>]*>\s*<image/);
+    expect(out).toContain("tap to enlarge");
+  });
+
   it("prints the credit under the picture", () => {
     expect(html({ figure: plain })).toContain("Balbharati Std XII Biology, Fig. 8.18");
   });

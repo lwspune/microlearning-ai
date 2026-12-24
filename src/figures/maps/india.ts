@@ -1,5 +1,5 @@
 import type { Figure, FigureElement, Pt } from "@/content/types";
-import { INDIA_OUTLINE } from "./indiaOutline";
+import { INDIA_OUTLINE } from "./indiaOutline.ts";
 
 export { INDIA_OUTLINE };
 
