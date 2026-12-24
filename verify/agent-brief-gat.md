@@ -154,3 +154,8 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   - A note that has no room inside its place (a width across Kashmir, the name of a strip narrower than its text)
     comes off the map: the slide's text carries it. A note floated into a neighbouring country is a slip.
   - A river label goes on that river's stretch that the slide talks about (the Satluj at Rampur, not in Tibet).
+  - Anchor a river label ON the river, at a point you have looked up (a town on its bank), then set it `"n"` or `"s"`:
+    an anchor a degree off puts the text on the next river (a "Krishna" over the Tungabhadra, a "Yamuna" over the
+    Ganga). Every river you draw and the slide names gets a label.
+- **Match questions:** list the descriptions out of step with the items, so that the key is not (i) a, (ii) b,
+  (iii) c, (iv) d. Keep each letter's count balanced in each position across the options.
