@@ -17,7 +17,7 @@ export const c05: Concept = {
       t`They are unchanged by the reaction.`,
       t`Each acts on a particular substrate.`,
     ],
-    figure: bookFigure({ src: "/figures/biomolecules-bio/lock-and-key.webp", ratio: 1.122, book: BALBHARATI_XI_BIO, fig: "Fig. 6.17", alt: "The textbook's lock and key model: an enzyme with its active sites plus the substrate sucrose form the enzyme-substrate complex, which gives back the enzyme unchanged plus the products glucose and fructose", marks: [mark([2.94, 0.43], 1.38, 0.4, 2), mark([1.95, 7.84], 2.16, 0.43, 3), mark([4.67, 8.44], 1.5, 0.4, 3)] }),
+    figure: bookFigure({ src: "/figures/biomolecules-bio/lock-and-key.webp", ratio: 1.218, book: BALBHARATI_XI_BIO, fig: "Fig. 6.17", alt: "The textbook's lock and key model: an enzyme with its active sites plus the substrate sucrose form the enzyme-substrate complex, which gives back the enzyme unchanged plus the products glucose and fructose", marks: [mark([2.75, 0.36], 1.4, 0.42, 2), mark([1.8, 7.19], 2.05, 0.45, 3), mark([4.31, 7.76], 1.45, 0.42, 3)] }),
     formal: [
       {
         title: "Structure and action",

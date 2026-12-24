@@ -191,25 +191,34 @@ export const peptideBond: Figure = {
     box([2.4, 2.6], 3.6, "amino acid–COOH", "muted", 2),
     text([4.6, 2.25], "+", "n", "muted", 2),
     box([6.8, 2.6], 3.6, "H₂N–amino acid", "muted", 2),
-    arrow([4.0, 2.25], [4.0, 1.4], "accent", 2),
-    box([4.0, 1.05], 6.4, "amino acid–CO–NH–amino acid", "accent", 2),
-    text([7.4, 1.05], "+ H₂O", "e", "bad", 2),
-    text([4.0, 0.7], "peptide bond", "s", "accent", 2),
+    arrow([4.6, 2.15], [4.6, 1.4], "accent", 2),
+    box([4.6, 1.05], 6.4, "amino acid–CO–NH–amino acid", "accent", 2),
+    text([7.95, 1.05], "+ H₂O", "e", "bad", 2),
+    text([4.6, 0.7], "peptide bond", "s", "accent", 2),
   ],
 };
 
 const helix: Pt[] = range(2.85, 4.65, 48).map((x) => [r2(x), r2(2.4 + 0.45 * Math.sin((2 * Math.PI * (x - 2.85)) / 0.6))]);
-/** A chain folded into a ball: a coil winding inwards with small helical wiggles along it. */
-const fold = (c: Pt, r: number, a: number): Pt[] =>
-  range(0, 3 * Math.PI, 140).map((t) => {
-    const rr = r * (1 - t / (4.2 * Math.PI)) + a * Math.sin(9 * t);
-    return [r2(c[0] + rr * Math.cos(t)), r2(c[1] + rr * Math.sin(t))] as Pt;
-  });
+/** One chain folded as three helices side by side, joined by loops: down, round the bottom, up, round the top, down. */
+const bundle = (cx: number, gap: number, amp: number): Pt[] => {
+  const top = 2.85, bot = 1.95, period = 0.3;
+  const xs = [cx - gap, cx, cx + gap];
+  const coil = (x: number, ys: number[]): Pt[] => ys.map((y) => [r2(x + amp * Math.sin((2 * Math.PI * (y - top)) / period)), r2(y)] as Pt);
+  const loop = (x0: number, a0: number, a1: number, y: number): Pt[] =>
+    range(a0, a1, 10).slice(1, -1).map((a) => [r2(x0 + gap / 2 + (gap / 2) * Math.cos((a * Math.PI) / 180)), r2(y + (gap / 2) * Math.sin((a * Math.PI) / 180))] as Pt);
+  return [
+    ...coil(xs[0], range(top, bot, 36)),
+    ...loop(xs[0], 180, 360, bot),
+    ...coil(xs[1], range(bot, top, 36)),
+    ...loop(xs[1], 180, 0, top),
+    ...coil(xs[2], range(top, bot, 36)),
+  ];
+};
 const ZIG: Pt[] = [[0.5, 2.0], [0.95, 2.8], [1.4, 2.0], [1.85, 2.8], [2.3, 2.0]];
 
 /** Structure slide: primary chain, secondary helix, tertiary fold, quaternary subunits. */
 export const proteinLevels: Figure = {
-  alt: "Four panels. Primary: a chain of five beads, the sequence. Secondary: a helix held by hydrogen bonds. Tertiary: one chain folded on itself, with an S–S disulphide bond. Quaternary: two folded subunits together",
+  alt: "Four panels. Primary: a chain of five beads, the sequence. Secondary: a helix held by hydrogen bonds. Tertiary: one chain folded into three helices side by side, joined by loops, with a dashed S–S disulphide bond between two of them. Quaternary: two such folded subunits together",
   axes: "none",
   view: { x: [0, 10], y: [0.9, 3.8] },
   elements: [
@@ -221,12 +230,12 @@ export const proteinLevels: Figure = {
     curve(helix, "accent", 2),
     text([3.75, 1.5], "H bonds", "s", "muted", 2),
     text([6.25, 3.3], "Tertiary", "n", "accent", 3),
-    curve(fold([6.25, 2.4], 0.65, 0.05), "accent", 3),
-    line([5.95, 2.2], [6.55, 2.2], "bad", 3, true),
+    curve(bundle(6.25, 0.5, 0.11), "accent", 3),
+    line([6.27, 2.1], [6.73, 2.1], "bad", 3, true),
     text([6.25, 1.5], "S–S bonds", "s", "bad", 3),
     text([8.7, 3.3], "Quaternary", "n", "accent", 3),
-    curve(fold([8.2, 2.4], 0.47, 0.04), "accent", 3),
-    curve(fold([9.25, 2.4], 0.47, 0.04), "good", 3),
+    curve(bundle(8.2, 0.34, 0.08), "accent", 3),
+    curve(bundle(9.25, 0.34, 0.08), "good", 3),
     text([8.7, 1.5], "subunits", "s", "muted", 3),
   ],
 };
@@ -416,11 +425,11 @@ export const nucleotideParts: Figure = {
 
 /** Worked example: the four bases as one bar of 100%, A = T = 20%, so G = C = 30%. */
 export const chargaffBars: Figure = {
-  alt: "A bar of all the DNA's bases, 100%: adenine 20% and thymine 20% make A + T = 40%; guanine 30% and cytosine 30% make G + C = 60%",
+  alt: "A bar of all four bases of the DNA: adenine 20% and thymine 20% make A + T = 40%; guanine 30% and cytosine 30% make G + C = 60%",
   axes: "none",
   view: { x: [0, 10], y: [0.65, 3.15] },
   elements: [
-    text([5, 2.65], "All bases = 100%", "n", "accent"),
+    text([5, 2.65], "All four bases of the DNA", "n", "accent"),
     box([1.4, 2.0], 1.8, "A 20%", "accent", undefined, 0.8),
     box([3.2, 2.0], 1.8, "T 20%", "accent", 1, 0.8),
     line([0.5, 1.4], [4.1, 1.4], "accent", 1),
