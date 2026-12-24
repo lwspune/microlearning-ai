@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`Histones are positive (lysine, arginine); DNA is negative, so they cling.`,
       t`The basic unit of packing is the **nucleosome**.`,
     ],
+    figure: F.beadsOnString,
     formal: [
       {
         title: "The nucleosome",
+        figure: F.nucleosome,
         points: [
           t`A histone octamer: two each of H2A, H2B, H3 and H4.`,
           t`About 146 base pairs of DNA wrap around it.`,
@@ -27,6 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "Chromatin",
+        figure: F.chromatin,
         points: [
           t`**Euchromatin**: loosely packed, lightly stained, actively transcribed.`,
           t`**Heterochromatin**: densely packed, darkly stained, inactive.`,
@@ -34,6 +38,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.polymeraseBlocked,
       prompt: t`Why is heterochromatin rarely transcribed?`,
       steps: [
         t`Heterochromatin is densely packed.`,

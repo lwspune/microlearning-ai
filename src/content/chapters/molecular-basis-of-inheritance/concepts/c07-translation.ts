@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`It happens on **ribosomes** in the **cytoplasm**.`,
       t`**tRNA** carries amino acids; its **anticodon** pairs with the codon.`,
     ],
+    figure: F.trna,
     formal: [
       {
         title: "Steps",
+        figure: F.translation,
         points: [
           t`Charging: each amino acid joins its tRNA.`,
           t`Initiation: met-tRNA binds the start codon AUG on the small subunit.`,
@@ -28,6 +31,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: F.anticodon,
       prompt: t`The anticodon of a tRNA is UAC. Which codon does it read?`,
       steps: [
         t`Anticodons pair with codons.`,

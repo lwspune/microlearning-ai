@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c01: Concept = {
       t`Both DNA and protein were candidates.`,
       t`Three experiments settled it in favour of **DNA**.`,
     ],
+    figure: F.geneticMaterial,
     formal: [
       {
         title: "Transformation",
+        figure: F.griffith,
         points: [
           t`**Griffith** (1928): *Streptococcus pneumoniae*, virulent S and harmless R strains.`,
           t`Heat-killed S plus live R killed mice: R had been **transformed**.`,
@@ -27,6 +30,7 @@ export const c01: Concept = {
       },
       {
         title: "Hershey and Chase",
+        figure: F.hersheyChase,
         points: [
           t`Bacteriophages labelled with $^{32}\mathrm{P}$ (DNA) or $^{35}\mathrm{S}$ (protein).`,
           t`Only $^{32}\mathrm{P}$ entered the bacteria.`,
@@ -35,6 +39,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.avery,
       prompt: t`In Avery's experiment, why did treating the extract with protease not stop transformation?`,
       steps: [
         t`Protease destroys proteins only.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c10: Concept = {
       t`Its key: **VNTRs**, short sequences repeated a different number of times in each person.`,
       t`It was developed by Alec Jeffreys.`,
     ],
+    figure: F.vntr,
     formal: [
       {
         title: "Steps",
+        figure: F.fingerprintSteps,
         points: [
           t`Isolate the DNA.`,
           t`Cut it with **restriction endonucleases**, the molecular scissors.`,
@@ -28,6 +31,7 @@ export const c10: Concept = {
       },
       {
         title: "Uses",
+        figure: F.pcrUses,
         points: [
           t`**PCR** makes many copies from a tiny sample.`,
           t`Forensics, paternity disputes, and identifying remains.`,
@@ -35,6 +39,7 @@ export const c10: Concept = {
       },
     ],
     worked: {
+      figure: F.paternityGel,
       prompt: t`A child's DNA bands match half of the mother's and half of one man's. What does this suggest?`,
       steps: [
         t`A child inherits half its DNA from each parent.`,

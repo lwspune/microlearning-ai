@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`Replication is **semiconservative**.`,
       t`Meselson and Stahl proved it with heavy nitrogen ($^{15}\mathrm{N}$).`,
     ],
+    figure: F.meselson,
     formal: [
       {
         title: "The enzymes",
+        figure: F.forkEnzymes,
         points: [
           t`**Helicase** unwinds the double helix at the fork.`,
           t`**Topoisomerase** removes the supercoils this creates.`,
@@ -28,6 +31,7 @@ export const c04: Concept = {
       },
       {
         title: "Two strands",
+        figure: F.replicationFork,
         points: [
           t`Leading strand: built continuously towards the fork.`,
           t`Lagging strand: built away from the fork in short **Okazaki fragments**.`,
@@ -36,6 +40,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: F.primer,
       prompt: t`Why does replication need an RNA primer?`,
       steps: [
         t`DNA polymerase can only extend an existing strand.`,
