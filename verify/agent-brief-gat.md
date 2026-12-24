@@ -125,7 +125,9 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
     (the Earth's layers, the atmosphere's layers, pressure belts, a soil profile), a simple geometry (Sun, Moon and
     Earth for tides; the tilted Earth in four orbit positions) or a data chart. India maps:
     `indiaFigure(alt, elements, around?)` and `geo(longitude, latitude)` from
-    `../../../../figures/maps/india.ts`; **look up every place's real coordinates, never estimate them**. Timelines:
+    `../../../../figures/maps/india.ts`; **look up every place's real coordinates, never estimate them**. Rivers:
+    `...river("Godavari")` from the same file draws a river's real course (30 rivers under NCERT names: `RIVERS`
+    lists them); never draw a river by hand. Timelines:
     `timeline()` from `../../../../figures/timeline.ts`. Shapes: `box`, `area`, `vector`, `segment`, `circle`,
     `ellipse`, `label`. Examples: `src/content/chapters/medieval-india/figures.ts` (maps, timelines) and
     `src/content/chapters/photosynthesis/zScheme.ts` (a labelled schematic). Keep labels short and at most about 12 to a
