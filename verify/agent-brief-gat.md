@@ -251,6 +251,9 @@ pipeline as the GAT waves (draft, independent fact-check, review); this section 
 - **Where code formatting applies:** the C++, HTML and 8085 instruction-set chapters use it. The hardware and theory
   chapters (8085 microprocessor, 8051, Intel processors, operating systems, data structures, networking) write
   mnemonics and commands as plain text and keep `const t = String.raw;`, so each chapter reads one way throughout.
+- **Hex constants in assembly code:** inside code (inline or a block), a hex constant that starts with a letter gets a
+  leading 0 (`ANI 0F0H`, `LDA 0C040H`), as an assembler and `verify/i8085.py` require; a value in plain prose may stay as
+  the paper prints it (FFH).
 - **Code in text:** write the concept file's text with `import { t } from "../../../rawText.ts";` instead of
   `const t = String.raw;` (it keeps TeX backslashes and turns an escaped backtick into a backtick).
   - **Inline code:** a backtick span, written `\`MVI A, 05H\`` in the file, shows in a fixed-width font: use it for
