@@ -82,7 +82,9 @@ The lessons were written without pictures; the owner wants visualisation to be a
    a browser; the machine is short of memory and disk). At most 3 runs render at once across all agents: a run may
    wait for a free slot, so give the command a long timeout (10 minutes) and do not start a second one meanwhile.
    A slug that fails prints `FAILED <slug>` and the run goes on; re-render only the failed slugs. If the server on
-   :3000 does not answer, never start one yourself: report the unrendered slugs.
+   :3000 does not answer, never start one yourself: report the unrendered slugs. A light or dark pass that fails
+   with "navigation interrupted" (another agent's edit reloaded the server) is not your bug: re-render that slug once;
+   a dark sheet that rendered may stand in for a failed light one if you say so in the report.
 3. Delete your page renders (`p*.png`) when done; keep the final sheets.
 
 ## Report (your final message; the lead reads it, so be brief)
