@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { acquiredTree, antivenomWorked, immunityIdea, innateBarriers } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`**Innate** immunity is inborn and nonspecific.`,
       t`**Acquired** immunity develops during life and is specific.`,
     ],
+    figure: immunityIdea,
     formal: [
       {
         title: "Innate",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`**Phagocytes** engulf germs.`,
           t`Virus-infected cells release **interferons**.`,
         ],
+        figure: innateBarriers,
       },
       {
         title: "Acquired",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`**Active**: own antibodies (infection or vaccine; Jenner's cowpox vaccine).`,
           t`**Passive**: ready-made antibodies (antiserum, mother's milk).`,
         ],
+        figure: acquiredTree("Acquired immunity, with specificity, diversity and memory, splits into active, own antibodies from infection or a vaccine, and passive, ready-made antibodies from antiserum or mother's milk", { features: 1, active: 2, passive: 3 }),
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`Ready-made antibodies give passive immunity.`,
       ],
       answer: t`Passive`,
+      figure: antivenomWorked,
     },
     visualSpec: t`Two shields: innate (skin, phagocytes) and acquired (antibodies, memory cells).`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { houseflyFigure, kalaAzarFigure, mosquitoVectors, protozoanOrNot, sleepingSicknessFigure, vectorIdea, vectorMatchWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -17,6 +18,7 @@ export const c10: Concept = {
       t`Several protozoans cause diseases spread by the bites of insects.`,
       t`Killing the vectors and avoiding their bites helps stop these diseases spreading.`,
     ],
+    figure: vectorIdea,
     formal: [
       {
         title: "Kala-azar",
@@ -26,6 +28,7 @@ export const c10: Concept = {
           t`Long fever, a swollen spleen and liver, and darkened skin, which gives the name 'black fever'.`,
           t`*Leishmania* multiplies asexually by **binary fission**: one cell splits into two.`,
         ],
+        figure: kalaAzarFigure,
       },
       {
         title: "Sleeping sickness",
@@ -35,6 +38,7 @@ export const c10: Concept = {
           t`It is found in tropical Africa.`,
           t`The parasite finally reaches the brain, and the patient becomes very sleepy.`,
         ],
+        figure: sleepingSicknessFigure,
       },
       {
         title: "Mosquito vectors",
@@ -45,6 +49,7 @@ export const c10: Concept = {
           t`*Aedes* carries the viruses of **dengue**, **chikungunya** and **Zika**.`,
           t`**Blackwater fever**, with dark urine, is a complication of severe *P. falciparum* malaria.`,
         ],
+        figure: mosquitoVectors,
       },
       {
         title: "Housefly: a mechanical carrier",
@@ -54,6 +59,7 @@ export const c10: Concept = {
           t`So it spreads the germs of **typhoid**, **cholera** and **dysentery**.`,
           t`Covering food and keeping surroundings clean stops this spread.`,
         ],
+        figure: houseflyFigure,
       },
       {
         title: "Protozoan or not",
@@ -63,6 +69,7 @@ export const c10: Concept = {
           t`Filariasis is caused by a worm, not a protozoan.`,
           t`An insect vector does not make a disease protozoan: *Aedes* carries viruses, *Culex* a worm.`,
         ],
+        figure: protozoanOrNot,
       },
     ],
     worked: {
@@ -74,6 +81,7 @@ export const c10: Concept = {
         t`The tsetse fly carries *Trypanosoma*: D–2, sleeping sickness.`,
       ],
       answer: t`A–4, B–3, C–1, D–2`,
+      figure: vectorMatchWorked,
     },
     visualSpec: t`A table of insects (female Anopheles, female Culex, Aedes, sandfly, tsetse fly, housefly); tapping each shows the pathogen it carries and the disease.`,
   },

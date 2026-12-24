@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { antibioticVirus, bacterialTable, dengueSmallpox, germsIdea, hepatitisFigure, hepatitisWorked, polioRabiesMeasles, waterborneFigure } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c09: Concept = {
       t`An **antibiotic** is a drug, often made by a microbe, that kills bacteria or stops their growth.`,
       t`Knowing the germ tells us how a disease spreads and how to treat it.`,
     ],
+    figure: germsIdea,
     formal: [
       {
         title: "Bacterial diseases",
@@ -27,6 +29,7 @@ export const c09: Concept = {
           t`**Peptic ulcers** are sores in the stomach or duodenum; most are caused by *Helicobacter pylori*.`,
           t`**Tooth decay**: *Streptococcus mutans* turns sugar into acid that dissolves enamel.`,
         ],
+        figure: bacterialTable,
       },
       {
         title: "Polio, rabies and measles",
@@ -37,6 +40,7 @@ export const c09: Concept = {
           t`Rabies is also called **hydrophobia** (fear of water), because swallowing becomes painful; it does not spread through water.`,
           t`**Measles**: the measles virus spreads by droplets; it causes fever and a red rash.`,
         ],
+        figure: polioRabiesMeasles,
       },
       {
         title: "Dengue and smallpox",
@@ -46,6 +50,7 @@ export const c09: Concept = {
           t`**Smallpox** was caused by the **variola** virus; chicken pox is a different virus, varicella zoster.`,
           t`Worldwide vaccination wiped out smallpox; the WHO declared it eradicated in 1980.`,
         ],
+        figure: dengueSmallpox,
       },
       {
         title: "Hepatitis A and B",
@@ -54,6 +59,7 @@ export const c09: Concept = {
           t`The hepatitis A virus spreads through contaminated food and water.`,
           t`The hepatitis B virus spreads through blood, unsterilised needles, sexual contact and from mother to baby.`,
         ],
+        figure: hepatitisFigure,
       },
       {
         title: "Antibiotics and viruses",
@@ -64,6 +70,7 @@ export const c09: Concept = {
           t`Antibiotics are drugs; **antibodies** are proteins that our own white blood cells make.`,
           t`Vaccines prevent many viral diseases, such as polio, measles, rabies and hepatitis B.`,
         ],
+        figure: antibioticVirus,
       },
       {
         title: "Waterborne diseases",
@@ -73,6 +80,7 @@ export const c09: Concept = {
           t`Malaria is not: its germ is passed on by a mosquito's bite, not through water, though mosquitoes breed in water.`,
           t`Clean or boiled drinking water and good sanitation prevent waterborne diseases.`,
         ],
+        figure: waterborneFigure,
       },
     ],
     worked: {
@@ -83,6 +91,7 @@ export const c09: Concept = {
         t`The hepatitis B virus spreads through blood, as on a shared needle: the second person.`,
       ],
       answer: t`Hepatitis A for the first, hepatitis B for the second`,
+      figure: hepatitisWorked,
     },
     visualSpec: t`Two columns, bacteria and viruses: the student drags each disease card to its germ, and an antibiotic pill acts only on the bacteria column.`,
   },

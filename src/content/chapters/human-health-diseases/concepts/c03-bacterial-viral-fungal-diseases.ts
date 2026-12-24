@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { typhoidWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`Each spreads in its own way.`,
       t`Tests help identify them.`,
     ],
+    figure: bookFigure({ src: "/figures/human-health-diseases/pneumonia-agents.webp", ratio: 1.024, book: BALBHARATI_XII_BIO, fig: "Fig. 10.10", alt: "The textbook's agents of pneumonia: adenovirus, a virus; Legionella pneumophila and Streptococcus pneumoniae, bacteria; Aspergillus, a mould", marks: [mark([2.02, 5.33], 2.47, 0.5, 1), mark([2.45, 0.75], 2.96, 1.1, 1), mark([8.0, 0.785], 2.44, 1.09, 1)] }),
     formal: [
       {
         title: "Bacterial",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`**Pneumonia**: *Streptococcus pneumoniae*; spreads by **droplets** and contact.`,
           t`The alveoli fill with fluid.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/salmonella.webp", ratio: 1.441, book: BALBHARATI_XII_BIO, fig: "Fig. 10.9", alt: "The textbook's Salmonella typhi, the typhoid bacterium: a rod with its capsule (K antigen, or Vi), somatic (O antigen, or cell wall antigen) and flagella (H antigen)" }),
       },
       {
         title: "Viral and fungal",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Ringworm**: **fungi** *Trichophyton* and *Microsporum*.`,
           t`It spreads by contact and shared towels or combs.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/ringworm.webp", ratio: 1.124, book: BALBHARATI_XII_BIO, fig: "Fig. 10.11", alt: "The textbook's ringworm: a ringworm lesion on a hand; the fungus lives on dead tissue of the skin; the microscopic ringworm is made of fungal hyphae", marks: [mark([8.88, 4.775], 1.44, 1.04, 2), mark([8.48, 2.74], 2.12, 1.03, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`Typhoid gives prolonged high fever.`,
       ],
       answer: t`Typhoid`,
+      figure: typhoidWorked,
     },
     visualSpec: t`Four cards: typhoid, pneumonia, chicken pox and ringworm, each with its germ and route.`,
   },

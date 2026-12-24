@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bCellFigure, hivWorked, lymphocyteIdea, tCellFigure } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`They form two immune systems.`,
       t`They cooperate.`,
     ],
+    figure: lymphocyteIdea,
     formal: [
       {
         title: "B cells",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`Become **plasma cells**, which make antibodies (about 2000 per second).`,
           t`They form the humoral (antibody-mediated) system.`,
         ],
+        figure: bCellFigure,
       },
       {
         title: "T cells",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`**Helper T cells** activate B cells.`,
           t`**Cytotoxic T cells** kill infected cells with **perforins**.`,
         ],
+        figure: tCellFigure,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`Without them B cells make few antibodies.`,
       ],
       answer: t`B cells are not activated`,
+      figure: hivWorked,
     },
     visualSpec: t`Bone marrow stem cell splitting into a B-cell path and a T-cell path via the thymus.`,
   },

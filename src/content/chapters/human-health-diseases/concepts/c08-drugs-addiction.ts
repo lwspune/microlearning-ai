@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { addictionCycle, drugEffects, drugSources, heroinWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c08: Concept = {
       t`Common addictive substances: alcohol, opioids, cocaine, nicotine.`,
       t`**Adolescence** is a risky period for starting.`,
     ],
+    figure: addictionCycle,
     formal: [
       {
         title: "Sources",
@@ -23,6 +25,7 @@ export const c08: Concept = {
           t`**Cannabinoids**: charas, ganja, marijuana from *Cannabis sativa*.`,
           t`**Cocaine**: the coca plant *Erythroxylum coca*. **Caffeine**: tea and coffee.`,
         ],
+        figure: drugSources,
       },
       {
         title: "Effects",
@@ -31,6 +34,7 @@ export const c08: Concept = {
           t`Chronic alcohol: liver **cirrhosis**.`,
           t`Peer pressure and curiosity draw the young in; counselling and support help.`,
         ],
+        figure: drugEffects,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c08: Concept = {
         t`Heroin is morphine changed chemically.`,
       ],
       answer: t`It is made from morphine`,
+      figure: heroinWorked,
     },
     visualSpec: t`Three plants: poppy, cannabis and coca, each linked to its drug.`,
   },

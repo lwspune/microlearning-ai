@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { aidsCancerIdea, elisaWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`**Cancer**: uncontrolled division of cells.`,
       t`Both are major health problems.`,
     ],
+    figure: aidsCancerIdea,
     formal: [
       {
         title: "AIDS",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`It spreads by sex, blood, shared needles, and mother to child.`,
           t`**ELISA** screens; the **Western blot** confirms.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/hiv.webp", ratio: 1.326, book: BALBHARATI_XII_BIO, fig: "Fig. 10.14", alt: "The textbook's HIV: RNA with reverse transcriptase inside the capsid proteins (inner), then matrix proteins (outer) and a lipid coat carrying Gp120 and Gp 41", marks: [mark([6.16, 7.18], 0.92, 0.44, 1), mark([7.05, 0.725], 2.26, 1.01, 1)] }),
       },
       {
         title: "Cancer",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`**Carcinogens**: chemicals, radiation, oncogenic viruses, smoking.`,
           t`Asbestos affects the **lungs**.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/tumours.webp", ratio: 2.647, book: BALBHARATI_XII_BIO, fig: "Fig. 10.12", alt: "The textbook's benign and malignant tumours. Benign: abnormal cells held in a connective tissue capsule among normal tissue cells. Malignant: cancer cells spreading among normal tissue cells", marks: [mark([0.88, 1.545], 1.29, 0.51, 1), mark([9.39, 0.82], 1.16, 0.22, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`The Western blot confirms.`,
       ],
       answer: t`A Western blot test`,
+      figure: elisaWorked,
     },
     visualSpec: t`HIV particles budding from a helper T cell.`,
   },
