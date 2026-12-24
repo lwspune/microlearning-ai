@@ -1,4 +1,5 @@
 import type { Chapter } from "../../types.ts";
+import { c01 } from "./concepts/c01-solar-system.ts";
 import { graph } from "./graph.ts";
 
 export const earthInSpace: Chapter = {
@@ -9,5 +10,5 @@ export const earthInSpace: Chapter = {
   // NCERT Class 6 "The Earth: Our Habitat" and Class 11 "Fundamentals of Physical Geography", for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 11,
   graph,
-  concepts: [],
+  concepts: [c01],
 };
