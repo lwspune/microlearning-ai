@@ -30,7 +30,7 @@ export const c06: Concept = {
       },
       {
         title: "Greenhouse effect",
-        figure: bookFigure({ src: "/figures/biodiversity-conservation/greenhouse-effect.webp", ratio: 1.711, book: BALBHARATI_XII_BIO, fig: "Fig. 15.10", alt: "The textbook's greenhouse effect, natural beside human-enhanced: solar radiation passes the greenhouse gases (CO2, CH4, N2O) to the Earth, which re-radiates heat; naturally more heat escapes into space, but with more greenhouse gases less heat escapes and more is re-emitted back to the Earth", marks: [mark([3.69, 2.23], 2.11, 0.3, 1), mark([1.76, 2.88], 0.64, 0.61, 1), mark([7.58, 4.5], 2.3, 0.65, 3)] }),
+        figure: bookFigure({ src: "/figures/biodiversity-conservation/greenhouse-effect.webp", ratio: 1.711, book: BALBHARATI_XII_BIO, fig: "Fig. 15.10", alt: "The textbook's greenhouse effect, natural beside human-enhanced: solar radiation passes the greenhouse gases (CO2, CH4, N2O) to the Earth, which re-radiates heat; naturally more heat escapes into space, but with more greenhouse gases less heat escapes and more is re-emitted back to the Earth", marks: [mark([3.69, 2.23], 2.11, 0.3, 1), mark([1.76, 2.88], 0.64, 0.61, 1), mark([7.58, 4.5], 2.3, 0.65, 3), mark([2.56, 5.37], 2.67, 0.56, 2), mark([7.5, 5.37], 2.4, 0.56, 3)] }),
         points: [
           t`$\ce{CO2}$, $\ce{CH4}$ and others absorb **infrared** re-emitted by the Earth.`,
           t`Naturally a boon: without it the Earth would be −18 °C, not 15 °C.`,

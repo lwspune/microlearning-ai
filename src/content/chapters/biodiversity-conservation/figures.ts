@@ -288,7 +288,7 @@ export const bodCompare = plain(
 // ---- C06 Ozone depletion and global warming ----------------------------------------------------------------
 
 export const ozoneShield = plain(
-  "The Earth at the bottom and the ozone layer in the stratosphere above it. Step 1: UV arrows from above stop at the ozone layer. Step 2: CFCs rise from the Earth to it, and their chlorine breaks ozone. Step 3: heat from the Earth goes up and is trapped back down",
+  "The Earth at the bottom and the ozone layer in the stratosphere above it. Step 1: UV arrows from above stop at the ozone layer. Step 2: CFCs rise from the Earth to it, and their chlorine breaks ozone. Step 3: heat from the Earth goes up and is trapped back down by CO₂ and CH₄",
   [0, 5],
   [
     rect(0, 0, 10, 0.5, "good", "Earth"),
@@ -301,7 +301,7 @@ export const ozoneShield = plain(
     text([5.15, 2.5], "Cl breaks ozone", "e", 2, "bad"),
     arrow([1.8, 0.6], [2.3, 2.3], 3, "bad"),
     arrow([2.6, 2.3], [3.1, 0.6], 3, "bad"),
-    text([2.45, 2.45], "heat trapped", "n", 3, "bad"),
+    text([2.45, 2.45], "trapped by CO₂, CH₄", "n", 3, "bad"),
   ],
 );
 
