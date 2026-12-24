@@ -1957,6 +1957,31 @@ kept full), an independent fact-check before approval; I review, register, seed 
    succeeds: `npm run content:seed -- vocabulary idioms-and-phrases grammar spotting-errors reading-comprehension
    cloze-test sentence-rearrangement fill-in-the-blanks`. PYQ Vault errata wait in SUGGESTIONS.md for the owner's word.
 5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
+   Branch `mh-computer-science`; started 2026-12-24 (owner: "Yes, file the errata and start wave 5", then "Yes, use
+   the standard references"). New subject `computer-science`; nine pool chapters, one per PYQ Vault chapter and carrying
+   its name, all Std XII: 8051 Microcontroller (2 concepts), Intel Microprocessors (1), 8085 Microprocessor (4),
+   Operating System (5), Data Structures (4), Networking (3), 8085 Instruction Set and Programming (4), C++ Programming
+   (8), HTML (3). 34 concepts. Taught from the MSBSHSE syllabus and the standard references (Gaonkar, Mazidi,
+   Balagurusamy, Galvin, Lipschutz, Tanenbaum, the W3C HTML 4.01 spec). Every 8085 program runs in `verify/i8085.py`
+   (an 8085 simulator with its own tests); C++ programs are traced by hand (no compiler on the machine). CS rules in
+   `verify/agent-brief-gat.md` "Computer Science (wave 5)".
+   **Code in lesson text** (owner: "Yes, add code formatting"): backtick spans show as inline code and fenced
+   ```cpp/```html/```asm blocks as code blocks, in the C++, HTML and 8085 instruction-set chapters only; a new
+   concept's formal slides stay points, so whole programs sit in the hook, the worked prompt and item stems. A UI
+   change: before/after sheet `screenshots/2026-12-24-code-format/code-format-before-after.png`, approved by the owner
+   2026-12-24 ("Code formatting sheet approved, continue").
+   **Wave 5 status, 2026-12-24: built, not seeded.** All 34 concepts approved (204 items, 0 verifier problems). Drafts
+   by up to 10 agents, each checked by an independent fact-check agent, fixes applied, every figure rendered and checked
+   by me. Fact-checks most often caught: a key found by a field-by-field majority across options; a book's rule taught as
+   a language rule (C++) or an absolute with an exception one slide away; a fallback to a concept that never teaches
+   the point; hex constants an assembler would read as labels. The end gate's phone probe found code lines of 35+
+   characters scrolling sideways at 390 px; all were wrapped and the brief now says 34 at most. Gate: 1551 tests, verify
+   127, lint, tsc, wave verify 0 problems, 0 phone overflows, build; smoke fails only the 24 unseeded chapters' course
+   and `/learn` pages (48: geography, English and CS). 4 PYQ Vault errata
+   filed 2026-12-24 (owner: "Yes, file the CS errata too"), listed in SUGGESTIONS.md. **Not seeded:** seed with
+   geography and English once a production deploy succeeds: `npm run content:seed -- 8051-microcontroller
+   intel-microprocessors 8085-microprocessor operating-system data-structures networking
+   8085-instruction-set-and-programming c-programming html`.
 
 **PYQ Vault export waits for PYQ Vault.** Its bundle reader refuses a course whose subject isn't a Learn subject
 (`isLearnSubject`), so adding `nda-polity` to `pyqvaultBundle.ts` now would block its whole import. Concept Ladder

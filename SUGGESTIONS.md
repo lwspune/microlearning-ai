@@ -423,6 +423,21 @@ Found while drafting and fact-checking wave 4 (PLAN.md "NDA General Ability and 
 - nda/sentence-rearrangement 2025 Apr 1735953a: key PQSR, but PQRS (option C) reads as well. Doubtful (two answers offered).
 - nda/sentence-rearrangement 2018 Sep 3993742d, 8b311f0d, 8ff5dd3d, 9893b5c2: sentence-part items misfiled under Paragraph Sequencing. Wrong taxonomy.
 
+## PYQ Vault errata from MH HSC Computer Science, FILED 2026-12-24
+
+Found while drafting and fact-checking wave 5 (PLAN.md "NDA General Ability and Computer Science"). **Filed 2026-12-24**
+(owner: "Yes, file the CS errata too"): 4 `question_reports`, category incorrect-solution, status open.
+- mh-hsc-12/8051-microcontroller/2024 March d0de807d: advantage "data moves inside the chip, so it is faster" reads as
+  if a microcontroller outruns a microprocessor; scope it to fewer chips and external transfers.
+- mh-hsc-12/networking/2023 March 1dae5a46: WAN "owned by many organisations" should be "often owned by many".
+- mh-hsc-12/8085-microprocessor/2026 March ad2f104d: maskable interrupts "masked by SIM"; SIM masks only RST 7.5, 6.5
+  and 5.5, not INTR.
+- mh-hsc-12/8085-instruction-set-and-programming/2026 March 572e8387: DAA taught as a general hex-to-BCD converter; it
+  only adjusts a BCD sum (1AH alone gives 20H, not 26H; checked with `verify/i8085.py`).
+
+Not filed: the solutions of ecb540a9, 765781ed and e132ffd6 write hex constants that start with a letter without a
+leading 0 (`LXI H, C20FH`); an assembler reads those as labels, but the textbooks print them that way.
+
 ## Two stale tests, failing on main before NDA GAT (logged 2026-12-24)
 
 - `supabase/tests/seed.db.test.ts` "stores a concept's translation with its remediation and solutions": its subqueries
