@@ -79,7 +79,7 @@ export const irritability: Figure = {
     box([7.4, 3.7], 3.4, "Cockroach", "muted", 1),
     arrow([7.4, 3.35], [7.4, 2.65], "muted", 1),
     box([7.4, 2.3], 3.8, "Response: reacts", "good", 1),
-    text([4.6, 1.35], "Irritability: only in living beings", "n", "good", 2),
+    text([4.6, 1.15], "Irritability: only in living beings", "n", "good", 2),
     box([2.2, 0.5], 4.0, "Decay after death", "bad", 3),
     text([4.4, 0.5], "not a property of life", "e", "bad", 3),
   ],
@@ -118,18 +118,19 @@ export const aidsTree: Figure = {
   ],
 };
 
-/** Formal "Keys, floras and museums": a two-lead dichotomous key, then the manual, flora and museum. */
+/** Formal "Keys, floras and museums": one pair of contrasting leads (book 1.7: one accepted, the other rejected), then the manual, flora and museum. */
 export const keyFloraMuseum: Figure = {
-  alt: "A dichotomous key with one pair of contrasting leads: 1a backbone present leads to vertebrate, 1b backbone absent leads to invertebrate. Below: a manual gives keys for the species of an area; a flora is the plant life of an area; a museum keeps preserved specimens and herbaria",
+  alt: "A dichotomous key: one pair of contrasting characters, lead 1a and lead 1b; one is accepted and the other rejected. Below: a manual gives keys for the species of an area; a flora is the plant life of an area; a museum keeps preserved specimens and herbaria",
   axes: "none",
-  view: { x: [0, 10], y: [0, 4.6] },
+  view: { x: [0, 10], y: [0, 5.1] },
   elements: [
-    box([3.0, 4.0], 4.5, "1a Backbone present", "accent", 1),
-    arrow([5.3, 4.0], [6.4, 4.0], "muted", 1),
-    box([8.0, 4.0], 3.0, "Vertebrate", "good", 1),
-    box([3.0, 3.2], 4.5, "1b Backbone absent", "accent", 1),
-    arrow([5.3, 3.2], [6.4, 3.2], "muted", 1),
-    box([8.0, 3.2], 3.0, "Invertebrate", "good", 1),
+    text([5, 4.45], "a pair of contrasting characters", "n", "muted", 1),
+    box([2.9, 4.0], 4.8, "1a Lead: one character", "accent", 1),
+    arrow([5.4, 4.0], [6.4, 4.0], "muted", 1),
+    box([8.0, 4.0], 3.0, "accepted", "good", 1),
+    box([2.9, 3.2], 4.8, "1b Lead: its contrast", "accent", 1),
+    arrow([5.4, 3.2], [6.4, 3.2], "muted", 1),
+    box([8.0, 3.2], 3.0, "rejected", "bad", 1),
     box([5, 2.1], 8.2, "Manual: keys for species of an area", "muted", 2),
     box([5, 1.3], 8.2, "Flora: plant life of an area", "muted", 2),
     box([5, 0.5], 8.6, "Museum: preserved specimens, herbaria", "muted", 3),
@@ -140,12 +141,12 @@ const month = (m: number) => 0.6 + 0.75 * m;
 
 /** Worked example: a monsoon plant lives a few months; its herbarium specimen lasts the whole year. */
 export const yearBars: Figure = {
-  alt: "A year from January to December. A bar shows the plant alive only in the monsoon, June to September; a longer bar shows its herbarium specimen available all year",
+  alt: "A year from January to December. A short bar shows the plant alive only in the monsoon; a bar the whole year long shows its herbarium specimen available all year",
   axes: "none",
   view: { x: [0, 10], y: [0, 3.4] },
   elements: [
     line([month(0), 0.75], [month(12), 0.75], "muted"),
-    ...([["Jan", 0], ["Jun", 5], ["Sep", 8], ["Dec", 11]] as const).map(([m, i]) => text([month(i) + 0.375, 0.7], m, "s", "muted")),
+    ...([["Jan", 0], ["Dec", 11]] as const).map(([m, i]) => text([month(i) + 0.375, 0.7], m, "s", "muted")),
     rect(month(5), 2.3, month(9), 2.7, "good", 1),
     text([(month(5) + month(9)) / 2, 2.75], "plant alive (monsoon)", "n", "good", 1),
     rect(month(0), 1.0, month(12), 1.4, "accent", 2),
@@ -231,7 +232,7 @@ export const biodiversityLoss: Figure = {
 
 /** Formal "Two ways": in situ and ex situ conservation side by side. */
 export const inExSitu: Figure = {
-  alt: "A table: in situ conservation is in the natural habitat, for example sacred groves; ex situ conservation is away from it, for example zoos and botanic gardens. In situ protects whole communities",
+  alt: "A table: in situ conservation is in the natural habitat, for example sacred groves; ex situ conservation is away from it, for example zoos and botanical gardens. In situ protects whole communities",
   axes: "none",
   view: { x: [0, 10], y: [0, 3.8] },
   elements: [
@@ -240,7 +241,7 @@ export const inExSitu: Figure = {
     box([2.55, 1.6], 4.7, "e.g. sacred groves", "muted", 1),
     box([7.45, 3.2], 4.7, "Ex situ", "accent", 2),
     box([7.45, 2.4], 4.7, "away from habitat", "muted", 2),
-    box([7.45, 1.6], 4.7, "zoos, botanic gardens", "muted", 2),
+    box([7.45, 1.6], 4.7, "zoos, botanical gardens", "muted", 2),
     box([5, 0.6], 8.0, "In situ protects whole communities", "good", 3),
   ],
 };

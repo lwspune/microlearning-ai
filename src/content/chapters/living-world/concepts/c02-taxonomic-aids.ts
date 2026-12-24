@@ -26,7 +26,7 @@ export const c02: Concept = {
           t`The **label** at the **lower right corner** records date, place, local name, collector and notes.`,
           t`Useful for seasonal plants, studied all year.`,
         ],
-        figure: bookFigure({ src: "/figures/living-world/herbarium.webp", ratio: 0.984, book: BALBHARATI_XI_BIO, fig: "Fig. 1.1", alt: "The textbook's herbarium sheet: a dried, pressed plant with leaves, a flower and pods mounted on a sheet, with the label of the college herbarium in the lower right corner giving botanical name, common name, family, uses and locality", marks: [mark([7.34, 1.5], 4.2, 2.7, 2)] }),
+        figure: bookFigure({ src: "/figures/living-world/herbarium.webp", ratio: 1.023, book: BALBHARATI_XI_BIO, fig: "Fig. 1.1", alt: "The textbook's herbarium sheet: a dried, pressed plant with leaves, a flower and pods mounted on a sheet, with the label of the college herbarium in the lower right corner giving botanical name, common name, family, uses, locality, remarks, date and collector", marks: [mark([7.75, 1.74], 3.9, 3.2, 2)] }),
       },
       {
         title: "Keys, floras and museums",

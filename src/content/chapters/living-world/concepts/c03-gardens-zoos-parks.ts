@@ -26,7 +26,7 @@ export const c03: Concept = {
           t`Green houses give plants from other regions controlled conditions.`,
           t`**Zoological parks** keep wild animals in captivity with habitat-like conditions; animals are **acclimatised**.`,
         ],
-        figure: bookFigure({ src: "/figures/living-world/banyan.webp", ratio: 2.535, book: BALBHARATI_XI_BIO, fig: "Fig. 1.2", alt: "The textbook's photographs of the botanical garden at Kolkata: the great banyan tree, more than 255 years old, with its many prop roots, and its label board" }),
+        figure: bookFigure({ src: "/figures/living-world/banyan.webp", ratio: 2.446, book: BALBHARATI_XI_BIO, fig: "Fig. 1.2", alt: "The textbook's photographs of the botanical garden at Kolkata: the great banyan tree, more than 255 years old, with its many prop roots, and its label board" }),
       },
       {
         title: "Biodiversity parks",
