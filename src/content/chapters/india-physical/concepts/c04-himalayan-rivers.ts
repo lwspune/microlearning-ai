@@ -22,8 +22,6 @@ const note = (lon: number, lat: number, label: string, labelAt: At, step?: numbe
   tone,
   ...(step && { step }),
 });
-/** A river in another tone (muted for context). */
-const toned = (name: River, tone: Tone, step?: number): FigureElement[] => river(name, step).map((el) => ({ ...el, tone }));
 /** A river's stretch inside a box of longitudes and latitudes, in its own tone: the Alaknanda above Devprayag. */
 const stretch = (name: River, lon: [number, number], lat: [number, number], tone: Tone, step?: number): FigureElement[] =>
   river(name, step).flatMap((el) => {
