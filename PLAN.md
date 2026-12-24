@@ -1930,6 +1930,16 @@ kept full), an independent fact-check before approval; I review, register, seed 
    simple schematics themselves; complex pictures (landforms, volcanic intrusions, cross sections) come from the
    Balbharati Std XI/XII Geography books, which I crop. I render every figure and check it against the book's figure
    before approval. Geography rules in `verify/agent-brief-gat.md` "Geography (wave 3)".
+   **Wave 3 status, 2026-12-24: built, not seeded.** All 42 concepts approved (252 items). Drafts by up to 10 agents
+   (owner, mid-wave: "Use upto 10 agents"), each checked by an independent fact-check agent, fixes applied, every
+   figure rendered and checked by me. Every figure is our own drawing (maps, cross sections, flows, charts); no
+   textbook crop was needed. Fact-checks most often caught facts that date (rankings, "latest census", UN counts),
+   typical figures that fail at the lesson's own extremes, and labels on the wrong feature; those lessons are in the
+   brief. 0 phone overflows; smoke passes except the seven chapters' course and `/learn` pages, which wait for seeding.
+   **Not seeded:** the live site (Vercel deploys blocked) cannot draw the new figure kinds; once a production deploy
+   of this merge or later succeeds, `npm run content:seed -- earth-structure-landforms climatology oceanography
+   earth-in-space india-physical india-economic world-human-geography` and check them live. 38 PYQ Vault errata wait
+   in SUGGESTIONS.md for the owner's word.
 4. **English**: grammar, spotting errors, sentence order, fill in the blanks and cloze as concepts; vocabulary and
    idioms (~1,070 questions) as practice, not lessons.
 5. **Computer Science** for the MH Board course, Std XII (PYQ Vault's 9 MH HSC chapters, 166 questions).
