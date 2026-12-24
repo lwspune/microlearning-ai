@@ -71,7 +71,7 @@ function plate(c: Pt, rx: number, ry: number, a0: number, a1: number, t: number)
 export const segmentPlates: Figure = (() => {
   const c: Pt = [5, 4.9];
   return {
-    alt: "One body segment cut across: an arched tergum on top, a flatter sternum below and a pleuron on each side, with soft gaps between them, four sclerites in all; below, two boxes: anal cerci on the 10th tergum in both sexes, anal styles on the 9th sternum in the male only",
+    alt: "One body segment cut across, its chitin plates: an arched tergum on top, a flatter sternum below and a pleuron on each side, with soft gaps between them, four sclerites in all; below, two boxes: anal cerci on the 10th tergum in both sexes, anal styles on the 9th sternum in the male only",
     axes: "none",
     view: { x: [0, 10], y: [0, 7.4] },
     elements: [
@@ -79,7 +79,8 @@ export const segmentPlates: Figure = (() => {
       { kind: "area", points: plate(c, 2.6, 1.7, 212, 328, 0.45) },
       { kind: "area", points: plate(c, 2.6, 1.7, 162, 202, 0.45) },
       { kind: "area", points: plate(c, 2.6, 1.7, -22, 18, 0.45) },
-      text([5, 4.7], "4 sclerites", "n", { step: 1 }),
+      text([5, 5.15], "chitin plates", "n", { step: 1 }),
+      text([5, 4.45], "4 sclerites", "n", { step: 2 }),
       text([5, 6.75], "Tergum (dorsal)", "n", { tone: "accent", step: 2 }),
       text([5, 3.0], "Sternum (ventral)", "s", { tone: "accent", step: 2 }),
       text([2.2, 4.9], "Pleuron", "w", { tone: "accent", step: 2 }),
@@ -114,7 +115,7 @@ export const sexTable: Figure = {
 export const gutRegions: Figure = {
   alt: "The alimentary canal, about 6 to 7 cm long, as three boxes in a row: foregut (stomodaeum: crop, gizzard), midgut (mesenteron: stomach, caeca) and hindgut (proctodaeum: ileum to rectum); under the midgut: digestion and absorption",
   axes: "none",
-  view: { x: [0, 10], y: [0, 4.1] },
+  view: { x: [0, 10], y: [0, 4.35] },
   elements: [
     line([0.2, 3.5], [9.8, 3.5], 1),
     line([0.2, 3.3], [0.2, 3.7], 1),
@@ -140,7 +141,7 @@ export const hindgutPath: Figure = {
   view: { x: [0, 10], y: [0, 2.4] },
   elements: [
     box([1.0, 0.7], 1.7, "Midgut", { tone: "muted" }),
-    arrow([1.85, 0.7], [2.45, 0.7]),
+    arrow([1.85, 0.7], [2.45, 0.7], 2),
     text([2.15, 1.75], "Malpighian tubules", "n", { tone: "accent", step: 1 }),
     arrow([2.15, 1.75], [2.15, 0.85], 1, "bad"),
     box([3.3, 0.7], 1.7, "Ileum", { step: 2 }),
@@ -196,17 +197,17 @@ export const spiracleRow: Figure = (() => {
 // ---- C05 ----------------------------------------------------------------------------------------------------
 
 const GUT: [string, string, number][] = [
-  ["Pharynx", "frontal", 1.3],
+  ["Pharynx", "frontal", 1.25],
   ["Oesophagus", "hypocerebral", 3.75],
-  ["Crop", "ingluvial", 6.2],
-  ["Gizzard", "ventricular", 8.65],
+  ["Crop", "ingluvial", 6.25],
+  ["Gizzard", "ventricular", 8.75],
 ];
 
 /** The four ANS ganglia, each on its part of the gut (book 11.9 C). Gut boxes at y, ganglia below. */
 function ansRow(y: number, step: number | undefined, highlight?: string): FigureElement[] {
   const els: FigureElement[] = [];
   for (const [part, ganglion, x] of GUT) {
-    els.push(box([x, y], 2.35, part, { tone: part === highlight ? "accent" : "muted" }));
+    els.push(box([x, y], 2.4, part, { tone: part === highlight ? "accent" : "muted" }));
     els.push({ kind: "point", at: [x, r2(y - 0.6)], label: ganglion, labelAt: "s", ...(step && { step }) });
   }
   return els;
@@ -238,7 +239,7 @@ export const ansCrop: Figure = {
   alt: "Four gut parts in a row, pharynx, oesophagus, crop and gizzard, with the frontal, hypocerebral, ingluvial and ventricular ganglion under each; the crop and the ingluvial ganglion are boxed",
   axes: "none",
   view: { x: [0, 10], y: [0, 2.4] },
-  elements: [...ansRow(1.8, 1, "Crop"), { kind: "box", at: [6.2, 1.15], w: 2.5, h: 1.9, tone: "bad", step: 2 }],
+  elements: [...ansRow(1.8, 1, "Crop"), { kind: "box", at: [6.25, 1.15], w: 2.5, h: 1.9, tone: "bad", step: 2 }],
 };
 
 // ---- C06 ----------------------------------------------------------------------------------------------------

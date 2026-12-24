@@ -17,7 +17,7 @@ export const c05: Concept = {
       t`A **ganglion** is a knot-like mass of nervous tissue.`,
       t`The compound eye trades sharpness for motion sense.`,
     ],
-    figure: bookFigure({ src: "/figures/cockroach/nervous-system.webp", ratio: 1.148, book: BALBHARATI_XI_BIO, fig: "Fig. 11.13", alt: "The textbook's central nervous system: brain or supra-oesophageal ganglion, circum-oesophageal connective, sub-oesophageal ganglion, the prothoracic, mesothoracic and metathoracic ganglia on the ventral nerve cord, six abdominal ganglia, and the optic, antennary, labrofrontal, mandibular, maxillary, labial, thoracic and abdominal nerves", marks: [mark([1.69, 4.445], 2.98, 0.43, 1), mark([1.2, 5.25], 1.9, 0.9, 2)] }),
+    figure: bookFigure({ src: "/figures/cockroach/nervous-system.webp", ratio: 1.148, book: BALBHARATI_XI_BIO, fig: "Fig. 11.13", alt: "The textbook's central nervous system: brain or supra-oesophageal ganglion, circum-oesophageal connective, sub-oesophageal ganglion, the prothoracic, mesothoracic and metathoracic ganglia on the ventral nerve cord, six abdominal ganglia, and the optic, antennary, labrofrontal, mandibular, maxillary, labial, thoracic and abdominal nerves", marks: [mark([1.69, 4.445], 2.98, 0.35, 1), mark([1.2, 5.24], 1.9, 0.62, 2)] }),
     formal: [
       {
         title: "Central nervous system",
@@ -26,7 +26,7 @@ export const c05: Concept = {
           t`The **sub-oesophageal ganglion** lies below; connectives join them in a nerve ring.`,
           t`The ventral nerve cord has nine ganglia: three thoracic, six abdominal.`,
         ],
-        figure: bookFigure({ src: "/figures/cockroach/nervous-system.webp", ratio: 1.148, book: BALBHARATI_XI_BIO, fig: "Fig. 11.13", alt: "The textbook's central nervous system: brain or supra-oesophageal ganglion, circum-oesophageal connective, sub-oesophageal ganglion, the prothoracic, mesothoracic and metathoracic ganglia on the ventral nerve cord, six abdominal ganglia, and the optic, antennary, labrofrontal, mandibular, maxillary, labial, thoracic and abdominal nerves", marks: [mark([2.36, 8.18], 4.41, 0.9, 1), mark([1.56, 6.21], 2.65, 0.9, 2), mark([1.81, 7.165], 3.21, 0.9, 2), mark([1.69, 4.445], 2.98, 0.43, 3), mark([8.1, 2.145], 2.21, 0.9, 3)] }),
+        figure: bookFigure({ src: "/figures/cockroach/nervous-system.webp", ratio: 1.148, book: BALBHARATI_XI_BIO, fig: "Fig. 11.13", alt: "The textbook's central nervous system: brain or supra-oesophageal ganglion, circum-oesophageal connective, sub-oesophageal ganglion, the prothoracic, mesothoracic and metathoracic ganglia on the ventral nerve cord, six abdominal ganglia, and the optic, antennary, labrofrontal, mandibular, maxillary, labial, thoracic and abdominal nerves", marks: [mark([2.36, 8.18], 4.41, 0.62, 1), mark([1.56, 6.21], 2.65, 0.62, 2), mark([1.81, 7.165], 3.21, 0.62, 2), mark([1.69, 4.445], 2.98, 0.43, 3), mark([8.1, 2.145], 2.21, 0.9, 3)] }),
       },
       {
         title: "ANS and the eye",
