@@ -300,6 +300,11 @@ XII Biology, Fig. 8.18") and a source field, so every textbook figure can be swi
 Owner, 2026-12-24, after the pilot sheet: "draw our own, if they are not good then free publicly available and lastly
 textbook. This will help minimise copyright issues." The Photosynthesis pilot was redrawn on that basis.
 
+Owner, 2026-12-24, after seeing the redrawn Photosynthesis figures next to the book's: "we may have to use books one
+until a better AI model comes which can handle such complex images." The 12 textbook crops are back; our own drawings
+stay for timelines, maps, simple flowcharts and charts (Medieval India, the Z-scheme). Redrawn set kept at `e3cc7ac`.
+**Revisit** when a newer model can draw anatomy and many-label pathways at book quality: retry from `e3cc7ac`.
+
 **Backfill candidate: check shipped drawings against the book (logged 2026-12-24).** The Photosynthesis pilot's
 first drawings were correct but much thinner than the book's figures (9 of 12 short of labels, 2 wrong facts) until
 they were compared side by side; AUTHORING rule 30 now requires that check before a drawing ships. Not yet applied to

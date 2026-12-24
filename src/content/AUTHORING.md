@@ -120,11 +120,20 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
     refuses them). A pie diagram is not a chart: `axes: "none"` and sectors.
 30. **[S]** Text subjects are taught with pictures too (owner, 2026-12-24:
     "visualization should have been the major component"). **Where a figure
-    comes from, in this order** (owner, 2026-12-24, to keep copyright risk
-    low): (1) draw it ourselves with the elements below; (2) only if a
-    drawing would not be good enough (a real organ, a photograph), a free
-    public image: public domain, or CC BY with its credit; (3) the textbook's
-    figure as a last resort. Three elements, all with `axes: "none"`:
+    comes from** depends on the figure (owner, 2026-12-24):
+    - **Draw it ourselves** when the engine draws it well: timelines, maps,
+      flowcharts of a few boxes, comparison tables, data charts, and simple
+      schematics like the Z-scheme. This keeps copyright risk low.
+    - **Use the textbook's figure** (a free public image, public domain or CC
+      BY with credit, if one is as good) for complex figures: anatomy, cell
+      and organelle structure, leaf and tissue sections, and pathways with
+      many labelled compounds (the Calvin cycle, photorespiration, the C4
+      pathway). Owner, after a redrawn Photosynthesis pilot came out thinner
+      than the book: "use books one until a better AI model comes which can
+      handle such complex images." The redrawn version is kept in git
+      (`e3cc7ac`) for when that day comes.
+
+    Three elements, all with `axes: "none"`:
     - **Textbook pictures.** `{ kind: "image", src, at, w, h }` draws a
       figure cropped off the book (`python scripts/crop-figure.py <pdf>
       <page> <x0> <y0> <x1> <y1> public/figures/<chapter>/<name>.webp`,
