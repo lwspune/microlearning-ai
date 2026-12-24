@@ -148,3 +148,9 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
     side; the core's top is about 10 g/cm³.
   - A figure that comes out crude at its zoom (a strait drawn from a coarse coastline, a neighbour's coast missing)
     teaches the wrong shape. Leave that slide without a figure.
+  - A label set to `"e"` or `"w"` is centred on its point's latitude; `"n"` puts the text about 15 px above the point
+    and `"s"` about 13 px below. In a narrow strip (the Assam Himalaya between the Tsangpo and the Brahmaputra), anchor
+    the label at one end and set it beside, so the text stays inside the strip.
+  - A note that has no room inside its place (a width across Kashmir, the name of a strip narrower than its text)
+    comes off the map: the slide's text carries it. A note floated into a neighbouring country is a slip.
+  - A river label goes on that river's stretch that the slide talks about (the Satluj at Rampur, not in Tibet).
