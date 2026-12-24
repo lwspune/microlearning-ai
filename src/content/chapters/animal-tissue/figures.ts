@@ -28,12 +28,12 @@ const book = (o: { src: string; ratio: number; fig: string; alt: string; marks?:
 // ---- C01 Histology ------------------------------------------------------------------------------------------
 
 /** Cells, tissues, organs, organ systems and the body, top to bottom (the book's flow on page 116). */
-export function levels(alt: string, last: string, histologyStep?: number): Figure {
+export function levels(alt: string, last: string, histologyStep?: number, x = 2.6): Figure {
   const names = ["Cells", "Tissues", "Organs", "Organ systems", last];
   const els: FigureElement[] = names.flatMap((n, i) => {
     const y = 5.0 - i * 1.2;
-    const b = box([2.6, y], 3.4, n, undefined, n === "Tissues" ? "accent" : "muted");
-    return i < names.length - 1 ? [b, arrow([2.6, y - 0.32], [2.6, y - 0.88])] : [b];
+    const b = box([x, y], 3.4, n, undefined, n === "Tissues" ? "accent" : "muted");
+    return i < names.length - 1 ? [b, arrow([x, y - 0.32], [x, y - 0.88])] : [b];
   });
   if (histologyStep) els.push(arrow([4.55, 3.8], [4.35, 3.8], histologyStep, "bad"), text([4.6, 3.8], "studied by histology", "e", histologyStep));
   return fig(alt, [-0.5, 5.5], els);
@@ -101,10 +101,10 @@ export const squamous = book({
 
 export const columnar = book({
   src: "columnar",
-  ratio: 1.986,
+  ratio: 2.032,
   fig: "Fig. 10.3",
   alt: "The textbook's simple columnar epithelium: tall absorptive cells with microvilli on top and goblet cells full of mucus, on a basement membrane over connective tissue",
-  marks: [mark([9.05, 4.63], 1.78, 0.49, 1), mark([9.05, 3.69], 1.84, 1.02, 1)],
+  marks: [mark([8.83, 4.55], 1.86, 0.44, 1), mark([8.84, 3.6], 1.92, 0.94, 1)],
 });
 
 /** Exocrine glands (duct), endocrine glands (no duct, into blood), and the pancreas, which is both. */
@@ -115,19 +115,19 @@ export const glands = fig(
     box([1.8, 5.6], 3.2, "Exocrine gland", 1),
     arrow([3.45, 5.6], [4.25, 5.6], 1),
     box([4.9, 5.6], 1.2, "Duct", 1, "good"),
-    arrow([5.55, 5.6], [6.05, 5.6], 1),
-    box([8.05, 5.6], 3.85, "Surface or cavity", 1, "muted"),
+    arrow([5.55, 5.6], [6.15, 5.6], 1),
+    box([8.0, 5.6], 3.6, "Surface or cavity", 1, "muted"),
     text([5, 5.15], "salivary, sebaceous, mammary", "s", 1),
     box([1.8, 3.6], 3.4, "Endocrine gland", 2),
-    arrow([3.55, 3.6], [6.05, 3.6], 2),
+    arrow([3.55, 3.6], [6.15, 3.6], 2),
     text([4.85, 3.65], "no duct", "n", 2),
-    box([8.05, 3.6], 3.85, "Blood", 2, "bad"),
+    box([8.0, 3.6], 3.6, "Blood", 2, "bad"),
     text([5, 3.15], "thyroid, pituitary, adrenal", "s", 2),
     box([1.8, 1.25], 2.6, "Pancreas", 3),
     arrow([3.15, 1.4], [4.55, 1.9], 3),
     arrow([3.15, 1.1], [4.55, 0.6], 3),
-    box([7.3, 1.9], 5.35, "Duct: pancreatic juice", 3, "good"),
-    box([7.3, 0.6], 5.35, "Blood: insulin, glucagon", 3, "bad"),
+    box([7.25, 1.9], 5.2, "Duct: pancreatic juice", 3, "good"),
+    box([7.25, 0.6], 5.2, "Blood: insulin, glucagon", 3, "bad"),
   ],
 );
 
@@ -204,9 +204,9 @@ export const connectiveTree = fig(
     ] as const).flatMap(([x, w, kind, a, b, s0, s1, s2]) => {
       const key = s0 > 0;
       return [
-        arrow([5, 4.58], [x, 3.72], s0 || undefined),
-        box([x, 3.4], w, kind, s0 || undefined, key ? "accent" : "muted"),
-        arrow([x, 3.08], [x, 2.32], s0 || undefined, "muted"),
+        arrow([5, 4.58], [x, 3.72]),
+        box([x, 3.4], w, kind, undefined, key ? "accent" : "muted"),
+        arrow([x, 3.08], [x, 2.32], s1 || undefined, "muted"),
         box([x, 2.0], w, a, s1 || undefined, KEY.has(a) ? "good" : "muted"),
         box([x, 1.1], w, b, s2 || undefined, KEY.has(b) ? "good" : "muted"),
       ];
@@ -216,25 +216,25 @@ export const connectiveTree = fig(
 
 export const areolar = book({
   src: "areolar",
-  ratio: 1.589,
+  ratio: 1.643,
   fig: "Fig. 10.9",
   alt: "The textbook's areolar tissue: a matrix crossed by bundles of collagen (white) fibres and yellow fibres, with a fibroblast, a macrophage and mast cells",
   marks: [
-    mark([6.83, 6.08], 1.39, 0.51, 1),
-    mark([3.98, 0.7], 2.96, 1.01, 1),
-    mark([6.74, 0.7], 1.42, 1.01, 1),
-    mark([1.16, 4.08], 2.0, 0.51, 2),
-    mark([8.76, 1.03], 1.72, 0.51, 2),
-    mark([4.02, 6.04], 2.46, 0.51, 3),
+    mark([6.48, 5.76], 1.45, 0.5, 1),
+    mark([3.78, 0.66], 2.95, 1.0, 1),
+    mark([6.4, 0.66], 1.48, 1.0, 1),
+    mark([1.11, 3.86], 2.0, 0.5, 2),
+    mark([8.31, 0.98], 1.75, 0.5, 2),
+    mark([3.82, 5.72], 2.45, 0.5, 3),
   ],
 });
 
 export const areolarMacrophage = book({
   src: "areolar",
-  ratio: 1.589,
+  ratio: 1.643,
   fig: "Fig. 10.9",
   alt: "The textbook's areolar tissue, with its macrophage marked among the fibres, fibroblast and mast cells",
-  marks: [mark([4.02, 6.04], 2.46, 0.51, 2)],
+  marks: [mark([3.82, 5.72], 2.45, 0.5, 2)],
 });
 
 export const adipose = book({
@@ -325,8 +325,9 @@ export const multipolarNeuron = book({
   alt: "The textbook's multipolar neuron: a star-shaped cell body with neuroplasm and a nucleus, branched dendrons ending in dendrites, and one long axon wrapped by Schwann cells with nodes of Ranvier, ending in a telodendron",
   marks: [
     mark([2.61, 14.03], 2.23, 0.6, 1),
-    mark([8.39, 12.48], 2.78, 0.6, 1),
-    mark([8.77, 13.23], 2.01, 0.6, 2),
+    mark([8.39, 12.48], 2.78, 0.42, 1),
+    mark([1.69, 11.06], 1.9, 0.42, 1),
+    mark([8.77, 13.25], 2.01, 0.42, 2),
     mark([7.01, 15.44], 2.22, 0.6, 2),
     mark([7.06, 9.89], 1.32, 0.6, 2),
     mark([8.19, 4.05], 2.83, 0.6, 3),
@@ -363,10 +364,10 @@ export const muscleTable = fig(
   [0.2, 6.1],
   [
     ...([
-      [3.65, "Smooth"],
-      [6.3, "Skeletal"],
-      [8.95, "Cardiac"],
-    ] as const).map(([x, n]) => box([x, 5.6], 2.4, n)),
+      [3.5, "Smooth"],
+      [5.95, "Skeletal"],
+      [8.4, "Cardiac"],
+    ] as const).map(([x, n]) => box([x, 5.6], 2.3, n)),
     ...([
       ["Shape", "Spindle", "Long", "Branched"],
       ["Striated", "No", "Yes", "Yes"],
@@ -374,7 +375,7 @@ export const muscleTable = fig(
       ["Found in", "Viscera", "On bones", "Heart"],
     ] as const).flatMap(([row, a, b, c], i) => {
       const y = 4.4 - i * 1.15;
-      return [box([1.2, y], 2.3, row, undefined, "muted"), box([3.65, y], 2.4, a, undefined, "good"), box([6.3, y], 2.4, b, undefined, "bad"), box([8.95, y], 2.4, c, undefined, "good")];
+      return [box([1.15, y], 2.2, row, undefined, "muted"), box([3.5, y], 2.3, a, undefined, "good"), box([5.95, y], 2.3, b, undefined, "bad"), box([8.4, y], 2.3, c, undefined, "good")];
     }),
   ],
 );
@@ -398,10 +399,10 @@ export const smoothAndSkeletal: Figure = {
 
 // ---- C08 The frog -------------------------------------------------------------------------------------------
 
-export const frogLevels = levels("Five boxes top to bottom joined by arrows: cells, tissues, organs, organ systems, frog", "Frog");
+export const frogLevels = levels("Five boxes top to bottom joined by arrows: cells, tissues, organs, organ systems, frog", "Frog", undefined, 5);
 
 export const frogBreathing = fig(
-  "Four rows, each a situation with an arrow to what the frog breathes through: in water, skin only; on land, skin, buccal cavity and lungs; aestivation, skin; hibernation, skin",
+  "Four rows, each a situation (shown from the start) with an arrow to what the frog breathes through: in water, skin only; on land, skin, buccal cavity and lungs; aestivation, skin; hibernation, skin",
   [0.4, 5.2],
   ([
     ["In water", "Skin only (cutaneous)", 3],
@@ -410,24 +411,23 @@ export const frogBreathing = fig(
     ["Hibernation", "Skin", 5],
   ] as const).flatMap(([when, how, step], i) => {
     const y = 4.6 - i * 1.15;
-    return [box([1.6, y], 3.0, when, step, "muted"), arrow([3.15, y], [3.75, y], step), box([6.85, y], 6.1, how, step, "good")];
+    return [box([1.6, y], 3.0, when, undefined, "muted"), arrow([3.15, y], [3.75, y], step), box([6.85, y], 6.1, how, step, "good")];
   }),
 );
 
 export const frogHeart = fig(
-  "Boxes joined by arrows: vena cava to sinus venosus to right atrium; left atrium, from the lungs; both atria to the single ventricle, which opens into the conus arteriosus",
+  "Boxes joined by arrows: vena cava to sinus venosus to right atrium; right and left atria to the single ventricle, which opens into the conus arteriosus",
   [0.4, 6.7],
   [
     box([2.2, 6.2], 3.0, "Vena cava", 3, "muted"),
     arrow([2.2, 5.88], [2.2, 5.22], 3),
     box([2.2, 4.9], 3.2, "Sinus venosus", 3, "good"),
     arrow([2.2, 4.58], [2.2, 3.92], 3),
-    box([2.2, 3.6], 3.0, "Right atrium", 2),
-    box([7.8, 3.6], 3.0, "Left atrium", 2),
-    text([7.8, 3.95], "from lungs", "n", 2),
-    arrow([3.2, 3.28], [4.2, 2.52], 2),
-    arrow([6.8, 3.28], [5.8, 2.52], 2),
-    box([5.0, 2.2], 2.8, "Ventricle", 2, "bad"),
+    box([2.2, 3.6], 3.0, "Right atrium"),
+    box([7.8, 3.6], 3.0, "Left atrium"),
+    arrow([3.2, 3.28], [4.2, 2.52]),
+    arrow([6.8, 3.28], [5.8, 2.52]),
+    box([5.0, 2.2], 2.8, "Ventricle", undefined, "bad"),
     arrow([5.0, 1.88], [5.0, 1.22], 4),
     box([5.0, 0.9], 3.8, "Conus arteriosus", 4, "good"),
   ],
@@ -460,8 +460,8 @@ export const frogLifeCycle = fig(
     box([1.9, 1.4], 2.4, "Eggs", undefined, "good"),
     box([7.6, 1.4], 2.4, "Tadpole", undefined, "good"),
     arrow([3.8, 3.65], [2.3, 1.75], 1, "bad"),
-    text([2.85, 3.0], "external", "w", 1),
-    text([2.85, 2.5], "fertilisation", "w", 1),
+    text([2.95, 3.2], "external", "w", 1),
+    text([2.75, 2.75], "fertilisation", "w", 1),
     text([1.9, 1.0], "2500 to 3000 eggs", "s", 2),
     arrow([3.15, 1.4], [6.35, 1.4], 3),
     text([4.75, 1.45], "hatch", "n", 3),
