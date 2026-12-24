@@ -138,3 +138,13 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
     slide's points name`. The lead crops it from the book (Balbharati Std XI/XII Geography PDFs are on disk) and adds it.
   - You can't see your figures rendered: the lead renders every figure and checks it label by label against the book's
     figure before approval. Run `check-concept`: it refuses a box label wider than its box.
+- **Lessons from the first geography fact-check (2026-12-24):**
+  - A state or country label must sit inside the place it names. Three state labels on the Tropic map had been put
+    in the sea or in Bangladesh or Myanmar to clear space. Where a state is too small for its name (Tripura, Mizoram,
+    Sikkim, Goa), use `place()`: a point inside the state, with its label beside it.
+  - Labels on a line (the Tropic, a meridian) go clear of it. A name label sits about 10 px above its point, and its
+    text is about 8.5 px per character wide: work out each label's box and keep the boxes apart.
+  - Read a book's number for what it measures. NCERT's "about 5 g/cm³ at the mantle–core boundary" is the mantle's
+    side; the core's top is about 10 g/cm³.
+  - A figure that comes out crude at its zoom (a strait drawn from a coarse coastline, a neighbour's coast missing)
+    teaches the wrong shape. Leave that slide without a figure.
