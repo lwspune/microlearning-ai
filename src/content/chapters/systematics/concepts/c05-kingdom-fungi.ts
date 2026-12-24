@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fungiClasses, fungiUses, fungusFeeding, mycorrhiza } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`They digest food **outside** their bodies and absorb it.`,
       t`Their cell wall is **chitin**.`,
     ],
+    figure: fungusFeeding,
     formal: [
       {
         title: "Classes",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`**Ascomycetes** (sac fungi): *Aspergillus*, yeast, *Neurospora*.`,
           t`**Basidiomycetes** (club fungi): mushrooms such as *Agaricus*.`,
         ],
+        figure: fungiClasses,
       },
       {
         title: "Uses",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`*Penicillium*: antibiotics.`,
           t`Symbioses: **lichens** (fungus + alga), **mycorrhiza** (fungus + roots). Most are decomposers.`,
         ],
+        figure: fungiUses,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`That is mycorrhiza.`,
       ],
       answer: t`Mycorrhiza`,
+      figure: mycorrhiza,
     },
     visualSpec: t`Three fungi: Rhizopus on bread, Aspergillus with spore chains, a mushroom with gills.`,
   },

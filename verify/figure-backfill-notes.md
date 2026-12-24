@@ -76,3 +76,5 @@ SHOULD-FIX, all in its `figures.ts`:
 - cell-structure C08: Brown found the nucleus in 1831 (lesson, historically right) vs 1881 (book p. 46: book error).
 - cell-structure C08: light microscope "up to about 1500x" (lesson) vs "1000 times or more" (book p. 44).
 - cell-structure C06: Fig. 5.18 labels "A-C Linder", a misprint for linker (inside the crop; alt says linkers).
+- systematics C05: 3 classes of fungi (lesson) vs 4 in the book (adds Deuteromycetes, e.g. Alternaria).
+- systematics C04: Euglenoids under "plant-like" with Chrysophytes (lesson); the book gives Dinoflagellates and Euglenoids their own headings.

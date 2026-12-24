@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { binomialParts, correctName, manyNamesOneName, nomenclatureCode } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`**Binomial nomenclature** gives each organism one two-part scientific name.`,
       t`It was introduced by **Carl Linnaeus** in *Species Plantarum* (1753).`,
     ],
+    figure: manyNamesOneName,
     formal: [
       {
         title: "The rules",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`Then the **specific epithet**, with a small letter: *annuus*.`,
           t`The name is printed in italics (underlined when handwritten), then the author's abbreviation: **L.** for Linnaeus.`,
         ],
+        figure: binomialParts,
       },
       {
         title: "Why it matters",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`Names follow fixed rules confirmed by an international code (ICNAFP for plants).`,
           t`It allows communication without confusion.`,
         ],
+        figure: nomenclatureCode,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`The author's abbreviation is a capital L.`,
       ],
       answer: t`*Mangifera indica* L.`,
+      figure: correctName,
     },
     visualSpec: t`The name *Helianthus annuus* L. split into generic epithet, specific epithet and author.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { plantsAnimals, twoToFive, whittakerTree, yeastKey } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c02: Concept = {
       t`Bacteria, fungi and *Euglena* did not fit either.`,
       t`**R. H. Whittaker (1969)** proposed **five kingdoms**.`,
     ],
+    figure: twoToFive,
     formal: [
       {
         title: "The five kingdoms",
@@ -23,6 +25,7 @@ export const c02: Concept = {
           t`**Protista**: unicellular eukaryotes, e.g. diatoms, *Euglena*, *Paramoecium*.`,
           t`**Fungi**: heterotrophs with chitin walls, e.g. *Rhizopus*, yeast.`,
         ],
+        figure: whittakerTree,
       },
       {
         title: "Plants and animals",
@@ -31,6 +34,7 @@ export const c02: Concept = {
           t`**Animalia**: multicellular heterotrophs with no cell wall.`,
           t`Viruses and viroids are acellular and **not included**.`,
         ],
+        figure: plantsAnimals,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c02: Concept = {
         t`It is a heterotroph with a chitin wall.`,
       ],
       answer: t`Fungi`,
+      figure: yeastKey,
     },
     visualSpec: t`Whittaker's tree: Monera at the base, Protista above, branching to Fungi, Plantae and Animalia.`,
   },

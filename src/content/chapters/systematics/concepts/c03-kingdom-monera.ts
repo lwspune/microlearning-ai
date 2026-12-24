@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { moneraIdea, penicillinWall } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`They are found in every kind of environment.`,
       t`Most are heterotrophs; a few make their own food.`,
     ],
+    figure: moneraIdea,
     formal: [
       {
         title: "Structure",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`Cell wall of **peptidoglycan**; *Mycoplasma* has **no wall**.`,
           t`**70S** ribosomes; no mitochondria or chloroplasts. Reproduction by binary fission.`,
         ],
+        figure: bookFigure({ src: "/figures/systematics/prokaryotic-cell.webp", ratio: 1.483, book: BALBHARATI_XI_BIO, fig: "Fig. 5.3", alt: "The textbook's prokaryotic cell (from its Cell Structure chapter): a rod with a flagellum and pili, wrapped in a capsule or slime layer, cell wall and plasma membrane; inside, the chromosome in a nucleoid region, a plasmid (DNA), ribosomes, food granules and cytosol", marks: [mark([6.1, 6.42], 5.5, 0.49, 1), mark([3.96, 0.31], 2.79, 0.49, 1), mark([8.35, 2.03], 1.62, 0.49, 2), mark([3.01, 5.4], 1.95, 0.49, 3)] }),
       },
       {
         title: "Shapes and roles",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Cyanobacteria** photosynthesise; lactobacilli, nitrogen fixers such as *Azotobacter* and methanogens do not.`,
           t`Useful: decomposers, curd, antibiotics; harmful: typhoid, cholera, tetanus.`,
         ],
+        figure: bookFigure({ src: "/figures/systematics/bacteria-shapes.webp", ratio: 2.663, book: BALBHARATI_XI_BIO, fig: "Fig. 2.3", alt: "The textbook's shapes of bacterial cells: coccus (a sphere), coccobacillus (a short rod), vibrio (a comma), bacillus (a rod), spirillum (a spiral) and spirochete (a tight coil)", marks: [mark([0.86, 2.41], 1.51, 0.57, 1), mark([8.9, 2.35], 1.71, 0.57, 1), mark([6.32, 2.35], 1.31, 0.57, 1), mark([2.63, 0.52], 1.94, 0.57, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`*Mycoplasma* has no wall.`,
       ],
       answer: t`It has no cell wall`,
+      figure: penicillinWall,
     },
     visualSpec: t`Four bacterial shapes side by side: rod, sphere, comma and spiral.`,
   },

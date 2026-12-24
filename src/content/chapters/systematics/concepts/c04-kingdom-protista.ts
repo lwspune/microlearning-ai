@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { protistaLinks, protozoans } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`They link the other eukaryotic kingdoms.`,
       t`Some are plant-like, some animal-like.`,
     ],
+    figure: protistaLinks,
     formal: [
       {
         title: "Plant-like",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Dinoflagellates**: *Gonyaulax* causes the **red tide**.`,
           t`**Euglenoids**: *Euglena* has a flagellum and chloroplasts.`,
         ],
+        figure: bookFigure({ src: "/figures/systematics/euglena.webp", ratio: 1.755, book: BALBHARATI_XI_BIO, fig: "Fig. 2.7", alt: "The textbook's Euglena: a spindle-shaped cell with a long flagellum at the front; labelled nucleus, nucleolus, mitochondria, chloroplasts, stored carbohydrate, endoplasmic reticulum, Golgi apparatus, contractile vacuole and photoreceptor", marks: [mark([0.96, 3.77], 1.57, 0.47, 3), mark([3.84, 4.1], 1.96, 0.47, 3)] }),
       },
       {
         title: "Animal-like (protozoans)",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`**Ciliate**: cilia, e.g. *Paramoecium*.`,
           t`**Sporozoan**: no locomotory organ, forms spores, e.g. *Plasmodium* (malaria). Flagellates use flagella.`,
         ],
+        figure: protozoans,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`*Paramoecium* is the example.`,
       ],
       answer: t`Ciliate`,
+      figure: bookFigure({ src: "/figures/systematics/paramoecium.webp", ratio: 1.556, book: BALBHARATI_XI_BIO, fig: "Fig. 2.8", alt: "The textbook's Paramoecium: a slipper-shaped cell fringed with cilia; labelled macronucleus, micronucleus, food vacuoles, contractile vacuole, oral groove, gullet, cytopyge, lysosomes and trichocyst", marks: [mark([0.69, 2.5], 0.94, 0.52, 1), mark([5.07, 5.2], 2.69, 0.52, 2)] }),
     },
     visualSpec: t`Four cells: a diatom, Euglena, Paramoecium and Amoeba, each with its means of movement.`,
   },
