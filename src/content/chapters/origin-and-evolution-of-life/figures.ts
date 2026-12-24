@@ -39,11 +39,11 @@ export const earlyEarth = fig(
     box([3.87, 5.0], 1.5, "NH₃", 1),
     box([6.13, 5.0], 1.5, "H₂", 1),
     box([8.4, 5.0], 1.5, "H₂O", 1),
-    arrow([5, 4.6], [5, 1.4], 1),
+    arrow([5, 4.6], [5, 1.4], 3),
     box([2.4, 3.0], 2.4, "Lightning", 2, "muted"),
     box([7.6, 3.0], 2.4, "UV light", 2, "muted"),
-    arrow([3.0, 2.65], [3.9, 1.4], 2),
-    arrow([7.0, 2.65], [6.1, 1.4], 2),
+    arrow([3.0, 2.65], [3.9, 1.4], 3),
+    arrow([7.0, 2.65], [6.1, 1.4], 3),
     box([5, 1.0], 4.0, "Hot dilute soup", 3, "good"),
     text([5, 0.6], "Oparin and Haldane", "s", 3),
   ],
@@ -93,7 +93,7 @@ export const organTypes = fig(
 
 /** C03 idea: a rock column, youngest layer on top. */
 export const rockLayers = fig(
-  "A column of four rock layers with their fossils, from the top: mammals, reptiles, fishes and amphibians, invertebrates; an arrow down the side runs from 'Youngest' at the top to 'Oldest' at the bottom",
+  "A column of four rock layers with their fossils, from the top: mammals, reptiles, fishes and amphibians, invertebrates; an arrow down the side runs from 'Youngest' at the top to 'Oldest' at the bottom, with 'simpler life' under 'Oldest'",
   [0.2, 5.3],
   [
     text([3.2, 4.75], "Rock layers", "n"),
@@ -103,7 +103,8 @@ export const rockLayers = fig(
     box([3.2, 1.1], 5.0, "Invertebrates", 1, "muted", 0.9),
     arrow([6.3, 4.4], [6.3, 0.8], 2),
     text([6.6, 4.3], "Youngest", "e", 2),
-    text([6.6, 0.9], "Oldest", "e", 2),
+    text([6.6, 1.15], "Oldest", "e", 2),
+    text([6.6, 0.7], "simpler life", "e", 3),
   ],
 );
 
@@ -364,17 +365,17 @@ export const seasonalFrogs = fig(
 
 /** C08 idea: where humans sit among the primates (after the book's Chart 5.17). */
 export const primateTree = fig(
-  "A tree: Order Primate splits into Prosimii and Anthropoidea; Anthropoidea into New World monkeys, Old World monkeys and Hominoidea, the tailless apes; Hominoidea into Hylobatidae (gibbons), Pongidae (gorilla) and Hominidae (humans)",
+  "A tree: Order Primate splits into Prosimii and Anthropoidea; Anthropoidea into New World monkeys, Old World monkeys and Hominoidea, the tailless apes; Hominoidea into Hylobatidae (gibbons), Pongidae (gorilla, chimp) and Hominidae (humans)",
   [0.35, 5.6],
   [
-    box([5, 5.2], 3.6, "Order: Primate"),
-    arrow([4.0, 4.9], [2.4, 4.33]),
-    arrow([6.0, 4.9], [6.8, 4.33]),
-    box([2.0, 4.0], 2.2, "Prosimii", undefined, "muted"),
-    box([7.0, 4.0], 3.0, "Anthropoidea"),
-    arrow([6.2, 3.7], [1.6, 3.03]),
-    arrow([6.6, 3.7], [4.1, 3.03]),
-    arrow([7.0, 3.7], [6.8, 3.03]),
+    box([3.3, 5.2], 3.6, "Order: Primate"),
+    arrow([2.5, 4.9], [1.6, 4.33]),
+    arrow([4.1, 4.9], [4.6, 4.33]),
+    box([1.3, 4.0], 2.2, "Prosimii", undefined, "muted"),
+    box([4.8, 4.0], 3.0, "Anthropoidea"),
+    arrow([4.0, 3.7], [1.8, 3.03]),
+    arrow([4.7, 3.7], [4.1, 3.03]),
+    arrow([5.6, 3.7], [6.4, 3.03]),
     box([1.3, 2.7], 2.3, "New World", undefined, "muted"),
     box([3.9, 2.7], 2.3, "Old World", undefined, "muted"),
     box([6.7, 2.7], 2.6, "Hominoidea"),
@@ -386,7 +387,7 @@ export const primateTree = fig(
     box([6.0, 1.3], 2.2, "Pongidae", undefined, "muted"),
     box([8.5, 1.3], 2.5, "Hominidae", undefined, "good"),
     text([3.3, 0.95], "gibbons", "s"),
-    text([6.0, 0.95], "gorilla", "s"),
+    text([6.0, 0.95], "gorilla, chimp", "s"),
     text([8.5, 0.95], "humans", "s"),
   ],
 );
