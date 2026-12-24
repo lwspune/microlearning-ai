@@ -81,3 +81,9 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   pack asks it in several papers.
 - **"Founded" vs "led" vs "revived":** say which (Rammohun Roy founded the Brahmo Sabha; Debendranath Tagore led the
   Brahmo Samaj later; Dayananda founded the Arya Samaj). Mixing these is the most common slip in history keys.
+- **Chronology counting cue (first history fact-check, 2026-12-24):** take the most common number in each position
+  across the four options; if those spell the key, a student can find it without knowing a date. Change one wrong
+  order so the positional majority spells a distractor (or nothing). Check this before finishing every order item.
+- **Hedge what the books hedge:** a "standard ratio", not "one ratio"; "had once been slaves", not "began life as
+  slaves" (Iltutmish and Balban were born free and enslaved later). A key that is the one hedged, longest option among
+  absolutes gives itself away: trim it to the others' length.
