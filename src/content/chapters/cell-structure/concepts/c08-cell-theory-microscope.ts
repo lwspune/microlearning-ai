@@ -64,7 +64,7 @@ export const c08: Concept = {
           t`So the powers multiply: total magnification is eyepiece power times objective power.`,
           t`A $10\times$ eyepiece with a $10\times$ objective gives $100\times$.`,
         ],
-        figure: compoundLenses("A compound microscope as a light path from the bottom up: specimen, objective 10×, which enlarges first and forms an enlarged image, eyepiece 10×, which enlarges again, then the eye; beside it, 10 × 10 = 100×", 10, 10, { lenses: 1, objective: 2, eyepiece: 3, total: 4 }),
+        figure: compoundLenses("A compound microscope as a light path from the bottom up: specimen, objective 10×, which enlarges first and forms an enlarged image, eyepiece 10×, which enlarges again, then the eye; beside it, 10 × 10 = 100×", 10, 10, { lenses: 1, objective: 2, eyepiece: 3, total: 5 }),
       },
       {
         title: "Other parts",

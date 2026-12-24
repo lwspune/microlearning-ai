@@ -102,7 +102,7 @@ export const wallGrowth: Figure = {
 export const endomembraneFlow: Figure = {
   alt: "Three linked boxes: Rough ER, which makes, passes material to the Golgi, which modifies, which passes it on to Lysosomes, which digest; the arrows between them are labelled moves",
   axes: "none",
-  view: { x: [0, 10], y: [0, 3.4] },
+  view: { x: [0, 10], y: [1.05, 3.3] },
   elements: [
     box([1.5, 2.3], 2.5, "Rough ER", 1),
     arrow([2.8, 2.3], [4.0, 2.3], 1),
@@ -167,7 +167,7 @@ export const mitoPlastidTable: Figure = {
 export const nucleolusChain: Figure = {
   alt: "Three boxes in a row: Nucleolus, an arrow labelled makes, Ribosomes, an arrow labelled make, Proteins",
   axes: "none",
-  view: { x: [0, 10], y: [0, 2.0] },
+  view: { x: [0, 10], y: [0.3, 1.95] },
   elements: [
     box([1.5, 0.9], 2.6, "Nucleolus", 1),
     arrow([2.9, 0.9], [3.6, 0.9], 1),
@@ -211,11 +211,12 @@ function centrioleRing(c: Pt, step: number): FigureElement[] {
   return els;
 }
 
-/** Nine doublets round two central singlets (9 + 2), at `c`. */
+/** Nine doublets round two central singlets (9 + 2) in a sheath, radial spokes between, at `c`. */
 function axonemeRing(c: Pt, step: number): FigureElement[] {
   const els: FigureElement[] = [ring([c[0] - 0.24, c[1]], 0.18, step, "good"), ring([c[0] + 0.24, c[1]], 0.18, step, "good"), ring(c, 0.6, step, "muted")];
   for (let i = 0; i < 9; i++) {
     const a = 90 + i * 40;
+    els.push({ kind: "segment", from: polar(c, 0.6, a), to: polar(c, 1.5, a), tone: "muted", step });
     for (const k of [-0.5, 0.5]) els.push(ring(polar(polar(c, 1.75, a), 0.33 * k, a + 90), 0.16, step));
   }
   return els;
@@ -223,7 +224,7 @@ function axonemeRing(c: Pt, step: number): FigureElement[] {
 
 /** A centriole and an axoneme in cross-section, one per worked step. */
 export const centrioleVsAxoneme: Figure = {
-  alt: "Two cross-sections. Left, labelled centriole, 9 triplets: nine groups of three tubules round a central hub joined to it by spokes, nothing in the middle. Right, labelled axoneme, 9 + 2: nine pairs of tubules round two central tubules in a sheath",
+  alt: "Two cross-sections. Left, labelled centriole, 9 triplets: nine groups of three tubules round a central hub joined to it by spokes, nothing in the middle. Right, labelled axoneme, 9 + 2: nine pairs of tubules round two central tubules in a sheath, a spoke from the sheath to each pair",
   axes: "none",
   view: { x: [0, 10], y: [0, 5.4] },
   elements: [
@@ -257,9 +258,9 @@ function discoveries(alt: string, finds: Find[]): Figure {
 export const cellTimeline: Figure = discoveries(
   "A list of dates down a line: 1665 Hooke, dead cork cells; late 1600s Leeuwenhoek, live cells; 1831 Brown, the nucleus; 1838 Schleiden, plants are cells; 1839 Schwann, animals too; 1855 Virchow, cells from cells",
   [
-    { year: "1665", who: "Hooke: dead cork cells", step: 2 },
-    { year: "late 1600s", who: "Leeuwenhoek: live cells", step: 2 },
-    { year: "1831", who: "Brown: the nucleus", step: 2 },
+    { year: "1665", who: "Hooke: dead cork cells" },
+    { year: "late 1600s", who: "Leeuwenhoek: live cells" },
+    { year: "1831", who: "Brown: the nucleus" },
     { year: "1838", who: "Schleiden: plants are cells", step: 4 },
     { year: "1839", who: "Schwann: animals too", step: 4 },
     { year: "1855", who: "Virchow: cells from cells", step: 4 },
@@ -329,19 +330,21 @@ export function compoundLenses(alt: string, eyepiece: number, objective: number,
 
 /** The other parts of a compound microscope, stacked along the light's path (a schematic, not to scale). */
 export const microscopeParts: Figure = {
-  alt: "A schematic column of microscope parts from the bottom up: mirror or lamp, diaphragm, condenser, stage with clips, objective, eyepiece, with arrows of light going up; beside it the coarse and fine adjustment knobs",
+  alt: "A schematic column of microscope parts from the bottom up: mirror or lamp, diaphragm, condenser, stage with clips, objective, eyepiece, with arrows of light going up from the mirror to the eyepiece; beside it the coarse and fine adjustment knobs",
   axes: "none",
   view: { x: [0, 10], y: [0, 7.2] },
   elements: [
+    arrow([4.5, 1.15], [4.5, 1.65], 2, "good"),
+    arrow([4.5, 2.35], [4.5, 2.75], 2, "good"),
+    arrow([4.5, 3.45], [4.5, 3.95], 2, "good"),
+    arrow([4.5, 4.6], [4.5, 5.18], 2, "good"),
+    arrow([4.5, 5.8], [4.5, 6.28], 2, "good"),
     box([4.5, 6.6], 2.6, "eyepiece", undefined, "muted", 0.6),
     box([4.5, 5.5], 2.6, "objective", undefined, "muted", 0.6),
     box([4.5, 4.3], 4.0, "stage + clips", 1, undefined, 0.6),
     box([4.5, 3.1], 2.6, "condenser", 3, undefined, 0.6),
     box([4.5, 2.0], 2.6, "diaphragm", 3, undefined, 0.6),
     box([4.5, 0.8], 4.0, "mirror or lamp", 2, undefined, 0.6),
-    arrow([4.5, 1.15], [4.5, 1.65], 2, "good"),
-    arrow([4.5, 2.35], [4.5, 2.75], 2, "good"),
-    arrow([4.5, 3.45], [4.5, 3.95], 2, "good"),
     text([4.75, 1.4], "light", "e", 2),
     box([8.4, 5.5], 2.9, "coarse knob", 4, "muted", 0.6),
     box([8.4, 4.6], 2.9, "fine knob", 4, "muted", 0.6),

@@ -17,7 +17,7 @@ export const c03: Concept = {
       t`Plant, algal and prokaryotic cells have one.`,
       t`Plant cells stay connected through it.`,
     ],
-    figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall labelled just outside its cell membrane", marks: [mark([8.56, 7.11], 1.70, 0.48, 1), mark([8.56, 6.67], 2.77, 0.48, 1)] }),
+    figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall labelled just outside its cell membrane", marks: [mark([8.56, 6.89], 2.77, 0.88, 1)] }),
     formal: [
       {
         title: "Make-up",

@@ -35,7 +35,7 @@ export const c01: Concept = {
           t`Animal cells: no wall, small vacuoles, **centrioles**.`,
           t`Higher plant cells usually lack centrioles.`,
         ],
-        figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell: a cell wall outside the cell membrane, chloroplasts, a large central vacuole with its vacuole membrane, a nucleus with nucleolus, ER, Golgi apparatus, mitochondria, an amyloplast and crystals", marks: [mark([8.56, 7.11], 1.70, 0.48, 1), mark([8.86, 5.24], 2.14, 0.48, 1), mark([1.41, 2.075], 2.43, 0.91, 1)] }),
+        figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell: a cell wall outside the cell membrane, chloroplasts, a large central vacuole with its vacuole membrane, a nucleus with nucleolus, ER, Golgi apparatus, mitochondria, an amyloplast and crystals", marks: [mark([8.56, 7.12], 1.70, 0.42, 1), mark([8.86, 5.24], 2.14, 0.48, 1), mark([1.41, 2.11], 2.43, 0.78, 1)] }),
       },
     ],
     worked: {
@@ -45,7 +45,7 @@ export const c01: Concept = {
         t`Not all plant cells have chloroplasts.`,
       ],
       answer: t`Plant`,
-      figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall and chloroplasts labelled", marks: [mark([8.56, 7.11], 1.70, 0.48, 1), mark([8.86, 5.24], 2.14, 0.48, 2)] }),
+      figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall and chloroplasts labelled", marks: [mark([8.56, 7.12], 1.70, 0.42, 1), mark([8.86, 5.24], 2.14, 0.48, 2)] }),
     },
     visualSpec: t`A plant cell and an animal cell side by side, the wall, plastids and vacuole marked in the plant cell.`,
   },

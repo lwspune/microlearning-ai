@@ -64,3 +64,15 @@ SHOULD-FIX, all in its `figures.ts`:
 - reproduction-in-plants: C05 the book's functional megaspore wording ("lowest one towards centre of nucellus") vs the lesson's "chalazal one survives".
 - cockroach: Fig. 11.11 says "Anterior aorta" where the lesson says dorsal aorta (the book's text uses both).
 - morphology-flowering-plants: the book's seed text does not mention the micropyle (C07).
+
+## Lesson-text questions for the owner (raised by the check agents; text unchanged)
+
+- reproduction-in-animals C01 worked example says the planarian is cut into three pieces; the book's picture (now
+  also the Methods drawing) shows two.
+- origin-and-evolution-of-life C02: analogous example butterfly and bat (lesson) vs butterfly and bird (book).
+- human-health-diseases C06: B cells "mature in the bone marrow" (lesson) vs bursal lymphoid tissue (book).
+- inheritance-and-variation: the book's own text says "13 percent" for yellow-white where its figure says 1.3% (book
+  error; lesson right).
+- cell-structure C08: Brown found the nucleus in 1831 (lesson, historically right) vs 1881 (book p. 46: book error).
+- cell-structure C08: light microscope "up to about 1500x" (lesson) vs "1000 times or more" (book p. 44).
+- cell-structure C06: Fig. 5.18 labels "A-C Linder", a misprint for linker (inside the crop; alt says linkers).
