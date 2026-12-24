@@ -1,4 +1,5 @@
 import type { Chapter } from "../../types.ts";
+import { c01 } from "./concepts/c01-european-traders.ts";
 import { graph } from "./graph.ts";
 
 export const modernIndia: Chapter = {
@@ -9,5 +10,5 @@ export const modernIndia: Chapter = {
   // NCERT Class 12 Themes in Indian History, Part III, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
   standard: 12,
   graph,
-  concepts: [],
+  concepts: [c01],
 };
