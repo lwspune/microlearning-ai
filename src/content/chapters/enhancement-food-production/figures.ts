@@ -152,7 +152,7 @@ export const clonesWorked = fig(
     A([4.3, 2.2], [2.3, 1.15], 1),
     A([5, 2.2], [5, 1.15], 1),
     A([5.7, 2.2], [7.7, 1.15], 1),
-    L([4.85, 1.65], "mitosis", "w", 1),
+    L([3.2, 1.9], "mitosis", "w", 1),
     B([2.0, 0.85], 2.0, "Clone", 2, "good"),
     B([5, 0.85], 2.0, "Clone", 2, "good"),
     B([8.0, 0.85], 2.0, "Clone", 2, "good"),
@@ -253,13 +253,13 @@ export const fisheryZones = fig(
     { kind: "circle", centre: [7.0, 5.4], r: 0.32, tone: "good", step: 1 },
     L([2.6, 4.95], "Inland (fresh water)", "s", 1),
     L([7.0, 4.95], "Estuarine", "s", 1),
-    L([9.0, 4.95], "Marine", "s", 1),
-    L([7.0, 4.5], "Sunderbans", "s", 1),
-    L([5, 3.6], "By-products: fish oil, fish meal,", "s", 2),
-    L([5, 3.15], "guano, isinglass", "s", 2),
-    B([2.55, 1.9], 4.7, "A. dorsata: rock bee", 3, "muted"),
-    B([7.45, 1.9], 4.9, "A. florea: little bee", 3, "muted"),
-    B([5, 0.9], 8.6, "A. mellifera, A. indica: domesticated", 3, "good"),
+    L([9.1, 4.95], "Marine", "s", 1),
+    L([7.0, 4.5], "e.g. Sunderbans", "s", 1),
+    L([5, 3.8], "By-products: fish oil, fish meal,", "s", 2),
+    L([5, 3.35], "guano, isinglass", "s", 2),
+    B([5, 2.2], 5.6, "A. dorsata: rock bee", 3, "muted"),
+    B([5, 1.4], 5.6, "A. florea: little bee", 3, "muted"),
+    B([5, 0.6], 8.6, "A. mellifera, A. indica: domesticated", 3, "good"),
   ],
 );
 
@@ -269,7 +269,7 @@ export const lacCycle = bookFigure({
   book: BALBHARATI_XII_BIO,
   fig: "Fig. 11.9",
   alt: "The textbook's life cycle of the lac insect on a host twig: egg laying, hatching, larvae (crawlers) settling on the host, pupa, adult male and adult female, fertilization",
-  marks: [mark([2.59, 2.99], 1.41, 0.25, 1)],
+  marks: [mark([2.59, 3.06], 1.41, 0.17, 1)],
 });
 
 export const shellacWorked = fig(
@@ -335,8 +335,8 @@ export const breadRise = fig(
     L([2.0, 0.75], "Dough", "s"),
     A([3.5, 1.4], [5.3, 1.4], 1),
     L([4.4, 1.45], "ferments", "n", 1),
-    { kind: "ellipse", centre: [7.6, 1.6], rx: 1.9, ry: 1.0, tone: "accent", step: 2 },
-    bubble(6.8, 1.7, 0.16, 2), bubble(7.5, 2.1, 0.14, 2), bubble(8.3, 1.8, 0.18, 2), bubble(7.2, 1.2, 0.12, 2), bubble(8.0, 1.15, 0.14, 2), bubble(8.8, 1.3, 0.1, 2),
+    { kind: "ellipse", centre: [7.6, 1.85], rx: 1.9, ry: 1.0, tone: "accent", step: 2 },
+    bubble(6.8, 1.95, 0.16, 2), bubble(7.5, 2.35, 0.14, 2), bubble(8.3, 2.05, 0.18, 2), bubble(7.2, 1.45, 0.12, 2), bubble(8.0, 1.4, 0.14, 2), bubble(8.8, 1.55, 0.1, 2),
     L([7.6, 0.55], "Bread: CO₂ bubbles", "s", 2),
   ],
 );
@@ -423,7 +423,7 @@ export const sewageSteps = fig(
       [6.0, "Screening, grit chamber", 1, ""],
       [4.8, "Primary sedimentation tank", 1, "primary sludge"],
       [3.6, "Aeration tank: flocs", 2, "BOD falls"],
-      [2.4, "Settling tank", 2, "activated sludge"],
+      [2.4, "Settling tank", 3, "activated sludge"],
       [1.2, "Anaerobic sludge digester", 3, "CH₄, H₂S, CO₂"],
     ] as const).flatMap(([y, label, step, side], i, all) => [
       B([3.25, y], 6.0, label, step, i === 4 ? "good" : undefined),
@@ -473,7 +473,7 @@ export const mycorrhiza = fig(
     L([2.5, 1.55], "mantle outside root", "s", 2),
     { kind: "circle", centre: [7.5, 3.0], r: 1.1, tone: "muted" },
     L([7.5, 2.85], "root", "n"),
-    bubble(7.0, 2.45, 0.13, 2), bubble(8.0, 2.5, 0.13, 2), bubble(7.1, 3.6, 0.12, 2), bubble(7.9, 3.65, 0.12, 2),
+    bubble(6.9, 2.6, 0.13, 2), bubble(8.1, 2.6, 0.13, 2), bubble(7.25, 2.2, 0.12, 2), bubble(7.75, 2.2, 0.12, 2),
     L([7.5, 4.45], "Endomycorrhiza (VAM)", "n", 2),
     L([7.5, 1.55], "arbuscules, vesicles", "s", 2),
     B([5, 0.5], 6.6, "Absorb phosphorus and water", 3, "good"),
@@ -498,7 +498,7 @@ export const biocontrolIdea = fig(
   4.0,
   [
     B([5, 3.4], 4.2, "Biocontrol agents", 1),
-    ...([[1.25, "Bacteria", 2.2], [3.75, "Fungi", 2.2], [6.25, "Viruses", 2.2], [8.75, "Protozoans", 2.4]] as const).flatMap(([x, label, w]) => [
+    ...([[1.2, "Bacteria", 2.0], [3.6, "Fungi", 1.6], [6.0, "Viruses", 2.0], [8.55, "Protozoans", 2.4]] as const).flatMap(([x, label, w]) => [
       A([5 + (x - 5) * 0.25, 3.1], [x, 2.25], 2),
       B([x, 1.95], w, label, 2),
     ]),
@@ -542,8 +542,8 @@ export const biofortIdea = fig(
     B([5, 3.9], 3.4, "Hidden hunger", 1, "bad"),
     L([5, 3.55], "enough calories, too few nutrients", "s", 1),
     B([5, 2.3], 8.2, "Biofortification: breed richer crops", 2),
-    B([2.45, 0.8], 4.4, "Bred into the plant", 3, "good"),
-    B([7.35, 0.8], 5.2, "Not added after harvest", 3, "muted"),
+    B([5, 1.3], 4.6, "Bred into the plant", 3, "good"),
+    B([5, 0.55], 5.4, "Not added after harvest", 3, "muted"),
   ],
 );
 
@@ -588,15 +588,15 @@ export const iariVegetables = fig(
   6.7,
   [
     B([5, 6.3], 4.2, "IARI, New Delhi", 1),
-    B([1.75, 5.1], 3.2, "Vitamin A", 2, "muted"),
-    B([6.65, 5.1], 6.5, "carrots, spinach, pumpkin", 2, "good"),
-    B([1.75, 3.65], 3.2, "Vitamin C", 3, "muted", 1.25),
-    B([6.65, 4.0], 6.5, "bitter gourd, bathua,", 3, "good"),
-    B([6.65, 3.3], 6.5, "mustard, tomato", 3, "good"),
-    B([1.75, 2.3], 3.2, "Iron, calcium", 4, "muted"),
-    B([6.65, 2.3], 6.5, "spinach, bathua", 4, "good"),
-    B([1.75, 0.95], 3.2, "Protein", 5, "muted", 1.25),
-    B([6.65, 1.3], 6.5, "broad, lablab, French beans", 5, "good"),
-    B([6.65, 0.6], 6.5, "garden peas", 5, "good"),
+    B([1.65, 5.1], 3.0, "Vitamin A", 2, "muted"),
+    B([6.6, 5.1], 6.3, "carrots, spinach, pumpkin", 2, "good"),
+    B([1.65, 3.65], 3.0, "Vitamin C", 3, "muted", 1.25),
+    B([6.6, 4.0], 6.3, "bitter gourd, bathua,", 3, "good"),
+    B([6.6, 3.3], 6.3, "mustard, tomato", 3, "good"),
+    B([1.65, 2.3], 3.0, "Iron, calcium", 4, "muted"),
+    B([6.6, 2.3], 6.3, "spinach, bathua", 4, "good"),
+    B([1.65, 0.95], 3.0, "Protein", 5, "muted", 1.25),
+    B([6.6, 1.3], 6.3, "broad, lablab, French beans", 5, "good"),
+    B([6.6, 0.6], 6.3, "garden peas", 5, "good"),
   ],
 );
