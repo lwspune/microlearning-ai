@@ -300,6 +300,16 @@ XII Biology, Fig. 8.18") and a source field, so every textbook figure can be swi
 Owner, 2026-12-24, after the pilot sheet: "draw our own, if they are not good then free publicly available and lastly
 textbook. This will help minimise copyright issues." The Photosynthesis pilot was redrawn on that basis.
 
+**Future: 3D figures you can turn (owner, 2026-12-24: "We need to think about 3d rotatable images as well in
+future").** Not started; plan and confirm before building. Nothing 3D exists yet in Concept Ladder or PYQ Vault notes
+(no three.js, WebGL or CSS 3D). Where it would help most: maths XII 3D geometry (lines, planes, direction cosines,
+vectors), chemistry shapes (VSEPR, hybrid orbitals, stereo-isomers, crystal lattices), physics (fields, the right-hand
+rule, rotating bodies), biology (DNA helix, the chloroplast, organs). Two routes to weigh: (a) our own figure kind with
+3D points drawn as SVG through a projection you drag to turn, no new package, good for lines, ball-and-stick molecules
+and lattices, with the current labels and steps; (b) WebGL through three.js for shaded solid shapes (a new dependency,
+loaded only on slides that use it). A start view that teaches on its own (phone, print, reduced motion); turn by
+keyboard as well as by drag; alt text as now.
+
 ## Also parked (details in PLAN.md)
 
 - Staff reset a student's password (PLAN.md Phase 2, "Later"). Self
