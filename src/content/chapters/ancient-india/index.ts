@@ -1,0 +1,13 @@
+import type { Chapter } from "../../types.ts";
+import { graph } from "./graph.ts";
+
+export const ancientIndia: Chapter = {
+  slug: "ancient-india",
+  title: "Ancient India",
+  group: "school",
+  subject: "history",
+  // NCERT Class 12 Themes in Indian History, Part I, for NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
+  standard: 12,
+  graph,
+  concepts: [],
+};

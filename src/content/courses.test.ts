@@ -337,6 +337,7 @@ describe("lookups", () => {
       biology: "Biology",
       polity: "Polity",
       economics: "Economics",
+      history: "History",
     });
   });
 
@@ -2109,7 +2110,7 @@ describe("the catalog", () => {
 
     it("comes after biology, polity then economics, each teaching its whole pool chapter", () => {
       const subjects = rows.map((r) => r.subject);
-      expect(subjects.slice(subjects.lastIndexOf("biology") + 1)).toEqual(["polity", "polity", "polity", "polity", "economics"]);
+      expect(subjects.slice(subjects.lastIndexOf("biology") + 1, subjects.indexOf("history"))).toEqual(["polity", "polity", "polity", "polity", "economics"]);
       for (const r of [...of("polity"), ...of("economics")]) {
         expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
       }
@@ -2127,6 +2128,49 @@ describe("the catalog", () => {
 
     it("says what NDA covers in a tagline that won't grow with every subject", () => {
       expect(nda.tagline).toBe("UPSC NDA & NA, Mathematics and the General Ability Test");
+    });
+  });
+
+  // Wave 2 of NDA's General Ability Test (PLAN.md "NDA General Ability and Computer Science").
+  describe("history for NDA", () => {
+    const nda = findCourse("nda")!;
+    const rows = nda.chapters.map((e) => resolveEntry(e, chapters));
+    const of = (subject: string) => rows.filter((r) => r.subject === subject);
+    const slugs = ["ancient-india", "medieval-india", "modern-india", "world-history"];
+
+    it("names the subject", () => {
+      expect(SUBJECTS.history).toBe("History");
+      expect(parseSubject("history")).toBe("history");
+    });
+
+    it("files Indian history under Std XII and world history under Std XI, as NCERT teaches them", () => {
+      expect(byStandard(of("history")).map((g) => [g.standard, g.chapters.map((c) => [c.slug, c.title])])).toEqual([
+        [11, [["world-history", "World History"]]],
+        [
+          12,
+          [
+            ["ancient-india", "Ancient India"],
+            ["medieval-india", "Medieval India"],
+            ["modern-india", "Modern India"],
+          ],
+        ],
+      ]);
+    });
+
+    it("comes after economics, each chapter teaching its whole pool chapter", () => {
+      const subjects = rows.map((r) => r.subject);
+      expect(subjects.slice(subjects.lastIndexOf("economics") + 1)).toEqual(["history", "history", "history", "history"]);
+      for (const r of of("history")) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
+    });
+
+    it("keeps the pool chapters in the school group, sourced from NDA's papers, in NDA alone", () => {
+      for (const slug of slugs) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        expect([ch.group, ch.subject], slug).toEqual(["school", "history"]);
+        expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith(`nda/${slug}#`))), slug).toBe(true);
+        const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
+        expect(have, slug).toEqual(["nda"]);
+      }
     });
   });
 
