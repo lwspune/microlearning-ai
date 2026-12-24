@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { algaeClasses, florideanStarch } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`They range from single cells to sea weeds over 60 m long.`,
       t`They are grouped by pigment, stored food and wall.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/brown-algae.webp", ratio: 1.521, book: BALBHARATI_XI_BIO, fig: "Fig. 3.3", alt: "The textbook's brown algae: Laminaria, a thallus with a holdfast, a stalk-like stipe and a leaf-like frond (lamina), and a photo of Sargassum, a large sea weed", marks: [mark([4.81, 5.24], 1.65, 1.0, 1), mark([3.82, 3.63], 0.88, 0.48, 1), mark([3.35, 2.41], 1.5, 0.48, 1), mark([7.8, 0.94], 2.35, 0.57, 2)] }),
     formal: [
       {
         title: "Three classes",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Phaeophyceae** (brown): chlorophyll a, c, **fucoxanthin**; **laminarin, mannitol**; wall with **algin**.`,
           t`**Rhodophyceae** (red): chlorophyll a, d, **phycoerythrin**; **floridean starch**.`,
         ],
+        figure: algaeClasses,
       },
       {
         title: "Forms",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`*Spirogyra*: unbranched filament.`,
           t`*Sargassum*: a huge macroscopic brown sea weed.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/green-algae.webp", ratio: 0.598, book: BALBHARATI_XI_BIO, fig: "Fig. 3.2", alt: "The textbook's green algae: Chlamydomonas, a single cell with a chloroplast, nucleus, pyrenoid (starch storage) and mitochondria; Chara, a branched gametophyte with an oogonium (contains eggs) and an antheridium (contains sperm); Spirogyra, a cell of a filament with mucilage, cell wall, cell membrane, cytoplasm, spiral chloroplasts, nucleus, pyrenoids, vacuole and cytoplasm strands", marks: [mark([7.97, 14.76], 3.7, 0.59, 1), mark([8.73, 1.55], 2.16, 0.59, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Their pigment is phycoerythrin.`,
       ],
       answer: t`Red`,
+      figure: florideanStarch,
     },
     visualSpec: t`Three sea weeds, green, brown and red, each labelled with its pigment and stored food.`,
   },

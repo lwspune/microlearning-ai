@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c03: Concept = {
       t`They are the **amphibious** plants: on land, but needing water to fertilize.`,
       t`They have **rhizoids**, not true roots, and no vascular tissue.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/bryophytes.webp", ratio: 0.714, book: BALBHARATI_XI_BIO, fig: "Fig. 3.5", alt: "The textbook's bryophytes: photos of Riccia (a liverwort, a flat green thallus), Anthoceros and the moss Funaria, and a drawing of Funaria with the gametophyte on its main axis, rhizoids at the base, and the sporophyte of foot, seta and capsule", marks: [mark([2.3, 8.24], 4.14, 0.58, 1), mark([1.6, 0.44], 1.93, 0.58, 1), mark([8.45, 0.56], 1.55, 0.48, 3)] }),
     formal: [
       {
         title: "Generations",
@@ -23,6 +25,7 @@ export const c03: Concept = {
           t`The diploid **sporophyte** (**foot, seta, capsule**) grows on it.`,
           t`The sporophyte depends partly or wholly on the gametophyte.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/funaria.webp", ratio: 1.317, book: BALBHARATI_XI_BIO, fig: "Fig. 3.5", alt: "The textbook's moss Funaria: a photo of the plant, and a drawing with the leafy gametophyte on its main axis, rhizoids at the base, and the sporophyte of foot, seta and capsule on top", marks: [mark([8.63, 2.68], 2.39, 0.49, 1), mark([8.61, 5.38], 2.03, 0.49, 2), mark([4.84, 6.6], 1.44, 0.49, 2), mark([4.63, 4.98], 0.78, 0.49, 2), mark([4.71, 4.13], 0.71, 0.49, 2)] }),
       },
       {
         title: "Examples",
@@ -31,6 +34,7 @@ export const c03: Concept = {
           t`*Riccia*, *Marchantia* (liverworts): flat thalli.`,
           t`Rhizoids fix the plant and absorb water.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/bryophytes.webp", ratio: 0.714, book: BALBHARATI_XI_BIO, fig: "Fig. 3.5", alt: "The textbook's bryophytes: photos of Riccia (a liverwort, a flat green thallus), Anthoceros and the moss Funaria, and a drawing of Funaria with the gametophyte on its main axis, rhizoids at the base, and the sporophyte of foot, seta and capsule", marks: [mark([4.94, 1.03], 1.78, 0.48, 1), mark([2.3, 8.24], 4.14, 0.58, 2), mark([8.45, 0.56], 1.55, 0.48, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c03: Concept = {
         t`It is foot, seta and capsule.`,
       ],
       answer: t`The sporophyte`,
+      figure: bookFigure({ src: "/figures/kingdom-plantae/funaria.webp", ratio: 1.317, book: BALBHARATI_XI_BIO, fig: "Fig. 3.5", alt: "The textbook's moss Funaria: a photo of the plant, and a drawing with the leafy gametophyte on its main axis, rhizoids at the base, and the sporophyte of foot, seta and capsule on top", marks: [mark([8.61, 5.38], 2.03, 0.49, 1), mark([4.84, 6.6], 1.44, 0.49, 2), mark([4.63, 4.98], 0.78, 0.49, 2), mark([4.71, 4.13], 0.71, 0.49, 2)] }),
     },
     visualSpec: t`A Funaria plant: green gametophyte with rhizoids, a sporophyte with foot, seta and capsule on top.`,
   },

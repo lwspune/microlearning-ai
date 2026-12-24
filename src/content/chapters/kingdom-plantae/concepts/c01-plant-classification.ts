@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cryptogamaeChart, phanerogamaeChart, placePlants, plantaeDivision } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`**Cryptogamae** (*kryptos*: hidden) reproduce by spores.`,
       t`**Phanerogamae** (*phaneros*: visible) bear seeds.`,
     ],
+    figure: plantaeDivision,
     formal: [
       {
         title: "Cryptogamae",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**Bryophyta**: mosses and liverworts, with no vascular tissue.`,
           t`**Pteridophyta**: ferns, with vascular tissue but no seeds.`,
         ],
+        figure: cryptogamaeChart,
       },
       {
         title: "Phanerogamae",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`**Angiospermae**: seeds enclosed in fruits.`,
           t`Angiosperms split into dicots and monocots.`,
         ],
+        figure: phanerogamaeChart,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`The fern has spores and vascular tissue: Pteridophyta.`,
       ],
       answer: t`Pea, jowar: angiosperms; fern: pteridophyte`,
+      figure: placePlants,
     },
     visualSpec: t`A tree chart: Plantae → Cryptogamae (Thallophyta, Bryophyta, Pteridophyta) and Phanerogamae (Gymnospermae, Angiospermae).`,
   },

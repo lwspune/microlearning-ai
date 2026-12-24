@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { angiospermSplit, leafVenation } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`Only they show **double fertilization**.`,
       t`They split into **dicots** and **monocots**.`,
     ],
+    figure: angiospermSplit,
     formal: [
       {
         title: "Dicotyledonae",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`Flowers **tetramerous or pentamerous** (parts in 4s or 5s).`,
           t`Open bundles with cambium: secondary growth. E.g. sunflower, China rose.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/sunflower.webp", ratio: 1.16, book: BALBHARATI_XI_BIO, fig: "Fig. 3.9", alt: "The textbook's sunflower (Helianthus annuus), a dicot: a plant with a tap root, a stem with net-veined leaves and a head of ray florets and disc florets, its seeds, and a photo of the sunflower inflorescence", marks: [mark([1.21, 2.6], 1.63, 0.4, 1), mark([1.37, 6.46], 2.14, 0.4, 2), mark([1.27, 5.47], 2.22, 0.4, 2), mark([1.43, 3.35], 0.99, 0.4, 3)] }),
       },
       {
         title: "Monocotyledonae",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`Flowers **trimerous** (parts in 3s).`,
           t`Closed bundles, **no cambium**: no increase in girth. E.g. maize, jowar.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/maize.webp", ratio: 1.557, book: BALBHARATI_XI_BIO, fig: "Fig. 3.10", alt: "The textbook's maize (Zea mays), a monocot: a plant with a cluster of roots, long leaf blades and a tassel at the top; an ear of corn, a corn grain, and an ear with silks", marks: [mark([7.78, 0.41], 1.02, 0.49, 1), mark([1.12, 4.29], 1.91, 0.49, 1), mark([7.96, 5.94], 1.11, 0.49, 2), mark([9.38, 4.55], 0.88, 0.49, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`So it is a monocot.`,
       ],
       answer: t`Monocot`,
+      figure: leafVenation,
     },
     visualSpec: t`Two columns: a dicot leaf with a net of veins and a monocot leaf with parallel veins.`,
   },

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { lifeCycleLoop } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c07: Concept = {
       t`The **sporophyte** (2n) and the **gametophyte** (n).`,
       t`This is **alternation of generations**.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/alternation.webp", ratio: 1.211, book: BALBHARATI_XI_BIO, fig: "Fig. 3.11", alt: "The textbook's alternation of generations: a circle whose upper half is the sporophyte phase and lower half the gametophyte phase; the sporophyte (2n) undergoes meiosis to form spores (1n), which grow into the gametophyte (1n); it forms gametes (1n), and fertilization gives the zygote (2n), which grows into the sporophyte", marks: [mark([3.28, 7.56], 2.91, 0.5, 2), mark([5.36, 0.38], 3.29, 0.5, 2), mark([5.26, 4.53], 2.17, 0.75, 3), mark([5.17, 3.28], 2.54, 0.75, 3)] }),
     formal: [
       {
         title: "The cycle",
@@ -23,6 +26,7 @@ export const c07: Concept = {
           t`Spores → gametophyte (n) → gametes (n).`,
           t`Gametes → **fertilization** → zygote (2n) → sporophyte.`,
         ],
+        figure: lifeCycleLoop,
       },
       {
         title: "Types",
@@ -31,6 +35,7 @@ export const c07: Concept = {
           t`**Haplo-diplontic** (land plants, many algae): both phases are multicellular.`,
           t`Which phase dominates differs: gametophyte in mosses, sporophyte in ferns and seed plants.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/life-cycle-types.webp", ratio: 1.574, book: BALBHARATI_XI_BIO, fig: "Fig. 3.12", alt: "The textbook's two types of life cycle, haploid above and diploid below: haplontic, in fungi and some algae, where a haploid single-cell or multicellular organism forms gametes by mitosis, fertilization gives a zygote and meiosis gives spores; haplo-diplontic, in plants and some algae, where a haploid multicellular organism and a diploid multicellular organism alternate through gametes, fertilization, meiosis and spores", marks: [mark([2.69, 0.77], 1.85, 0.93, 1), mark([6.41, 0.83], 1.75, 0.93, 2), mark([7.27, 5.3], 3.6, 0.7, 3), mark([8.85, 0.9], 2.1, 1.42, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c07: Concept = {
         t`It forms spores by meiosis.`,
       ],
       answer: t`The sporophyte`,
+      figure: bookFigure({ src: "/figures/kingdom-plantae/alternation.webp", ratio: 1.211, book: BALBHARATI_XI_BIO, fig: "Fig. 3.11", alt: "The textbook's alternation of generations: a circle whose upper half is the sporophyte phase and lower half the gametophyte phase; the sporophyte (2n) undergoes meiosis to form spores (1n), which grow into the gametophyte (1n); it forms gametes (1n), and fertilization gives the zygote (2n), which grows into the sporophyte", marks: [mark([3.28, 7.56], 2.91, 0.5, 1), mark([8.84, 3.74], 1.2, 0.42, 2)] }),
     },
     visualSpec: t`A loop: sporophyte, meiosis, spores, gametophyte, gametes, fertilization, zygote.`,
   },
