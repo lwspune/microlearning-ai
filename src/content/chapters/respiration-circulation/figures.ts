@@ -56,11 +56,11 @@ export const surfacesIdea = fig(
     arrow([1.35, 2.55], [0.3, 2.1], 1),
     text([0.3, 2.1], "CO₂", "s", 1),
     box([2.2, 0.9], 3.4, "Body surface", 2, "good"),
-    box([7.5, 4.2], 4.8, "Large: special organs", 2),
-    arrow([6.5, 3.8], [6.1, 2.9], 3),
-    arrow([8.5, 3.8], [8.7, 2.9], 3),
-    box([5.95, 2.5], 2.9, "Water: gills", 3, "good"),
-    box([8.7, 2.5], 2.5, "Air: lungs", 3, "good"),
+    box([7.25, 4.2], 4.8, "Large: special organs", 2),
+    arrow([6.25, 3.8], [5.9, 2.9], 3),
+    arrow([8.25, 3.8], [8.6, 2.9], 3),
+    box([5.85, 2.5], 2.7, "Water: gills", 3, "good"),
+    box([8.6, 2.5], 2.3, "Air: lungs", 3, "good"),
   ],
 );
 
@@ -287,15 +287,15 @@ export const openClosed = fig(
     arrow([2.0, 4.05], [1.4, 3.35], 1),
     arrow([3.6, 3.35], [3.0, 4.05], 1),
     { kind: "area", points: [[0.4, 1.9], [4.6, 1.9], [4.6, 3.3], [0.4, 3.3]], label: "Haemocoel", tone: "muted", step: 1 },
-    text([2.5, 1.0], "Low pressure", "n", 3),
+    text([2.5, 0.8], "Low pressure", "n", 3),
     text([7.5, 5.3], "Closed", "n", 2, "accent"),
     box([7.5, 4.4], 1.6, "Heart", 2),
     path([[8.3, 4.4], [9.5, 4.4], [9.5, 2.0], [5.5, 2.0], [5.5, 4.4], [6.7, 4.4]], 2),
     arrow([9.5, 3.6], [9.5, 2.7], 2),
     arrow([5.5, 2.8], [5.5, 3.7], 2),
     text([7.5, 2.0], "capillaries", "s", 2),
-    text([7.5, 1.0], "High pressure", "n", 3, "good"),
-    text([7.5, 0.4], "Haemoglobin", "n", 3, "good"),
+    text([7.5, 0.8], "High pressure", "n", 3, "good"),
+    text([7.5, 0.15], "Haemoglobin", "n", 3, "good"),
   ],
 );
 
@@ -326,7 +326,7 @@ export const singleDouble = fig(
 // ---- C06 Blood: plasma, RBCs, platelets ---------------------------------------------------------------------
 
 export const centrifugedBlood = fig(
-  "A centrifuged tube of blood: straw-coloured plasma, 55%, on top (90% water, 7 to 8% proteins), a thin band, and red blood cells, 44%, at the bottom. Beside it a red blood cell seen face on, with no nucleus. Haematocrit is the RBC volume divided by the total volume",
+  "A centrifuged tube of blood: straw-coloured plasma, 55%, on top (90% water, 7 to 8% proteins), a thin band, and red blood cells, 44%, at the bottom. Beside it a plain circle for a red blood cell, labelled no nucleus. Haematocrit is the RBC volume divided by the total volume",
   6.0,
   [
     box([2.4, 4.275], 2.4, "Plasma 55%", 1, undefined, 2.75),
@@ -335,7 +335,6 @@ export const centrifugedBlood = fig(
     { kind: "area", points: [[1.2, 2.8], [3.6, 2.8], [3.6, 2.9], [1.2, 2.9]], tone: "muted", step: 2 },
     box([2.4, 1.7], 2.4, "RBCs 44%", 2, "bad", 2.2),
     { kind: "circle", centre: [8.4, 4.4], r: 0.8, tone: "bad", step: 2 },
-    { kind: "circle", centre: [8.4, 4.4], r: 0.35, tone: "bad", dashed: true, step: 2 },
     text([8.4, 3.4], "RBC: no nucleus", "s", 2),
     line([0.9, 0.6], [0.9, 2.8], 3, "bad"),
     line([0.5, 0.6], [0.5, 5.65], 3, "accent"),
@@ -380,11 +379,46 @@ export const wbcCount = fig(
     text([wbcX(5000), 1.25], "5000", "s", 1),
     text([wbcX(11000), 1.25], "11000", "s", 1),
     { kind: "point", at: [wbcX(3000), 1.5], label: "3000", labelAt: "n", tone: "bad", step: 2 },
-    text([wbcX(3000), 1.25], "Leucopenia", "s", 2, "bad"),
+    text([wbcX(3000), 2.15], "Leucopenia", "n", 2, "bad"),
   ],
 );
 
 // ---- C08 Heart structure ------------------------------------------------------------------------------------
+
+// The book's Figs. 8.19 to 8.21 are too wide to read on a phone (labels about 9 px), so these slides get schematics.
+export const heartIdea = fig(
+  "A schematic heart: a double-layered pericardium round four chambers; the right atrium above the right ventricle on the left of the picture, the left atrium above the left ventricle on the right; the tricuspid valve between the right chambers and the bicuspid valve between the left ones, with arrows showing blood passing down from atrium to ventricle",
+  7.3,
+  [
+    { kind: "ellipse", centre: [5.0, 3.45], rx: 4.8, ry: 3.3, step: 1 },
+    { kind: "ellipse", centre: [5.0, 3.45], rx: 4.55, ry: 3.1, step: 1 },
+    text([5.0, 6.8], "Pericardium", "n", 1, "accent"),
+    box([3.25, 4.9], 3.1, "Right atrium", 2, "muted", 1.2),
+    box([6.75, 4.9], 3.1, "Left atrium", 2, "bad", 1.2),
+    box([3.25, 2.35], 3.1, "Right ventricle", 2, "muted", 1.9),
+    box([6.75, 2.35], 3.1, "Left ventricle", 2, "bad", 1.9),
+    box([2.95, 3.8], 2.1, "Tricuspid", 3, "accent", 0.5),
+    box([7.05, 3.8], 2.1, "Bicuspid", 3, "accent", 0.5),
+    arrow([4.35, 4.25], [4.35, 3.35], 3),
+    arrow([5.65, 4.25], [5.65, 3.35], 3),
+  ],
+);
+
+const valveRow = (y: number, place: string, valve: string, step: number): FigureElement[] => [
+  box([3.1, y], 5.8, place, step, "muted", 0.65),
+  box([8.0, y], 3.6, valve, step, "accent", 0.65),
+];
+export const heartValves = fig(
+  "A table of the heart's valves: between the right atrium and ventricle, tricuspid; between the left atrium and ventricle, bicuspid (mitral); at the openings into the aorta and pulmonary trunk, semilunar; at the opening of the inferior vena cava, Eustachian; at the opening of the coronary sinus, Thebesian",
+  5.7,
+  [
+    ...valveRow(5.0, "Right atrium → ventricle", "Tricuspid", 1),
+    ...valveRow(4.15, "Left atrium → ventricle", "Bicuspid (mitral)", 1),
+    ...valveRow(3.0, "Aorta, pulmonary trunk", "Semilunar", 2),
+    ...valveRow(1.85, "Inferior vena cava opening", "Eustachian", 3),
+    ...valveRow(1.0, "Coronary sinus opening", "Thebesian", 3),
+  ],
+);
 
 export const heartChambers = fig(
   "The heart's four chambers as boxes: the right atrium passes blood to the right ventricle, which sends it by the pulmonary artery to the lungs; the pulmonary veins bring it back to the left atrium, which passes it to the left ventricle, which sends it by the aorta to the body; the vena cava returns it to the right atrium",
@@ -421,7 +455,7 @@ export const cuspidValve = fig(
     line([7.0, 4.4], [9.0, 4.4], undefined, "muted"),
     line([3.0, 4.4], [4.9, 3.7]),
     line([7.0, 4.4], [5.1, 3.7]),
-    text([5.0, 3.95], "Valve cusps", "n"),
+    text([7.3, 3.9], "Valve cusps", "e"),
     arrow([5.0, 2.0], [5.0, 3.2], undefined, "bad"),
     line([4.6, 3.85], [4.0, 2.0], 1, "accent"),
     line([3.8, 4.1], [3.6, 2.0], 1, "accent"),
@@ -432,10 +466,31 @@ export const cuspidValve = fig(
     { kind: "area", points: [[5.6, 1.0], [6.8, 1.0], [6.5, 2.0], [5.9, 2.0]], tone: "bad", step: 2 },
     line([1.0, 1.0], [9.0, 1.0], undefined, "muted"),
     text([5.0, 0.8], "Papillary muscles", "s", 2, "bad"),
+    text([8.2, 1.2], "Ventricle", "n"),
   ],
 );
 
 // ---- C09 Cardiac cycle and ECG ------------------------------------------------------------------------------
+
+const nodeY = [6.3, 5.2, 4.1, 3.0, 1.9, 0.8];
+export const conductingSystem = fig(
+  "A flowchart of the heart's conducting system: the SA node, the pacemaker in the right atrium, passes the impulse to the AV node, then the bundle of His down the septum, the right and left bundle branches and the Purkinje fibres in the ventricle walls; then the ventricles contract, one cardiac cycle",
+  7.0,
+  [
+    box([3.0, nodeY[0]], 4.6, "SA node: pacemaker", 1, "bad", 0.6),
+    text([5.6, nodeY[0]], "in right atrium", "e", 1),
+    box([3.0, nodeY[1]], 4.6, "AV node", 2, undefined, 0.6),
+    box([3.0, nodeY[2]], 4.6, "Bundle of His", 2, undefined, 0.6),
+    text([5.6, nodeY[2]], "down the septum", "e", 2),
+    box([3.0, nodeY[3]], 4.6, "Right + left branches", 2, undefined, 0.6),
+    box([3.0, nodeY[4]], 4.6, "Purkinje fibres", 2, undefined, 0.6),
+    text([5.6, nodeY[4]], "in ventricle walls", "e", 2),
+    ...[0, 1, 2, 3].map((i) => arrow([3.0, nodeY[i] - 0.3], [3.0, nodeY[i + 1] + 0.3], 2)),
+    arrow([3.0, nodeY[4] - 0.3], [3.0, nodeY[5] + 0.3], 3),
+    box([3.0, nodeY[5]], 4.6, "Ventricles contract", 3, "good", 0.6),
+    text([5.6, nodeY[5]], "one cardiac cycle", "e", 3, "good"),
+  ],
+);
 
 const tX = (t: number) => r2(2.4 + t * 9); // 0 to 0.8 s along x 2.4 to 9.6
 export const cardiacCycle = fig(
@@ -553,8 +608,8 @@ export const bpReading = fig(
     text([0.9, B0 + 140 * 0.03], "140", "w", 2, "bad"),
     text([0.9, B0 + 90 * 0.03], "90", "w", 2, "bad"),
     text([9.5, B0 + 140 * 0.03 - 0.25], "140/90: high", "sw", 2, "bad"),
-    bar(6.3, 150, 2, "bad"),
-    bar(7.7, 95, 2, "bad"),
-    text([7.0, 0.7], "Reading", "s", 2),
+    bar(5.6, 150, 2, "bad"),
+    bar(7.0, 95, 2, "bad"),
+    text([6.3, 0.7], "Reading", "s", 2),
   ],
 );

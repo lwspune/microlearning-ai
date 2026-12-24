@@ -1,6 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
-import { cardiacCycle, cardiacOutput, ecgTrace } from "../figures.ts";
+import { cardiacCycle, cardiacOutput, conductingSystem, ecgTrace } from "../figures.ts";
 
 const t = String.raw;
 
@@ -17,7 +16,7 @@ export const c09: Concept = {
       t`The **SA node** is the pacemaker; impulses pass via the AV node, bundle of His and Purkinje fibres.`,
       t`One beat is one **cardiac cycle**.`,
     ],
-    figure: bookFigure({ src: "/figures/respiration-circulation/conducting-system.webp", ratio: 2.296, book: BALBHARATI_XII_BIO, fig: "Fig. 8.21", alt: "The textbook's conducting system of the heart: the SA node in the right atrium, the AV node, the bundle of His, the right and left bundle branches and the Purkinje fibres in the ventricle walls", marks: [mark([1.86, 3.02], 2.42, 0.15, 1), mark([1.67, 2.59], 3.11, 0.15, 2), mark([1.78, 1.965], 2.58, 0.42, 2), mark([8.96, 0.45], 1.68, 0.27, 2)] }),
+    figure: conductingSystem,
     formal: [
       {
         title: "Cardiac cycle (0.8 s)",

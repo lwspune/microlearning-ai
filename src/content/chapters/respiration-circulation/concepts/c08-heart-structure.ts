@@ -1,6 +1,6 @@
 import type { Concept } from "../../../types.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
-import { cuspidValve, heartChambers } from "../figures.ts";
+import { heartChambers, heartIdea, heartValves } from "../figures.ts";
 
 const t = String.raw;
 
@@ -17,7 +17,7 @@ export const c08: Concept = {
       t`Two thin-walled atria receive blood; two ventricles pump it.`,
       t`Valves keep blood flowing one way.`,
     ],
-    figure: bookFigure({ src: "/figures/respiration-circulation/heart-anterior.webp", ratio: 2.022, book: BALBHARATI_XII_BIO, fig: "Fig. 8.19", alt: "The textbook's human heart from the front: right and left atria above, right and left ventricles below, with the aorta, pulmonary trunk, venae cavae, pulmonary arteries and veins, and coronary vessels", marks: [mark([1.27, 1.19], 1.25, 0.23, 2), mark([8.24, 2.01], 1.16, 0.23, 2), mark([1.41, 0.49], 1.46, 0.23, 2), mark([8.31, 1.0], 1.33, 0.23, 2)] }),
+    figure: heartIdea,
     formal: [
       {
         title: "Chambers",
@@ -30,7 +30,7 @@ export const c08: Concept = {
       },
       {
         title: "Valves",
-        figure: bookFigure({ src: "/figures/respiration-circulation/heart-internal.webp", ratio: 2.326, book: BALBHARATI_XII_BIO, fig: "Fig. 8.20", alt: "The textbook's heart cut open: the four chambers, the tricuspid and bicuspid (mitral) valves held by chordae tendinae to papillary muscles, the pulmonary semilunar valve, and the great vessels", marks: [mark([1.51, 1.48], 1.52, 0.23, 1), mark([8.65, 1.95], 2.29, 0.23, 1), mark([8.45, 1.095], 1.72, 0.52, 1), mark([1.41, 3.23], 2.65, 0.23, 2)] }),
+        figure: heartValves,
         points: [
           t`**Tricuspid** (right) and **bicuspid** (left) between atria and ventricles, held by **chordae tendinae** to papillary muscles.`,
           t`**Semilunar** valves at the aorta and pulmonary trunk.`,
@@ -39,7 +39,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
-      figure: cuspidValve,
+      figure: bookFigure({ src: "/figures/respiration-circulation/heart-internal.webp", ratio: 2.326, book: BALBHARATI_XII_BIO, fig: "Fig. 8.20", alt: "The textbook's heart cut open: the four chambers, the tricuspid and bicuspid (mitral) valves held by chordae tendinae to papillary muscles, the pulmonary semilunar valve, and the great vessels", marks: [mark([8.45, 1.095], 1.72, 0.45, 1)] }),
       prompt: t`Why don't the cuspid valves flip back into the atria?`,
       steps: [
         t`Chordae tendinae hold the cusps.`,

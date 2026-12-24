@@ -21,7 +21,7 @@ export const c07: Concept = {
     formal: [
       {
         title: "WBCs",
-        figure: bookFigure({ src: "/figures/respiration-circulation/agranulocytes.webp", ratio: 1.706, book: BALBHARATI_XII_BIO, fig: "Fig. 8.15", alt: "The textbook's agranulocytes: a small lymphocyte with a large round nucleus, and a larger monocyte with a bean-shaped nucleus", marks: [mark([7.42, 0.39], 3.24, 0.58, 2)] }),
+        figure: bookFigure({ src: "/figures/respiration-circulation/agranulocytes.webp", ratio: 1.585, book: BALBHARATI_XII_BIO, fig: "Fig. 8.15", alt: "The textbook's agranulocytes: a small lymphocyte with a large round nucleus, and a larger monocyte with a bean-shaped nucleus", marks: [mark([7.26, 0.5], 3.44, 0.62, 2)] }),
         points: [
           t`WBCs leave capillaries by **diapedesis**.`,
           t`**Monocytes** are the largest; they become macrophages.`,

@@ -21,7 +21,7 @@ export const c01: Concept = {
     formal: [
       {
         title: "A good surface",
-        figure: bookFigure({ src: "/figures/respiration-circulation/alveolus-exchange.webp", ratio: 1.001, book: BALBHARATI_XII_BIO, fig: "Fig. 8.6", alt: "The textbook's alveolus wrapped in a capillary: oxygen diffuses from the alveolar air into the red blood cells and carbon dioxide diffuses out, across a moist surface fluid and a thin respiratory membrane", marks: [mark([1.25, 2.175], 1.44, 0.9, 1), mark([1.2, 3.775], 2.13, 0.9, 2), mark([1.01, 6.46], 1.75, 0.43, 3)] }),
+        figure: bookFigure({ src: "/figures/respiration-circulation/alveolus-exchange.webp", ratio: 0.996, book: BALBHARATI_XII_BIO, fig: "Fig. 8.6", alt: "The textbook's alveolus wrapped in a capillary: oxygen diffuses from the alveolar air into the red blood cells and carbon dioxide diffuses out, across a moist surface fluid and a thin respiratory membrane", marks: [mark([1.3, 2.325], 1.44, 0.9, 1), mark([1.24, 3.92], 2.13, 0.9, 2), mark([1.05, 6.59], 1.75, 0.43, 3)] }),
         points: [
           t`**Moist**: gases dissolve before they diffuse.`,
           t`**Thin** and **large** in area.`,
