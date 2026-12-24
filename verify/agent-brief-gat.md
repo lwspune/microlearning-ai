@@ -163,3 +163,8 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   equatorial currents the same lesson names. Define by the essential property and say "usually" for the rest.
 - **Match questions:** list the descriptions out of step with the items, so that the key is not (i) a, (ii) b,
   (iii) c, (iv) d. Keep each letter's count balanced in each position across the options.
+- **A typical figure must hold at the lesson's own extremes:** "the rainy season lasts 100 to 120 days at a place"
+  failed at Jaisalmer, which the same slide set reaches last; "no cyclones form within 5° of the equator" failed at
+  Typhoon Vamei (1.5° N). Give the range for the whole, then the exception, or say "almost never".
+- **Rectangles in a chart (`axes` set):** a `box` there scales its height on the x scale and draws as a thin pill;
+  draw chart rectangles as `area` elements with four corner points.
