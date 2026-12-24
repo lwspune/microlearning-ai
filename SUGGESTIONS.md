@@ -177,12 +177,13 @@ then add `{ course: "neet", exam: "neet", subject: "biology" }`. PLAN.md "Biolog
 **Done 2026-12-23:** PYQ Vault's link step now looks for a biology chapter in Biology, Botany and Zoology (NEET's
 names are unique across the two), and the target is in `PYQVAULT_TARGETS`.
 
-## PYQ Vault errata from NDA Polity and Economics, not yet filed (logged 2026-12-24)
+## PYQ Vault errata from NDA Polity and Economics, filed 2026-12-24
 
-Found while drafting and fact-checking wave 1 (PLAN.md "NDA General Ability and Computer Science"); waiting for the
-owner's word before filing them as PYQ Vault `question_reports`. Five wrong keys (marked); the rest are solutions,
+Found while drafting and fact-checking wave 1 (PLAN.md "NDA General Ability and Computer Science"). Filed on the
+owner's word ("Yes", 2026-12-24) as 25 PYQ Vault `question_reports`, all open; the five wrong keys are 2361d7e9,
+7c89fb1a, ad28154c, ef733826 and 5d48a9d4. The constituent-assembly symbol row was checked (Laxmikanth: elephant). Five wrong keys (marked); the rest are solutions,
 stems or options. Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
-- nda/indian-constitution-making-foundation-and-amendments/practice 0e06b12f: solution says the Constituent Assembly's symbol was the Ashoka Chakra; standard answer (Laxmikanth) is the elephant. Unverified: check before filing.
+- nda/indian-constitution-making-foundation-and-amendments/practice 0e06b12f: solution says the Constituent Assembly's symbol was the Ashoka Chakra; standard answer (Laxmikanth) is the elephant.
 - nda/indian-constitution-making-foundation-and-amendments/practice 2134518b: statement 3 says the Preamble was "considered the basic structure" in Kesavananda (the case held it is part of the Constitution); statement 4 credits the three kinds of justice to the Russian Revolution. Key rests on loose statements.
 - nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 433a792a: solution says only Delhi and Puducherry among UTs have Rajya Sabha seats; Jammu and Kashmir has had seats since 2019. Key still right.
 - nda/government-structure-parliament-judiciary-and-constitutional-bodies/practice 8b12fe38: key "relinquish his seat as soon as he is elected"; Article 59(1) vacates the seat on the date he enters office. Best of the four options, but loose.
@@ -207,6 +208,38 @@ stems or options. Refs are `<exam>/<chapter>/<year month | practice> <question i
 - **Wrong key as printed** nda/world-polity-democracy-and-international-relations/2025 Apr e265edf1: key C (1, 2 and 3), but statement 3 reads "accountability of the ruled to the ruler", so as printed the key is A (1 and 2 only). Fix statement 3's misprint (the rulers' accountability to the people).
 - nda/world-polity-democracy-and-international-relations/practice 175dc3ea: key D (all three monarchy features) holds only for an absolute monarchy; the stem should say "absolute monarchy".
 - nda/world-polity-democracy-and-international-relations/practice 4cd00266: key right; solution says the 1954 India–China agreement was "signed by Nehru and Zhou Enlai"; it was signed by their envoys (N. Raghavan and Chang Han-fu).
+
+## PYQ Vault errata from NDA History, NOT filed (logged 2026-12-24)
+
+Found while drafting and fact-checking wave 2 (PLAN.md "NDA General Ability and Computer Science"). Not filed: filing
+needs the owner's word. Rows marked "verify before filing" are the drafter's doubts that no fact-check confirmed.
+Refs are `<exam>/<chapter>/<year month | practice> <question id prefix>`.
+- nda/medieval-india/practice 310ccf50: stem names the Sultan "Nasiruddin Muhammad Tughlaq"; he is Nasiruddin Mahmud (its own solution says so). Key (Timur) right.
+- nda/medieval-india/practice 89b1b04b: keys "first Delhi Sultan to fix land revenue in cash" (Alauddin) as true; doubtful (Alauddin took much of the doab's revenue in kind). Verify before filing.
+- nda/modern-india/practice 7f845ce8: key (Fort St George) right; solution dates its founding to 1644 (the fort was finished then; the settlement and building began in 1639). Minor.
+- nda/modern-india/practice 7c641b8b: keyed "1 only" with "the first to start a joint-stock company to trade with India were the Dutch" as true; disputed (the English company of 1600 was already joint-stock; the VOC had the first permanent joint stock). Verify before filing.
+- **Wrong key** nda/modern-india/practice 1b76405e: key "Both (1) and (2)"; right is "(2) only". Statement 1 calls the subsidiary alliance a "non-intervention policy"; it was the opposite (a Resident at court, control of foreign dealings; Wellesley replaced Shore's non-intervention). Solution repeats it.
+- nda/modern-india/practice c889ca87: key "both" can stand but statement 1 is only partly true (the Nizam joined Haidar Ali in 1767). Minor; verify before filing.
+- nda/medieval-india/practice c743c4d9: key (Shah Alam II) stands, but "at the time of Abdali's invasion" is ambiguous (he invaded several times from 1748, under four emperors), and options A (Bahadur Shah I) and C (Shah Alam I) are the same person. Tie the stem to the third battle of Panipat (1761) and replace one option.
+- nda/ancient-india/practice d90b4b49: key Bimbisara is arguable (NCERT names Ajatashatru too, an option); solution says Bimbisara fortified the village that became Pataliputra (tradition: Ajatashatru) and calls him "the first emperor of India".
+- nda/ancient-india/2023 Apr 49a326c1: "established Pataliputra as the capital", key Ajatashatru; its own solution says Udayin moved it (tradition). Contested; reword or rekey.
+- nda/modern-india/2020 Apr 9ce620b2: key A stands, but option D ("land earmarked for locating settled agriculturists") is arguably also true (Themes III: the Santhals were settled in the Damin-i-Koh as settled plough farmers). Minor.
+- nda/modern-india/practice b3677684 (AITUC): keyed "1 only", but statement 1 says Tilak led its founding; he died in August 1920, before AITUC's founding in October 1920; statement 2 (ILO 1915) is false (1919). Likely "neither". Verify before filing.
+- nda/modern-india/practice 6d621084: statement 1 dates the "Religious Disabilities Act" to 1856; usually the Caste Disabilities Removal Act, 1850. Verify before filing.
+- nda/modern-india/practice c321cd57: names Agra as a centre led by Begum Hazrat Mahal (she led at Lucknow). Doubtful; verify before filing.
+- nda/medieval-india/practice ffdfa2d0: keys "Sachiv : Home Minister" as correct; the Sachiv (Shurunavis) handled royal correspondence. Doubtful; verify before filing.
+- **No key** nda/ancient-india/2025 Sep f1c9602b (Senguttuvan): no option is starred, and the right answer ("a Chera king") is not among the four options.
+- **Wrong key** nda/ancient-india/practice 04512b20: key "(1) only"; right is "Neither (1) nor (2)". Sri Gupta founded the dynasty (Chandragupta I was its first great king), and the Allahabad prashasti records Samudragupta's conquests. Confirmed by fact-check.
+- **Doubtful key** nda/medieval-india/practice ac1439d7: key D ("broad-based social partition"), but B ("gave equal respect to other religions") is plainly not correct: NCERT 12 says the Alvar and Nayanar hymns were hostile to Buddhists and Jainas. Two options are "not correct"; B is the better key. Confirmed by fact-check.
+- **Low priority, solution text** nda/world-history/2023 Apr 7afcfd74: key Copernicus is right, but the solution says he proved the model "mathematically". Suggested: "Copernicus proposed the heliocentric model (1543); later work by Kepler, Galileo and Newton supported it." File only alongside the others.
+- **Wrong key, no right option** nda/medieval-india/practice 323e42b1: keys B "Chalukyas, Pallavas and Pandyas" for the tripartite struggle; it was the Gurjara-Pratiharas, Palas and Rashtrakutas over Kanauj, which is not among the four options. Needs new options. Confirmed by fact-check.
+- **Doubtful key** nda/modern-india/practice 54841679: keys the Lucknow session 1916 as where Tilak said "Swaraj is my birthright"; the slogan is tied to his 1916 Home Rule speeches (Belgaum, Ahmednagar) or earlier Kesari writing, not clearly to a Congress session. Verify before filing.
+- **Wrong key** nda/modern-india/practice 57bcbaac (Alipore): key "Both 1 and 2"; right is "Only 1". Khudiram and Chaki were not Alipore accused (Chaki was dead; Khudiram was tried separately at Muzaffarpur). Confirmed by fact-check.
+- **Wrong premise** nda/modern-india/practice a18f7ce7: pairs Kalpana Datt with "During life imprisonment"; she was released in 1939 and died in 1995. The key letter (B) is still the only consistent code. Confirmed by fact-check.
+- **Wording** nda/medieval-india/practice 21fdc62d (vetti): statement B merges vetti (forced labour) and kadamai (land revenue) into one tax. Key stands. Low priority.
+- **Wrong key** nda/modern-india/practice 233a45a3: key A; right is D. Statement I is false (the Nehru Committee was set up by the All Parties Conference to draft a constitution, not to create linguistic provinces); statement II is true (the report recommended linguistic provinces). Confirmed by fact-check.
+- **Doubtful key** nda/modern-india/2024 Sep 48316262: key "Neither"; statement 1 ("Gandhiji, in 1948, had argued for linguistic reorganisation") is defensible as true (Harijan, 1 February 1948; his remarks of 25 January 1948), so "1 only" is likely right. Check the official UPSC key before filing.
+- **Ambiguous** nda/modern-india/2017 Sep 461714d7: key "Union of States" for the Cabinet Mission plan follows the plan's own wording, but "Confederation" (NCERT: "a loose three-tier confederation") is among the options and defensible. Flag as ambiguous.
 
 ## Two stale tests, failing on main before NDA GAT (logged 2026-12-24)
 

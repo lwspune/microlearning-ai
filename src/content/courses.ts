@@ -79,6 +79,7 @@ export const SUBJECTS: Record<SubjectId, string> = {
   biology: "Biology",
   polity: "Polity",
   economics: "Economics",
+  history: "History",
 };
 
 export const STANDARD_TITLE: Record<Standard, string> = { 9: "Std IX", 10: "Std X", 11: "Std XI", 12: "Std XII" };
@@ -1178,6 +1179,12 @@ export const courses: Course[] = [
       { chapter: "rights-and-local-government", title: "Fundamental Rights, DPSP and Local Governance" },
       { chapter: "world-polity", title: "World Polity, Democracy and International Relations" },
       { chapter: "indian-economy", title: "Indian Economy" },
+      // Wave 2: History. The pool chapters already carry PYQ Vault's names; NCERT teaches Indian history in Class 12
+      // (Themes in Indian History) and world history in Class 11 (Themes in World History).
+      { chapter: "ancient-india" },
+      { chapter: "medieval-india" },
+      { chapter: "modern-india" },
+      { chapter: "world-history" },
     ],
   },
   { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },

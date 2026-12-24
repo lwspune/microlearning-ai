@@ -64,3 +64,43 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   alone. Name the article each line belongs to.
 - **Near-duplicate pairs and the one hedged option:** when two options differ in one phrase and the rest are absolutes
   ("every", "all", "can"), the key stands out. Give every option the same shape and hedge a wrong one too.
+
+## History (wave 2)
+- **Authority:** NCERT Class 12 "Themes in Indian History" Parts I–III and Class 11 "Themes in World History", then
+  Class 6–8 "Our Pasts" and Class 9–10 "India and the Contemporary World". Spell names as NCERT does (Rammohun Roy,
+  Faxian, Xuanzang, Brihadeshvara, Ibn Battuta). BCE/CE, as NCERT writes them.
+- **Dates:** teach a date only where the books agree (1526, 1757, 1857, 1885, 1905, 1919, 1942). Where historians
+  differ (the Buddha's life, early dynasties), write "c." or teach the century, and never make a disputed date the key.
+- **Chronology items:** at most 4 events; the key is the right order, and each wrong order swaps the pair a stated
+  mix-up confuses (Non-Cooperation before Civil Disobedience, Simon Commission before Lahore 1929). Put the years in
+  the solution, not the stem.
+- **Who founded / wrote / led:** wrong options are contemporaries from the same movement or age (Gokhale for Tilak,
+  Abul Fazl for Badauni), never names from another era a student can rule out by period alone.
+- **Leave out:** "the first" and "the youngest" claims the books don't make, quotation-identification unless the quote
+  and its speaker are in NCERT or beyond dispute, and trivia such as a jail's or a newspaper's founding year unless the
+  pack asks it in several papers.
+- **"Founded" vs "led" vs "revived":** say which (Rammohun Roy founded the Brahmo Sabha; Debendranath Tagore led the
+  Brahmo Samaj later; Dayananda founded the Arya Samaj). Mixing these is the most common slip in history keys.
+- **Chronology counting cue (first history fact-check, 2026-12-24):** take the most common number in each position
+  across the four options; if those spell the key, a student can find it without knowing a date. Change one wrong
+  order so the positional majority spells a distractor (or nothing). Check this before finishing every order item.
+- **Hedge what the books hedge:** a "standard ratio", not "one ratio"; "had once been slaves", not "began life as
+  slaves" (Iltutmish and Balban were born free and enslaved later). A key that is the one hedged, longest option among
+  absolutes gives itself away: trim it to the others' length.
+- **Statement items, balanced (caught in four history drafts):** in "which statements are correct", every statement must
+  appear in the same number of options (with three statements: "1 and 2", "2 and 3", "1 and 3", "1, 2 and 3", each
+  statement three times). If one statement shows up less often, counting gives the key.
+- **The odd one out:** if every wrong option shares a word or frame ("…alone", "from the very start", "only under…")
+  and the key doesn't, the key stands out. Vary the wrong options' wording, or give the key the shared frame too.
+- **Not the all-inclusive key (later history fact-checks, 2026-12-24):** "1, 2 and 3" or "both" as the key is the option
+  that contains the others. Make one statement false (a real misconception) so the key is a two-statement option, and
+  keep each statement in three options.
+- **No opposite pair:** two options that say opposite things ("women fought in his group" / "his group kept women out";
+  "cut from one rock" / "built of blocks") leave only two candidates. Change one of them to another misconception.
+- **No word shared only by the key and one distractor:** a name or word in just those two ("Mathura", "Nizamuddin",
+  "Luther", "Chauri Chaura") narrows the choice to two. Put it in a third option or take it out of the key. The same
+  goes for a format only the key has (the only full date, the only month).
+- **Spread the keys:** across a concept's six items the correct letter should not sit on one or two letters (C, D, C,
+  C, C, D). Reorder options; texts, tags and values stay the same.
+- **The tag's text must cover the option:** if a wrong option's mistake isn't in its misconception's `mistake` text,
+  widen the text or change the option.
