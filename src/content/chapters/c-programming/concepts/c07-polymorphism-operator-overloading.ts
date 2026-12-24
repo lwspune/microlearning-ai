@@ -73,10 +73,10 @@ const virtualFigure: Figure = {
     { kind: "vector", from: [7, 5.2], to: [9.9, 5.2], tone: "accent", step: 2 },
     { kind: "label", at: [18.6, 5.2], label: "runs B::show()", labelAt: "e", tone: "accent", step: 2 },
     { kind: "box", at: [14, 8.0], w: 8, h: 1.6, label: "A object", step: 3 },
-    { kind: "vector", from: [7, 5.8], to: [9.9, 7.8], dashed: true, step: 3 },
+    { kind: "vector", from: [7, 5.8], to: [9.9, 7.8], step: 3 },
     { kind: "label", at: [18.6, 8.0], label: "runs A::show()", labelAt: "e", step: 3 },
     { kind: "box", at: [14, 2.4], w: 8, h: 1.6, label: "C object", step: 3 },
-    { kind: "vector", from: [7, 4.6], to: [9.9, 2.6], dashed: true, step: 3 },
+    { kind: "vector", from: [7, 4.6], to: [9.9, 2.6], step: 3 },
     { kind: "label", at: [18.6, 2.4], label: "runs C::show()", labelAt: "e", step: 3 },
   ],
 };
