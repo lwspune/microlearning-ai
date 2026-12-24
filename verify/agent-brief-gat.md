@@ -194,7 +194,7 @@ numbers as "Article 352"; amendments as "the 42nd Amendment (1976)". A short tim
   words, written by you; it may serve two or three items, each stem repeating it), and the question after it.
 - **Showing the tested part:** bold the word or phrase being tested (`**amiable**`). For spotting errors, write the
   sentence in the stem with its parts marked `(a) … (b) … (c) …`, and make the options the parts plus "No error"
-  (`a`, `b`, `c`, `no_error`, each with `text=`). For PQRS, give the parts as `P: …`, `Q: …` lines and options as orders
+  (`part_a`, `part_b`, `part_c`, `no_error`, each with `text=`). For PQRS, give the parts as `P: …`, `Q: …` lines and options as orders
   (`qprs` with `text="Q P R S"`).
 - **Methods are lessons too.** Vocabulary, idioms, reading, cloze and rearrangement concepts teach a method (break the
   word into parts, test each option in the sentence, find the pronoun's noun). The hook shows the method winning on a
