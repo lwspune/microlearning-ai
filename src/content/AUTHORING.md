@@ -119,8 +119,12 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
     with `axes: "none"`, and keep round shapes out of a chart (the validator
     refuses them). A pie diagram is not a chart: `axes: "none"` and sectors.
 30. **[S]** Text subjects are taught with pictures too (owner, 2026-12-24:
-    "visualization should have been the major component"). Three elements,
-    all with `axes: "none"`:
+    "visualization should have been the major component"). **Where a figure
+    comes from, in this order** (owner, 2026-12-24, to keep copyright risk
+    low): (1) draw it ourselves with the elements below; (2) only if a
+    drawing would not be good enough (a real organ, a photograph), a free
+    public image: public domain, or CC BY with its credit; (3) the textbook's
+    figure as a last resort. Three elements, all with `axes: "none"`:
     - **Textbook pictures.** `{ kind: "image", src, at, w, h }` draws a
       figure cropped off the book (`python scripts/crop-figure.py <pdf>
       <page> <x0> <y0> <x1> <y1> public/figures/<chapter>/<name>.webp`,
@@ -128,10 +132,10 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
       (the script prints w/h): `view: { x: [0, 10], y: [0, 10 / ratio] }`,
       `at: [0, 10 / ratio]`, `w: 10`. A figure with a picture needs
       `credit: { text: "Balbharati Std XII Biology, Fig. 8.18", from:
-      "textbook" }`, printed under it. Use the figure students must draw in
-      the exam (owner's decision, 2026-12-24), whole, with the book's own
-      labels; add `box` or `point` elements on top, with steps, to point at
-      the part a slide talks about.
+      "textbook" }` (or `from: "library"` for a public image), printed under
+      it. Use it whole, with its own labels; add `box` or `point` elements on
+      top, with steps, to point at the part a slide talks about. Draw with the
+      book's labels and terms even when the drawing is ours.
     - **Boxes.** `{ kind: "box", at, w, h, label }` is a rectangle centred at
       `at` with its label inside on one line: flowchart steps (joined by
       `vector`s), timeline bands, pyramid tiers, comparison columns. The

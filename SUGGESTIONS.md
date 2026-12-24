@@ -297,6 +297,8 @@ have to draw in exam. Also this is for education." The Balbharati Biology chapte
 2-3x is sharp (checked on Fig. 8.18/8.19, heart). PYQ Vault's BIOLOGY_FIGURE_BRIEF.md crops by page-fraction boxes,
 about 43 book figures so far (the rendered pages are no longer on disk). Each figure carries its credit ("Balbharati Std
 XII Biology, Fig. 8.18") and a source field, so every textbook figure can be switched off at once if ever needed.
+Owner, 2026-12-24, after the pilot sheet: "draw our own, if they are not good then free publicly available and lastly
+textbook. This will help minimise copyright issues." The Photosynthesis pilot was redrawn on that basis.
 
 ## Also parked (details in PLAN.md)
 
