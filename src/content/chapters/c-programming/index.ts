@@ -1,5 +1,6 @@
 import type { Chapter } from "../../types.ts";
 import { c01 } from "./concepts/c01-oop-concepts.ts";
+import { c02 } from "./concepts/c02-cpp-basics.ts";
 import { c03 } from "./concepts/c03-classes-objects.ts";
 import { graph } from "./graph.ts";
 
@@ -11,5 +12,5 @@ export const cProgramming: Chapter = {
   // MSBSHSE Std XII Computer Science syllabus, taught from Balagurusamy's Object-Oriented Programming with C++ (no MH textbook on disk; owner, 2026-12-24: "use the standard references"). PLAN.md "NDA General Ability and Computer Science", wave 5.
   standard: 12,
   graph,
-  concepts: [c01, c03],
+  concepts: [c01, c02, c03],
 };
