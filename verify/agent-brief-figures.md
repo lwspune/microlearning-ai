@@ -26,6 +26,16 @@ The lessons were written without pictures; the owner wants visualisation to be a
   flowers and embryos, life cycles drawn as pictures, pathways with many labelled compounds. Owner: "use books one
   until a better AI model comes which can handle such complex images." Students draw and label these in the exam.
 
+## The books
+- **Std XII** (Balbharati Biology): one PDF per chapter in
+  `C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\State-Board\04. 12th\Biology\NN_*.pdf`.
+- **Std XI** (Balbharati Biology): `C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\State-Board\03. 11th\Bio\SB_11th_Bio.pdf`.
+  **PDF page = book page + 10** (book page 1 is PDF page 11; checked 2026-12-25). Book pages: living-world 1-5,
+  systematics 6-18, kingdom-plantae 19-28, kingdom-animalia 29-43, cell-structure 44-58, biomolecules-bio 59-75,
+  cell-division 76-84, plant-tissues 85-96, morphology-flowering-plants 97-115, animal-tissue 116-126,
+  cockroach 127-137, photosynthesis 138-150, respiration-energy-transfer 151-160, human-nutrition 161-173,
+  excretion-osmoregulation 174-192, skeleton-movement 193-214. Check the chapter's first page before relying on it.
+
 ## Textbook pictures
 1. Look at the book's pages: render a page to PNG in your scratch folder and Read it:
    `python -c "import fitz,sys; d=fitz.open(sys.argv[1]); d[int(sys.argv[2])-1].get_pixmap(matrix=fitz.Matrix(1.3,1.3)).save(sys.argv[3])" "<pdf>" <page> "<scratch>\p<page>.png"`
@@ -67,7 +77,10 @@ The lessons were written without pictures; the owner wants visualisation to be a
    server on :3000; slugs are in `src/content/chapters/<chapter>/graph.ts`). It writes `<slug>-light.png` and
    `-dark.png`; Read the light one. Compare each figure with the book's figure label by label, and each own drawing
    for clashes, cut-off labels and empty space. Fix, then render again. Run it at most 3 times in all (each run opens
-   a browser; the machine is short of memory and disk).
+   a browser; the machine is short of memory and disk). At most 3 runs render at once across all agents: a run may
+   wait for a free slot, so give the command a long timeout (10 minutes) and do not start a second one meanwhile.
+   A slug that fails prints `FAILED <slug>` and the run goes on; re-render only the failed slugs. If the server on
+   :3000 does not answer, never start one yourself: report the unrendered slugs.
 3. Delete your page renders (`p*.png`) when done; keep the final sheets.
 
 ## Report (your final message; the lead reads it, so be brief)
@@ -80,7 +93,7 @@ The lessons were written without pictures; the owner wants visualisation to be a
 
 # Addendum for history, polity and economics chapters
 
-Follow `common-fig.md` with these changes:
+Follow the drafting brief above with these changes:
 - **No textbook crops**: there is no book on disk for these subjects. Every figure is your own drawing; facts come
   from the lesson's own text (never add a fact the lesson does not state; a date or number on a figure must be in the
   lesson's text) and from standard knowledge you are sure of.
@@ -96,36 +109,43 @@ Follow `common-fig.md` with these changes:
   Panchayati Raj. Article numbers only as the lesson gives them.
 - **Economics**: flowcharts (planning and its goals, sectors), comparison tables; a data chart only with numbers the
   lesson itself gives.
-- Report as in `common-fig.md`; there is no book comparison, so say for each figure which lesson point it shows.
+- Report as in the drafting brief; there is no book comparison, so say for each figure which lesson point it shows.
 
 ---
 
-# Figure backfill: check one chapter's new figures
+# Figure backfill: check and fix one chapter's new figures
 
 Another agent added figures to one chapter of Concept Ladder (`C:\Users\vilas\Downloads\ConceptLadder`), following
-`C:\Users\vilas\AppData\Local\Temp\claude\s\738473601221\scratchpad\fig\common-fig.md` (read it). You check them
-independently. **You edit no files** (except scratch renders in your own folder
-`C:\Users\vilas\AppData\Local\Temp\claude\s\738473601221\scratchpad\fig\<chapter>-check\`). Never touch git except
-read-only `git diff` / `git status`, never the database. **Keep tool output small.**
+the drafting brief at the top of this file (read it). Its work is committed on branch `figures-backfill`; its notes
+(what is unrendered, what it doubted) are in `verify/figure-backfill-notes.md`. You check it independently against the
+book and **fix what is wrong in the figures**, then report. **Keep tool output small.**
+
+## What you may change
+- Figures only: `src/content/chapters/<chapter>/figures.ts`, the `figure:` entries and their imports in the chapter's
+  concept files, and the chapter's crops in `public/figures/<chapter>/`. A new figure for a slide left without one is
+  fine when the book has one or a drawing teaches the point.
+- **Never** text, items, options, misconceptions, ids, `status`, graph or `index.ts`; never git (read-only
+  `git diff` / `git log` only) or the database. Scratch: `C:\Users\vilas\AppData\Local\Temp\claude\s\738473601221\scratchpad\fig\<chapter>-check\`.
 
 ## Check
-1. **Only figures changed:** `git diff --stat -- src/content/chapters/<chapter>` and `git diff -- <file>` (read it in
-   parts). Any change to text, items, options, misconceptions, ids or status is a MUST-FIX.
-2. **Each textbook crop:** Read the .webp and the book page it came from (render the page with fitz as the brief
-   says). Is it the right figure for the slide, whole, sharp, without the caption line or body text? Is `fig` the book's
-   own number? Does each `mark` box sit on the label that the point with its step number names (compare the mark's
-   centre with the label in the crop)?
-3. **Each own drawing:** every fact against the book (organs, order of steps, counts, names, arrows' direction); the
+1. **Only figures were added:** `git diff --stat main -- src/content/chapters/<chapter>` shows only insertions; read
+   `git diff main -- <file>` in parts if unsure. Text changes are a MUST-FIX you report (do not revert them yourself).
+2. **Render first:** `node scripts/figure-sheet.mjs "<your folder>\sheet" <chapter> <slugs...>` (slugs in the
+   chapter's `graph.ts`; long timeout, see the render rules above). Read every light sheet.
+3. **Each textbook crop:** Read the .webp and the book page it came from. Right figure for the slide, whole, sharp, no
+   caption line or body text, `fig` = the book's own number, each `mark` on the label its point names, labels readable
+   at 390 px (if not, drop the crop or replace it with an own drawing).
+4. **Each own drawing:** every fact against the book (organs, order of steps, counts, names, arrow directions); the
    labels the book's matching figure carries; label clashes, cut-off text, empty frames.
-4. **Steps:** an element with step n must belong to point n of that slide (the idea slide's intuition points count
-   from 1).
-5. **Alt:** says only what is drawn, element by element.
-6. Render the chapter yourself: `node scripts/figure-sheet.mjs "<your folder>\sheet" <chapter> <slugs...>` (dev
-   server on :3000; slugs in the chapter's `graph.ts`), once, and Read the light sheets.
-7. `node scripts/check-concept.ts <chapter> <file>` on each changed file.
-8. Slides left without a figure: is there a book figure or an easy drawing that would teach the point? Say which.
+5. **Steps:** an element with step n belongs to point n of its slide (idea slide: intuition points from 1).
+6. **Alt:** says only what is drawn.
+7. **Fix** every wrong fact, wrong mark, clash, cut-off label and unreadable crop; then render the changed slugs again
+   (at most 3 runs in all) and `node scripts/check-concept.ts <chapter> <file>` on each changed file: 0 problems.
+8. Delete your page renders; keep the final sheets.
 
 ## Report (final message, brief)
-MUST-FIX (wrong figure, wrong fact, mark on the wrong label, text changed), SHOULD-FIX (missing labels, clashes,
-alt, a slide that should get a figure), each with the exact fix (file, slide, what to change); then OK (what you
-checked). Also anything in the book that disagrees with the lesson text.
+- FIXED: each change (slide, what was wrong, what you did).
+- LEFT: anything you could not fix or are unsure of, with the exact fix you suggest.
+- Slugs whose final state you did not see rendered.
+- Anything in the book that disagrees with the lesson text (never change the text).
+- The paths of your final light sheets.
