@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amitosis, cellCycleWheel, phaseTable, whichPhase } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`**Interphase** is long; the **M phase** (division) is short.`,
       t`Checkpoints control the cycle.`,
     ],
+    figure: cellCycleWheel,
     formal: [
       {
         title: "Phases",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**S** (6–8 h): DNA replication; **histones** made; DNA content doubles.`,
           t`**G₂** (2–5 h): preparation; then **M** (1–3 h): mitosis and cytokinesis.`,
         ],
+        figure: phaseTable,
       },
       {
         title: "Control and amitosis",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`**Amitosis** (direct division): the nucleus constricts and splits.`,
           t`No spindle forms and the nuclear membrane stays, as in *Paramoecium*.`,
         ],
+        figure: amitosis,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`The next phase before M is G₂.`,
       ],
       answer: t`$\mathrm{G_2}$`,
+      figure: whichPhase,
     },
     visualSpec: t`A circular cell cycle: G₁, S, G₂ and M, with their durations.`,
   },
