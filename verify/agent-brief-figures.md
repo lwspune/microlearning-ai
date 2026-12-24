@@ -85,7 +85,8 @@ The lessons were written without pictures; the owner wants visualisation to be a
    :3000 does not answer, never start one yourself: report the unrendered slugs. A light or dark pass that fails
    with "navigation interrupted" (another agent's edit reloaded the server) is not your bug: re-render that slug once;
    a dark sheet that rendered may stand in for a failed light one if you say so in the report.
-3. Delete your page renders (`p*.png`) when done; keep the final sheets.
+3. Delete your page renders (`p*.png`) when done, and every `*-dark.png` sheet once you have looked at it (the disk is
+   nearly full; owner's machine filled on 2026-12-25): keep only the final light sheets.
 
 ## Report (your final message; the lead reads it, so be brief)
 - Per concept: each slide and its figure (book Fig. n.m crop, or own drawing: what it shows), and slides left without

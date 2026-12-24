@@ -83,3 +83,4 @@ SHOULD-FIX, all in its `figures.ts`:
 - systematics C03: Monera reproduce by binary fission (lesson) vs binary fission or budding, rarely conjugation (book).
 - kingdom-animalia C02: the book never states Cnidaria's grade; the drawing says "tissue level" (standard, lesson implies it).
 - living-world C03: banyan board in Fig. 1.2 says 'more than 250 years'; caption and lesson say 255.
+- respiration-energy-transfer: book chart says fructose-1,6-diphosphate (text and lesson: bisphosphate); book text calls citric acid "(5c)" (it is 6C, as Fig. 13.1); alcoholic-fermentation equation p.153 shows one CO2 for two. Book slips, lesson right.
