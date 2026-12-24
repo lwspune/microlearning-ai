@@ -339,22 +339,24 @@ export const starchSugar: Figure = {
 
 /** Formal "Proton transport theory": ions between a subsidiary cell and a guard cell. */
 export const protonTransport: Figure = {
-  alt: "A subsidiary cell beside a guard cell: in light H⁺ ions move out of the guard cell into the subsidiary cell, K⁺ and Cl⁻ ions move in, water follows and the guard cell becomes turgid, opening the stoma; in the dark K⁺ leaves and the stoma closes",
+  alt: "A subsidiary cell beside a guard cell: in light H⁺ ions move out of the guard cell into the subsidiary cell, K⁺ and Cl⁻ ions move in, water follows and the guard cell becomes turgid, opening the stoma; in the dark K⁺ moves back out into the subsidiary cell and the stoma closes",
   axes: "none",
   view: { x: [0, 10], y: [0, 4.6] },
   elements: [
     box([2.0, 2.6], 3.5, "Subsidiary cell", "muted", undefined, 3.4),
     box([7.8, 2.6], 3.5, "Guard cell", "accent", undefined, 3.4),
-    arrow([5.95, 3.8], [3.85, 3.8], "accent", 1),
-    text([4.9, 3.85], "H⁺", "n", "accent", 1),
-    arrow([3.85, 2.9], [5.95, 2.9], "good", 2),
-    text([4.9, 2.95], "K⁺", "n", "good", 2),
-    arrow([3.85, 2.1], [5.95, 2.1], "good", 2),
-    text([4.9, 2.15], "Cl⁻", "n", "good", 2),
-    arrow([3.85, 1.3], [5.95, 1.3], "good", 2),
-    text([4.9, 1.35], "water", "n", "good", 2),
+    arrow([5.95, 3.95], [3.85, 3.95], "accent", 1),
+    text([4.9, 4.0], "H⁺", "n", "accent", 1),
+    arrow([3.85, 3.2], [5.95, 3.2], "good", 2),
+    text([4.9, 3.25], "K⁺", "n", "good", 2),
+    arrow([3.85, 2.45], [5.95, 2.45], "good", 2),
+    text([4.9, 2.5], "Cl⁻", "n", "good", 2),
+    arrow([3.85, 1.7], [5.95, 1.7], "good", 2),
+    text([4.9, 1.75], "water", "n", "good", 2),
     text([7.8, 0.8], "turgid: stoma opens", "s", "good", 2),
-    text([2.3, 0.8], "dark: K⁺ out, closes", "s", "bad", 3),
+    arrow([5.95, 0.95], [3.85, 0.95], "bad", 3),
+    text([4.9, 1.0], "K⁺ (dark)", "n", "bad", 3),
+    text([2.0, 0.8], "dark: stoma closes", "s", "bad", 3),
   ],
 };
 

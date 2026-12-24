@@ -17,7 +17,7 @@ export const c04: Concept = {
       t`Their sap is hypertonic to soil water, so water enters.`,
       t`Water then crosses the cortex, endodermis and pericycle to reach the xylem.`,
     ],
-    figure: bookFigure({ src: "/figures/plant-water-relation/root-hair.webp", ratio: 2.095, book: BALBHARATI_XII_BIO, fig: "Fig. 6.1 b", alt: "The textbook's root hair cell: a root epithelial (epiblemal) cell whose wall grows out into a long tube; labelled nucleus, mitochondria, vacuole, cytoplasm, cell membrane and cell wall", marks: [mark([5.31, 4.41], 2.79, 0.44, 1), mark([6.12, 0.69], 4.91, 0.44, 1), mark([4.56, 1.42], 1.55, 0.44, 2)] }),
+    figure: bookFigure({ src: "/figures/plant-water-relation/root-hair.webp", ratio: 2.095, book: BALBHARATI_XII_BIO, fig: "Fig. 6.1 b", alt: "The textbook's root hair cell: a root epithelial (epiblemal) cell whose wall grows out into a long tube; labelled nucleus, mitochondria, vacuole, cytoplasm, cell membrane and cell wall", marks: [mark([5.31, 4.41], 2.79, 0.44, 1), mark([6.12, 0.52], 4.91, 0.8, 1), mark([4.56, 1.42], 1.55, 0.44, 2)] }),
     formal: [
       {
         title: "Mechanism",

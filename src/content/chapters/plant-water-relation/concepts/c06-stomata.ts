@@ -17,7 +17,7 @@ export const c06: Concept = {
       t`Dicots have **kidney-shaped** guard cells; grasses have **dumbbell-shaped** ones.`,
       t`*Cyperus* has **both**.`,
     ],
-    figure: bookFigure({ src: "/figures/plant-water-relation/guard-cell-types.webp", ratio: 1.772, book: BALBHARATI_XII_BIO, fig: "Fig. 6.9", alt: "The textbook's two kinds of guard cells: A, kidney-shaped guard cells with chloroplasts around a stomatal aperture, ringed by subsidiary cells and epidermal cells; B, dumbbell-shaped guard cells of a grass between epidermal cells", marks: [mark([5.3, 2.13], 2.17, 0.44, 1), mark([5.11, 3.89], 2.04, 0.98, 1), mark([2.37, 0.36], 3.59, 0.44, 2), mark([7.76, 0.34], 3.94, 0.44, 2)] }),
+    figure: bookFigure({ src: "/figures/plant-water-relation/guard-cell-types.webp", ratio: 1.772, book: BALBHARATI_XII_BIO, fig: "Fig. 6.9", alt: "The textbook's two kinds of guard cells: A, kidney-shaped guard cells with chloroplasts around a stomatal aperture, ringed by subsidiary cells and epidermal cells; B, dumbbell-shaped guard cells of a grass with subsidiary cells beside them, between epidermal cells", marks: [mark([5.3, 2.13], 2.17, 0.44, 1), mark([5.11, 3.89], 2.04, 0.98, 1), mark([2.37, 0.36], 3.59, 0.44, 2), mark([7.76, 0.34], 3.94, 0.44, 2)] }),
     formal: [
       {
         title: "Starch–sugar theory",
