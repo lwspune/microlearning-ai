@@ -78,7 +78,8 @@ export const presidentElection = fig(
     arrow([1.65, 2.975], [3.4, 4.125], 2),
     arrow([4.85, 2.975], [4.9, 4.125], 2),
     arrow([8.0, 2.975], [6.6, 4.125], 3),
-    box([5, 0.6], 6.6, "Nominated MPs, MLCs: no vote", 4, "bad"),
+    box([5, 1.05], 2.6, "No vote", 4, "bad"),
+    note([5, 0.38], "nominated MPs, Legislative Council members", 4),
   ],
 );
 
@@ -104,12 +105,12 @@ export const adviceLoop = fig(
 
 /** An ordinance on a time line: made while a House is not sitting, it lapses six weeks after Parliament meets. */
 export const ordinanceTimeline = fig(
-  "A time line: an ordinance is made while one House is not sitting; Parliament then meets, and six weeks later the ordinance lapses, unless an Act replaces it first",
-  3.8,
+  "A time line: an ordinance is made while at least one House is not sitting; Parliament then meets, and six weeks later the ordinance lapses, unless an Act replaces it first",
+  4.3,
   [
     { kind: "segment", from: [0.4, 1.6], to: [9.6, 1.6], tone: "muted" },
     { kind: "point", at: [1.2, 1.6], label: "Ordinance", labelAt: "n" },
-    note([2.6, 3.2], "One House not sitting", 2),
+    note([2.9, 3.75], "At least one House not sitting", 2),
     { kind: "point", at: [4.6, 1.6], label: "Parliament meets", labelAt: "s", step: 5 },
     { kind: "point", at: [8.6, 1.6], label: "Lapses", labelAt: "n", step: 5, tone: "bad" },
     { kind: "segment", from: [4.6, 2.6], to: [8.6, 2.6], step: 5 },
@@ -446,7 +447,8 @@ export const rajyaSabhaSeats = fig(
     box([7.4, 2.2], 4.2, "12 nominated"),
     arrow([3.0, 2.575], [4.0, 3.825]),
     arrow([7.0, 2.575], [6.0, 3.825]),
-    note([2.6, 1.45], "by elected MLAs, STV", 3),
+    note([2.6, 1.45], "by elected MLAs", 3),
+    note([2.6, 0.85], "single transferable vote", 4),
     note([7.4, 1.45], "by the President"),
   ],
 );
@@ -677,9 +679,10 @@ export const questionHour = fig(
   "Question Hour, then Zero Hour at 12 noon. In Question Hour: starred questions get oral answers with supplementaries; unstarred questions get written answers with no follow-up; short notice questions, on urgent matters, get oral answers",
   5.1,
   [
-    box([3.0, 4.6], 4.4, "Question Hour"),
-    box([7.4, 4.6], 4.4, "Zero Hour", 5, "good"),
-    note([5.2, 3.9], "12 noon", 5),
+    box([3.0, 4.6], 4.0, "Question Hour"),
+    arrow([5.0, 4.6], [5.9, 4.6], 5),
+    box([7.6, 4.6], 3.4, "Zero Hour", 5, "good"),
+    note([7.6, 3.85], "12 noon", 5),
     box([3.0, 3.2], 4.6, "Starred: oral answer", 2),
     side([5.4, 3.2], "with supplementaries", "e", 2),
     box([3.0, 2.2], 4.6, "Unstarred: written", 3),
@@ -856,7 +859,7 @@ export const writs = compare(
   "A table comparing Article 32 and Article 226: the Supreme Court or the High Courts; writs for Fundamental Rights, or for rights and any other purpose",
   ["Article 32", "Article 226"],
   [
-    { key: "court", a: "Supreme Court", b: "High Courts" },
+    { key: "court", a: "Supreme Court", b: "High Courts", step: 3 },
     { key: "writs for", a: "Fundamental Rights", b: "rights + any purpose", step: 4 },
   ],
 );
@@ -866,14 +869,14 @@ export const writs = compare(
 /** Where a body comes from: the Constitution, an Act or a Cabinet resolution. */
 export const bodyKinds = fig(
   "Three columns by source: the Constitution (the CAG, the UPSC, the Attorney General), an Act (the NHRC, the CVC, the Lokpal), and a Cabinet resolution (NITI Aayog)",
-  5.0,
+  3.4,
   [
-    box([1.8, 4.4], 2.9, "Constitution", 1),
-    box([5.0, 4.4], 2.9, "Act", 2),
-    box([8.2, 4.4], 2.9, "Resolution", 3),
-    ...(["CAG", "UPSC", "Attorney General"] as const).map((b, i) => text([1.8, 3.5 - i * 0.7], b, 4)),
-    ...(["NHRC", "CVC", "Lokpal"] as const).map((b, i) => text([5.0, 3.5 - i * 0.7], b, 4)),
-    text([8.2, 3.5], "NITI Aayog", 5),
+    box([1.8, 2.8], 2.9, "Constitution", 1),
+    box([5.0, 2.8], 2.9, "Act", 2),
+    box([8.2, 2.8], 2.9, "Resolution", 3),
+    ...(["CAG", "UPSC", "Attorney General"] as const).map((b, i) => text([1.8, 1.9 - i * 0.7], b, 4)),
+    ...(["NHRC", "CVC", "Lokpal"] as const).map((b, i) => text([5.0, 1.9 - i * 0.7], b, 4)),
+    text([8.2, 1.9], "NITI Aayog", 5),
   ],
 );
 
@@ -896,7 +899,7 @@ export const lawOfficers = compare(
   "A table comparing the Attorney General and the Advocate General: Article 76 or Article 165; appointed by the President or the Governor; qualified to be a Supreme Court judge or a High Court judge; holding office during the President's or the Governor's pleasure",
   ["Attorney General", "Advocate General"],
   [
-    { key: "Article", a: "76", b: "165" },
+    { key: "Article", a: "76", b: "165", step: 3 },
     { key: "appointed by", a: "President", b: "Governor", step: 4 },
     { key: "qualified as", a: "Supreme Court judge", b: "High Court judge", step: 4 },
     { key: "holds office at", a: "President's pleasure", b: "Governor's pleasure", step: 5 },
@@ -908,7 +911,7 @@ export const pscCompare = compare(
   "A table comparing the UPSC and a state commission: members appointed by the President or the Governor; serving six years or to 65 or 62; removed by the President in both cases; advice that does not bind",
   ["UPSC", "State commission"],
   [
-    { key: "appointed by", a: "President", b: "Governor" },
+    { key: "appointed by", a: "President", b: "Governor", step: 3 },
     { key: "term", a: "6 years or to 65", b: "6 years or to 62", step: 4 },
     { key: "removed by", a: "President", b: "President", step: 5 },
     { key: "advice", a: "does not bind", b: "does not bind", step: 6 },
@@ -1023,11 +1026,11 @@ export const governorBill = fig(
 
 /** The President's and the Governor's pardoning powers compared. */
 export const pardonGovernor = compare(
-  "A table comparing the President and the Governor: Article 72 or Article 161; a death sentence, which the President can pardon and the Governor can suspend or commute; a court-martial sentence, which only the President can pardon; both act on the ministers' advice",
+  "A table comparing the President and the Governor: Article 72 or Article 161; a death sentence, which the President can pardon and the Governor can suspend, remit or commute; a court-martial sentence, which only the President can pardon; both act on the ministers' advice",
   ["President", "Governor"],
   [
     { key: "power under", a: "Article 72", b: "Article 161", step: 1 },
-    { key: "death sentence", a: "can pardon", b: "suspend or commute", step: 4 },
+    { key: "death sentence", a: "can pardon", b: "suspend, remit, commute", step: 4 },
     { key: "court martial", a: "can pardon", b: "cannot", step: 5 },
     { key: "acts on", a: "ministers' advice", b: "ministers' advice", step: 6 },
   ],
