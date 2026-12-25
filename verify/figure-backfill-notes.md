@@ -65,7 +65,16 @@ SHOULD-FIX, all in its `figures.ts`:
 - cockroach: Fig. 11.11 says "Anterior aorta" where the lesson says dorsal aorta (the book's text uses both).
 - morphology-flowering-plants: the book's seed text does not mention the micropyle (C07).
 
-## Lesson-text questions for the owner (raised by the check agents; text unchanged)
+## Lesson-text questions for the owner (raised by the check agents)
+
+**Settled 2026-12-25 (owner: "book wins for that exam"; MH Board book for MH Board + CET, NCERT for NEET, CBSE, NDA;
+AUTHORING.md rule 31).** Changed to the book: fungi 4 classes (Deuteromycetes), Euglena two flagella, protist headings,
+Monera budding/conjugation, light microscope 1000x or more, analogous butterfly and bird (or bat), planarian two
+pieces, osteoporosis causes (sex hormones, thyrocalcitonin). Both versions labelled: Brown's nucleus (1831/1881),
+where B cells mature (bone marrow / bursal lymphoid tissue), China-rose and cobra beside NCERT's examples, Primata /
+Primates. No change where the book's text agrees with the lesson (13% vs 1.3%, 75 vs 55 mm Hg, atlas, T tubule,
+respiration slips, banyan) or the point is only a figure caption (Linder, two Fig. 14.3s, Cnidaria grade).
+
 
 - reproduction-in-animals C01 worked example says the planarian is cut into three pieces; the book's picture (now
   also the Methods drawing) shows two.
