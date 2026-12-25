@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c06: Concept = {
       t`Years of anger lay behind it: annexed kingdoms, heavy land revenue and the sepoys' own grievances.`,
       t`The British took about two years to crush it, and it ended the Company's rule.`,
     ],
+    figure: F.revoltMap,
     formal: [
       {
         title: "Why anger built up",
+        figure: F.angerCauses,
         points: [
           t`Under Dalhousie's doctrine of lapse, kingdoms such as Jhansi passed to the Company when a ruler left no natural son.`,
           t`In 1856 the Company annexed Awadh, charging its Nawab, Wajid Ali Shah, with misgovernment.`,
@@ -32,6 +35,7 @@ export const c06: Concept = {
       },
       {
         title: "The cartridges and the rumours",
+        figure: F.cartridgeChain,
         points: [
           t`The General Service Enlistment Act (1856) made new recruits serve overseas if ordered.`,
           t`The spark was the new **Enfield rifle**, whose cartridges sepoys had to bite open.`,
@@ -43,6 +47,7 @@ export const c06: Concept = {
       },
       {
         title: "Barrackpore and Meerut",
+        figure: F.outbreakLadder,
         points: [
           t`On 29 March 1857 a sepoy, Mangal Pandey, attacked his officers at Barrackpore; he was hanged soon after.`,
           t`At Meerut, 85 sepoys who refused the new cartridges were dismissed and jailed for ten years on 9 May.`,
@@ -63,6 +68,7 @@ export const c06: Concept = {
       },
       {
         title: "Kanpur, Lucknow and Jhansi",
+        figure: F.leadersWest,
         points: [
           t`Kanpur: **Nana Saheb**, adopted son of the last Peshwa, Baji Rao II, led the revolt.`,
           t`His general was **Tantia Tope**, and Azimullah Khan was his adviser.`,
@@ -73,6 +79,7 @@ export const c06: Concept = {
       },
       {
         title: "Bihar, Faizabad and Bareilly",
+        figure: F.leadersEast,
         points: [
           t`Bihar: **Kunwar Singh**, an old zamindar of Jagdishpur near Arrah, fought the British for months.`,
           t`Faizabad: **Maulvi Ahmadullah Shah** preached that British rule would soon end.`,
@@ -124,6 +131,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.causesSort,
       prompt: t`Sort each into a long-term cause or the immediate spark of the revolt: (a) the annexation of Awadh; (b) the rumour about greased cartridges; (c) taluqdars losing land under the summary settlement; (d) the General Service Enlistment Act.`,
       steps: [
         t`(a) Awadh was annexed in 1856; its people and its sepoys had nursed that anger for over a year: long-term.`,

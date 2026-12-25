@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c08: Concept = {
       t`Rammohun Roy's Brahmo Sabha, later the Brahmo Samaj, and the campaign against sati belong to the social reform concept.`,
       t`Exams ask who **founded** each body, who **led** it later, and where it was based.`,
     ],
+    figure: F.reformCentres,
     formal: [
       {
         title: "Dayananda and the Arya Samaj",
@@ -51,6 +53,7 @@ export const c08: Concept = {
       },
       {
         title: "The Ramakrishna Mission",
+        figure: F.missionChain,
         points: [
           t`Ramakrishna died in 1886; he did not found the Mission himself.`,
           t`Vivekananda founded the **Ramakrishna Mission** in his guru's name in 1897.`,
@@ -61,6 +64,7 @@ export const c08: Concept = {
       },
       {
         title: "The Theosophical Society",
+        figure: F.theosophyLadder,
         points: [
           t`Madame Blavatsky and Colonel Olcott founded the **Theosophical Society** in New York in 1875.`,
           t`They came to India in 1879, and set up its headquarters at **Adyar**, near Madras, in 1882.`,
@@ -83,6 +87,7 @@ export const c08: Concept = {
       },
       {
         title: "Deoband and the Singh Sabha",
+        figure: F.aligarhDeoband,
         points: [
           t`Muslim religious scholars founded the **Darul Uloom** at Deoband in 1866–67.`,
           t`It trained Muslim scholars in traditional religious learning, not in Western subjects.`,
@@ -93,6 +98,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.reformerClues,
       prompt: t`Name the reformer from each clue: (a) wrote the Satyarth Prakash; (b) a priest of the Kali temple at Dakshineswar; (c) joined the Theosophists in 1889 and founded a college at Benares; (d) set up a society to translate science books into Urdu.`,
       steps: [
         t`(a) The Satyarth Prakash set out Dayananda Saraswati's teaching: back to the Vedas.`,

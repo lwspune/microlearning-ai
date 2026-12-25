@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c02: Concept = {
       t`A **Resident** was a Company officer posted at an Indian ruler's court to watch and steer him.`,
       t`The Company won land by battles, by treaties that tied rulers to it, and by rules that let it take kingdoms.`,
     ],
+    figure: F.conquestMap,
     formal: [
       {
         title: "Trouble in Bengal (1756)",
@@ -30,6 +32,7 @@ export const c02: Concept = {
       },
       {
         title: "Plassey (1757)",
+        figure: F.plasseyMap,
         points: [
           t`On 23 June 1757 Clive met Siraj-ud-daulah's far larger army at Plassey.`,
           t`Mir Jafar, one of the Nawab's commanders, kept his troops out of the fight.`,
@@ -40,6 +43,7 @@ export const c02: Concept = {
       },
       {
         title: "Mir Qasim and Buxar (1764)",
+        figure: F.buxarMap,
         points: [
           t`When Mir Jafar protested at its demands, the Company put Mir Qasim in his place (1760).`,
           t`Mir Qasim objected to the misuse of **dastaks**, the Company's duty-free passes, and war broke out in 1763.`,
@@ -50,6 +54,7 @@ export const c02: Concept = {
       },
       {
         title: "The diwani (1765)",
+        figure: F.dualGovernment,
         points: [
           t`By the Treaty of Allahabad (1765), Shah Alam II made the Company Diwan of Bengal, Bihar and Orissa.`,
           t`Clive, back in Bengal as governor, made the settlement; Shuja-ud-daulah got Awadh back by paying the Company.`,
@@ -70,6 +75,7 @@ export const c02: Concept = {
       },
       {
         title: "Four Anglo-Mysore Wars",
+        figure: F.mysoreWars,
         points: [
           t`The Company fought Mysore four times: 1767–69, 1780–84, 1790–92 and 1799.`,
           t`The first ended in the Treaty of Madras (1769), with Haidar Ali unbeaten.`,
@@ -81,6 +87,7 @@ export const c02: Concept = {
       },
       {
         title: "Three Anglo-Maratha Wars",
+        figure: F.marathaWars,
         points: [
           t`After their defeat at Panipat (1761), the Maratha chiefs were held together in a confederacy under the **Peshwa**, the chief minister, at Pune.`,
           t`The first war ended with the Treaty of Salbai (1782), with no clear victor.`,
@@ -92,6 +99,7 @@ export const c02: Concept = {
       },
       {
         title: "Wellesley's subsidiary alliance",
+        figure: F.subsidiaryTerms,
         points: [
           t`Lord Wellesley, Governor-General from 1798 to 1805, pressed Indian rulers into **subsidiary alliances**.`,
           t`The ruler kept a Company force in his state and paid for it, in money or in land.`,
@@ -103,6 +111,7 @@ export const c02: Concept = {
       },
       {
         title: "Dalhousie's doctrine of lapse",
+        figure: F.lapseRule,
         points: [
           t`Lord Dalhousie was Governor-General from 1848 to 1856.`,
           t`His **doctrine of lapse**: if a dependent ruler died without a natural son, his kingdom passed to the Company.`,
@@ -123,6 +132,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.takeoverTable,
       prompt: t`How did each come under the Company's control? (a) Hyderabad, 1798; (b) Satara, 1848; (c) Jhansi, 1854; (d) Punjab, 1849.`,
       steps: [
         t`(a) Hyderabad's Nizam signed Wellesley's subsidiary alliance in 1798, the first ruler to do so; he kept his throne.`,

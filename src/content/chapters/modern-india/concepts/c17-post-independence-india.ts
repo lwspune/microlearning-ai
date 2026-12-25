@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c17: Concept = {
       t`The first general election, in 1951–52, let adults vote with no test of property or education.`,
       t`Planning at home and non-alignment abroad, under Prime Minister Nehru, set India's course.`,
     ],
+    figure: F.threeTasks,
     formal: [
       {
         title: "Gandhi's assassination, 1948",
@@ -42,6 +44,7 @@ export const c17: Concept = {
       },
       {
         title: "Four difficult cases",
+        figure: F.accessionMap,
         points: [
           t`**Junagadh:** its Nawab chose Pakistan; its people rose against him, and a plebiscite in February 1948 went for India.`,
           t`A **plebiscite** is a vote of all the people on one question.`,
@@ -53,6 +56,7 @@ export const c17: Concept = {
       },
       {
         title: "French and Portuguese territories",
+        figure: F.frenchPortuguese,
         points: [
           t`France still held Pondicherry and a few other small settlements in 1947.`,
           t`France handed Pondicherry over in 1954; the treaty took legal effect in 1962.`,
@@ -72,6 +76,7 @@ export const c17: Concept = {
       },
       {
         title: "Reorganisation, 1956 onwards",
+        figure: F.reorganisationLadder,
         points: [
           t`The **States Reorganisation Commission**, set up in 1953, was chaired by Fazl Ali.`,
           t`Its other members were K. M. Panikkar and H. N. Kunzru; it reported in 1955.`,
@@ -83,6 +88,7 @@ export const c17: Concept = {
       },
       {
         title: "The first general election",
+        figure: F.firstElection,
         points: [
           t`The Constitution, drafted by a committee under B. R. Ambedkar, was adopted on 26 November 1949.`,
           t`It came into force on 26 January 1950, and the Election Commission was set up that month.`,
@@ -94,6 +100,7 @@ export const c17: Concept = {
       },
       {
         title: "Planning",
+        figure: F.planningLadder,
         points: [
           t`The Planning Commission was set up in March 1950, with Nehru as its chairman.`,
           t`The First Five-Year Plan (1951–56) put agriculture first.`,
@@ -113,6 +120,7 @@ export const c17: Concept = {
       },
     ],
     worked: {
+      figure: F.postOrder,
       prompt: t`Put these in order, earliest first: (a) the Non-Aligned Movement's first summit at Belgrade; (b) the Planning Commission was set up; (c) India and China agreed on Panchsheel; (d) Asian and African nations met at Bandung.`,
       steps: [
         t`(b) The Planning Commission was set up in March 1950.`,

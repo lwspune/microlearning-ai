@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c07: Concept = {
       t`Printed books, newspapers and pamphlets let reformers argue these questions in public.`,
       t`A **social reformer** works to change such customs, by persuasion, by new societies and by laws.`,
     ],
+    figure: F.customsReform,
     formal: [
       {
         title: "Rammohun Roy",
@@ -41,6 +43,7 @@ export const c07: Concept = {
       },
       {
         title: "The Brahmo Samaj after Rammohun",
+        figure: F.brahmoLineage,
         points: [
           t`Debendranath Tagore founded the **Tattvabodhini Sabha** in 1839.`,
           t`Its journal, the Tattvabodhini Patrika, promoted a systematic study of India's past in Bengali.`,
@@ -93,6 +96,7 @@ export const c07: Concept = {
       },
       {
         title: "Other voices against caste",
+        figure: F.casteMap,
         points: [
           t`Sree Narayana Guru, of the Ezhava caste in Kerala, worked for his people's dignity.`,
           t`He called for 'one caste, one religion, one god' for all humankind.`,
@@ -114,6 +118,7 @@ export const c07: Concept = {
       },
       {
         title: "Orientalists and Anglicists",
+        figure: F.orientAnglicist,
         points: [
           t`**Orientalists** wanted Indians taught their own classical learning in Sanskrit, Persian and Arabic.`,
           t`William Jones founded the Asiatic Society of Bengal in 1784 to study Indian texts.`,
@@ -125,6 +130,7 @@ export const c07: Concept = {
       },
       {
         title: "Wood's Despatch (1854)",
+        figure: F.woodsDespatch,
         points: [
           t`In 1854 the Company's directors sent an education despatch, issued by Charles Wood: **Wood's Despatch**.`,
           t`It praised the practical benefits of European learning for trade and good government.`,
@@ -135,6 +141,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: F.reformerCauses,
       prompt: t`Match each reformer to the cause they are best known for: (a) Rammohun Roy, (b) Ishwar Chandra Vidyasagar, (c) Jyotirao Phule.`,
       steps: [
         t`(a) Rammohun Roy campaigned against sati, and it was banned in 1829.`,

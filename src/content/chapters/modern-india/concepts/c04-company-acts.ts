@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`Step by step, the Acts gave London more control and the Company less, until the Crown took over.`,
       t`The **Crown** means the British monarch, and the British government acting in the monarch's name.`,
     ],
+    figure: F.companyActs,
     formal: [
       {
         title: "The Regulating Act (1773)",
+        figure: F.regulatingAct,
         points: [
           t`In 1772 the Company, deep in debt, asked the British government for a loan.`,
           t`In 1773 Parliament passed the **Regulating Act** to control how the Company governed.`,
@@ -42,6 +45,7 @@ export const c04: Concept = {
       },
       {
         title: "Pitt's India Act (1784)",
+        figure: F.pittsAct,
         points: [
           t`Pitt's India Act, named after the Prime Minister William Pitt the Younger, was passed in 1784.`,
           t`It set up a **Board of Control** in London to oversee the Company's political affairs.`,
@@ -84,6 +88,7 @@ export const c04: Concept = {
       },
       {
         title: "The Government of India Act 1858",
+        figure: F.crownTakeover,
         points: [
           t`After the Revolt of 1857, Parliament passed this Act ending the Company's rule over India.`,
           t`The Crown took over; the Board of Control and the Court of Directors were abolished.`,
@@ -95,6 +100,7 @@ export const c04: Concept = {
       },
       {
         title: "Three titles, three Acts",
+        figure: F.threeTitles,
         points: [
           t`1773: the Governor of Bengal became Governor-General of Bengal (Warren Hastings).`,
           t`1833: the Governor-General of Bengal became Governor-General of India (Bentinck).`,
@@ -104,6 +110,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: F.companyActsOrder,
       prompt: t`Put these in order, earliest first: (a) the Governor-General is also made Viceroy; (b) a Supreme Court is set up at Calcutta; (c) six legislative councillors join the Governor-General's council; (d) the Governor-General of Bengal becomes Governor-General of India.`,
       steps: [
         t`The Supreme Court at Calcutta came from the Regulating Act; it was set up in 1774: (b).`,

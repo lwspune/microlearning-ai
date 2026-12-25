@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c11: Concept = {
       t`A second phase came after the Non-Cooperation Movement was called off in 1922.`,
       t`The British answered with hangings and long jail terms, but the revolutionaries' courage inspired many.`,
     ],
+    figure: F.revolutionMap,
     formal: [
       {
         title: "Poona and Bengal",
@@ -53,6 +55,7 @@ export const c11: Concept = {
       },
       {
         title: "The Ghadar Party",
+        figure: F.ghadarLadder,
         points: [
           t`The **Ghadar Party** was set up in 1913 by Indians in North America, many of them Punjabi workers.`,
           t`Its headquarters were at San Francisco; Lala Har Dayal and Sohan Singh Bhakna were its leaders.`,
@@ -73,6 +76,7 @@ export const c11: Concept = {
       },
       {
         title: "The HSRA and Saunders",
+        figure: F.hsraChain,
         points: [
           t`In 1928, at Feroz Shah Kotla in Delhi, the HRA was renamed the **Hindustan Socialist Republican Association (HSRA)**.`,
           t`Its leaders included Chandrashekhar Azad, Bhagat Singh and Sukhdev; it added socialism to its aims.`,
@@ -117,6 +121,7 @@ export const c11: Concept = {
       },
     ],
     worked: {
+      figure: F.phasesSort,
       prompt: t`Sort these into the first phase (before 1918) or the second phase (after 1922): (a) Madan Lal Dhingra shoots Curzon Wyllie; (b) Jatin Das's hunger strike; (c) the Komagata Maru is turned away; (d) the bomb on Lord Hardinge.`,
       steps: [
         t`(a) Dhingra, of the India House circle, shot Curzon Wyllie in London in 1909: first phase.`,

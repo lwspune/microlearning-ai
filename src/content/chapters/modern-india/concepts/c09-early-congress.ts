@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c09: Concept = {
       t`Its early leaders, the **Moderates**, asked for reforms within British rule, by petitions and debate.`,
       t`They also showed how British rule was making India poorer.`,
     ],
+    figure: F.congressRoots,
     formal: [
       {
         title: "Associations before the Congress",
+        figure: F.associationsLadder,
         points: [
           t`British Indian Association (Calcutta, 1851): it spoke mainly for Indian landlords.`,
           t`East India Association (London, 1866): Dadabhai Naoroji founded it to win British opinion for Indian demands.`,
@@ -43,6 +46,7 @@ export const c09: Concept = {
       },
       {
         title: "The Ilbert Bill (1883)",
+        figure: F.ilbertChain,
         points: [
           t`Under Ripon, the law member C. P. Ilbert brought in a bill in 1883.`,
           t`It would let Indian judges try Europeans in criminal cases, putting them on a par with British judges.`,
@@ -53,6 +57,7 @@ export const c09: Concept = {
       },
       {
         title: "The Congress is founded",
+        figure: F.firstSession,
         points: [
           t`A. O. Hume, a retired British official of the ICS, helped bring leaders from many regions together.`,
           t`The first session was planned for Poona, but was moved to Bombay because of a cholera outbreak there.`,
@@ -74,6 +79,7 @@ export const c09: Concept = {
       },
       {
         title: "The next sessions",
+        figure: F.sessionsMap,
         points: [
           t`1886: the second session met at Calcutta, with Dadabhai Naoroji presiding.`,
           t`That year the Indian Association's National Conference merged with the Congress.`,
@@ -113,6 +119,7 @@ export const c09: Concept = {
       },
       {
         title: "Naoroji and the drain",
+        figure: F.naorojiLadder,
         points: [
           t`The Moderates argued that British rule had brought poverty and famines to India.`,
           t`Naoroji called the outflow of wealth to Britain the **drain**; see the colonial economy concept.`,
@@ -132,6 +139,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: F.lyttonRipon,
       prompt: t`Sort these into measures of Lord Lytton's government and of Lord Ripon's: (a) the Vernacular Press Act; (b) the Ilbert Bill; (c) the Arms Act; (d) the repeal of the Vernacular Press Act.`,
       steps: [
         t`Lytton was Viceroy from 1876 to 1880; Ripon followed him.`,
