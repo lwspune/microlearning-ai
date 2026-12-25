@@ -67,10 +67,10 @@ export const earlyPlans = fig(
 
 /** Why India planned: a mixed economy between two models, then the four goals. */
 export const whyPlan = fig(
-  "A flowchart: India in 1947, poor with little industry, leads to a mixed economy of public and private sectors, between Soviet planning and a free market, neither copied; below, the four goals: growth (more output), modernisation (new technology), self-reliance (fewer imports) and equity (gains reach the poor)",
+  "A flowchart: India at independence, poor with little industry, leads to a mixed economy of public and private sectors, between Soviet planning and a free market, neither copied; below, the four goals: growth (more output), modernisation (new technology), self-reliance (fewer imports) and equity (gains reach the poor)",
   [3.2, 9.85],
   [
-    box([5, 9.4], 7.8, "India, 1947: poor, little industry", 1, "muted"),
+    box([5, 9.4], 7.8, "Independence: poor, little industry", 1, "muted"),
     arrow([5, 9.0], [5, 8.2], 2),
     box([1.3, 7.8], 2.2, "Soviet", 3, "muted"),
     box([5, 7.8], 3.6, "Mixed economy", 2),
@@ -118,19 +118,19 @@ export const ndc = fig(
   "A flowchart: the Planning Commission draws up a plan, the NDC of 1952 approves it and it becomes a Five-Year Plan; the NDC's members are the Prime Minister as chair, the Union Cabinet ministers and all chief ministers; below, Entry 20 of the Concurrent List: the Centre and the states may both plan, but no article sets up a planning body",
   [0.7, 9.5],
   [
-    box([2.2, 9.0], 4.3, "Planning Commission", 3, "muted"),
-    arrow([2.2, 8.6], [2.2, 6.3], 3),
-    note([2.35, 7.45], "draws up plan", 3, "e"),
-    box([2.2, 5.9], 3.6, "NDC, 1952", 1),
-    line([4.0, 5.9], [4.7, 6.8], 2),
-    line([4.0, 5.9], [4.7, 5.9], 2),
-    line([4.0, 5.9], [4.7, 5.0], 2),
+    box([2.45, 9.0], 4.3, "Planning Commission", 3, "muted"),
+    arrow([2.45, 8.6], [2.45, 6.3], 3),
+    note([2.6, 7.45], "draws up plan", 3, "e"),
+    box([2.45, 5.9], 3.5, "NDC, 1952", 1),
+    line([4.2, 5.9], [4.7, 6.8], 2),
+    line([4.2, 5.9], [4.7, 5.9], 2),
+    line([4.2, 5.9], [4.7, 5.0], 2),
     box([7.3, 6.8], 5.2, "Prime Minister (chair)", 2, "muted"),
     box([7.3, 5.9], 5.2, "Union Cabinet ministers", 2, "muted"),
     box([7.3, 5.0], 5.2, "All chief ministers", 2, "muted"),
-    arrow([2.2, 5.5], [2.2, 4.0], 3),
-    note([2.35, 4.75], "approves", 3, "e"),
-    box([2.2, 3.6], 3.6, "Five-Year Plan", 3, "good"),
+    arrow([2.45, 5.5], [2.45, 4.0], 3),
+    note([2.6, 4.75], "approves", 3, "e"),
+    box([2.45, 3.6], 3.5, "Five-Year Plan", 3, "good"),
     box([5, 2.2], 6.0, "Concurrent List, Entry 20", 4),
     note([5, 1.8], "Centre and states may both plan", 4),
     note([5, 1.25], "no article sets up a planning body", 5),
@@ -278,7 +278,7 @@ export const thirdPlan = fig(
     title([6.0, 4.7], "severe drought", 4, "n"),
     note([3.35, 2.05], "self-generating economy", 1),
     note([t3(1967.5), 2.05], "plan holiday", 5),
-    note([7.4, 1.5], "Green Revolution begins", 6),
+    note([7.75, 1.5], "Green Revolution begins", 6),
   ],
 );
 
@@ -287,7 +287,7 @@ const t4 = (yr: number) => Math.round((0.6 + (yr - 1969) * 0.8) * 1000) / 1000;
 /** The Fourth and Fifth Plans and the Rolling Plan, to scale, 1969 to 1980. */
 export const fourthFifth = fig(
   "A to-scale timeline from 1969 to 1980: the Fourth Plan from 1969, aiming at growth with stability, with 14 banks nationalised in 1969; the Fifth Plan from 1974, Garibi Hatao, ended in 1978, a year early; the Rolling Plan from 1978 to 1980",
-  [1.0, 4.6],
+  [0.8, 4.6],
   [
     bar(t4(1969), t4(1974), 3.0, "Fourth Plan", 1),
     bar(t4(1974), t4(1978), 3.0, "Fifth Plan", 3),
@@ -333,7 +333,7 @@ export const reforms1991 = fig(
     note([5, 6.4], "private firms", 1),
     note([8.25, 6.4], "world trade", 2),
     title([5, 5.65], "together: LPG", 2),
-    arrow([1.75, 5.1], [1.75, 4.45], 3),
+    arrow([4.1, 5.2], [2.4, 4.45], 3),
     box([1.75, 4.0], 3.0, "Eighth", 3, "good"),
     box([5, 4.0], 3.0, "Ninth", 5, "good"),
     box([8.25, 4.0], 3.0, "Tenth", 6, "good"),
@@ -446,7 +446,7 @@ export const imfJobs = fig(
 /** Special Drawing Rights: a reserve asset valued by a basket, held by official bodies, swapped for currency. */
 export const sdr = fig(
   "A diagram: reserve assets of a central bank: gold, US dollars and the SDR of 1969; a basket of the US dollar, the euro and others sets the SDR's value; SDRs are held by governments, the IMF and official bodies, not as notes or coins; member A gives member B SDRs for the currency it needs",
-  [1.9, 9.95],
+  [1.75, 9.95],
   [
     title([5, 9.6], "reserve assets of a central bank", 1),
     box([1.6, 8.6], 2.4, "Gold", 1, "muted"),
@@ -465,7 +465,7 @@ export const sdr = fig(
     arrow([3.2, 2.85], [6.8, 2.85], 5),
     title([5, 2.95], "SDRs", 5, "n"),
     arrow([6.8, 2.6], [3.2, 2.6], 5, "good"),
-    note([5, 2.5], "currency it needs", 5),
+    note([5, 2.4], "currency it needs", 5),
   ],
 );
 
@@ -534,7 +534,7 @@ export const twins = fig(
   ],
 );
 
-const tg = (yr: number) => Math.round((0.5 + (yr - 1947) * 0.168) * 1000) / 1000;
+const tg = (yr: number) => Math.round((0.5 + (yr - 1947) * 0.15) * 1000) / 1000;
 
 /** From GATT to the WTO, to scale, 1947 to 1995. */
 export const gattWto = fig(
@@ -543,14 +543,14 @@ export const gattWto = fig(
   [
     box([5, 7.4], 5.8, "Tariff: a tax on imports", 1, "muted"),
     bar(tg(1947), tg(1995), 4.0, "GATT: rounds of tariff cuts", 2),
-    bar(tg(1995), 9.96, 4.0, "WTO", 5, "good"),
+    bar(tg(1995), 9.6, 4.0, "WTO", 5, "good"),
     bar(tg(1986), tg(1994), 4.75, undefined, 4, "muted"),
-    title([7.71, 5.15], "Uruguay Round", 4, "n"),
-    title([8.2, 5.8], "Marrakesh, 1994", 4, "n"),
+    title([(tg(1986) + tg(1994)) / 2, 5.15], "Uruguay Round", 4, "n"),
+    title([tg(1994), 5.8], "Marrakesh, 1994", 4, "n"),
     ...[1947, 1986, 1995].map((y) => tick(tg(y), 3.6, y)),
     note([2.9, 3.05], "India: founding member", 3),
-    note([6.8, 2.5], "WTO: India a founding member", 6),
-    note([7.5, 1.95], "not a UN body", 6),
+    note([7.0, 2.5], "WTO: India a founding member", 6),
+    note([8.0, 1.95], "not a UN body", 6),
   ],
 );
 
