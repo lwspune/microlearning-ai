@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { BALBHARATI_XII_BIO, bookFigure } from "../../../../figures/book.ts";
 import { speciation, isolatingMechanisms, seasonalFrogs } from "../figures.ts";
 
 const t = String.raw;

@@ -59,8 +59,8 @@ export const surfacesIdea = fig(
     box([7.25, 4.2], 4.8, "Large: special organs", 2),
     arrow([6.25, 3.8], [5.9, 2.9], 3),
     arrow([8.25, 3.8], [8.6, 2.9], 3),
-    box([5.85, 2.5], 2.7, "Water: gills", 3, "good"),
-    box([8.6, 2.5], 2.3, "Air: lungs", 3, "good"),
+    box([5.8, 2.5], 2.8, "Water: gills", 3, "good"),
+    box([8.6, 2.5], 2.4, "Air: lungs", 3, "good"),
   ],
 );
 
@@ -395,9 +395,9 @@ export const heartIdea = fig(
     text([5.0, 6.8], "Pericardium", "n", 1, "accent"),
     box([3.25, 4.9], 3.1, "Right atrium", 2, "muted", 1.2),
     box([6.75, 4.9], 3.1, "Left atrium", 2, "bad", 1.2),
-    box([3.25, 2.35], 3.1, "Right ventricle", 2, "muted", 1.9),
-    box([6.75, 2.35], 3.1, "Left ventricle", 2, "bad", 1.9),
-    box([2.95, 3.8], 2.1, "Tricuspid", 3, "accent", 0.5),
+    box([3.2, 2.4], 3.4, "Right ventricle", 2, "muted", 1.7),
+    box([6.75, 2.4], 3.2, "Left ventricle", 2, "bad", 1.7),
+    box([2.95, 3.8], 2.2, "Tricuspid", 3, "accent", 0.5),
     box([7.05, 3.8], 2.1, "Bicuspid", 3, "accent", 0.5),
     arrow([4.35, 4.25], [4.35, 3.35], 3),
     arrow([5.65, 4.25], [5.65, 3.35], 3),
@@ -405,8 +405,8 @@ export const heartIdea = fig(
 );
 
 const valveRow = (y: number, place: string, valve: string, step: number): FigureElement[] => [
-  box([3.1, y], 5.8, place, step, "muted", 0.65),
-  box([8.0, y], 3.6, valve, step, "accent", 0.65),
+  box([3.0, y], 5.8, place, step, "muted", 0.65),
+  box([7.95, y], 3.85, valve, step, "accent", 0.65),
 ];
 export const heartValves = fig(
   "A table of the heart's valves: between the right atrium and ventricle, tricuspid; between the left atrium and ventricle, bicuspid (mitral); at the openings into the aorta and pulmonary trunk, semilunar; at the opening of the inferior vena cava, Eustachian; at the opening of the coronary sinus, Thebesian",
@@ -477,17 +477,17 @@ export const conductingSystem = fig(
   "A flowchart of the heart's conducting system: the SA node, the pacemaker in the right atrium, passes the impulse to the AV node, then the bundle of His down the septum, the right and left bundle branches and the Purkinje fibres in the ventricle walls; then the ventricles contract, one cardiac cycle",
   7.0,
   [
-    box([3.0, nodeY[0]], 4.6, "SA node: pacemaker", 1, "bad", 0.6),
+    box([3.0, nodeY[0]], 4.8, "SA node: pacemaker", 1, "bad", 0.6),
     text([5.6, nodeY[0]], "in right atrium", "e", 1),
-    box([3.0, nodeY[1]], 4.6, "AV node", 2, undefined, 0.6),
-    box([3.0, nodeY[2]], 4.6, "Bundle of His", 2, undefined, 0.6),
+    box([3.0, nodeY[1]], 4.8, "AV node", 2, undefined, 0.6),
+    box([3.0, nodeY[2]], 4.8, "Bundle of His", 2, undefined, 0.6),
     text([5.6, nodeY[2]], "down the septum", "e", 2),
-    box([3.0, nodeY[3]], 4.6, "Right + left branches", 2, undefined, 0.6),
-    box([3.0, nodeY[4]], 4.6, "Purkinje fibres", 2, undefined, 0.6),
+    box([3.0, nodeY[3]], 4.8, "Right + left branches", 2, undefined, 0.6),
+    box([3.0, nodeY[4]], 4.8, "Purkinje fibres", 2, undefined, 0.6),
     text([5.6, nodeY[4]], "in ventricle walls", "e", 2),
     ...[0, 1, 2, 3].map((i) => arrow([3.0, nodeY[i] - 0.3], [3.0, nodeY[i + 1] + 0.3], 2)),
     arrow([3.0, nodeY[4] - 0.3], [3.0, nodeY[5] + 0.3], 3),
-    box([3.0, nodeY[5]], 4.6, "Ventricles contract", 3, "good", 0.6),
+    box([3.0, nodeY[5]], 4.8, "Ventricles contract", 3, "good", 0.6),
     text([5.6, nodeY[5]], "one cardiac cycle", "e", 3, "good"),
   ],
 );

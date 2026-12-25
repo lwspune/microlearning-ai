@@ -151,17 +151,17 @@ export const humanNervousSystem = own(
     line([3.2, 3.0], [2.2, 2.3], 1),
     box([2.0, 2.0], 1.6, "CNS", 1),
     line([1.8, 1.7], [0.9, 0.8], 1),
-    line([2.2, 1.7], [3.05, 0.8], 1),
+    line([2.2, 1.7], [3.1, 0.8], 1),
     box([0.9, 0.5], 1.5, "Brain", 1),
-    box([3.05, 0.5], 2.5, "Spinal cord", 1),
+    box([3.1, 0.5], 2.6, "Spinal cord", 1),
     line([4.6, 3.0], [5.2, 2.3], 2),
     box([5.4, 2.0], 1.6, "PNS", 2),
-    line([6.2, 2.1], [6.9, 2.7], 2),
-    line([6.2, 2.0], [6.9, 1.7], 2),
-    box([8.4, 2.7], 3.0, "Cranial nerves", 2),
-    box([8.4, 1.7], 3.0, "Spinal nerves", 2),
-    line([6.2, 1.9], [6.9, 0.7], 3),
-    box([8.4, 0.7], 3.0, "Autonomic", 3, "good"),
+    line([6.2, 2.1], [6.7, 2.7], 2),
+    line([6.2, 2.0], [6.7, 1.7], 2),
+    box([8.3, 2.7], 3.2, "Cranial nerves", 2),
+    box([8.3, 1.7], 3.2, "Spinal nerves", 2),
+    line([6.2, 1.9], [6.7, 0.7], 3),
+    box([8.3, 0.7], 3.2, "Autonomic", 3, "good"),
   ],
 );
 
@@ -316,7 +316,7 @@ export const receptorTable = own(
       ] as const
     ).flatMap(([r, where, what], i): FigureElement[] => {
       const y = 3.2 - 0.8 * i;
-      return [box([2.25, y], 4.2, r, 1), box([6.05, y], 3.1, where, 1, "muted"), box([8.85, y], 1.9, what, 1, "muted")];
+      return [box([2.25, y], 4.3, r, 1), box([6.05, y], 3.1, where, 1, "muted"), box([8.85, y], 1.9, what, 1, "muted")];
     }),
     frame([5.0, 3.2], 9.9, 2),
     frame([5.0, 1.6], 9.9, 2),
@@ -470,19 +470,19 @@ export const gonadHormones = own(
   "Graafian follicle, an arrow marked ovulation, corpus luteum; an arrow down to progesterone; an arrow back to the uterus kept quiet; below, Leydig cells to testosterone to male characters",
   3.7,
   [
-    box([2.0, 3.0], 3.6, "Graafian follicle", 1, "muted"),
-    arrow([3.85, 3.0], [6.15, 3.0], 1),
+    box([2.05, 3.0], 3.9, "Graafian follicle", 1, "muted"),
+    arrow([4.05, 3.0], [6.15, 3.0], 1),
     text([5.0, 3.1], "ovulation", "n", 1),
     box([7.9, 3.0], 3.4, "Corpus luteum", 1),
     arrow([7.9, 2.7], [7.9, 2.15], 1),
     box([7.9, 1.85], 3.4, "Progesterone", 1, "good"),
-    arrow([6.15, 1.85], [3.85, 1.85], 2),
-    box([2.0, 1.85], 3.6, "Uterus kept quiet", 2),
-    box([1.3, 0.5], 2.4, "Leydig cells", 3, "muted"),
-    arrow([2.55, 0.5], [3.13, 0.5], 3),
-    box([4.55, 0.5], 2.8, "Testosterone", 3, "good"),
-    arrow([6.0, 0.5], [6.6, 0.5], 3),
-    box([8.25, 0.5], 3.2, "Male characters", 3),
+    arrow([6.15, 1.85], [4.05, 1.85], 2),
+    box([2.05, 1.85], 3.9, "Uterus kept quiet", 2),
+    box([1.5, 0.5], 2.8, "Leydig cells", 3, "muted"),
+    arrow([2.95, 0.5], [3.3, 0.5], 3),
+    box([4.75, 0.5], 2.8, "Testosterone", 3, "good"),
+    arrow([6.2, 0.5], [6.5, 0.5], 3),
+    box([8.25, 0.5], 3.4, "Male characters", 3),
   ],
 );
 
@@ -522,7 +522,7 @@ export const otherOrgans = own(
       ] as const
     ).flatMap(([organ, hormone, step], i): FigureElement[] => {
       const y = 3.1 - 0.9 * i;
-      return [box([1.8, y], 3.4, organ, step), arrow([3.55, y], [4.28, y], step), box([7.1, y], 5.6, hormone, step, "good")];
+      return [box([1.8, y], 3.4, organ, step), arrow([3.55, y], [3.9, y], step), box([6.95, y], 6.0, hormone, step, "good")];
     }),
     text([5, 0.3], "All are peptide hormones", "n", 5),
   ],

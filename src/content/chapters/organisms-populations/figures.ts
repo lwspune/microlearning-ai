@@ -29,9 +29,9 @@ export const ecologyLevels: Figure = {
   elements: [
     text([5, 4.65], "Ecological hierarchy", "n", 1, "muted"),
     box([1.1, 4.2], 2.0, "Organism", "accent", 1),
-    arrow([2.1, 4.2], [2.6, 4.2], 1),
-    box([3.7, 4.2], 2.2, "Population", "accent", 1),
-    arrow([4.8, 4.2], [5.3, 4.2], 3),
+    arrow([2.1, 4.2], [2.55, 4.2], 1),
+    box([3.75, 4.2], 2.4, "Population", "accent", 1),
+    arrow([4.95, 4.2], [5.3, 4.2], 3),
     box([6.45, 4.2], 2.3, "Community", "good", 3),
     arrow([7.6, 4.2], [8.1, 4.2], 3),
     box([9.0, 4.2], 1.8, "Biome", "muted", 3),
