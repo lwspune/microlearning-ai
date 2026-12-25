@@ -85,7 +85,7 @@ export const harappanSites: Figure = indiaFigure(
     ...river("Ravi"),
     place(72.86, 30.63, "Harappa", "s"),
     place(68.14, 27.33, "Mohenjodaro", "w"),
-    place(74.13, 29.47, "Kalibangan", "sw", 5),
+    place(74.13, 29.47, "Kalibangan", "s", 5),
     place(76.12, 29.29, "Rakhigarhi", "se", 5),
     place(72.25, 22.52, "Lothal", "e", 5),
     place(70.21, 23.89, "Dholavira", "ne", 5),
@@ -102,8 +102,8 @@ export const harappanWhereWhen: Figure = indiaFigure(
     ...river("Ravi"),
     place(72.86, 30.63, "Harappa", "s"),
     place(68.14, 27.33, "Mohenjodaro", "w"),
-    place(74.13, 29.47, "Kalibangan", "sw", 3),
-    place(75.39, 29.6, "Banawali", "e", 3),
+    place(74.13, 29.47, "Kalibangan", "s", 3),
+    place(75.39, 29.6, "Banawali", "ne", 3),
     place(76.12, 29.29, "Rakhigarhi", "se", 3),
     place(72.25, 22.52, "Lothal", "e", 3),
     place(70.21, 23.89, "Dholavira", "ne", 3),
@@ -304,7 +304,7 @@ export const laterVedicDoab: Figure = indiaFigure(
     ...river("Yamuna"),
     { kind: "label", at: geo(80.33, 26.45), label: "Ganga", labelAt: "ne", tone: "muted" },
     { kind: "label", at: geo(78.01, 27.18), label: "Yamuna", labelAt: "sw", tone: "muted" },
-    { kind: "label", at: geo(79.0, 26.98), label: "doab", labelAt: "n", step: 1 },
+    { kind: "label", at: geo(79.05, 27.1), label: "doab", labelAt: "n", step: 1 },
   ],
   { lon: [76, 83.5], lat: [24.5, 30.5] },
 );
@@ -403,7 +403,7 @@ export const purushaSukta: Figure = diagram(
 /** "Other sources of the age": where megaliths are found. */
 export const megalithsMap: Figure = indiaFigure(
   "A map of India with the regions where megaliths are found: the Deccan, the south, the north-east and Kashmir",
-  [region(74.8, 33.9, "Kashmir", undefined, "accent"), region(76.5, 17.6, "Deccan", undefined, "accent"), region(78.2, 10.6, "south", undefined, "accent"), region(93.2, 26.1, "north-east", undefined, "accent")],
+  [region(74.8, 33.9, "Kashmir", undefined, "accent"), region(76.5, 17.6, "Deccan", undefined, "accent"), region(78.2, 10.6, "south", undefined, "accent"), region(93.2, 25.85, "north-east", undefined, "accent")],
 );
 
 // =====================================================================================================
@@ -418,11 +418,11 @@ const janapadaMap = (alt: string, list: number, magadha: number, anga?: number):
       region(72.2, 33.6, "Gandhara", list),
       region(76.3, 29.4, "Kuru", list),
       region(79.0, 27.2, "Panchala", list),
-      region(81.6, 26.0, "Kosala", list),
-      region(85.3, 25.45, "Vajji", list),
+      region(82.0, 26.2, "Kosala", list),
+      region(85.3, 25.7, "Vajji", list),
       region(75.8, 23.0, "Avanti", list),
-      region(84.6, 24.5, "Magadha", magadha, "accent"),
-      ...(anga ? [region(87.5, 23.85, "Anga", anga)] : []),
+      region(84.3, 24.5, "Magadha", magadha, "accent"),
+      ...(anga ? [region(87.0, 24.6, "Anga", anga)] : []),
     ],
     JANAPADA,
   );
@@ -542,7 +542,7 @@ export const magadhaDynasties: Figure = diagram(
     note([6.6, 2.2], "Mahapadma", 4),
     arrow([7.48, 2.6], [7.93, 2.6], 6),
     box([8.9, 2.6], 1.9, "Mauryas", 6, "good"),
-    note([8.9, 1.65], "Chandragupta", 6),
+    note([8.65, 1.65], "Chandragupta", 6),
   ],
 );
 
@@ -566,7 +566,7 @@ export const buddhaLife: Figure = indiaFigure(
     ...river("Ganga"),
     place(83.28, 27.48, "Lumbini", "n", 1),
     place(84.99, 24.7, "Bodh Gaya", "e", 4, "good"),
-    place(83.02, 25.38, "Sarnath", "nw", 5),
+    place(83.02, 25.38, "Sarnath", "se", 5),
     place(83.89, 26.74, "Kusinagara", "w", 6, "bad"),
   ],
   GANGA_PLAIN,
@@ -701,32 +701,34 @@ export const buddhismJainism: Figure = diagram(
 /** Idea slide: Pataliputra (point 2) and Kalinga (point 5). */
 export const mauryanIdea: Figure = indiaFigure(
   "A map of eastern India: Pataliputra, the Mauryan capital, and an arrow south to Kalinga, present-day coastal Odisha, which Ashoka conquered",
-  [place(85.14, 25.61, "Pataliputra", "w", 2), move([85.1, 25.3], [85.0, 21.1], 5), region(84.6, 20.0, "Kalinga", 5, "bad")],
+  [place(85.14, 25.61, "Pataliputra", "w", 2), move([85.1, 25.3], [85.0, 21.1], 5), region(85.1, 20.0, "Kalinga", 5, "bad")],
   { lon: [74, 92], lat: [17, 29.5] },
 );
 
-const mauryanCentres = (alt: string, s: [number?, number?, number?]): Figure =>
+const mauryanCentres = (alt: string, s: [number?, number?, number?, number?]): Figure =>
   indiaFigure(
     alt,
     [
       place(85.14, 25.61, "Pataliputra", "s", undefined, "bad"),
       place(72.83, 33.75, "Taxila", "e", s[0]),
       place(75.78, 23.18, "Ujjayini", "w", s[1]),
-      place(85.84, 20.19, "Tosali", "e", s[2]),
+      place(85.84, 20.19, "Tosali", "w", s[2]),
+      // Suvarnagiri's site is uncertain (possibly near Karnataka's gold mines): a name with a question mark, no point.
+      region(77.0, 15.35, "Suvarnagiri?", s[3]),
     ],
-    { lon: [68, 92], lat: [17, 36] },
+    { lon: [68, 92], lat: [13.5, 36] },
   );
 
-/** "Running the empire": the capital and three provincial centres (Suvarnagiri's site is uncertain: not marked). */
+/** "Running the empire": the capital and the provincial centres (Suvarnagiri, site uncertain, only as a name with "?"). */
 export const mauryanCentresMap = mauryanCentres(
-  "A map of the Mauryan centres: Pataliputra, the capital, and the provincial centres Taxila in the north-west, Ujjayini in central India and Tosali in Kalinga; Suvarnagiri, whose site is uncertain, is not marked",
-  [2, 2, 2],
+  "A map of the Mauryan centres: Pataliputra, the capital, and the provincial centres Taxila in the north-west, Ujjayini in central India and Tosali in Kalinga; then the name Suvarnagiri with a question mark, without a point, in Karnataka, where its uncertain site possibly lay",
+  [2, 2, 2, 3],
 );
 
 /** Worked example: one centre per step. */
 export const mauryanCentresWorked = mauryanCentres(
-  "A map with Pataliputra, then one provincial centre per step: Taxila, Ujjayini and Tosali; Suvarnagiri, whose site is uncertain, is not marked",
-  [1, 2, 3],
+  "A map with Pataliputra, then one provincial centre per step: Taxila, Ujjayini and Tosali; then the name Suvarnagiri with a question mark, without a point, in Karnataka, where its uncertain site possibly lay",
+  [1, 2, 3, 4],
 );
 
 /** "Founding the empire": three generations, the minister, and the other Chandragupta. */
@@ -772,7 +774,7 @@ export const megasthenesFlow: Figure = diagram(
 /** "The Kalinga war": the march to Kalinga, c. 261 BCE. */
 export const kalingaWar: Figure = indiaFigure(
   "A map of eastern India: Kalinga, present-day coastal Odisha, and an arrow from Pataliputra to it, c. 261 BCE",
-  [place(85.14, 25.61, "Pataliputra", "n"), region(84.9, 20.1, "Kalinga", 1, "bad"), move([85.12, 25.35], [84.95, 20.9], 2), note(geo(85.1, 23.1), "c. 261 BCE", 2, "e")],
+  [place(85.14, 25.61, "Pataliputra", "n"), region(85.4, 20.1, "Kalinga", 1, "bad"), move([85.12, 25.35], [85.35, 20.9], 2), note(geo(85.1, 23.1), "c. 261 BCE", 2, "e")],
   { lon: [80, 90], lat: [18.5, 27] },
 );
 
@@ -838,7 +840,7 @@ export const mauryanDates: Figure = diagram(
 /** Idea slide: rulers of the north-west (point 2), the west (point 3) and the Deccan (point 4). */
 export const postMauryanMap: Figure = indiaFigure(
   "A map of north and central India: the Indo-Greeks and then the Kushanas in the north-west; the Shakas in Gujarat, in western India; the Satavahanas in the Deccan",
-  [region(69.5, 34.0, "Indo-Greeks", 2, "accent"), region(72.0, 31.0, "Kushanas", 2, "accent"), place(70.46, 21.52, "Shakas", "w", 3), region(77.0, 18.6, "Satavahanas", 4, "accent")],
+  [region(69.5, 34.0, "Indo-Greeks", 2, "accent"), region(72.0, 31.0, "Kushanas", 2, "accent"), region(72.6, 22.7, "Shakas", 3, "accent"), region(77.0, 18.6, "Satavahanas", 4, "accent")],
   { lon: [62, 90], lat: [15, 37] },
 );
 
@@ -936,7 +938,7 @@ export const sangamSouth: Figure = indiaFigure(
   "A map of the far south: Madurai, the Pandya capital; the lands of the Cheras, the Cholas and the Pandyas; and Puhar, the Chola port",
   [
     place(78.12, 9.93, "Madurai", "e", 2, "bad"),
-    place(76.6, 10.5, "Cheras", "w", 3),
+    region(76.7, 10.4, "Cheras", 3, "accent"),
     region(79.1, 10.7, "Cholas", 3, "accent"),
     region(77.9, 9.3, "Pandyas", 3, "accent"),
     place(79.86, 11.15, "Puhar", "e", 5),
@@ -989,8 +991,8 @@ export const guptaIdea: Figure = indiaFigure(
   "A map of north India: the Gupta lands in the Ganga valley; Allahabad, where Samudragupta's praise was carved on a pillar; an arrow west against the Shakas of Gujarat; and the Hunas coming in from Central Asia",
   [
     region(81.4, 26.3, "Guptas", 1, "accent"),
-    place(81.88, 25.44, "Allahabad", "s", 3),
-    move([79.8, 25.0], [73.2, 22.6], 4),
+    place(81.88, 25.44, "Allahabad", "e", 3),
+    move([79.8, 25.0], [74.3, 23.0], 4),
     region(71.3, 21.6, "Shakas", 4, "bad"),
     move([69.5, 34.8], [73.2, 31.8], 6),
     region(68.6, 35.0, "Hunas", 6, "bad"),
@@ -1080,7 +1082,7 @@ export const chandraguptaIIMap: Figure = indiaFigure(
   "A map of north and central India: from the Gupta lands an arrow west against the last Shakas in Gujarat; the Vakatakas in the Deccan, into whose family Chandragupta II married his daughter; and the Iron Pillar at Mehrauli",
   [
     region(81.8, 25.9, "Gupta lands", undefined, "accent"),
-    move([79.6, 25.3], [73.0, 22.6], 2),
+    move([79.6, 25.3], [74.2, 23.0], 2),
     region(71.3, 21.6, "Shakas", 2, "bad"),
     region(78.6, 20.3, "Vakatakas", 3, "accent"),
     place(77.18, 28.52, "Mehrauli", "w", 5),
