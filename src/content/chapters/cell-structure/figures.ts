@@ -256,11 +256,11 @@ function discoveries(alt: string, finds: Find[]): Figure {
 
 /** From the first cells seen to the cell theory, for the idea slide. */
 export const cellTimeline: Figure = discoveries(
-  "A list of dates down a line: 1665 Hooke, dead cork cells; late 1600s Leeuwenhoek, live cells; 1831 Brown, the nucleus; 1838 Schleiden, plants are cells; 1839 Schwann, animals too; 1855 Virchow, cells from cells",
+  "A list of dates down a line: 1665 Hooke, dead cork cells; late 1600s Leeuwenhoek, live cells; 1831 Brown, the nucleus (the MH Board book says 1881); 1838 Schleiden, plants are cells; 1839 Schwann, animals too; 1855 Virchow, cells from cells",
   [
     { year: "1665", who: "Hooke: dead cork cells" },
     { year: "late 1600s", who: "Leeuwenhoek: live cells" },
-    { year: "1831", who: "Brown: the nucleus" },
+    { year: "1831", who: "Brown: nucleus (MH book: 1881)" },
     { year: "1838", who: "Schleiden: plants are cells", step: 4 },
     { year: "1839", who: "Schwann: animals too", step: 4 },
     { year: "1855", who: "Virchow: cells from cells", step: 4 },
@@ -353,7 +353,7 @@ export const microscopeParts: Figure = {
 
 /** Light and electron microscopes compared, one row per point. */
 export const microscopeTable: Figure = {
-  alt: "A table comparing the light and electron microscope: source, light against electron beam; focused by, glass lenses against magnets; shows, up to 1500 times against far finer detail; specimen, living cells against dead, in a vacuum",
+  alt: "A table comparing the light and electron microscope: source, light against electron beam; focused by, glass lenses against magnets; shows, 1000 times or more against far finer detail; specimen, living cells against dead, in a vacuum",
   axes: "none",
   view: { x: [0, 10], y: [0, 4.8] },
   elements: [
@@ -366,7 +366,7 @@ export const microscopeTable: Figure = {
     box([4.6, 2.5], 3.6, "glass lenses", 1),
     box([8.1, 2.5], 3.4, "magnets", 3),
     box([1.4, 1.6], 2.6, "shows", undefined, "muted"),
-    box([4.6, 1.6], 3.6, "up to 1500×", 1),
+    box([4.6, 1.6], 3.6, "1000× or more", 1),
     box([8.1, 1.6], 3.4, "finer detail", 4),
     box([1.4, 0.7], 2.6, "specimen", undefined, "muted"),
     box([4.6, 0.7], 3.6, "living cells", 2, "good"),

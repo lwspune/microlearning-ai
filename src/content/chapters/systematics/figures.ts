@@ -274,13 +274,14 @@ export const fungusFeeding: Figure = {
 
 /** Formal "Classes": the three classes, their common names and an example of each. */
 export const fungiClasses: Figure = {
-  alt: "A table of fungi: Phycomycetes, algal fungi, Rhizopus; Ascomycetes, sac fungi, yeast; Basidiomycetes, club fungi, Agaricus",
+  alt: "A table of fungi: Phycomycetes, algal fungi, Rhizopus; Ascomycetes, sac fungi, yeast; Basidiomycetes, club fungi, Agaricus; Deuteromycetes, imperfect fungi, Alternaria",
   axes: "none",
-  view: { x: [0, 10], y: [0, 3.6] },
+  view: { x: [0, 10], y: [-1.05, 3.6] },
   elements: [
     ...row(3.0, [[1.8, 3.5, "Phycomycetes", "accent"], [5.25, 3.2, "algal fungi"], [8.4, 2.9, "Rhizopus"]], 1),
     ...row(1.85, [[1.8, 3.5, "Ascomycetes", "accent"], [5.25, 3.2, "sac fungi"], [8.4, 2.9, "yeast"]], 2),
     ...row(0.7, [[1.8, 3.5, "Basidiomycetes", "accent"], [5.25, 3.2, "club fungi"], [8.4, 2.9, "Agaricus"]], 3),
+    ...row(-0.45, [[1.8, 3.5, "Deuteromycetes", "accent"], [5.35, 3.4, "imperfect fungi"], [8.5, 2.7, "Alternaria"]], 4),
   ],
 };
 

@@ -22,7 +22,7 @@ export const c06: Concept = {
         title: "Osteoporosis",
         points: [
           t`Bone resorption outpaces formation, so bones become porous and brittle.`,
-          t`Causes: ageing, less estrogen after menopause, low calcium, and vitamin D deficiency.`,
+          t`Causes: ageing, less estrogen after menopause, vitamin D deficiency, a low-calcium diet, and less sex hormones and thyrocalcitonin.`,
           t`Excess parathormone draws calcium out of bone; calcium and exercise from youth prevent it.`,
         ],
         figure: osteoporosisCauses,

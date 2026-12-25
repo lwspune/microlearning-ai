@@ -24,6 +24,7 @@ export const c05: Concept = {
           t`**Phycomycetes** (algal fungi): *Rhizopus*, *Mucor*.`,
           t`**Ascomycetes** (sac fungi): *Aspergillus*, yeast, *Neurospora*.`,
           t`**Basidiomycetes** (club fungi): mushrooms such as *Agaricus*.`,
+          t`**Deuteromycetes** (imperfect fungi): known to reproduce only asexually, e.g. *Alternaria*.`,
         ],
         figure: fungiClasses,
       },

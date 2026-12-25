@@ -39,7 +39,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
-      prompt: t`A planarian is cut into three pieces and each grows into a whole worm. What kind of reproduction is this?`,
+      prompt: t`A planarian splits into two pieces and each grows into a whole worm. What kind of reproduction is this?`,
       figure: bookFigure({ src: "/figures/reproduction-in-animals/planaria.webp", ratio: 1.704, book: BALBHARATI_XII_BIO, fig: "p. 19", alt: "The textbook's planarian cut across the middle: each of the two pieces grows the missing part and becomes a whole worm" }),
       steps: [
         t`One parent, no gametes.`,
