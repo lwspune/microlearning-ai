@@ -2006,7 +2006,7 @@ ledger: figures in the text subjects" holds the background and the owner's sourc
   polity, economics. Merge and push in batches; seed with the other unseeded chapters once a Vercel production deploy
   succeeds (the live code cannot draw these figure kinds yet).
 
-**Status 2026-12-25 (paused for a laptop restart; owner: "Don't issue anymore new agents").**
+**Status: COMPLETE 2026-12-25 (see "Done" below). Earlier status, paused for a laptop restart; owner: "Don't issue anymore new agents".**
 - **Drafted and committed on the branch (20 chapters, all Std XII biology plus 4 Std XI: cell-structure,
   plant-tissues, morphology-flowering-plants, animal-tissue, cockroach):** every concept passes check-concept. None is
   reviewed. Per-chapter render status, readability risks, the biodiversity-conservation checker's findings and every
@@ -2028,6 +2028,12 @@ ledger: figures in the text subjects" holds the background and the owner's sourc
 - **Lesson:** 20 agents each rendering in Edge against one dev server exhausted memory (commit 26 of 28 GB, the
   pagefile grew 3 GB and the disk fell to 1 GB). Next time: at most 8 drafting agents, one shared render queue (or
   renders done by me per chapter), and delete a stale production `.next/server` before starting.
+- **Done 2026-12-25:** every chapter in scope drafted, checked by an independent agent (against the book for biology,
+  against the lesson text for history, polity and economics) and reviewed by me on its sheet; a commit per draft and
+  per check. The full gate caught 22 boxes narrower than their labels in 6 Std XII biology chapters committed before
+  the "check-concept on every concept file" rule (fixed 188d206); `scripts/check-concept.ts` on every file of a
+  chapter, or its vitest chapter test, is what catches it. Lesson-text questions for the owner are in
+  `verify/figure-backfill-notes.md` (none acted on). Seeding waits for a Vercel production deploy.
 
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
