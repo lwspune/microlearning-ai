@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c08: Concept = {
       t`NITI Aayog is neither: a Union Cabinet resolution set it up in 2015.`,
       t`Only a constitutional amendment can abolish a constitutional body; Parliament can end a statutory one by repealing its Act.`,
     ],
+    figure: F.bodyKinds,
     formal: [
       {
         title: "Three kinds of bodies",
@@ -42,6 +44,7 @@ export const c08: Concept = {
       },
       {
         title: "Audit reports: Article 151",
+        figure: F.cagReports,
         points: [
           t`The CAG audits the accounts of the Union and of the states.`,
           t`Reports on the Union's accounts go to the President, who has them laid before each House of Parliament.`,
@@ -63,6 +66,7 @@ export const c08: Concept = {
       },
       {
         title: "Law officers in the legislature",
+        figure: F.lawOfficers,
         points: [
           t`Article 88: the Attorney General may speak and take part in either House, a joint sitting, and any committee of Parliament it is named to.`,
           t`But the Attorney General is not a member of either House, and has no vote there.`,
@@ -73,6 +77,7 @@ export const c08: Concept = {
       },
       {
         title: "Public Service Commissions",
+        figure: F.pscCompare,
         points: [
           t`A **Public Service Commission** holds exams and selects people for government jobs (Articles 315 to 323).`,
           t`Article 315 provides for the **Union Public Service Commission (UPSC)** and a commission for each state; states may share one.`,
@@ -84,6 +89,7 @@ export const c08: Concept = {
       },
       {
         title: "National Commissions in the Constitution",
+        figure: F.nationalCommissions,
         points: [
           t`The **National Commission for Scheduled Castes** works under Article 338.`,
           t`The 89th Amendment (2003) gave Scheduled Tribes their own commission, under Article 338A.`,
@@ -95,6 +101,7 @@ export const c08: Concept = {
       },
       {
         title: "Statutory bodies",
+        figure: F.statutoryBodies,
         points: [
           t`The **National Human Rights Commission (NHRC)** was set up under the Protection of Human Rights Act 1993.`,
           t`Its chairperson must have been Chief Justice of India or, since a 2019 amendment, a Supreme Court judge.`,
@@ -106,6 +113,7 @@ export const c08: Concept = {
       },
       {
         title: "An executive body: NITI Aayog",
+        figure: F.nitiAayog,
         points: [
           t`**NITI Aayog** is the government's policy think tank, set up on 1 January 2015 by a Union Cabinet resolution.`,
           t`It replaced the Planning Commission, which a Cabinet resolution had set up in 1950.`,

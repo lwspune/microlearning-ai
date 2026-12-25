@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c07: Concept = {
       t`The President appoints Supreme Court and High Court judges, but removes one only after both Houses ask for it.`,
       t`Courts can strike down a law or an order that breaks the Constitution: this is **judicial review**.`,
     ],
+    figure: F.courtLadder,
     formal: [
       {
         title: "The Supreme Court: Article 124",
@@ -30,6 +32,7 @@ export const c07: Concept = {
       },
       {
         title: "Appointing the judges",
+        figure: F.judgeAppointment,
         points: [
           t`Article 124(2): the President appoints every Supreme Court judge, the Chief Justice included, by a warrant under the President's hand and seal.`,
           t`Before appointing, the President consults such judges of the Supreme Court and High Courts as the President thinks fit.`,
@@ -41,6 +44,7 @@ export const c07: Concept = {
       },
       {
         title: "Who can be a judge",
+        figure: F.judgeQualification,
         points: [
           t`A Supreme Court judge must be a citizen of India and pass one of three tests.`,
           t`At least five years as a judge of a High Court, or ten years as an advocate of a High Court.`,
@@ -52,6 +56,7 @@ export const c07: Concept = {
       },
       {
         title: "Removing a judge",
+        figure: F.judgeRemoval,
         points: [
           t`Article 124(4): a judge is removed only by the President's order, after an address by each House of Parliament.`,
           t`An **address** here is a formal request to the President, passed by a House, to remove the judge.`,
@@ -74,6 +79,7 @@ export const c07: Concept = {
       },
       {
         title: "What the Supreme Court hears",
+        figure: F.jurisdiction,
         points: [
           t`A court's **jurisdiction** is the range of cases it has the power to hear.`,
           t`**Original** (Article 131): legal disputes between the Centre and states, or between states, start in the Supreme Court alone (river-water disputes excepted, Article 262).`,
@@ -95,6 +101,7 @@ export const c07: Concept = {
       },
       {
         title: "The High Courts",
+        figure: F.highCourts,
         points: [
           t`Article 214: there shall be a High Court for each state.`,
           t`Article 231: Parliament may by law set up a common High Court for two or more states, such as the Punjab and Haryana High Court.`,
@@ -106,6 +113,7 @@ export const c07: Concept = {
       },
       {
         title: "Judicial review and PIL",
+        figure: F.writs,
         points: [
           t`**Judicial review** is a court's power to strike down a law or order that breaks the Constitution.`,
           t`Article 13: a law that takes away or cuts down a Fundamental Right is void, to the extent of the conflict.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`A minister must be a member of Parliament, or become one within six months.`,
       t`India took this **parliamentary system** from Britain: the government comes from Parliament and answers to it.`,
     ],
+    figure: F.pmCouncil,
     formal: [
       {
         title: "Appointing the Prime Minister",
+        figure: F.pmChoice,
         points: [
           t`Article 75(1): the President appoints the Prime Minister.`,
           t`By convention, the President appoints the leader of the party or group with a majority in the Lok Sabha.`,
@@ -41,6 +44,7 @@ export const c03: Concept = {
       },
       {
         title: "Collective responsibility: Article 75(3)",
+        figure: F.noConfidence,
         points: [
           t`Article 75(3): the Council of Ministers is **collectively responsible** to the Lok Sabha: it stands or falls as one team.`,
           t`The Lok Sabha can bring it down with a **no-confidence motion**: a vote that the Council has lost the House's trust.`,
@@ -52,6 +56,7 @@ export const c03: Concept = {
       },
       {
         title: "Ministers and the two Houses",
+        figure: F.ministerSixMonths,
         points: [
           t`A minister, the PM included, may be a member of either House.`,
           t`If the PM sits in the Rajya Sabha, the Council is still responsible to the Lok Sabha alone.`,
@@ -63,6 +68,7 @@ export const c03: Concept = {
       },
       {
         title: "Size and ranks of the Council",
+        figure: F.councilRanks,
         points: [
           t`Article 75(1A): the ministers, the PM included, may number at most 15% of the Lok Sabha's total members.`,
           t`The 91st Amendment (2003) added this cap; before it, the Constitution set no limit.`,
@@ -74,6 +80,7 @@ export const c03: Concept = {
       },
       {
         title: "The PM as the link",
+        figure: F.pmLink,
         points: [
           t`Article 78: the PM must pass on to the President the Council's decisions on running the Union and on proposed laws.`,
           t`The PM must also give the President any information about these that the President asks for.`,

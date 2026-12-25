@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c09: Concept = {
       t`Every state has a **Legislative Assembly** (Vidhan Sabha), elected directly by the people.`,
       t`Some states also have a **Legislative Council** (Vidhan Parishad), a smaller upper House.`,
     ],
+    figure: F.stateGovernment,
     formal: [
       {
         title: "Appointing the Governor",
@@ -43,6 +45,7 @@ export const c09: Concept = {
       },
       {
         title: "Advice and discretion",
+        figure: F.governorAdvice,
         points: [
           t`Article 163: a Council of Ministers headed by the Chief Minister aids and advises the Governor.`,
           t`The exception is a function the Constitution leaves to the Governor's **discretion**: the Governor's own judgement.`,
@@ -54,6 +57,7 @@ export const c09: Concept = {
       },
       {
         title: "Ordinances and bills",
+        figure: F.governorBill,
         points: [
           t`Article 213: unless the legislature is in session, the Governor may issue an **ordinance**, a temporary law.`,
           t`It lapses six weeks after the legislature meets again, or sooner if disapproved or withdrawn by the Governor.`,
@@ -65,6 +69,7 @@ export const c09: Concept = {
       },
       {
         title: "Pardons: Article 161",
+        figure: F.pardonGovernor,
         points: [
           t`Article 161: a Governor may pardon, reprieve, respite or remit a punishment, or suspend, remit or commute a sentence.`,
           t`To **commute** a sentence is to replace it with a lighter one, such as death with life imprisonment.`,
@@ -76,6 +81,7 @@ export const c09: Concept = {
       },
       {
         title: "The Chief Minister",
+        figure: F.chiefMinister,
         points: [
           t`Article 164: the Governor appoints the Chief Minister, and the other ministers on the Chief Minister's advice.`,
           t`By convention the Governor appoints the leader of the majority in the Legislative Assembly.`,
@@ -98,6 +104,7 @@ export const c09: Concept = {
       },
       {
         title: "The Legislative Council",
+        figure: F.stateHouses,
         points: [
           t`Article 169 lets Parliament create or abolish a state's Legislative Council, at the Assembly's request.`,
           t`Article 171: a Council may have at most one-third as many members as the Assembly.`,
@@ -107,6 +114,7 @@ export const c09: Concept = {
       },
       {
         title: "Who sits in the Council",
+        figure: F.councilMembers,
         points: [
           t`Article 171(3): about a third are elected by local bodies, such as municipalities.`,
           t`About a twelfth are elected by graduates, and about a twelfth by teachers.`,
@@ -117,6 +125,7 @@ export const c09: Concept = {
       },
       {
         title: "When the two Houses differ",
+        figure: F.stateHousesDiffer,
         points: [
           t`Article 197: if the Council rejects an Assembly bill, or holds it three months, the Assembly may pass it again.`,
           t`The second time, the Council can hold it one month at most; then it counts as passed by both Houses.`,

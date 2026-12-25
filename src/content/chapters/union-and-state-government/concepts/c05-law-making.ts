@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c05: Concept = {
       t`When the Houses are stuck on an ordinary bill, they can meet together in a **joint sitting**.`,
       t`The President's assent is the last step, and the President's power to say no is limited.`,
     ],
+    figure: F.billToAct,
     formal: [
       {
         title: "Kinds of bills",
+        figure: F.billKinds,
         points: [
           t`A **government bill** is moved by a minister; a **private member's bill**, by an MP who is not a minister.`,
           t`An **ordinary bill** may be introduced in either House.`,
@@ -32,6 +35,7 @@ export const c05: Concept = {
       },
       {
         title: "Stages in each House",
+        figure: F.billStages,
         points: [
           t`**First reading**: the bill is introduced in the House and published.`,
           t`**Second reading**: the House discusses the bill's main ideas, and may send it to a **committee** of members to study.`,
@@ -43,6 +47,7 @@ export const c05: Concept = {
       },
       {
         title: "A Money Bill",
+        figure: F.moneyBill,
         points: [
           t`It can be introduced only in the Lok Sabha (Article 109(1)), and only on the President's recommendation (Article 117(1)).`,
           t`If a doubt arises whether a bill is a Money Bill, the Speaker decides, and the decision is final (Article 110(3)).`,
@@ -54,6 +59,7 @@ export const c05: Concept = {
       },
       {
         title: "Joint sitting: Article 108",
+        figure: F.jointSitting,
         points: [
           t`A **deadlock** on an ordinary bill: the other House rejects it, they disagree on amendments, or six months pass without it passing there.`,
           t`Then the President may call a joint sitting: the two Houses meet together on that bill.`,
@@ -65,6 +71,7 @@ export const c05: Concept = {
       },
       {
         title: "The President's assent",
+        figure: F.assentOptions,
         points: [
           t`Article 111: the President may give **assent** (approval) to a bill, or withhold it (refuse).`,
           t`The President may instead return an ordinary bill, with a message asking the Houses to reconsider it.`,
@@ -76,6 +83,7 @@ export const c05: Concept = {
       },
       {
         title: "The Budget",
+        figure: F.budget,
         points: [
           t`Article 112: every year the **annual financial statement** (the budget) is laid before both Houses.`,
           t`It sets out the government's expected receipts and spending for the year.`,
@@ -87,6 +95,7 @@ export const c05: Concept = {
       },
       {
         title: "Drawing the money",
+        figure: F.consolidatedFund,
         points: [
           t`Article 114: the **Appropriation Bill** lets the government draw the granted and charged money.`,
           t`No money can be drawn from the Consolidated Fund of India except under a law made by Parliament.`,

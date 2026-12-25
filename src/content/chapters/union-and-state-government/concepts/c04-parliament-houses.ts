@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`The President is a part of Parliament too, though the President is a member of neither House.`,
       t`India took this design mainly from the British Parliament, which meets at Westminster in London.`,
     ],
+    figure: F.parliament,
     formal: [
       {
         title: "Parliament under Article 79",
+        figure: F.presidentAndHouses,
         points: [
           t`Article 79: Parliament is the President and two Houses, the Council of States and the House of the People.`,
           t`The President **summons** each House (calls it to meet) and **prorogues** it (ends its session).`,
@@ -31,6 +34,7 @@ export const c04: Concept = {
       },
       {
         title: "The Lok Sabha",
+        figure: F.lokSabhaSeats,
         points: [
           t`Its members are **directly elected**: adult citizens vote for them in constituencies.`,
           t`Article 81 allows up to 530 members from the states and up to 20 from the Union Territories.`,
@@ -42,6 +46,7 @@ export const c04: Concept = {
       },
       {
         title: "The Rajya Sabha",
+        figure: F.rajyaSabhaSeats,
         points: [
           t`Article 80 allows up to 250 members: up to 238 elected, and 12 nominated by the President.`,
           t`The 12 nominated members have special knowledge of literature, science, art or social service.`,
@@ -53,6 +58,7 @@ export const c04: Concept = {
       },
       {
         title: "A permanent House",
+        figure: F.rajyaSabhaRotation,
         points: [
           t`A **permanent** House is one that is never dissolved: the Rajya Sabha is such a House.`,
           t`About one-third of its members retire every second year, and new members are elected in their place.`,
@@ -62,6 +68,7 @@ export const c04: Concept = {
       },
       {
         title: "Presiding officers",
+        figure: F.presidingOfficers,
         points: [
           t`A **presiding officer** runs the sittings of a House.`,
           t`The Lok Sabha elects a **Speaker** and a Deputy Speaker from its own members.`,
@@ -84,6 +91,7 @@ export const c04: Concept = {
       },
       {
         title: "Who can be a member",
+        figure: F.disqualification,
         points: [
           t`A member must be a citizen of India, at least 25 for the Lok Sabha and 30 for the Rajya Sabha.`,
           t`No one can be a member of both Houses at once.`,
