@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c05: Concept = {
       t`India uses FPTP for the Lok Sabha, the state Legislative Assemblies and the panchayats.`,
       t`It uses a form of PR, the **single transferable vote**, for the President, the Vice-President, the Rajya Sabha and Legislative Councils.`,
     ],
+    figure: F.electionsIdea,
     formal: [
       {
         title: "First past the post",
+        figure: F.fptpSeats,
         points: [
           t`Each Lok Sabha or Assembly constituency elects one member: it is a **single-member constituency**.`,
           t`Each voter votes for one candidate, and the candidate with the most votes wins.`,
@@ -32,6 +35,7 @@ export const c05: Concept = {
       },
       {
         title: "Proportional representation",
+        figure: F.prSeats,
         points: [
           t`PR shares the seats among parties in proportion to their votes: about 30% of the votes, about 30% of the seats.`,
           t`Under PR a constituency is large and elects several members; Israel treats the whole country as one.`,
@@ -42,6 +46,7 @@ export const c05: Concept = {
       },
       {
         title: "The single transferable vote",
+        figure: F.stvBallot,
         points: [
           t`Under the **single transferable vote** (STV), each voter ranks the candidates: 1 for the first choice, 2 for the next, and so on.`,
           t`A candidate wins on reaching a **quota**: the number of votes divided by (seats + 1), plus 1.`,
@@ -53,6 +58,7 @@ export const c05: Concept = {
       },
       {
         title: "Universal adult franchise",
+        figure: F.adultFranchise,
         points: [
           t`**Franchise** (or **suffrage**) is the right to vote.`,
           t`**Universal adult franchise** means every adult citizen may vote, whatever their caste, religion, sex, education or wealth.`,
@@ -64,6 +70,7 @@ export const c05: Concept = {
       },
       {
         title: "Reserved constituencies",
+        figure: F.reservedSeats,
         points: [
           t`Articles 330 and 332 reserve seats for **Scheduled Castes** (SCs) and **Scheduled Tribes** (STs) in the Lok Sabha and the Assemblies.`,
           t`In a **reserved constituency**, only a candidate from that group may stand, but every voter of the constituency votes.`,
@@ -75,6 +82,7 @@ export const c05: Concept = {
       },
       {
         title: "Delimitation",
+        figure: F.delimitation,
         points: [
           t`**Delimitation** means drawing the boundaries of constituencies, so that those in a state hold roughly equal numbers of people.`,
           t`The **Delimitation Commission** does this. The President appoints it, under a law made by Parliament.`,
@@ -86,6 +94,7 @@ export const c05: Concept = {
       },
       {
         title: "The Election Commission",
+        figure: F.electionCommission,
         points: [
           t`Article 324 gives the Election Commission the **superintendence, direction and control** of elections: it oversees and runs them.`,
           t`This covers elections to Parliament and the state legislatures, and to the offices of President and Vice-President.`,
@@ -97,6 +106,7 @@ export const c05: Concept = {
       },
       {
         title: "Recognising political parties",
+        figure: F.partyRecognition,
         points: [
           t`The Election Commission **recognises** parties as national or state parties, going by their votes and seats in elections.`,
           t`One way to qualify as a national party is to be recognised as a state party in four or more states.`,
@@ -105,6 +115,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.quotaWorked,
       prompt: t`A state's Legislative Assembly has 200 elected MLAs. All of them vote, by single transferable vote, to fill 4 Rajya Sabha seats. What quota of votes does a candidate need to win a seat?`,
       steps: [
         t`Under STV the quota is the number of votes divided by (seats + 1), plus 1.`,

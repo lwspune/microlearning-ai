@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`Both courts can issue five writs: habeas corpus, mandamus, prohibition, certiorari and quo warranto.`,
       t`Each writ answers a different wrong: a detention, a duty not done, a court overstepping, or an office wrongly held.`,
     ],
+    figure: F.writsIdea,
     formal: [
       {
         title: "Article 32 and Article 226",
+        figure: F.art32vs226,
         points: [
           t`A **legal right** here means one given by an ordinary law, not by Part III.`,
           t`Article 32 is in Part III, so the right to move the Supreme Court is itself a Fundamental Right.`,
@@ -32,6 +35,7 @@ export const c02: Concept = {
       },
       {
         title: "Habeas corpus and mandamus",
+        figure: F.habeasMandamus,
         points: [
           t`**Habeas corpus**, 'you may have the body': the court orders whoever holds a person to produce him before it.`,
           t`If the detention is unlawful, the court sets the person free.`,
@@ -43,6 +47,7 @@ export const c02: Concept = {
       },
       {
         title: "Prohibition and certiorari",
+        figure: F.prohibitionCertiorari,
         points: [
           t`A court's **jurisdiction** is its legal power to hear a kind of case.`,
           t`A **tribunal** is a body set up by law to decide certain disputes, much like a court.`,
@@ -54,6 +59,7 @@ export const c02: Concept = {
       },
       {
         title: "Quo warranto",
+        figure: F.quoWarranto,
         points: [
           t`**Quo warranto**, 'by what authority': the court asks a person holding a public office by what right he holds it.`,
           t`If he has no lawful claim, the court can declare that he is not entitled to the office.`,
@@ -63,6 +69,7 @@ export const c02: Concept = {
       },
       {
         title: "Which writ fits",
+        figure: F.whichWrit,
         points: [
           t`A person is unlawfully detained, by the State or by anyone else: habeas corpus.`,
           t`A public authority will not do its legal duty: mandamus.`,
@@ -73,6 +80,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.writWorked,
       prompt: t`Which writ fits each case? (a) A moneylender keeps a debtor locked in his godown. (b) The transport office refuses a licence that the law says it must give a qualified driver. (c) A tribunal begins hearing a dispute the law gives to another body; the hearing is still going on.`,
       steps: [
         t`(a) A person is held, here by a private person: habeas corpus, which lies against private persons too.`,

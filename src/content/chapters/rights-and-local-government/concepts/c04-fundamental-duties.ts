@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`**Non-justiciable** means no court will directly enforce it. The Fundamental Duties are non-justiciable.`,
       t`They remind citizens of good citizenship, and Parliament may back them with laws.`,
     ],
+    figure: F.dutiesIdea,
     formal: [
       {
         title: "How Part IVA came",
+        figure: F.dutiesHistory,
         points: [
           t`The Constitution of 1950 had no list of citizens' duties.`,
           t`In 1976 the **Swaran Singh Committee** advised adding Fundamental Duties. It suggested eight.`,
@@ -32,6 +35,7 @@ export const c04: Concept = {
       },
       {
         title: "Duties (a) to (e)",
+        figure: F.dutiesAtoE,
         points: [
           t`(a) Abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem.`,
           t`(b) Cherish and follow the noble ideals that inspired the national struggle for freedom.`,
@@ -43,6 +47,7 @@ export const c04: Concept = {
       },
       {
         title: "Duties (f) to (k)",
+        figure: F.dutiesFtoK,
         points: [
           t`(f) Value and preserve the rich heritage of our composite culture.`,
           t`(g) Protect and improve the natural environment, including forests, lakes, rivers and wild life, and have compassion for living creatures.`,
@@ -54,6 +59,7 @@ export const c04: Concept = {
       },
       {
         title: "Citizens only",
+        figure: F.dutiesCitizensOnly,
         points: [
           t`Article 51A begins: it shall be the duty of every citizen of India.`,
           t`So the duties bind citizens; they are not laid on foreigners.`,
@@ -64,6 +70,7 @@ export const c04: Concept = {
       },
       {
         title: "Without a court to enforce",
+        figure: F.dutiesEnforcement,
         points: [
           t`No court enforces a Fundamental Duty directly; Article 32 is for enforcing Fundamental Rights.`,
           t`Parliament may make laws to enforce a duty.`,
@@ -73,6 +80,7 @@ export const c04: Concept = {
       },
       {
         title: "Parts III, IV and IVA",
+        figure: F.threeParts,
         points: [
           t`Part III, Fundamental Rights: mainly limits on the State, and courts enforce them (Article 32).`,
           t`Part IV, Directive Principles: goals for the State, and no court enforces them (Article 37).`,
@@ -84,6 +92,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: F.dutiesWorked,
       prompt: t`Which clause of Article 51A does each citizen follow? (a) A girl plants trees round a village lake. (b) A man refuses to damage buses in a protest. (c) A family refuses a custom that demeans women. (d) A boy stands still for the National Anthem.`,
       steps: [
         t`(a) Planting trees by a lake protects and improves the natural environment: clause (g).`,

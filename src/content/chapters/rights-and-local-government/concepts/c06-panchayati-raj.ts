@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c06: Concept = {
       t`The **gram sabha** is the body of all the voters of a village, not the elected panchayat.`,
       t`The 73rd and 74th Amendments (1992) wrote into the Constitution how panchayats and municipalities are formed and elected.`,
     ],
+    figure: F.localGovIdea,
     formal: [
       {
         title: "Before the Constitution",
+        figure: F.beforeConstitution,
         points: [
           t`In 1882 the Viceroy, Lord Ripon, took the initiative in creating local bodies, then called **local boards**.`,
           t`Ripon's resolution of 1882 is called the **Magna Carta** (the founding charter) of local self-government in India.`,
@@ -32,6 +35,7 @@ export const c06: Concept = {
       },
       {
         title: "Committees after 1950",
+        figure: F.committees,
         points: [
           t`In 1957 the **Balwantrai Mehta Committee** proposed three tiers: the village, the block and the district.`,
           t`Rajasthan was the first state to start this Panchayati Raj, at Nagaur in 1959.`,
@@ -43,6 +47,7 @@ export const c06: Concept = {
       },
       {
         title: "The 73rd Amendment (1992)",
+        figure: F.amendment73,
         points: [
           t`The 73rd Amendment was passed in 1992 and came into force in 1993.`,
           t`It added **Part IX**, The Panchayats, Articles 243 to 243O, and the **Eleventh Schedule**.`,
@@ -54,6 +59,7 @@ export const c06: Concept = {
       },
       {
         title: "Term and elections",
+        figure: F.panchayatTerm,
         points: [
           t`Article 243E: a panchayat's term is five years from the date appointed for its first meeting, unless it is dissolved sooner.`,
           t`If it is dissolved early, a new one is elected within six months, unless less than six months of the term were left.`,
@@ -63,6 +69,7 @@ export const c06: Concept = {
       },
       {
         title: "Reserved seats",
+        figure: F.panchayatReservation,
         points: [
           t`Article 243D: seats for SCs and STs are reserved in proportion to their population in the panchayat's area.`,
           t`At least one-third of the seats filled by direct election are reserved for women.`,
@@ -72,6 +79,7 @@ export const c06: Concept = {
       },
       {
         title: "Powers and money",
+        figure: F.panchayatPowers,
         points: [
           t`Article 243G: the state's legislature may, by law, give panchayats powers to work as institutions of self-government.`,
           t`These include plans for **economic development and social justice**, and schemes on the Eleventh Schedule's 29 subjects.`,
@@ -83,6 +91,7 @@ export const c06: Concept = {
       },
       {
         title: "The 74th Amendment (1992)",
+        figure: F.amendment74,
         points: [
           t`The 74th Amendment added **Part IXA**, The Municipalities, Articles 243P to 243ZG, and the **Twelfth Schedule**.`,
           t`The Twelfth Schedule lists 18 subjects for municipalities, such as town planning, water supply and fire services.`,
@@ -93,6 +102,7 @@ export const c06: Concept = {
       },
       {
         title: "PESA, 1996",
+        figure: F.pesa,
         points: [
           t`**Scheduled Areas** are tribal areas named by the President under the Fifth Schedule.`,
           t`Article 243M: Part IX does not, by itself, apply to the Scheduled Areas or the Sixth Schedule's tribal areas.`,
@@ -104,6 +114,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.panchayatTermWorked,
       prompt: t`A state with a population of 18 lakh dissolves all its panchayats two years into their term. (a) Must it have panchayats at the intermediate level? (b) By when must the new panchayats be elected, and for how long? (c) Who conducts that election?`,
       steps: [
         t`(a) Article 243B lets a state of not more than 20 lakh people skip the intermediate level. 18 lakh is under 20 lakh, so it need not have one.`,
