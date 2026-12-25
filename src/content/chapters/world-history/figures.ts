@@ -202,7 +202,7 @@ const artistRows = pairs(
   3.0,
 );
 export const artists = fig(
-  "A sketch of perspective: floor lines meeting at a vanishing point, under the words 'Realism: as things really look'; then a table: Leonardo, the Mona Lisa and The Last Supper, and studies of anatomy and flying machines; Michelangelo, the Sistine Chapel ceiling and David; Raphael, The School of Athens",
+  "A sketch of perspective, under the words 'Realism: as things really look': floor lines running to one point, labelled 'perspective: a flat picture looks deep'; then a table: Leonardo, the Mona Lisa and The Last Supper, and studies of anatomy and flying machines; Michelangelo, the Sistine Chapel ceiling and David; Raphael, The School of Athens",
   [artistRows.bottom, 8.4],
   [
     text([5, 7.75], "Realism: as things really look", 1),
@@ -214,8 +214,8 @@ export const artists = fig(
     { kind: "segment", from: [2.529, 5.7], to: [7.471, 5.7], tone: "muted", step: 2 },
     { kind: "segment", from: [3.25, 6.05], to: [6.75, 6.05], tone: "muted", step: 2 },
     { kind: "segment", from: [3.765, 6.3], to: [6.235, 6.3], tone: "muted", step: 2 },
-    { kind: "point", at: vp, label: "vanishing point", labelAt: "n", step: 2 },
-    note([5, 5.2], "perspective", 2),
+    { kind: "point", at: vp, step: 2 },
+    note([5, 5.2], "perspective: a flat picture looks deep", 2),
     ...artistRows.elements,
   ],
 );
@@ -264,8 +264,8 @@ export const catholicReply = datedFig(
 );
 
 export const astronomy = fig(
-  "Three small sky models: the old view, the Sun circling the Earth at the centre; Copernicus, 1543, the Earth circling the Sun at the centre; Kepler, a planet on an ellipse round the Sun. Below: Galileo's telescope and Newton's gravitation",
-  [0.3, 5.3],
+  "Three small sky models: the old view, the Sun circling the Earth at the centre; Copernicus, the Earth circling the Sun at the centre, his book 1543; Kepler, a planet on an ellipse round the Sun. Below: Galileo's telescope and Newton's gravitation",
+  [-0.15, 5.3],
   [
     { kind: "circle", centre: [1.7, 3.4], r: 1.1, tone: "muted", step: 1 },
     { kind: "point", at: [1.7, 3.4], label: "Earth", labelAt: "s", step: 1 },
@@ -275,13 +275,14 @@ export const astronomy = fig(
     { kind: "point", at: [5, 3.4], label: "Sun", labelAt: "s", step: 2, tone: "bad" },
     { kind: "point", at: [5, 4.5], label: "Earth", labelAt: "n", step: 2 },
     text([5, 2.1], "Sun at centre", 2, "s"),
-    note([5, 1.55], "Copernicus, 1543", 3),
+    note([5, 1.55], "Copernicus", 2),
+    note([5, 1.05], "his book: 1543", 3),
     { kind: "ellipse", centre: [8.3, 3.4], rx: 1.25, ry: 0.75, tone: "muted", step: 4 },
     { kind: "point", at: [7.3, 3.4], label: "Sun", labelAt: "e", step: 4, tone: "bad" },
     { kind: "point", at: [9.55, 3.4], step: 4 },
     text([8.3, 2.1], "Kepler: ellipse", 4, "s"),
-    text([2.6, 0.95], "Galileo: telescope", 5, "s"),
-    text([7.4, 0.95], "Newton: gravitation", 6, "s"),
+    text([2.2, 0.5], "Galileo: telescope", 5, "s"),
+    text([7.8, 0.5], "Newton: gravitation", 6, "s"),
   ],
 );
 
@@ -303,11 +304,11 @@ const west = chain(
     { label: "Vespucci: a new world, not Asia", step: 4 },
     { label: "1507 map: these lands named America", step: 5, tone: "good" },
   ],
-  7.6,
+  7.9,
 );
 export const spainWest = fig(
   "A flowchart: in 1492 Columbus sails west for Spain; he reaches Caribbean islands and thinks it is Asia; Vespucci describes a new world, not Asia; a map of 1507 names these lands America. Below, the Treaty of Tordesillas, 1494: a line with Spain to the west and Portugal to the east",
-  [-0.15, 7.7],
+  [-0.15, 8.0],
   [
     ...west.elements,
     text([5, 1.95], "Treaty of Tordesillas, 1494", 3),
@@ -407,7 +408,7 @@ const declared = chain(
 );
 export const independenceDeclared = fig(
   "A flowchart: fighting with Britain begins in 1775; Washington commands the colonists' army; on 4 July 1776 the Declaration of Independence is adopted at Philadelphia, drafted mostly by Thomas Jefferson; it says all men are created equal",
-  [declared.bottom - 0.55, 6.1],
+  [declared.bottom - 0.75, 6.1],
   [...declared.elements, note([5, declared.bottom + 0.05], "all men are created equal", 5, "good")],
 );
 
@@ -547,13 +548,13 @@ const causes: [string, number][] = [
   ["Colonies: cotton, markets", 6],
 ];
 export const whyBritain = fig(
-  "Five causes, each with an arrow into a tall box, 'Britain first': political stability; enclosures and new farming; small farmers who lose their land and become town workers; the Bank of England, 1694; colonies that supply cotton and buy goods",
+  "Five causes, each with an arrow into a tall box, 'Britain first': political stability; enclosures and new farming; small farmers who lose their land; the Bank of England, 1694; colonies that supply cotton and buy goods",
   [0.05, 5.2],
   [
     box([8.45, 2.6], "Britain first", undefined, "good", 3.0, 4.7),
     ...causes.flatMap(([label, step], i): FigureElement[] => {
       const y = r(4.6 - i);
-      return [box([3.15, y], label, step, undefined, 5.9, 0.7), arrow([6.15, y], [6.9, y], i === 2 ? 4 : step)];
+      return [box([3.15, y], label, step, undefined, 5.9, 0.7), arrow([6.15, y], [6.9, y], step)];
     }),
   ],
 );
@@ -617,10 +618,10 @@ export const factoriesTowns = chainFig(
 );
 
 export const workersOrganise = datedFig(
-  "Under the words 'Trade union: workers bargain together', events in order: the Combination Acts of 1799 and 1800 ban unions; from 1811 Luddites break machines and also demand wages, work and unions; in 1824 the ban on unions is repealed; in 1838 the Chartists' People's Charter asks votes for men over 21 and a secret ballot",
+  "Under the words 'Trade union: workers bargain together', events in order: the Combination Acts of 1799 and 1800 ban unions; from 1811 Luddism: Luddites break machines and demand wages and work; in 1824 the ban on unions is repealed; in 1838 the Chartists' People's Charter asks votes for men over 21 and a secret ballot",
   [
     { year: "1799, 1800", label: "Combination Acts ban unions", step: 5, tone: "bad" },
-    { year: "1811", label: "Luddites break machines", step: 1, sub: "also demand wages, work, unions", subStep: 2 },
+    { year: "1811", label: "Luddism begins", step: 1, sub: "break machines; demand wages, work", subStep: 2 },
     { year: "1824", label: "Ban on unions repealed", step: 5, tone: "good" },
     { year: "1838", label: "Chartists' People's Charter", step: 6, sub: "men over 21 vote; secret ballot" },
   ],
@@ -683,14 +684,14 @@ export const industrialWorked = match(
 // ---- C04 Wars and revolutions of the twentieth century ---------------------------------------------------------
 
 export const twentiethIdea = datedFig(
-  "Events in order: the First World War, 1914 to 1918; Lenin's Bolsheviks take power in Russia, 1917; the Treaty of Versailles, 1919; the League of Nations begins, 1920; Mussolini rules Italy, 1922; Hitler rules Germany, 1933; the Second World War, 1939 to 1945; the United Nations, 1945; the USSR breaks up and the Cold War ends, 1991",
+  "Events in order: the First World War, 1914 to 1918; Lenin's Bolsheviks take power in Russia, 1917; the Treaty of Versailles, 1919; the League of Nations begins, 1920; Mussolini rules Italy, 1922; Hitler is made Chancellor of Germany, 1933; the Second World War, 1939 to 1945; the United Nations, 1945; the USSR breaks up and the Cold War ends, 1991",
   [
     { year: "1914 to 1918", label: "First World War", step: 1, tone: "bad" },
     { year: "1917", label: "Lenin's Bolsheviks take power", step: 3 },
     { year: "1919", label: "Treaty of Versailles", step: 2 },
     { year: "1920", label: "League of Nations begins", step: 2 },
     { year: "1922", label: "Mussolini rules Italy", step: 4 },
-    { year: "1933", label: "Hitler rules Germany", step: 4 },
+    { year: "1933", label: "Hitler made Chancellor", step: 4 },
     { year: "1939 to 1945", label: "Second World War", step: 1, tone: "bad" },
     { year: "1945", label: "United Nations set up", step: 5, tone: "good" },
     { year: "1991", label: "USSR breaks up; Cold War ends", step: 6 },
