@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halveNumber, meiosisTwoIdea, meiosisTwoStages, meiosisUses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c04: Concept = {
       t`**Meiosis II** separates the chromatids, like mitosis.`,
       t`Result: **four haploid cells** from one diploid cell.`,
     ],
+    figure: meiosisTwoIdea,
     formal: [
       {
         title: "Meiosis II",
@@ -23,6 +25,7 @@ export const c04: Concept = {
           t`Chromatids of each chromosome separate.`,
           t`Cells formed by meiosis have half the body cells' number: an onion with 16 in its leaf has **8** in its pollen.`,
         ],
+        figure: meiosisTwoStages,
       },
       {
         title: "Significance",
@@ -31,6 +34,7 @@ export const c04: Concept = {
           t`**Crossing over** and random assortment create variation.`,
           t`Variation is the raw material for **evolution**; linked genes can be separated by crossing over.`,
         ],
+        figure: meiosisUses,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c04: Concept = {
         t`$46 \div 2 = 23$.`,
       ],
       answer: t`23`,
+      figure: halveNumber,
     },
     visualSpec: t`One diploid cell dividing twice into four haploid cells.`,
   },

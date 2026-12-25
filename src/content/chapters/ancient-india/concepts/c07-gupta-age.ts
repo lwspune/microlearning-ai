@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c07: Concept = {
       t`Poets such as **Kalidasa** and scientists such as **Aryabhata** worked in this age.`,
       t`Later, attacks by the **Hunas** from Central Asia weakened the empire.`,
     ],
+    figure: F.guptaIdea,
     formal: [
       {
         title: "The rise of the Guptas",
+        figure: F.guptaRise,
         points: [
           t`Harishena's prashasti names Samudragupta's great-grandfather, **Sri Gupta**, and grandfather, **Ghatotkacha**, as maharajas.`,
           t`Sri Gupta is taken as the founder of the dynasty; the family was not yet a great power.`,
@@ -32,6 +35,7 @@ export const c07: Concept = {
       },
       {
         title: "Samudragupta and his prashasti",
+        figure: F.prashastiPillar,
         points: [
           t`A **prashasti** is an inscription composed in praise of a king.`,
           t`**Harishena**, a poet and minister at Samudragupta's court, composed his prashasti, in Sanskrit.`,
@@ -43,6 +47,7 @@ export const c07: Concept = {
       },
       {
         title: "Four ways with other rulers",
+        figure: F.samudraguptaRulers,
         points: [
           t`The prashasti describes how Samudragupta treated four kinds of rulers.`,
           t`Nine rulers of **Aryavarta**, the north, were uprooted, and their kingdoms made part of his empire.`,
@@ -54,6 +59,7 @@ export const c07: Concept = {
       },
       {
         title: "Chandragupta II",
+        figure: F.chandraguptaIIMap,
         points: [
           t`Samudragupta's son, **Chandragupta II**, is also known by the title **Vikramaditya**.`,
           t`He led an army to western India and overcame the last of the **Shakas**.`,
@@ -64,6 +70,7 @@ export const c07: Concept = {
       },
       {
         title: "Pilgrims from China",
+        figure: F.chinesePilgrims,
         points: [
           t`**Faxian**, a Chinese Buddhist pilgrim, came about 1,600 years ago, in the time of Chandragupta II.`,
           t`He noticed the plight of people treated as **untouchables**, who had to live outside the city.`,
@@ -74,6 +81,7 @@ export const c07: Concept = {
       },
       {
         title: "Mathematics and astronomy",
+        figure: F.aryabhataFigure,
         points: [
           t`**Aryabhata**, a mathematician and astronomer, wrote the **Aryabhatiya** in Sanskrit, about 1,500 years ago.`,
           t`He said day and night are caused by the earth's **rotation on its axis**, though the sun seems to move.`,
@@ -85,6 +93,7 @@ export const c07: Concept = {
       },
       {
         title: "Literature of the age",
+        figure: F.shakuntalamLanguages,
         points: [
           t`**Kalidasa** wrote in Sanskrit: the play **Abhijnana Shakuntalam** and the poem **Meghaduta**, 'the cloud messenger'.`,
           t`In Shakuntalam the king and most Brahmins speak Sanskrit, while women and other men speak Prakrit.`,
@@ -94,6 +103,7 @@ export const c07: Concept = {
       },
       {
         title: "The later Guptas",
+        figure: F.laterGuptas,
         points: [
           t`Chandragupta II's son, **Kumaragupta I**, ruled next; tradition credits him with founding the monastery at **Nalanda**.`,
           t`His son **Skandagupta** is remembered for holding back the **Hunas**, invaders from Central Asia.`,
@@ -103,6 +113,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: F.guptaOrder,
       prompt: t`Put these Gupta kings in order, earliest first, and give one fact about each: Skandagupta, Chandragupta I, Kumaragupta I, Chandragupta II.`,
       steps: [
         t`**Chandragupta I** comes first: he married the Lichchhavi princess Kumaradevi.`,

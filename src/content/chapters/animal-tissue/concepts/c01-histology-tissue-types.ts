@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`**Histology** is the study of the structure and arrangement of tissues.`,
       t`Animals have four basic tissues: **epithelial**, **connective**, **muscular** and **nervous**.`,
     ],
+    figure: F.fourTissues,
     formal: [
       {
         title: "Histology",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`Bichat is known as the 'Father of Histology'.`,
           t`Anatomy is internal structure in general; morphology is external form.`,
         ],
+        figure: F.histologyLevels,
       },
       {
         title: "Tissues in organs",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`Heart wall: **cardiac muscle**; dermis: **dense irregular connective tissue**.`,
           t`Nerve cord: **nervous tissue** of neurons and neuroglial cells.`,
         ],
+        figure: F.organTissues,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`The myocardium is cardiac muscle, a muscular tissue.`,
       ],
       answer: t`Cardiac muscle (muscular tissue)`,
+      figure: F.cardiacMuscle,
     },
     visualSpec: t`Four boxes, epithelial, connective, muscular and nervous, each with an organ that shows it.`,
   },

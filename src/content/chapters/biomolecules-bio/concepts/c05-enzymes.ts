@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { enzymeFactors, kmWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`They are unchanged by the reaction.`,
       t`Each acts on a particular substrate.`,
     ],
+    figure: bookFigure({ src: "/figures/biomolecules-bio/lock-and-key.webp", ratio: 1.218, book: BALBHARATI_XI_BIO, fig: "Fig. 6.17", alt: "The textbook's lock and key model: an enzyme with its active sites plus the substrate sucrose form the enzyme-substrate complex, which gives back the enzyme unchanged plus the products glucose and fructose", marks: [mark([2.75, 0.36], 1.4, 0.42, 2), mark([1.8, 7.19], 2.05, 0.45, 3), mark([4.31, 7.76], 1.45, 0.42, 3)] }),
     formal: [
       {
         title: "Structure and action",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`Fischer's lock and key; **Koshland's induced fit**: the enzyme changes shape as the substrate binds.`,
           t`$K_m$: substrate concentration at half $V_{max}$; **low $K_m$ = high affinity**.`,
         ],
+        figure: bookFigure({ src: "/figures/biomolecules-bio/induced-fit.webp", ratio: 2.228, book: BALBHARATI_XI_BIO, fig: "Fig. 6.18", alt: "The textbook's induced fit model: enzyme plus substrate (E+S); the active site changes shape around the substrate (E-S); enzyme plus product (E + P)", marks: [mark([5.34, 0.66], 1.08, 0.5, 2)] }),
       },
       {
         title: "Factors and classes",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`Six classes: oxidoreductases, transferases, **hydrolases**, lyases, isomerases, ligases.`,
           t`Sucrase, which splits sucrose with water, is a hydrolase.`,
         ],
+        figure: enzymeFactors,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`A has the lower value.`,
       ],
       answer: t`Enzyme A`,
+      figure: kmWorked,
     },
     visualSpec: t`An enzyme changing shape as its substrate fits into the active site.`,
   },

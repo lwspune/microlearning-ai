@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c01: Concept = {
       t`A **gene** for a trait comes in alternative forms, its **alleles**.`,
       t`Peas self-pollinate naturally and their traits are clear, which helped him.`,
     ],
+    figure: F.peaTraits,
     formal: [
       {
         title: "Genetic terms",
+        figure: F.geneticTerms,
         points: [
           t`**Genotype**: the alleles an individual has, such as $TT$, $Tt$ or $tt$.`,
           t`**Phenotype**: the trait that shows, such as tall or dwarf.`,

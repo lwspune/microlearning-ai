@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`They serve research, medicine and farming.`,
       t`**Gene therapy** treats disease by fixing genes.`,
     ],
+    figure: F.animalIdea,
     formal: [
       {
         title: "Transgenic animals",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`Pigs are bred as sources of **hearts for transplant**; also more meat.`,
           t`Cattle give better milk.`,
         ],
+        figure: bookFigure({ src: "/figures/biotechnology/transgenic-animals.webp", ratio: 2.009, book: BALBHARATI_XII_BIO, fig: "Fig. 12.9", alt: "The textbook's transgenic animals: a fowl for meat and eggs, a fish for protein-rich meat, a mouse as an animal model for research and a cow as a bioreactor, around an egg cell being injected", marks: [mark([1.69, 0.755], 3.19, 0.66, 1), mark([8.81, 0.555], 2.28, 0.66, 3)] }),
       },
       {
         title: "Gene therapy",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`**Somatic** cell therapy: only the patient is affected.`,
           t`**Germ line** therapy: changes pass to offspring; discouraged for technical and ethical reasons.`,
         ],
+        figure: F.geneTherapy,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`Somatic changes are not passed on.`,
       ],
       answer: t`No`,
+      figure: F.lungCells,
     },
     visualSpec: t`A virus vector carrying a healthy gene into a patient's bone-marrow cell.`,
   },

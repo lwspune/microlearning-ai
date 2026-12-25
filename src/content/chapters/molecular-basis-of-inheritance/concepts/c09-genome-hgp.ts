@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c09: Concept = {
       t`**Genomics** studies whole genomes.`,
       t`The **Human Genome Project** read the human genome.`,
     ],
+    figure: F.genomeSizes,
     formal: [
       {
         title: "The HGP",
+        figure: F.hgp,
         points: [
           t`Began in 1990; completed in 2003.`,
           t`About $3 \times 10^9$ base pairs.`,
@@ -28,6 +31,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: F.codingShare,
       prompt: t`If 2% of 3 × 10⁹ base pairs code for proteins, about how many base pairs is that?`,
       steps: [
         t`$0.02 \times 3 \times 10^9$`,

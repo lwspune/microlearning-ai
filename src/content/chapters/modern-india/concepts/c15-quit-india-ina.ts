@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c15: Concept = {
       t`Abroad, Subhas Chandra Bose led an Indian National Army, raised largely from prisoners of war, against the British.`,
       t`After the war, trials of its officers and a revolt in the navy helped show that British rule was near its end.`,
     ],
+    figure: F.quitIndiaLadder,
     formal: [
       {
         title: "War comes to India, 1939",
@@ -84,6 +86,7 @@ export const c15: Concept = {
       },
       {
         title: "Parallel governments",
+        figure: F.parallelGovernments,
         points: [
           t`A **parallel government** is one that people set up in place of British rule in an area.`,
           t`At Ballia, in eastern UP, Chittu Pandey led one for a short while in August 1942.`,
@@ -105,6 +108,7 @@ export const c15: Concept = {
       },
       {
         title: "Talks and the Wavell Plan",
+        figure: F.wavellCouncil,
         points: [
           t`In 1944 C. Rajagopalachari proposed a formula for Congress–League agreement; Gandhi and Jinnah talked in Bombay, without result.`,
           t`In June 1945 the Viceroy, Lord Wavell, made a new offer, the **Wavell Plan**.`,
@@ -116,6 +120,7 @@ export const c15: Concept = {
       },
       {
         title: "Subhas Chandra Bose",
+        figure: F.boseLadder,
         points: [
           t`Bose was elected Congress president at Haripura in 1938 and again at Tripuri in 1939.`,
           t`In 1939 he defeated Pattabhi Sitaramayya, the candidate Gandhi backed, but soon resigned after differences with Gandhi's followers.`,
@@ -127,6 +132,7 @@ export const c15: Concept = {
       },
       {
         title: "The Indian National Army",
+        figure: F.inaChain,
         points: [
           t`Rash Behari Bose, a revolutionary living in Japan, led the **Indian Independence League** of Indians in East Asia.`,
           t`In 1942 Mohan Singh, a captured officer, formed the first **Indian National Army** (INA) from Indian prisoners of war.`,
@@ -138,6 +144,7 @@ export const c15: Concept = {
       },
       {
         title: "Imphal, Kohima and after",
+        figure: F.imphalKohima,
         points: [
           t`Japan handed the Andaman and Nicobar Islands to his government in name; he renamed them Shaheed and Swaraj.`,
           t`In 1944 the INA fought beside the Japanese towards Imphal and Kohima, in India's north-east.`,
@@ -167,6 +174,7 @@ export const c15: Concept = {
       },
     ],
     worked: {
+      figure: F.quitIndiaOrder,
       prompt: t`Put these in order, earliest first: (a) the naval ratings' rising at Bombay; (b) Gandhi's release from detention; (c) the start of the Red Fort trial; (d) the proclamation of the Provisional Government of Free India.`,
       steps: [
         t`(d) Bose proclaimed the Provisional Government at Singapore in October 1943.`,

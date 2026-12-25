@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c03: Concept = {
       t`Plants have two: **xylem** and **phloem**.`,
       t`Each has conducting cells, parenchyma and fibres.`,
     ],
+    figure: F.complexTissues,
     formal: [
       {
         title: "Xylem",
+        figure: bookFigure({ src: "/figures/plant-tissues/xylem-tissue.webp", ratio: 1.29, book: BALBHARATI_XI_BIO, fig: "Fig. 8.6 a", alt: "The textbook's xylem elements: a vessel member with perforation plates, a long tapering tracheid and a thin xylem fibre", marks: [mark([1.11, 3.38], 1.82, 1.19, 1), mark([4.44, 0.92], 2.04, 0.57, 1), mark([9.31, 7.3], 1.22, 0.57, 1)] }),
         points: [
           t`Tracheids, vessels, xylem parenchyma and xylem fibres.`,
           t`Carries **water and minerals**; a dead tissue except xylem parenchyma.`,
@@ -26,6 +30,7 @@ export const c03: Concept = {
       },
       {
         title: "Phloem",
+        figure: bookFigure({ src: "/figures/plant-tissues/phloem-tissue.webp", ratio: 1.293, book: BALBHARATI_XI_BIO, fig: "Fig. 8.9", alt: "The textbook's phloem in transverse section and longitudinal section: sieve tubes with sieve plates, narrow companion cells beside them, and phloem parenchyma", marks: [mark([5.26, 7.33], 1.64, 0.48, 1), mark([5.4, 5.265], 1.75, 1.01, 1), mark([5.58, 2.925], 1.94, 1.01, 1)] }),
         points: [
           t`Sieve tubes, companion cells, phloem parenchyma and phloem fibres.`,
           t`Carries **organic food** from source to sink; living except the fibres.`,

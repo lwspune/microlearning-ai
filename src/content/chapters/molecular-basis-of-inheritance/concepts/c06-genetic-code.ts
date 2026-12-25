@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`A **codon** is a triplet of bases on mRNA.`,
       t`There are $4^3 = 64$ codons: 61 for amino acids, 3 stops.`,
     ],
+    figure: F.codons,
     formal: [
       {
         title: "Features",
+        figure: F.codeFeatures,
         points: [
           t`**Triplet**: one codon, one amino acid.`,
           t`**Commaless**: no gaps between codons.`,
@@ -28,6 +31,7 @@ export const c06: Concept = {
       },
       {
         title: "Special codons",
+        figure: F.geneticCode,
         points: [
           t`**AUG**: the start codon, for methionine.`,
           t`**UAA, UAG, UGA**: stop codons.`,
@@ -36,6 +40,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.hundredCodons,
       prompt: t`How many bases code for a protein of 100 amino acids, not counting the stop codon?`,
       steps: [
         t`One codon per amino acid.`,

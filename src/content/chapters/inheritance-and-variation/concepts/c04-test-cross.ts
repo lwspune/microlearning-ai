@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c04: Concept = {
       t`The offspring reveal the hidden genotype.`,
       t`A **back cross** is a cross of F₁ with either parent.`,
     ],
+    figure: F.testCrosses,
     formal: [
       {
         title: "Reading a test cross",
+        figure: F.dihybridTestCross,
         points: [
           t`All offspring dominant: the parent is homozygous dominant.`,
           t`Dominant : recessive $= 1 : 1$: the parent is heterozygous.`,
@@ -27,6 +30,7 @@ export const c04: Concept = {
       },
       {
         title: "Back cross and test cross",
+        figure: F.backCrossSets,
         points: [
           t`A back cross may use the dominant or the recessive parent.`,
           t`Only the cross with the recessive parent is a test cross.`,

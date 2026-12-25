@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c05: Concept = {
       t`Ashoka conquered **Kalinga**, but the bloodshed filled him with regret, and he gave up wars of conquest.`,
       t`He then spread **dhamma**, a code of good conduct, through messages cut on rocks and pillars.`,
     ],
+    figure: F.mauryanIdea,
     formal: [
       {
         title: "Founding the empire",
+        figure: F.mauryaLine,
         points: [
           t`**Chandragupta Maurya** founded the Mauryan Empire in about 321 BCE, after overthrowing the last Nanda king of Magadha.`,
           t`His control reached as far north-west as Afghanistan and Baluchistan.`,
@@ -32,6 +35,7 @@ export const c05: Concept = {
       },
       {
         title: "Megasthenes and the Indica",
+        figure: F.megasthenesFlow,
         points: [
           t`**Seleucus Nicator**, a Greek ruler of West Asia, sent **Megasthenes** as his ambassador to Chandragupta's court.`,
           t`Seleucus had been one of Alexander's generals, but Megasthenes came later, not with Alexander's army.`,
@@ -43,6 +47,7 @@ export const c05: Concept = {
       },
       {
         title: "Running the empire",
+        figure: F.mauryanCentresMap,
         points: [
           t`The empire had five major political centres, all named in Ashoka's inscriptions.`,
           t`**Pataliputra** was the capital; **Taxila**, **Ujjayini**, **Tosali** and **Suvarnagiri** were provincial centres.`,
@@ -54,6 +59,7 @@ export const c05: Concept = {
       },
       {
         title: "The Kalinga war",
+        figure: F.kalingaWar,
         points: [
           t`**Kalinga** is the ancient name of present-day coastal Odisha.`,
           t`Ashoka conquered it in about 261 BCE, about eight years after his consecration (abhisheka).`,
@@ -76,6 +82,7 @@ export const c05: Concept = {
       },
       {
         title: "Spreading the message",
+        figure: F.spreadingDhamma,
         points: [
           t`Ashoka appointed officials called **dhamma mahamattas** to go from place to place teaching dhamma.`,
           t`He had his messages cut on natural rocks and on polished stone pillars: the **rock** and **pillar edicts**.`,
@@ -86,6 +93,7 @@ export const c05: Concept = {
       },
       {
         title: "Language, script and titles",
+        figure: F.ashokaScripts,
         points: [
           t`Most of Ashoka's inscriptions are in **Prakrit**, the language of ordinary people, not in Sanskrit.`,
           t`Most of the Prakrit inscriptions are in the **Brahmi** script; some in the north-west use **Kharosthi**.`,
@@ -97,6 +105,7 @@ export const c05: Concept = {
       },
       {
         title: "The emblem and the end",
+        figure: F.mauryanDates,
         points: [
           t`The **Lion Capital** crowned Ashoka's pillar at **Sarnath**: four lions back to back above a base with wheels and animals.`,
           t`India adopted it as its national emblem in 1950.`,
@@ -105,6 +114,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.mauryanCentresWorked,
       prompt: t`Name the Mauryan provincial centre for each region: (a) Gandhara, in the north-west; (b) Avanti, in central India; (c) Kalinga, on the east coast; (d) the south, near Karnataka's gold mines.`,
       steps: [
         t`(a) Gandhara's old capital, **Taxila**, became the north-western provincial centre.`,

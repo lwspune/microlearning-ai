@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { levelsOfBiodiversity, latitudinalGradient, speciesAreaWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c01: Concept = {
       t`It is not spread evenly over the Earth.`,
       t`Losing species weakens ecosystems.`,
     ],
+    figure: levelsOfBiodiversity,
     formal: [
       {
         title: "Levels and patterns",
+        figure: latitudinalGradient,
         points: [
           t`**Genetic** (within a species), **species**, and **ecological** (habitats) diversity.`,
           t`**Latitudinal gradient**: richest in the tropics, falling towards the poles.`,
@@ -26,6 +30,7 @@ export const c01: Concept = {
       },
       {
         title: "Species and area",
+        figure: bookFigure({ src: "/figures/biodiversity-conservation/species-area.webp", ratio: 1.441, book: BALBHARATI_XII_BIO, fig: "Fig. 15.1", alt: "The textbook's species-area graph: species richness against area rises steeply and levels off as S = CA^Z; on a log-log scale it is a straight line, log S = log C + Z log A", marks: [mark([5.3, 6.51], 1.85, 0.52, 1), mark([7.39, 5.03], 4.95, 0.51, 2)] }),
         points: [
           t`$S = CA^Z$: species richness $S$ rises with area $A$, then levels off.`,
           t`On log axes it is a straight line: $\log S = \log C + Z \log A$.`,
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`$5 \times 20 = 100$.`,
       ],
       answer: t`100`,
+      figure: speciesAreaWorked,
     },
     visualSpec: t`A species-area curve rising and flattening, beside its straight-line log-log form.`,
   },

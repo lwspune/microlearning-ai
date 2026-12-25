@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`The ear and tongue are examples.`,
       t`Some disorders come from loss of neurons.`,
     ],
+    figure: F.receptorTable,
     formal: [
       {
         title: "Senses",
+        figure: F.humanEar,
         points: [
           t`Middle ear: **malleus, incus, stapes** amplify vibrations; the stapes is the smallest bone.`,
           t`Taste buds hold **chemoreceptors** (gustatoreceptors).`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Disorders",
+        figure: F.disorders,
         points: [
           t`**Parkinson's**: loss of dopamine-producing neurons; tremors, stiffness.`,
           t`**Alzheimer's**: the commonest **dementia**; memory and reasoning fade.`,

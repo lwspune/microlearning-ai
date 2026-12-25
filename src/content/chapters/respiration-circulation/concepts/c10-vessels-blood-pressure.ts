@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { bpReading, bpWave, vesselLoop } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c10: Concept = {
       t`**Blood pressure** is the push of blood on vessel walls.`,
       t`It is measured in arteries.`,
     ],
+    figure: vesselLoop,
     formal: [
       {
         title: "Vessels",
+        figure: bookFigure({ src: "/figures/respiration-circulation/vessels-ts.webp", ratio: 1.143, book: BALBHARATI_XII_BIO, fig: "Fig. 8.23", alt: "The textbook's cross-sections: an artery with a thick wall of tunica externa, tunica media and tunica interna round a small lumen; a vein with a thinner wall and a wide lumen; and a capillary with a wall one cell thick", marks: [mark([1.75, 3.27], 1.43, 0.46, 1), mark([5.09, 3.68], 2.65, 0.46, 1), mark([8.68, 3.26], 0.87, 0.46, 2), mark([2.53, 0.41], 1.85, 0.46, 3)] }),
         points: [
           t`Arteries: thick tunica media of muscle and elastic fibres, for **high pressure**; they show the **pulse**.`,
           t`Veins: thinner walls, low pressure, **valves**; leg muscles squeeze blood upward.`,
@@ -26,6 +30,7 @@ export const c10: Concept = {
       },
       {
         title: "Blood pressure",
+        figure: bpWave,
         points: [
           t`Normal: **120/80 mmHg**: systolic over diastolic.`,
           t`It rises with cardiac output and peripheral resistance.`,
@@ -34,6 +39,7 @@ export const c10: Concept = {
       },
     ],
     worked: {
+      figure: bpReading,
       prompt: t`A reading of 150/95 mmHg is taken. What does it suggest?`,
       steps: [
         t`Normal is 120/80.`,

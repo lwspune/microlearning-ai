@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`A dicot seed has **two cotyledons** and an **embryonal axis**.`,
       t`The axis is the plumule (shoot end) and the radicle (root end).`,
     ],
+    figure: F.seedParts("A tree of the parts of a seed: seed coat, with outer testa and inner tegmen; embryo, with two cotyledons and the embryonal axis, whose plumule forms the shoot and radicle the root"),
     formal: [
       {
         title: "Outside",
+        figure: F.seedOutside("A whole bean seed from the side: the seed coat, the hilum scar in the notch, and the micropyle pore beside the hilum", { coat: 1, hilum: 2, micropyle: 3 }),
         points: [
           t`**Seed coat**: outer layer testa, inner layer tegmen.`,
           t`**Hilum**: the scar where the seed was attached to the fruit.`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Inside",
+        figure: F.seedInside("An opened dicot seed: two cotyledons side by side with the embryonal axis between them; the plumule at its upper tip and the radicle at its lower tip", { cotyledons: 1, plumule: 2, radicle: 3 }),
         points: [
           t`Two **cotyledons** lie on either side of the axis.`,
           t`**Plumule**: the upper tip of the axis; it forms the shoot.`,
@@ -40,6 +44,7 @@ export const c07: Concept = {
         t`The axis is plumule and radicle: the embryonal axis.`,
       ],
       answer: t`Cotyledons; embryonal axis`,
+      figure: F.seedInside("An opened bean seed: two cotyledons with the embryonal axis between them, plumule up and radicle down", { cotyledons: 1, axis: 2, plumule: 2, radicle: 2 }),
     },
     visualSpec: t`A whole bean seed with hilum and micropyle, beside an opened one showing cotyledons, plumule and radicle.`,
   },

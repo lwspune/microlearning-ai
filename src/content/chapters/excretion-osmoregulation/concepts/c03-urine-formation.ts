@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { efpBalance, reabsorptionSites, urineSteps } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`Filtration is not choosy; reabsorption takes back what is useful.`,
       t`Secretion adds extra wastes to the tubular fluid.`,
     ],
+    figure: urineSteps,
     formal: [
       {
         title: "Ultrafiltration",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`Plasma minus proteins passes through pores and slits: **deproteinised plasma**, about 125 ml per minute.`,
           t`EFP is GHP minus the opposing pressures: $55 - (30 + 15) = 10$ mm Hg.`,
         ],
+        figure: bookFigure({ src: "/figures/excretion-osmoregulation/bowmans-capsule.webp", ratio: 1.171, book: BALBHARATI_XI_BIO, fig: "Fig. 15.6", alt: "The textbook's Bowman's capsule and glomerulus: the afferent arteriole enters and the narrower efferent arteriole leaves the glomerulus; capillaries show pores; the visceral wall's podocytes show feet with slit pores between; parietal wall, capsular space and the PCT cells with microvilli; pressures marked: colloidal osmotic pressure 30 mm Hg and capsular hydrostatic pressure 15 mm Hg", marks: [mark([1.64, 7.975], 1.55, 0.85, 1), mark([8.86, 7.105], 1.55, 0.85, 1), mark([8.64, 5.955], 2.58, 0.85, 2), mark([1.36, 6.245], 2.4, 1.88, 2), mark([1.19, 3.525], 2.04, 1.8, 3), mark([1.19, 1.385], 2.06, 1.8, 3)] }),
       },
       {
         title: "Reabsorption and secretion",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`The loop of Henle is a site of reabsorption of water and NaCl.`,
           t`The **DCT** and collecting duct secrete creatinine, K⁺ and H⁺.`,
         ],
+        figure: reabsorptionSites,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`EFP: $55 - 45 = 10$ mm Hg.`,
       ],
       answer: t`10 mm Hg`,
+      figure: efpBalance,
     },
     visualSpec: t`A nephron with three arrows: filtration at the capsule, reabsorption at the PCT, secretion at the DCT.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c01: Concept = {
       t`Plants trap sunlight and make biomass.`,
       t`The rate of this is **primary productivity**.`,
     ],
+    figure: F.ecosystemProductivity,
     formal: [
       {
         title: "Productivity",
+        figure: F.gppSplit,
         points: [
           t`Expressed as mass per area per time, e.g. **g/m²/day**.`,
           t`**Gross** (GPP): total made by photosynthesis.`,
@@ -26,6 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "Sunlight and consumers",
+        figure: F.sunlightToConsumers,
         points: [
           t`Less than **50%** of incident sunlight is photosynthetically active (PAR, 400–700 nm).`,
           t`Productivity depends on light, temperature, water, nutrients and the plants.`,
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`$800 - 200 = 600$.`,
       ],
       answer: t`600 g/m²/yr`,
+      figure: F.nppWorked,
     },
     visualSpec: t`A bar showing GPP split into respiration and NPP.`,
   },

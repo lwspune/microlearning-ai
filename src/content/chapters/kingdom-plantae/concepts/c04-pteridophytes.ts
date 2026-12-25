@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { fernCryptogam, fernFeatures } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`They are the **first vascular, true land plants**.`,
       t`They are the only vascular cryptogams.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/nephrolepis.webp", ratio: 0.859, book: BALBHARATI_XI_BIO, fig: "Fig. 3.6", alt: "The textbook's fern Nephrolepis: a drawing of fronds with blades rising from a rhizome with roots, and photos of a leaflet's back side, with rows of spore patches, and its front side", marks: [mark([9.04, 8.23], 1.03, 0.48, 1)] }),
     formal: [
       {
         title: "Features",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`The gametophyte is small and short-lived.`,
           t`They reproduce by **spores**: no seeds, no flowers.`,
         ],
+        figure: fernFeatures,
       },
       {
         title: "Example",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`Spores form on the back of leaflets.`,
           t`Vascular, yet cryptogams, because they bear no seeds.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/nephrolepis.webp", ratio: 0.859, book: BALBHARATI_XI_BIO, fig: "Fig. 3.6", alt: "The textbook's fern Nephrolepis: a drawing of fronds with blades rising from a rhizome with roots, and photos of a leaflet's back side, with rows of spore patches, and its front side", marks: [mark([9.04, 8.23], 1.03, 0.48, 1), mark([4.16, 10.49], 1.03, 0.48, 1), mark([3.53, 5.06], 1.55, 0.4, 1), mark([3.9, 4.27], 1.0, 0.4, 1), mark([1.83, 4.02], 2.05, 0.57, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`Ferns bear no seeds.`,
       ],
       answer: t`They bear spores, not seeds`,
+      figure: fernCryptogam,
     },
     visualSpec: t`A fern frond with spore patches on the underside of its leaflets.`,
   },

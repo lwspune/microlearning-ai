@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { noseConditions } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`Each part conditions or guards the air.`,
       t`The alveoli are where gases are exchanged.`,
     ],
+    figure: bookFigure({ src: "/figures/respiration-circulation/respiratory-system.webp", ratio: 1.014, book: BALBHARATI_XII_BIO, fig: "Fig. 8.3", alt: "The textbook's human respiratory system: nasal cavity, nostril, mouth, pharynx, larynx, trachea, right main bronchus, the lungs, ribs, diaphragm and an alveolus in the lung", marks: [mark([1.35, 8.26], 1.39, 0.46, 1), mark([1.9, 9.35], 2.47, 0.46, 2), mark([1.31, 6.55], 1.47, 0.46, 2), mark([1.4, 0.33], 2.0, 0.46, 3)] }),
     formal: [
       {
         title: "Upper tract",
+        figure: bookFigure({ src: "/figures/respiration-circulation/larynx.webp", ratio: 1.353, book: BALBHARATI_XII_BIO, fig: "Fig. 8.4", alt: "The textbook's larynx: hyoid bone, epiglottis, thyrohyoid membrane, the laryngeal prominence (Adam's apple), thyroid cartilage and tracheal cartilage", marks: [mark([8.16, 2.67], 3.2, 1.6, 2), mark([8.5, 6.99], 2.05, 0.5, 3)] }),
         points: [
           t`The **mesethmoid cartilage** divides the nasal cavity; hair and mucus filter, warm and moisten the air.`,
           t`The **larynx** (voice box) holds the vocal cords and makes sound.`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "Lower tract",
+        figure: bookFigure({ src: "/figures/respiration-circulation/alveoli.webp", ratio: 1.805, book: BALBHARATI_XII_BIO, fig: "Fig. 8.3", alt: "The textbook's bunch of alveoli at the end of a bronchiole, and an air sac covered with blood capillaries", marks: [mark([1.21, 5.27], 2.05, 0.47, 2), mark([8.03, 4.985], 3.64, 1.04, 3)] }),
         points: [
           t`The **trachea** has 16–20 **C-shaped cartilage rings** that stop it collapsing.`,
           t`About **700 million alveoli** give a huge surface.`,
@@ -34,6 +39,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: noseConditions,
       prompt: t`Why is breathing through the nose better than through the mouth?`,
       steps: [
         t`The nose's hair and mucus filter the air.`,

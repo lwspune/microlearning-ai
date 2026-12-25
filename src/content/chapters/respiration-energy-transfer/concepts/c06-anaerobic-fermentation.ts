@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { aerobicVsAnaerobic, fermentationOverview, threeGlucose, twoFermentations } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`Pyruvic acid is then changed to lactic acid or ethanol.`,
       t`This frees $\ce{NAD+}$ so glycolysis can continue.`,
     ],
+    figure: fermentationOverview,
     formal: [
       {
         title: "In man and yeast",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`Yeast: pyruvate $\to$ **acetaldehyde** + $\ce{CO2}$, then ethanol.`,
           t`Ethanol build-up can kill the yeast; fermentation is used in bakeries and distilleries.`,
         ],
+        figure: twoFermentations,
       },
       {
         title: "Less energy",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`NADH reduces pyruvic acid instead of going to the ETS.`,
           t`Net gain: only **2 ATP** per glucose, against 38 aerobically.`,
         ],
+        figure: aerobicVsAnaerobic,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`$3 \times 2 = 6$.`,
       ],
       answer: t`6`,
+      figure: threeGlucose,
     },
     visualSpec: t`Two arrows from pyruvic acid: one to lactic acid (muscle), one to acetaldehyde, then ethanol + CO₂ (yeast).`,
   },

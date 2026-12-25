@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { plasmolysis, solutions } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`**Osmosis** is diffusion of water through a semipermeable membrane.`,
       t`**Imbibition** is the soaking up of water by dry colloids such as wood and seeds.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-water-relation/water-diffusion.webp", ratio: 0.999, book: BALBHARATI_XII_BIO, fig: "Fig. 6.2", alt: "The textbook's plasma membrane: water molecules outside the cell pass through a water-selective pore (aquaporin) in the membrane bilayer into the cytoplasm", marks: [mark([4.87, 9.51], 2.99, 0.43, 1), mark([7.57, 0.32], 3.21, 0.43, 2), mark([8.26, 9.43], 3.03, 0.95, 2)] }),
     formal: [
       {
         title: "Kinds of solution",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Hypertonic**: more solutes; water leaves the cell.`,
           t`**Isotonic**: equal; no net movement. Osmosis is a property of the **solution**.`,
         ],
+        figure: solutions,
       },
       {
         title: "Plasmolysis",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`Back in a hypotonic solution it swells again: **deplasmolysis**.`,
           t`Imbibition makes wooden doors swell and stick in the rainy season.`,
         ],
+        figure: plasmolysis,
       },
     ],
     worked: {

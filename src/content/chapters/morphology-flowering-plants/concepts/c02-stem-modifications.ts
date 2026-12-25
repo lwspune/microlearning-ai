@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`Stems are modified underground, sub-aerially or in the air.`,
       t`A modified stem may look like a root, a leaf or a spike, but its origin shows it is a stem.`,
     ],
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/stem-structure.webp", ratio: 1.45, book: BALBHARATI_XI_BIO, fig: "Fig. 9.17", alt: "The textbook's shoot: a stem with nodes and internodes, leaves on petioles, an apical bud at the tip and an axillary bud in a leaf axil", marks: [mark([7.22, 2.85], 1.08, 0.56, 1), mark([1.4, 2.88], 1.92, 0.56, 1), mark([1.98, 6.34], 2.24, 0.56, 1), mark([1.49, 2.05], 2.57, 0.56, 1)] }),
     formal: [
       {
         title: "Underground and sub-aerial",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/ginger-rhizome.webp", ratio: 1.105, book: BALBHARATI_XI_BIO, fig: "Fig. 9.18", alt: "The textbook's ginger rhizome: a flat, branched underground stem with nodes, internodes, scale leaves, buds and adventitious roots", marks: [mark([8.98, 1.41], 1.14, 0.59, 1), mark([7.47, 5.02], 2.12, 0.59, 1), mark([9.34, 4.09], 0.88, 0.59, 1)] }),
         points: [
           t`**Rhizome**: horizontal, with nodes, scale leaves and buds (ginger, turmeric).`,
           t`**Bulb**: a discoid stem with fleshy scale leaves (onion); a **corm** stores food (*Colocasia*).`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "Aerial",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/phylloclade.webp", ratio: 1.566, book: BALBHARATI_XI_BIO, fig: "Fig. 9.28", alt: "The textbook's photograph of a cactus, Opuntia: flat green stem pads with spines and a yellow flower", marks: [mark([8.09, 5.59], 1.73, 0.65, 3)] }),
         points: [
           t`**Stem tendril**: from an axillary bud, helps climbing (*Passiflora*).`,
           t`**Thorn**: the apical bud becomes hard and pointed (*Carissa*).`,
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`An axillary bud modified to coil is a stem tendril.`,
       ],
       answer: t`A stem tendril`,
+      figure: F.stemTendril("A stem with a leaf on its petiole at a node; a coiled stem tendril grows from the axil, between the leaf and the stem", { axil: 1, tendril: 2 }),
     },
     visualSpec: t`A ginger rhizome lying flat with its nodes, scale leaves and buds labelled.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { growthVsTurgor, mimosaFold, seedlingLight, seedlingOnSide, shootBending, tropismTable } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c09: Concept = {
     reveal: t`Roots grow towards moisture: they are positively hydrotropic. Water seeping from a leaking joint draws them to the pipe.`,
   },
   explanation: {
+    figure: seedlingLight,
     intuition: [
       t`Plants cannot walk, but their parts move: they bend, coil or fold.`,
       t`A **stimulus** is a change around the plant, such as light, gravity, water, a chemical or touch.`,
@@ -20,6 +22,7 @@ export const c09: Concept = {
     formal: [
       {
         title: "Kinds of tropism",
+        figure: tropismTable,
         points: [
           t`**Phototropism** is a response to light: shoots grow towards it, roots away from it.`,
           t`**Geotropism** (gravitropism) is a response to gravity: roots grow down, shoots grow up.`,
@@ -31,6 +34,7 @@ export const c09: Concept = {
       },
       {
         title: "How a shoot bends",
+        figure: shootBending,
         points: [
           t`**Auxin**, made at the shoot tip, makes the cells of the shoot grow longer.`,
           t`When light comes from one side, auxin moves to the shaded side of the shoot.`,
@@ -42,6 +46,7 @@ export const c09: Concept = {
       },
       {
         title: "Nastic and turgor movements",
+        figure: mimosaFold,
         points: [
           t`Touch-me-not, *Mimosa pudica*, folds its leaflets within seconds of a touch.`,
           t`Cells at the base of each leaflet lose water and shrink, so the leaflets fold.`,
@@ -52,6 +57,7 @@ export const c09: Concept = {
       },
       {
         title: "Growth versus turgor movements",
+        figure: growthVsTurgor,
         points: [
           t`Tropisms are **growth movements**: slow, taking hours or days, and permanent.`,
           t`**Turgor movements**, as in *Mimosa*, come from cells gaining or losing water.`,
@@ -62,6 +68,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: seedlingOnSide,
       prompt: t`A potted bean seedling is laid on its side and left in a dark cupboard for two days. Which way do its shoot and root bend, and why?`,
       steps: [
         t`In the dark there is no light to respond to; gravity is the main stimulus left.`,

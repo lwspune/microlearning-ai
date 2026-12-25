@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c11: Concept = {
       t`**Non-disjunction** in meiosis gives gametes with an extra or missing chromosome.`,
       t`**Gene disorders**: a faulty allele, such as PKU.`,
     ],
+    figure: F.nonDisjunction,
     formal: [
       {
         title: "Aneuploidy",
+        figure: F.downKaryotype,
         points: [
           t`Trisomy $2n + 1$; monosomy $2n - 1$.`,
           t`**Down's syndrome**: trisomy 21, 47 chromosomes.`,
@@ -27,6 +30,7 @@ export const c11: Concept = {
       },
       {
         title: "Autosomal recessive",
+        figure: F.pku,
         points: [
           t`**PKU**: no phenylalanine hydroxylase.`,
           t`Sickle-cell anaemia, thalassemia, cystic fibrosis.`,

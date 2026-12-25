@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { wbcCount } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c07: Concept = {
       t`Normal count: 5000–11000 per mm³.`,
       t`The **lymphatic system** returns tissue fluid to the blood.`,
     ],
+    figure: bookFigure({ src: "/figures/respiration-circulation/granulocytes.webp", ratio: 2.238, book: BALBHARATI_XII_BIO, fig: "Fig. 8.15", alt: "The textbook's granulocytes: a neutrophil with a lobed nucleus, a basophil and an eosinophil, each with granules and a nucleus", marks: [mark([5.17, 0.81], 1.19, 0.34, 1)] }),
     formal: [
       {
         title: "WBCs",
+        figure: bookFigure({ src: "/figures/respiration-circulation/agranulocytes.webp", ratio: 1.585, book: BALBHARATI_XII_BIO, fig: "Fig. 8.15", alt: "The textbook's agranulocytes: a small lymphocyte with a large round nucleus, and a larger monocyte with a bean-shaped nucleus", marks: [mark([7.26, 0.5], 3.44, 0.62, 2)] }),
         points: [
           t`WBCs leave capillaries by **diapedesis**.`,
           t`**Monocytes** are the largest; they become macrophages.`,
@@ -26,6 +30,7 @@ export const c07: Concept = {
       },
       {
         title: "Lymph",
+        figure: bookFigure({ src: "/figures/respiration-circulation/lymph-capillary.webp", ratio: 1.466, book: BALBHARATI_XII_BIO, fig: "Fig. 8.28", alt: "The textbook's lymphatic capillary among tissue cells: interstitial fluid enters through openings in its endothelium, held by anchoring filaments, and flows on as lymph", marks: [mark([8.44, 2.68], 2.75, 0.44, 1), mark([7.74, 6.37], 1.34, 0.44, 2)] }),
         points: [
           t`Fluid in intercellular spaces is **interstitial (tissue) fluid**.`,
           t`Inside lymph vessels it is **lymph**.`,
@@ -34,6 +39,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: wbcCount,
       prompt: t`A blood test shows 3000 WBCs per mm³. What is this?`,
       steps: [
         t`Normal is 5000–11000.`,

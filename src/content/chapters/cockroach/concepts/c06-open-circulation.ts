@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { sinusSection, ostiumValve } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`Blood bathes the organs in the **haemocoel**.`,
       t`A long dorsal heart pumps it forward.`,
     ],
+    figure: bookFigure({ src: "/figures/cockroach/circulatory-system.webp", ratio: 0.779, book: BALBHARATI_XI_BIO, fig: "Fig. 11.11", alt: "The textbook's dorsal view of the circulatory system: the anterior aorta in front, a row of chambers of the heart down the middle, and fan-shaped alary muscles on each side", marks: [mark([7.22, 3.39], 4.99, 0.74, 3)] }),
     formal: [
       {
         title: "Blood and sinuses",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`Diaphragms divide the haemocoel into pericardial, perivisceral and perineural sinuses.`,
           t`The ventral nerve cord lies in the **perineural** sinus.`,
         ],
+        figure: sinusSection,
       },
       {
         title: "Heart and beat",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`**Diastole**: alary muscles contract; blood enters through the **ostia**.`,
           t`**Systole**: ostia close; blood goes out through the dorsal aorta to the head.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/circulatory-system.webp", ratio: 0.779, book: BALBHARATI_XI_BIO, fig: "Fig. 11.11", alt: "The textbook's dorsal view of the circulatory system: the anterior aorta in front, a row of chambers of the heart down the middle, and fan-shaped alary muscles on each side", marks: [mark([7.22, 3.39], 4.99, 0.74, 1), mark([7.63, 9.52], 4.03, 0.74, 2), mark([7.75, 12.02], 3.99, 0.74, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`They allow flow only from sinus into heart.`,
       ],
       answer: t`Valves of the ostia`,
+      figure: ostiumValve,
     },
     visualSpec: t`A cross-section showing three sinuses stacked: pericardial, perivisceral, perineural.`,
   },

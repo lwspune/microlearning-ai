@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { excretoryModes, nitrogenScale, ureaOrgans, waterPerGram } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`Animals remove nitrogen as ammonia, urea, uric acid or guanine.`,
       t`The less toxic the waste, the less water it needs, but the more energy it costs.`,
     ],
+    figure: nitrogenScale,
     formal: [
       {
         title: "Excretory modes",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**Ureotelic**: urea; about 50 ml of water per gram; mammals, sharks and adult frogs.`,
           t`**Uricotelic**: uric acid; 5–10 ml per gram; birds and desert snakes; costs the most energy.`,
         ],
+        figure: excretoryModes,
       },
       {
         title: "Urea, guanine and organs",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`**Guanotelic** animals, such as the spider, excrete **guanine**.`,
           t`Earthworms use **metanephridia**; flatworms, protonephridia (flame cells); cockroaches, Malpighian tubules; crabs, green glands.`,
         ],
+        figure: ureaOrgans,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`Uric acid is least soluble and needs almost no water to remove.`,
       ],
       answer: t`To conserve water: it is uricotelic.`,
+      figure: waterPerGram,
     },
     visualSpec: t`A scale of ammonia, urea and uric acid: water needed falls and energy cost rises.`,
   },

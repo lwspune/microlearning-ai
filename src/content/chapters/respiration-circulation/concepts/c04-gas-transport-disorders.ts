@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coTreatment, gasTransportIdea, gasTransportShares, respiratoryDisorders } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`Haemoglobin in RBCs does most of the work.`,
       t`Disorders of the airways or alveoli reduce exchange.`,
     ],
+    figure: gasTransportIdea,
     formal: [
       {
         title: "Transport",
+        figure: gasTransportShares,
         points: [
           t`About **97%** of $\ce{O2}$ goes as **oxyhaemoglobin**; 3% dissolved in plasma.`,
           t`$\ce{CO}$ binds haemoglobin about **250 times** more strongly than $\ce{O2}$, forming carboxyhaemoglobin.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Disorders",
+        figure: respiratoryDisorders,
         points: [
           t`**Asthma**: constricted bronchioles, mucus, wheezing; often an allergy.`,
           t`**Emphysema**: breakdown of alveoli; shortness of breath.`,
@@ -34,6 +38,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: coTreatment,
       prompt: t`How is a person with CO poisoning treated?`,
       steps: [
         t`Move them to fresh air.`,

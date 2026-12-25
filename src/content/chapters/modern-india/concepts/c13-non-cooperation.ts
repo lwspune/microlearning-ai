@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c13: Concept = {
       t`So **non-cooperation** meant withdrawing that help: titles, schools, courts, councils and foreign cloth.`,
       t`The movement ran from 1920 to 1922, until Gandhi stopped it when a crowd turned violent.`,
     ],
+    figure: F.twoCauses,
     formal: [
       {
         title: "The Khilafat issue",
@@ -53,6 +55,7 @@ export const c13: Concept = {
       },
       {
         title: "The programme",
+        figure: F.ncmProgramme,
         points: [
           t`Give up titles and honours from the government; Gandhi returned his Kaisar-i-Hind medal.`,
           t`Boycott government schools and colleges, law courts and the legislative councils.`,
@@ -64,6 +67,7 @@ export const c13: Concept = {
       },
       {
         title: "Students, lawyers and schools",
+        figure: F.nationalInstitutions,
         points: [
           t`Thousands of students left government schools and colleges; teachers resigned and lawyers gave up practice.`,
           t`National institutions opened: Jamia Millia Islamia began at Aligarh in 1920 and later moved to Delhi.`,
@@ -74,6 +78,7 @@ export const c13: Concept = {
       },
       {
         title: "Beyond the cities",
+        figure: F.beyondCities,
         points: [
           t`In Awadh, peasants led by Baba Ramchandra, a sanyasi, rose against landlords' high rents and forced labour.`,
           t`In the Gudem hills of Andhra, Alluri Sitaram Raju led tribal guerrilla fighting; he was executed in 1924.`,
@@ -85,6 +90,7 @@ export const c13: Concept = {
       },
       {
         title: "Chauri Chaura and the end",
+        figure: F.chauriChaura,
         points: [
           t`In November 1921 the Prince of Wales landed at Bombay to a **hartal**, a shutdown of shops and work.`,
           t`Gandhi planned mass civil disobedience for early 1922, to begin at Bardoli in Gujarat.`,
@@ -96,6 +102,7 @@ export const c13: Concept = {
       },
       {
         title: "Gandhi's trial and the Swarajists",
+        figure: F.afterNcm,
         points: [
           t`In March 1922 Gandhi was arrested and charged with **sedition**, stirring up hatred against the government.`,
           t`Judge C. N. Broomfield sentenced him to six years in prison; he was released early, in 1924, on grounds of ill health.`,
@@ -117,6 +124,7 @@ export const c13: Concept = {
       },
     ],
     worked: {
+      figure: F.ncmOrder,
       prompt: t`Put these in order, earliest first: (a) the Prince of Wales landed at Bombay to a hartal; (b) soldiers fired on the crowd at Jallianwala Bagh; (c) Turkey abolished the caliphate; (d) a special session at Calcutta adopted non-cooperation.`,
       steps: [
         t`(b) The Jallianwala Bagh massacre was in April 1919.`,

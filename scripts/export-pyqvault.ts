@@ -5,15 +5,17 @@
  * Stops before writing if a check fails or the working tree has uncommitted changes (the
  * manifest's commit must describe the content).
  *
+ * Figure images (`/figures/...`) are copied to <outDir>/figures/... with the same paths, listed in the manifest.
+ *
  * Usage: node scripts/export-pyqvault.ts <outDir> [--allow-dirty]
  * PYQ Vault side: `npm run learn:import -- --from=<outDir>`.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { chapters as catalog } from "../src/content/chapters/index.ts";
 import { courses } from "../src/content/courses.ts";
-import { PYQVAULT_TARGETS, pyqvaultBundle } from "../src/content/pyqvaultBundle.ts";
+import { PYQVAULT_TARGETS, bundleImages, pyqvaultBundle } from "../src/content/pyqvaultBundle.ts";
 import { validateChapter } from "../src/content/validate.ts";
 
 const args = process.argv.slice(2);
@@ -57,6 +59,12 @@ if (verify.status !== 0) {
 const bundle = pyqvaultBundle(PYQVAULT_TARGETS, courses, catalog, true);
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "bundle.json"), JSON.stringify(bundle));
+const images = bundleImages(bundle);
+for (const src of images) {
+  const to = join(outDir, src);
+  mkdirSync(dirname(to), { recursive: true });
+  copyFileSync(join("public", src), to);
+}
 const manifest = {
   source: "concept-ladder",
   commit: git("rev-parse HEAD"),
@@ -65,6 +73,9 @@ const manifest = {
   verified: true,
   courses: bundle.courses.map((c) => ({ slug: c.slug, chapters: c.chapters.length })),
   chapters: bundle.chapters.map((c) => c.slug),
+  images,
 };
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2));
-console.log(`wrote ${join(outDir, "bundle.json")}: ${bundle.courses.length} courses, ${bundle.chapters.length} chapters`);
+console.log(
+  `wrote ${join(outDir, "bundle.json")}: ${bundle.courses.length} courses, ${bundle.chapters.length} chapters, ${images.length} images`,
+);

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { boneDensity, osteoporosisCauses, jointProblems, splint } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`**Gout** puts uric acid salts in joints.`,
       t`A **sprain** injures ligaments; a **splint** keeps a fracture still.`,
     ],
+    figure: boneDensity,
     formal: [
       {
         title: "Osteoporosis",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`Causes: ageing, less estrogen after menopause, low calcium, and vitamin D deficiency.`,
           t`Excess parathormone draws calcium out of bone; calcium and exercise from youth prevent it.`,
         ],
+        figure: osteoporosisCauses,
       },
       {
         title: "Gout, sprain and fracture",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`A **sprain** stretches or tears the **ligaments** of a joint; every movement pulls on them.`,
           t`A splint keeps a fractured bone still, so its broken ends stay in line and heal.`,
         ],
+        figure: jointProblems,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`The plank acts as a splint and keeps the leg still.`,
       ],
       answer: t`Yes`,
+      figure: splint,
     },
     visualSpec: t`Two bone blocks side by side: dense with small spaces, and porous with large spaces, labelled normal and osteoporosis.`,
   },

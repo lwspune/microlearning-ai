@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { adhLoop, osmoOverview, raasChain, raasTrace } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c05: Concept = {
       t`**ADH** handles water; the **RAAS** handles salt and blood pressure.`,
       t`Both cut down urine when the body is short of water.`,
     ],
+    figure: osmoOverview,
     formal: [
       {
         title: "ADH",
@@ -23,6 +25,7 @@ export const c05: Concept = {
           t`ADH from the **posterior pituitary** makes the DCT's last part and collecting duct permeable: facultative water reabsorption.`,
           t`As blood water returns to normal, ADH secretion is inhibited: **negative feedback**.`,
         ],
+        figure: adhLoop,
       },
       {
         title: "Renin-angiotensin-aldosterone",
@@ -31,6 +34,7 @@ export const c05: Concept = {
           t`Renin turns angiotensinogen, from the liver, into angiotensin I; ACE makes angiotensin II.`,
           t`Angiotensin II constricts renal arterioles and releases **aldosterone** from the adrenal cortex: more Na⁺ and water reabsorbed.`,
         ],
+        figure: raasChain,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c05: Concept = {
         t`Angiotensin II releases aldosterone; Na⁺ and water are reabsorbed.`,
       ],
       answer: t`Renin → angiotensin I → angiotensin II → aldosterone`,
+      figure: raasTrace,
     },
     visualSpec: t`Two feedback loops: ADH for water and the RAAS for blood pressure.`,
   },

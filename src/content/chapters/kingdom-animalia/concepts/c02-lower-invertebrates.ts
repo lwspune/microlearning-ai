@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { lowerInvertebrateGroups, combJelly, spongeVsSeaStar } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`All are aquatic.`,
       t`Their bodies are organised at the cell or tissue level.`,
     ],
+    figure: lowerInvertebrateGroups,
     formal: [
       {
         title: "Porifera and Cnidaria",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Cnidaria**: diploblastic, radial, with stinging cells.`,
           t`Two forms: **polyp** and **medusa**, e.g. *Aurelia*.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/sycon.webp", ratio: 1.543, book: BALBHARATI_XI_BIO, fig: "Fig. 4.4 a", alt: "The textbook's Sycon: two vase-shaped bodies on a common base, one cut open; water enters through the ostia, passes the choanocytes and apopyle, and leaves through the osculum at the top", marks: [mark([3.54, 5.37], 0.97, 0.5, 1), mark([4.46, 6.15], 1.61, 0.5, 1)] }),
       },
       {
         title: "Ctenophora",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`Diploblastic and radial, like cnidarians.`,
           t`A **minor phylum**, with very few members.`,
         ],
+        figure: combJelly,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Sea stars have ossicles; they are echinoderms.`,
       ],
       answer: t`No`,
+      figure: spongeVsSeaStar,
     },
     visualSpec: t`A vase-shaped Sycon with arrows in through ostia and out through the osculum.`,
   },

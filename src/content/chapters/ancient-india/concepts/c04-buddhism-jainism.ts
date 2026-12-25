@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c04: Concept = {
       t`Both taught in **Prakrit**, the language of ordinary people, not in Sanskrit, the language of the Vedas.`,
       t`Both said that how a person lives matters more than birth or sacrifice.`,
     ],
+    figure: F.teachersGanas,
     formal: [
       {
         title: "The Buddha's life",
+        figure: F.buddhaLife,
         points: [
           t`**Siddhartha**, also called **Gautama**, was a kshatriya of the **Sakya gana**; Buddhist tradition places his birth at **Lumbini**.`,
           t`His dates are disputed; he is usually placed around the 6th to 5th century BCE.`,
@@ -32,6 +35,7 @@ export const c04: Concept = {
       },
       {
         title: "The Four Noble Truths",
+        figure: F.fourTruths,
         points: [
           t`First: life is full of suffering and unhappiness, called **dukkha**.`,
           t`Second: suffering is caused by craving, the constant wanting of things, which the Buddha called **tanha** ('thirst').`,
@@ -43,6 +47,7 @@ export const c04: Concept = {
       },
       {
         title: "The Eightfold Path",
+        figure: F.eightfoldPath,
         points: [
           t`Its eight steps are right view, right resolve, right speech and right action.`,
           t`The other four are right livelihood, right effort, right mindfulness and right concentration.`,
@@ -54,6 +59,7 @@ export const c04: Concept = {
       },
       {
         title: "The sangha",
+        figure: F.sanghaFigure,
         points: [
           t`The **sangha** was the community of Buddhist monks, called **bhikkhus**, and nuns, called **bhikkhunis**.`,
           t`They lived simply and begged for food from lay followers, who were not monks.`,
@@ -65,6 +71,7 @@ export const c04: Concept = {
       },
       {
         title: "The Tipitaka and later schools",
+        figure: F.tipitaka,
         points: [
           t`The Buddha's teachings were compiled after his death in the **Tipitaka** ('three baskets'), in Pali, a Prakrit.`,
           t`The **Vinaya Pitaka** holds the rules for the sangha; the **Sutta Pitaka** holds the Buddha's teachings.`,
@@ -76,6 +83,7 @@ export const c04: Concept = {
       },
       {
         title: "Mahavira and the tirthankaras",
+        figure: F.tirthankaras,
         points: [
           t`**Vardhamana Mahavira** was a kshatriya prince of the **Lichchhavis**, part of the **Vajji** sangha, a gana.`,
           t`He left home at about thirty and lived a hard life for twelve years before attaining enlightenment.`,
@@ -87,6 +95,7 @@ export const c04: Concept = {
       },
       {
         title: "What the Jainas taught",
+        figure: F.jainaVows,
         points: [
           t`Jainas teach that the whole world is alive: even stones, rocks and water have life.`,
           t`So the heart of Jainism is **ahimsa**: not hurting or killing any living being, even insects.`,
@@ -98,6 +107,7 @@ export const c04: Concept = {
       },
       {
         title: "What the two shared",
+        figure: F.buddhismJainism,
         points: [
           t`Both rejected the Vedic sacrifices and the authority of the Vedas.`,
           t`Both welcomed men and women as followers, whatever their varna.`,

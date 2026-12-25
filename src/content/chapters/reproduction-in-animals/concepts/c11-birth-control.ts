@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { contraceptiveTree } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c11: Concept = {
       t`The **RCH programme** builds awareness and care.`,
       t`**Contraceptives** prevent pregnancy: temporary or permanent.`,
     ],
+    figure: contraceptiveTree,
     formal: [
       {
         title: "Temporary methods",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.002, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([1.73, 2.65], 0.97, 0.48, 3), mark([8.2, 7.38], 1.53, 0.48, 3)] }),
         points: [
           t`Natural: avoiding intercourse around ovulation (the rhythm method).`,
           t`Mechanical (barrier) means: **condoms**, diaphragms and IUDs.`,
@@ -27,6 +31,7 @@ export const c11: Concept = {
       },
       {
         title: "Permanent methods",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/permanent-methods.webp", ratio: 0.637, book: BALBHARATI_XII_BIO, fig: "Fig. 2.22", alt: "The textbook's permanent methods: A, vasectomy, with the vas deferens tied and cut; B, tubectomy, with the fallopian tubes tied and cut", marks: [mark([7.45, 13.76], 2.83, 1.15, 1), mark([4.59, 7.225], 3.11, 1.05, 2)] }),
         points: [
           t`**Vasectomy**: the vas deferens is tied and cut.`,
           t`**Tubectomy**: the fallopian tubes are tied and cut.`,
@@ -35,6 +40,7 @@ export const c11: Concept = {
     ],
     worked: {
       prompt: t`How does a Copper-T prevent pregnancy?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/copper-t.webp", ratio: 1.002, book: BALBHARATI_XII_BIO, fig: "Fig. 2.20", alt: "The textbook's IUDs: a hormone-releasing and a copper-releasing device, and an IUD in place in the uterus with its strings through the cervix into the vagina", marks: [mark([9.21, 2.89], 1.4, 0.48, 1), mark([1.73, 2.65], 0.97, 0.48, 1), mark([8.2, 7.38], 1.53, 0.48, 2)] }),
       steps: [
         t`It sits in the uterus.`,
         t`Its copper ions reduce sperm movement and fertilizing power.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c02: Concept = {
       t`DNA is a **double helix** (Watson and Crick, 1953).`,
       t`Its bases pair: A with T, G with C.`,
     ],
+    figure: F.nucleotideHelix,
     formal: [
       {
         title: "DNA",
+        figure: F.antiparallel,
         points: [
           t`The two strands are **antiparallel**: one $5' \to 3'$, the other $3' \to 5'$.`,
           t`A–T pairs have two hydrogen bonds; G–C pairs have three.`,
@@ -27,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "RNA",
+        figure: F.rnaStrand,
         points: [
           t`Usually single-stranded, with ribose sugar.`,
           t`Uracil replaces thymine and pairs with adenine.`,
@@ -35,6 +39,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.chargaffBar,
       prompt: t`A DNA sample has 18% guanine. What is its adenine content?`,
       steps: [
         t`G = C = 18%, so G + C = 36%.`,

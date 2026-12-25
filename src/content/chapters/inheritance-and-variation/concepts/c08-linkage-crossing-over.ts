@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +17,11 @@ export const c08: Concept = {
       t`The genes of one chromosome form a **linkage group**; humans have 23.`,
       t`**Crossing over** can separate linked genes.`,
     ],
+    figure: F.linkage,
     formal: [
       {
         title: "Crossing over",
+        figure: F.crossingOver,
         points: [
           t`It happens in **pachytene** of prophase I of meiosis.`,
           t`**Non-sister chromatids** of homologous chromosomes exchange segments.`,
@@ -27,6 +30,7 @@ export const c08: Concept = {
       },
       {
         title: "Distance matters",
+        figure: F.linkageDistance,
         points: [
           t`Crossing over is likelier between genes far apart.`,
           t`So distant genes recombine more; close genes stay linked.`,
@@ -35,6 +39,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.geneOrder,
       prompt: t`Genes A, B and C lie in the order A–B–C. Which pair recombines most often?`,
       steps: [
         t`Crossing over is likelier over longer stretches.`,

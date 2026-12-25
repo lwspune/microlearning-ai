@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c08: Concept = {
       t`In bacteria, genes for one pathway form an **operon**.`,
       t`**Jacob and Monod** explained the lac operon of *E. coli*.`,
     ],
+    figure: F.operonMap,
     formal: [
       {
         title: "Parts",
+        figure: F.operonParts,
         points: [
           t`**Regulator gene** (i): makes the repressor protein.`,
           t`**Promoter**: where RNA polymerase binds.`,
@@ -27,6 +30,7 @@ export const c08: Concept = {
       },
       {
         title: "Switching",
+        figure: F.operonSwitch,
         points: [
           t`No lactose: the repressor sits on the operator; genes are off.`,
           t`Lactose (the **inducer**) binds the repressor and frees the operator.`,
@@ -35,6 +39,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.operonMutant,
       prompt: t`In a mutant whose repressor can't bind the operator, are the lac genes on or off?`,
       steps: [
         t`Nothing blocks the operator.`,

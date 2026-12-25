@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { maleGameteCount, maleGameteWorked, maleGametophyteFlow } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c04: Concept = {
       t`The large **vegetative (tube) cell** will grow the pollen tube.`,
       t`The small **generative cell** divides again to form **two male gametes**.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-plants/male-gametophyte.webp", ratio: 0.919, book: BALBHARATI_XII_BIO, fig: "Fig. 1.5", alt: "The textbook's development of the male gametophyte, A to F: the pollen grain with exine, intine and germ pore; its division into a vegetative cell and a generative cell; the generative cell dividing into two male gametes; the pollen tube with the tube nucleus and the male gametes", marks: [mark([1.28, 10.55], 2.28, 0.44, 1), mark([6.11, 8.05], 0.4, 0.44, 2), mark([4.91, 10.55], 2.74, 0.44, 3), mark([4.88, 7.26], 2.6, 0.44, 4), mark([4.58, 2.7], 2.62, 0.44, 4)] }),
     formal: [
       {
         title: "Development",
@@ -25,6 +28,7 @@ export const c04: Concept = {
           t`In many plants pollen is shed at the two-celled stage; the second division happens in the tube.`,
           t`The vegetative nucleus leads the growing tube.`,
         ],
+        figure: maleGametophyteFlow,
       },
       {
         title: "Counting",
@@ -33,6 +37,7 @@ export const c04: Concept = {
           t`Each pollen grain gives two male gametes: eight per meiosis.`,
           t`So male gametes ÷ 8 = meiotic divisions needed.`,
         ],
+        figure: maleGameteCount,
       },
     ],
     worked: {
@@ -42,6 +47,7 @@ export const c04: Concept = {
         t`Meioses: $24 \div 4 = 6$.`,
       ],
       answer: t`6`,
+      figure: maleGameteWorked,
     },
     visualSpec: t`A pollen grain dividing step by step into a vegetative cell and two male gametes.`,
   },

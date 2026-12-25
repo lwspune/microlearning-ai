@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { microsporogenesisIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c03: Concept = {
       t`In each sac, diploid microspore mother cells divide by meiosis.`,
       t`Each gives a tetrad of four haploid microspores.`,
     ],
+    figure: microsporogenesisIdea,
     formal: [
       {
         title: "The anther wall",
@@ -24,6 +27,7 @@ export const c03: Concept = {
           t`The tapetum is the innermost layer; it **nourishes** the developing pollen.`,
           t`The sporogenous tissue inside forms the microspore mother cells.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/anther-ts.webp", ratio: 1.48, book: BALBHARATI_XII_BIO, fig: "Fig. 1.4 (a)", alt: "The textbook's T.S. of an anther: four pollen sacs, each with sporogenous tissue inside the tapetum, middle layers, endothecium and epidermis; the lobes joined by the connective", marks: [mark([6.31, 6.25], 1.86, 0.45, 1), mark([8.71, 4.71], 2.64, 0.45, 1), mark([8.26, 0.4], 2.41, 0.45, 1), mark([8.91, 3.82], 1.6, 0.45, 2), mark([8.52, 1.795], 2.48, 1.04, 3)] }),
       },
       {
         title: "The pollen wall",
@@ -32,6 +36,7 @@ export const c03: Concept = {
           t`**Germ pores** are thin places in the exine where the pollen tube emerges.`,
           t`The inner **intine** is thin, made of cellulose and pectin.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/pollen-grain.webp", ratio: 2.522, book: BALBHARATI_XII_BIO, fig: "Fig. 1.5", alt: "The textbook's pollen grain, stages A to C: the wall's outer exine and inner intine, a germ pore, the cytoplasm, and the vegetative and generative cells", marks: [mark([0.68, 0.45], 1.03, 0.44, 1), mark([8.57, 3.6], 2.01, 0.44, 2), mark([3.02, 3.2], 1.03, 0.44, 3)] }),
       },
     ],
     worked: {

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { jointTypes, suturesCartilage } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`**Cartilaginous joints** are slightly movable.`,
       t`**Synovial joints** have a fluid-filled cavity and move freely.`,
     ],
+    figure: jointTypes,
     formal: [
       {
         title: "Sutures and cartilage",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`**Synchondrosis**: hyaline cartilage joins bones, as at the epiphyseal plate; it ossifies after growth.`,
           t`**Symphysis**: a disc of **fibrocartilage**, as in intervertebral discs and the pubic symphysis.`,
         ],
+        figure: suturesCartilage,
       },
       {
         title: "Synovial joints",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`The membrane secretes **synovial fluid**; **hyaline cartilage** reduces friction; ligaments prevent dislocation.`,
           t`The elbow is a **hinge** (flexion, extension); the atlas on the axis is a **pivot**.`,
         ],
+        figure: bookFigure({ src: "/figures/skeleton-movement/synovial.webp", ratio: 0.963, book: BALBHARATI_XI_BIO, fig: "Fig. 16.38", alt: "The textbook's synovial joint in section: two bone ends capped with articular hyaline cartilage, a synovial cavity of synovial fluid between them, an articular capsule of an outer fibrous layer and an inner synovial membrane, and a ligament outside", marks: [mark([5.72, 4.64], 1.6, 0.95, 1), mark([5.98, 1.92], 2.2, 0.95, 1), mark([8.82, 3.33], 1.9, 0.85, 1), mark([7.4, 7.7], 3.9, 1.5, 1), mark([7.24, 6.07], 3.95, 0.9, 2), mark([5.93, 9.02], 2.0, 0.3, 2)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`The biceps pulls between them, so force is in the middle.`,
       ],
       answer: t`Class III`,
+      figure: bookFigure({ src: "/figures/skeleton-movement/hinge.webp", ratio: 2.071, book: BALBHARATI_XI_BIO, fig: "Fig. 16.41", alt: "The textbook's elbow, a hinge joint: the humerus meets the radius and ulna inside a joint capsule with synovial fluid and cartilage; the biceps lies in front of the humerus and the triceps behind", marks: [mark([7.92, 3.01], 3.35, 0.85, 1), mark([9.19, 1.285], 1.25, 1.15, 1), mark([6.59, 4.29], 1.0, 0.35, 2)] }),
     },
     visualSpec: t`A synovial joint in section: two bone ends capped with cartilage, a fluid-filled cavity, a two-layer capsule and ligaments.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c01: Concept = {
       t`Tap roots are common in dicots; adventitious (fibrous) roots in monocots.`,
       t`Roots are **modified** to store food, give support or help in respiration.`,
     ],
+    figure: bookFigure({ src: "/figures/morphology-flowering-plants/root-types.webp", ratio: 1.647, book: BALBHARATI_XI_BIO, fig: "Fig. 9.4", alt: "The textbook's two root systems: a. a tap root system, one main root with branches; b. an adventitious root system, a tuft of equal roots from the stem base", marks: [mark([1.85, 0.65], 2.9, 1.35, 1), mark([7.8, 0.61], 3.95, 1.35, 1)] }),
     formal: [
       {
         title: "Tap and adventitious roots",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/root-regions.webp", ratio: 0.903, book: BALBHARATI_XI_BIO, fig: "Fig. 9.3", alt: "The textbook's root tip with its regions from the top: region of maturation, region of root hairs, region of cell elongation, meristematic region, region of root cap", marks: [mark([7.72, 9.86], 3.05, 1.55, 3)] }),
         points: [
           t`**Tap root**: from the radicle; the primary root persists with branches (pea, bean, sunflower).`,
           t`**Adventitious roots**: from the stem base, nodes or leaves; a cluster of equal roots (maize, wheat).`,
@@ -26,6 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "Modifications",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/swollen-tap-roots.webp", ratio: 1.556, book: BALBHARATI_XI_BIO, fig: "Fig. 9.5", alt: "The textbook's swollen tap roots: a conical root, a fusiform root and a napiform root, almost round with a thin tail", marks: [mark([4.6, 0.46], 2.7, 0.52, 1), mark([8.47, 0.46], 2.82, 0.52, 1)] }),
         points: [
           t`Food storage: **fusiform** (radish), **napiform** (beet), **fasciculated tuberous** (*Dahlia*).`,
           t`Support: **stilt roots** from lower nodes (maize, sugarcane, *Pandanus*).`,
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`Swollen with food, in a cluster: fasciculated tuberous.`,
       ],
       answer: t`Fasciculated tuberous roots`,
+      figure: bookFigure({ src: "/figures/morphology-flowering-plants/tuberous-roots.webp", ratio: 1.97, book: BALBHARATI_XI_BIO, fig: "Fig. 9.7", alt: "The textbook's tuberous roots: a simple one, a fasciculated cluster of swollen roots from one point, and moniliform roots swollen like beads", marks: [mark([4.31, 0.5], 2.46, 0.51, 2)] }),
     },
     visualSpec: t`Two root systems side by side: one main tap root with branches, and a tuft of equal adventitious roots.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { conservationTypes, conservationMethods } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c03: Concept = {
       t`**In situ**: in the natural habitat.`,
       t`**Ex situ**: outside it.`,
     ],
+    figure: conservationTypes,
     formal: [
       {
         title: "In situ and ex situ",
+        figure: conservationMethods,
         points: [
           t`In situ: national parks (Kanha), sanctuaries, biosphere reserves, **sacred groves**.`,
           t`Ex situ: zoos, botanical gardens, seed banks, **tissue culture**.`,

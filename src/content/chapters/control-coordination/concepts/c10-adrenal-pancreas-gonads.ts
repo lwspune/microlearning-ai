@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c10: Concept = {
       t`The **adrenal** glands have a cortex and a medulla.`,
       t`The **gonads** make sex hormones.`,
     ],
+    figure: F.glandHormones,
     formal: [
       {
         title: "Pancreas and adrenals",
+        figure: F.adrenal,
         points: [
           t`**Beta** cells (70%): insulin, lowers glucose. **Alpha** (20%): glucagon, raises it. Delta: somatostatin.`,
           t`Lack of insulin: diabetes mellitus (hyperglycaemia).`,
@@ -26,6 +29,7 @@ export const c10: Concept = {
       },
       {
         title: "Gonads",
+        figure: F.gonadHormones,
         points: [
           t`After ovulation the follicle becomes the **corpus luteum**, which makes **progesterone**.`,
           t`Progesterone is the **anti-abortion hormone**: it keeps the uterus quiet.`,
@@ -34,6 +38,7 @@ export const c10: Concept = {
       },
     ],
     worked: {
+      figure: F.isletCells,
       prompt: t`Blood sugar falls during a long fast. Which cells respond, and how?`,
       steps: [
         t`Low glucose must be raised.`,

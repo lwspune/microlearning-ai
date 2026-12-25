@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`The **later Vedic** texts came after it, as farming spread east into the Ganga valley.`,
       t`In that later age kingdoms grew larger, and priests said a person's **varna** (social group) was fixed by birth.`,
     ],
+    figure: F.vedicLands,
     formal: [
       {
         title: "The four Vedas",
+        figure: F.fourVedas,
         points: [
           t`Each Veda's core is a **Samhita**: a collection of verses.`,
           t`Rig Veda: more than a thousand hymns, called **suktas** ('well-said'), in praise of gods.`,
@@ -32,6 +35,7 @@ export const c02: Concept = {
       },
       {
         title: "Later layers of texts",
+        figure: F.vedicLayers,
         points: [
           t`The **Brahmanas** are prose texts that explain the rituals of the sacrifice and the meaning of the hymns.`,
           t`The **Aranyakas** ('forest books') came next, between the Brahmanas and the Upanishads.`,
@@ -43,6 +47,7 @@ export const c02: Concept = {
       },
       {
         title: "How the Rig Veda survived",
+        figure: F.rigVedaOral,
         points: [
           t`The hymns were composed by **rishis** (sages) in Vedic Sanskrit, the old form of Sanskrit.`,
           t`Most hymns were composed by men; a few were composed by women.`,
@@ -53,6 +58,7 @@ export const c02: Concept = {
       },
       {
         title: "Gods of the Rig Veda",
+        figure: F.rigVedicGods,
         points: [
           t`Three gods are especially important: Agni, Indra and Soma.`,
           t`Agni is the god of fire; offerings put into the fire were thought to reach the gods through him.`,
@@ -63,6 +69,7 @@ export const c02: Concept = {
       },
       {
         title: "Rig Vedic people",
+        figure: F.rigVedicRivers,
         points: [
           t`The rivers they name most are the Indus and its tributaries, and the Sarasvati.`,
           t`Their land is often called **Sapta Sindhu**, 'the land of seven rivers'; the Ganga is named only rarely.`,
@@ -83,6 +90,7 @@ export const c02: Concept = {
       },
       {
         title: "The later Vedic age",
+        figure: F.laterVedicDoab,
         points: [
           t`Many of the later Vedic texts were composed in the **Ganga-Yamuna doab**.`,
           t`A **doab** is the land between two rivers; farming spread here and further east.`,
@@ -94,6 +102,7 @@ export const c02: Concept = {
       },
       {
         title: "Varnas and ashramas",
+        figure: F.purushaSukta,
         points: [
           t`The **Purusha Sukta**, in Book X of the Rig Veda, is the first statement of the four varnas.`,
           t`From Purusha, a primeval man, came the brahmana (mouth), the rajanya or kshatriya (arms), the vaishya (thighs) and the shudra (feet).`,
@@ -105,6 +114,7 @@ export const c02: Concept = {
       },
       {
         title: "Other sources of the age",
+        figure: F.megalithsMap,
         points: [
           t`**Megaliths**, burials marked by big stones, began about 3000 years ago and are found across the Deccan, south India, the north-east and Kashmir.`,
         ],

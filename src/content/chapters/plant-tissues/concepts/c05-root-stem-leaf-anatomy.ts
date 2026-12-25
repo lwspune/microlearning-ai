@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c05: Concept = {
       t`The **arrangement** of these differs.`,
       t`Bundle type and number are the best clues.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-tissues/dicot-stem.webp", ratio: 1.129, book: BALBHARATI_XI_BIO, fig: "Fig. 8.16", alt: "The textbook's dicot stem, part enlarged: epidermis with hairs and cuticle, hypodermis, general cortex, endodermis, hard bast, then a vascular bundle of phloem, cambium and xylem, with medullary rays", marks: [mark([1.25, 7.95], 1.89, 0.48, 1), mark([1.1, 5.92], 2.59, 1.52, 1), mark([8.84, 4.21], 1.43, 0.48, 1), mark([8.56, 2.17], 2.11, 0.48, 1)] }),
     formal: [
       {
         title: "Root and stem",
+        figure: bookFigure({ src: "/figures/plant-tissues/dicot-root.webp", ratio: 0.826, book: BALBHARATI_XI_BIO, fig: "Fig. 8.14", alt: "The textbook's dicot root in section: root hairs on the epiblema, exodermis, a wide cortex, endodermis and pericycle, and inside them separate patches of phloem, metaxylem and protoxylem", marks: [mark([8.33, 3.09], 1.7, 0.57, 1), mark([8.55, 2.03], 2.5, 0.57, 1), mark([8.5, 1.05], 2.4, 0.57, 1), mark([8.61, 4.58], 2.62, 0.57, 3)] }),
         points: [
           t`Dicot root: 2 to 6 **radial** bundles, exarch xylem, narrow pith.`,
           t`Monocot root: more than six bundles (**polyarch**), large pith.`,
@@ -26,6 +30,7 @@ export const c05: Concept = {
       },
       {
         title: "Leaf",
+        figure: bookFigure({ src: "/figures/plant-tissues/dicot-leaf.webp", ratio: 1.245, book: BALBHARATI_XI_BIO, fig: "Fig. 8.17", alt: "The textbook's dicot leaf in section: adaxial epidermis, palisade mesophyll, spongy mesophyll with air cavities, a vascular bundle of xylem and phloem in a bundle sheath, and the abaxial epidermis with a stoma over a sub-stomatal cavity", marks: [mark([8.3, 5.29], 1.93, 1.01, 1), mark([8.27, 2.935], 1.93, 0.8, 1), mark([5.63, 1.06], 1.14, 0.49, 2), mark([8.27, 0.66], 1.83, 1.01, 2)] }),
         points: [
           t`**Mesophyll**: the photosynthetic tissue of the leaf.`,
           t`Dicot leaf: **dorsiventral**; palisade and spongy mesophyll; stomata mostly below.`,
@@ -34,6 +39,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.leafTypes,
       prompt: t`A leaf has palisade cells below the upper epidermis and stomata mostly on the lower side. What type is it?`,
       steps: [
         t`Palisade and spongy layers: dicot.`,

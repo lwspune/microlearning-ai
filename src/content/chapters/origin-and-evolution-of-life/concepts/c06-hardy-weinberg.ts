@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hwGenerations, hwPunnett, hwConditions, hwWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`This is the **Hardy–Weinberg equilibrium**.`,
       t`Let $p$ and $q$ be the frequencies of alleles A and a.`,
     ],
+    figure: hwGenerations,
     formal: [
       {
         title: "The equations",
+        figure: hwPunnett,
         points: [
           t`$p + q = 1$.`,
           t`$p^2 + 2pq + q^2 = 1$.`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "Conditions",
+        figure: hwConditions,
         points: [
           t`A large population with random mating.`,
           t`No mutation, migration, drift or selection.`,
@@ -34,6 +38,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: hwWorked,
       prompt: t`If $q = 0.2$, what fraction of the population is AA?`,
       steps: [
         t`$p = 1 - 0.2 = 0.8$.`,

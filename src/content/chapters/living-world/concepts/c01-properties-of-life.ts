@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { irritability, lifeProps, lifeTable, seedTest } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`Each is made of cells and is organised.`,
       t`Non-living things may show one property, never all.`,
     ],
+    figure: lifeTable,
     formal: [
       {
         title: "Properties of life",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**Metabolism**: all the chemical reactions that break down and build up molecules.`,
           t`**Reproduction** continues the race.`,
         ],
+        figure: lifeProps,
       },
       {
         title: "Responsiveness",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`It is unique to living beings.`,
           t`**Decay** is breakdown after death: not a property of life.`,
         ],
+        figure: irritability,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`A living seed responds by germinating and growing.`,
       ],
       answer: t`It germinates when conditions are right`,
+      figure: seedTest,
     },
     visualSpec: t`A living cockroach reacting to a touch beside a salt crystal growing at its edges.`,
   },

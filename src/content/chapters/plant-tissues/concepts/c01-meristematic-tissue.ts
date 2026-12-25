@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c01: Concept = {
       t`Cells it makes later stop dividing and become **permanent tissue**.`,
       t`Where a meristem sits decides what it grows: length or girth.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-tissues/meristem-cells.webp", ratio: 1.965, book: BALBHARATI_XI_BIO, fig: "Fig. 8.1", alt: "The textbook's meristematic cells: polygonal cells packed with no spaces between them, each with a thin cell wall, dense cytoplasm and a large central nucleus" }),
     formal: [
       {
         title: "Types by position",
+        figure: bookFigure({ src: "/figures/plant-tissues/meristem-location.webp", ratio: 1.067, book: BALBHARATI_XI_BIO, fig: "Fig. 8.2", alt: "The textbook's shoot and root: apical meristem shaded at the shoot tip and root tip, intercalary meristem as bands at the nodes, lateral meristem as strips along the sides", marks: [mark([4.81, 8.97], 3.75, 0.6, 1), mark([4.74, 5.785], 2.53, 1.25, 2), mark([4.52, 1.31], 2.01, 1.24, 3)] }),
         points: [
           t`**Apical meristem**: at the tips of root and shoot; increases **length**.`,
           t`**Intercalary meristem**: at the top or base of a node; mainly in monocots; short lived.`,
@@ -26,6 +30,7 @@ export const c01: Concept = {
       },
       {
         title: "Root tip",
+        figure: F.shootRootTips,
         points: [
           t`In the shoot the apical meristem is terminal.`,
           t`In the root it is **subterminal**, behind the root cap.`,
@@ -34,6 +39,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: bookFigure({ src: "/figures/plant-tissues/meristem-location.webp", ratio: 1.067, book: BALBHARATI_XI_BIO, fig: "Fig. 8.2", alt: "The textbook's shoot and root: apical meristem at the tips, intercalary meristem at the nodes, lateral meristem as strips along the sides", marks: [mark([4.52, 1.31], 2.01, 1.24, 2)] }),
       prompt: t`Which meristem makes a stem thicker, and where does it lie?`,
       steps: [
         t`Thickness is girth.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c01: Concept = {
       t`Dendrons bring impulses **to** the cyton; the axon carries them **away**.`,
       t`**Glial cells** support and insulate neurons.`,
     ],
+    figure: F.neuron,
     formal: [
       {
         title: "Glial cells",
+        figure: F.glialCells,
         points: [
           t`**Schwann cells** make myelin in the **PNS**; satellite cells support peripheral neurons.`,
           t`**Oligodendrocytes** make myelin in the **CNS**; astrocytes and microglia also live there.`,
@@ -26,6 +29,7 @@ export const c01: Concept = {
       },
       {
         title: "Groups of neurons",
+        figure: F.spinalNerve,
         points: [
           t`Cell bodies outside the CNS: a **ganglion**.`,
           t`Cell bodies inside the CNS: a **nucleus**.`,

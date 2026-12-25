@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c07: Concept = {
       t`Changes to some provisions on the balance between the Union and the states also need half the states to agree.`,
       t`And the Supreme Court has held that no amendment may destroy the Constitution's **basic structure**.`,
     ],
+    figure: F.amendIdea,
     formal: [
       {
         title: "Three ways to change it",
+        figure: F.threeWays,
         points: [
           t`**Simple majority** of Parliament: some articles let Parliament change a matter by an ordinary law.`,
           t`Examples: new states (Articles 2 to 4), a state's Legislative Council (Article 169), each House's quorum (Article 100), citizenship (Article 11).`,
@@ -31,6 +34,7 @@ export const c07: Concept = {
       },
       {
         title: "The special majority",
+        figure: F.specialMajority,
         points: [
           t`A **special majority** must be won in each House separately, and it has two parts.`,
           t`Part one: a majority of the House's **total membership**, that is, more than half of all its members.`,
@@ -42,6 +46,7 @@ export const c07: Concept = {
       },
       {
         title: "Federal provisions need the states",
+        figure: F.federalProvisions,
         points: [
           t`Some provisions shape the balance between the Union and the states, so changing them needs the states too.`,
           t`They include the election of the President, the Union's and states' executive power, and the GST Council (Article 279A).`,
@@ -53,6 +58,7 @@ export const c07: Concept = {
       },
       {
         title: "Steps of an amendment bill",
+        figure: F.amendmentBillSteps,
         points: [
           t`The bill can be introduced only in Parliament, in either House, and not in a state legislature.`,
           t`A minister or a private member may introduce it, without the President's prior permission.`,
@@ -63,6 +69,7 @@ export const c07: Concept = {
       },
       {
         title: "From Shankari Prasad to Kesavananda",
+        figure: F.amendCases,
         points: [
           t`Shankari Prasad case (1951): Parliament can amend the Fundamental Rights under Article 368.`,
           t`Golak Nath case (1967): Parliament cannot amend the Fundamental Rights.`,
@@ -73,6 +80,7 @@ export const c07: Concept = {
       },
       {
         title: "What the basic structure protects",
+        figure: F.basicStructure,
         points: [
           t`The **basic structure** is the set of core features that make the Constitution what it is.`,
           t`Features the Supreme Court has named include the supremacy of the Constitution, federalism and secularism.`,
@@ -83,6 +91,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: F.whichProcedure,
       prompt: t`Which procedure does each change need? (a) Changing the Union List in the Seventh Schedule. (b) Changing the right to equality in Article 14. (c) Changing the quorum of the Lok Sabha.`,
       steps: [
         t`(a) The Seventh Schedule's Lists are a federal provision named in Article 368.`,

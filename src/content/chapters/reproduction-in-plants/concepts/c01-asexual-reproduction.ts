@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { asexualIdea, naturalMethods } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c01: Concept = {
       t`So they are **clones**: genetically identical to the parent.`,
       t`In plants this is **vegetative propagation**, from roots, stems, leaves or buds.`,
     ],
+    figure: asexualIdea,
     formal: [
       {
         title: "Natural methods",
@@ -24,6 +27,7 @@ export const c01: Concept = {
           t`**Rhizomes** (ginger), **stem tubers** (potato) and **bulbs** (onion) store food and bear buds.`,
           t`**Leaf buds** on the leaf margins of *Bryophyllum* grow into new plants.`,
         ],
+        figure: naturalMethods,
       },
       {
         title: "Artificial methods",
@@ -33,6 +37,7 @@ export const c01: Concept = {
           t`**Grafting**: a shoot (the **scion**) is joined onto a rooted plant (the **stock**).`,
           t`**Micropropagation**: many plants from a little tissue on a nutrient medium.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/grafting.webp", ratio: 1.258, book: BALBHARATI_XII_BIO, fig: "Fig. 1.3", alt: "The textbook's grafting in rose: a shoot, the scion, is fitted into a cut in a rooted stem, the stock, and the joint is bound", marks: [mark([4.18, 4.82], 1.29, 0.56, 3), mark([7.53, 0.94], 1.42, 0.56, 3)] }),
       },
     ],
     worked: {

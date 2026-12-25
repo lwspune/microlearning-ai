@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`Neurons generate and conduct **impulses**.`,
       t`Different neurons carry impulses in, process them, and carry them out.`,
     ],
+    figure: F.neuronRoute,
     formal: [
       {
         title: "A multipolar neuron",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`**Only one axon**; all other processes are **dendrons**, whose **dendrites** carry impulses to the cyton.`,
           t`The axon starts at the **axon hillock** and ends in a **telodendron**.`,
         ],
+        figure: F.multipolarNeuron,
       },
       {
         title: "Axon coverings and routes",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`Gaps in the sheath are **nodes of Ranvier**.`,
           t`**Afferent** neurons carry to the CNS; **interneurons** process; **efferent** neurons carry to effectors.`,
         ],
+        figure: F.myelinatedAxon,
       },
     ],
     worked: {

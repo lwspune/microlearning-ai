@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { labourFlow } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c10: Concept = {
       t`It is controlled by nerves and hormones together.`,
       t`**Lactation** is milk secretion by the mammary glands.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-animals/parturition-stage2.webp", ratio: 1.709, book: BALBHARATI_XII_BIO, fig: "Fig. 2.18", alt: "The textbook's stage 2 of parturition: the foetus in the uterus, the umbilical cord, and the crowning of the head", marks: [mark([8.0, 0.74], 3.82, 1.24, 1)] }),
     formal: [
       {
         title: "Labour",
+        figure: labourFlow,
         points: [
           t`The mature foetus's ACTH and corticosteroids signal readiness.`,
           t`The estrogen–progesterone ratio rises.`,
@@ -27,6 +31,7 @@ export const c10: Concept = {
       },
       {
         title: "Milk",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/mammary-gland.webp", ratio: 1.397, book: BALBHARATI_XII_BIO, fig: "Fig. 2.7", alt: "The textbook's section of the mammary gland: gland lobules drain by lactiferous ducts into the lactiferous sinus at the nipple, in fat held by suspensory ligaments over the pectoralis major muscle, ribs and lung", marks: [mark([8.16, 0.97], 2.61, 0.44, 1), mark([8.24, 2.16], 2.16, 0.94, 1)] }),
         points: [
           t`**Prolactin** starts milk secretion.`,
           t`The first milk, **colostrum**, is yellow and rich in **IgA** antibodies.`,

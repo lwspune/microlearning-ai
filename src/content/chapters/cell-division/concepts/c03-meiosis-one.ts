@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { anaphaseOneCount, meiosisIdea, meiosisOneLater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`**Meiosis I** is the reduction division.`,
       t`**Prophase I** is long and has five sub-stages.`,
     ],
+    figure: meiosisIdea,
     formal: [
       {
         title: "Prophase I",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`**Zygotene**: homologues pair: **synapsis**.`,
           t`**Pachytene**: **crossing over** between non-sister chromatids. **Diplotene**: **desynapsis**, chiasmata seen. **Diakinesis**: further condensing.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-division/prophase-one.webp", ratio: 1.832, book: BALBHARATI_XI_BIO, fig: "Fig. 7.7", alt: "The textbook's prophase I in five columns, each a nucleus above a close-up of one pair of homologous chromosomes: leptotene, long tangled threads; zygotene, the homologues pairing; pachytene, the paired chromatids lying close; diplotene, the homologues moving apart but held at points; diakinesis, the pairs condensed with chiasmata", marks: [mark([0.96, 5.28], 1.69, 0.47, 1), mark([2.91, 5.28], 1.55, 0.47, 2), mark([4.89, 5.28], 1.74, 0.47, 3), mark([6.91, 5.28], 1.62, 0.47, 3), mark([8.93, 5.28], 1.74, 0.47, 3)] }),
       },
       {
         title: "Later stages",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Anaphase I**: **homologues** separate; sister chromatids stay joined.`,
           t`So a cell with $2n$ chromosomes has $2 \times 2n$ chromatids in anaphase I.`,
         ],
+        figure: meiosisOneLater,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`$12 \times 2 = 24$.`,
       ],
       answer: t`24`,
+      figure: anaphaseOneCount,
     },
     visualSpec: t`A pair of homologous chromosomes crossing over at a chiasma.`,
   },

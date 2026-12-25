@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`The French Revolution ended the monarchy; then the **Jacobins** ruled through a **Reign of Terror**.`,
       t`After years of unrest, the general **Napoleon Bonaparte** took power and made himself emperor.`,
     ],
+    figure: F.revolutionsIdea,
     formal: [
       {
         title: "The Enlightenment",
+        figure: F.enlightenment,
         points: [
           t`The **Enlightenment**, of the late seventeenth and eighteenth centuries, was a movement that trusted reason and questioned the power of kings and the Church.`,
           t`England's **Glorious Revolution** (1688) and **Bill of Rights** (1689) limited the king's power and strengthened Parliament.`,
@@ -32,6 +35,7 @@ export const c02: Concept = {
       },
       {
         title: "Thirteen colonies protest",
+        figure: F.coloniesProtest,
         points: [
           t`Britain ruled **thirteen colonies** along the east coast of North America.`,
           t`In 1765 the **Stamp Act** taxed printed papers such as newspapers and legal documents.`,
@@ -43,6 +47,7 @@ export const c02: Concept = {
       },
       {
         title: "Independence declared",
+        figure: F.independenceDeclared,
         points: [
           t`Fighting with British troops began in 1775.`,
           t`The **Second Continental Congress** made **George Washington** commander of the colonists' army.`,
@@ -53,6 +58,7 @@ export const c02: Concept = {
       },
       {
         title: "Independence won",
+        figure: F.independenceWon,
         points: [
           t`France, Britain's old rival, joined the war on the colonists' side in 1778.`,
           t`By the **Treaty of Paris** (1783), Britain recognised the independence of the United States.`,
@@ -63,6 +69,7 @@ export const c02: Concept = {
       },
       {
         title: "France under the Old Regime",
+        figure: F.estates,
         points: [
           t`The **Old Regime** means French society and government before 1789; **Louis XVI** became king in 1774.`,
           t`Society was divided into three **estates**: the clergy (First), the nobility (Second) and everyone else (Third).`,
@@ -74,6 +81,7 @@ export const c02: Concept = {
       },
       {
         title: "1789: the Revolution begins",
+        figure: F.revolution1789,
         points: [
           t`The **Estates-General**, an assembly of all three estates, met at Versailles in May 1789.`,
           t`Each estate had one vote; the Third Estate demanded one vote for each member instead.`,
@@ -85,6 +93,7 @@ export const c02: Concept = {
       },
       {
         title: "From monarchy to republic",
+        figure: F.monarchyToRepublic,
         points: [
           t`The **Constitution of 1791** made France a **constitutional monarchy**: the king kept his throne, with limited powers.`,
           t`Only men over 25 who paid a set amount of tax could vote; women had no vote.`,
@@ -96,6 +105,7 @@ export const c02: Concept = {
       },
       {
         title: "The Jacobins and the Terror",
+        figure: F.jacobinsTerror,
         points: [
           t`The **Jacobin** club's members came mainly from the less prosperous: small shopkeepers, artisans, servants and daily-wage workers.`,
           t`Many Jacobins wore long striped trousers, not nobles' knee breeches, and were called **sans-culottes**: 'those without knee breeches'.`,
@@ -107,6 +117,7 @@ export const c02: Concept = {
       },
       {
         title: "The Directory and Napoleon",
+        figure: F.napoleon,
         points: [
           t`From 1795 a **Directory**, an executive of five members, ruled France, amid much unrest.`,
           t`In 1799 the general **Napoleon Bonaparte** seized power, and in 1804 he crowned himself emperor.`,
@@ -118,6 +129,7 @@ export const c02: Concept = {
       },
       {
         title: "After Napoleon",
+        figure: F.afterNapoleon,
         points: [
           t`At the **Congress of Vienna** (1815), hosted by Austria's **Metternich**, the victors restored the Bourbon dynasty in France.`,
           t`Revolutions for liberal and national rights broke out across Europe in 1848.`,
@@ -137,6 +149,7 @@ export const c02: Concept = {
         t`Napoleon seized power in 1799 and crowned himself emperor in 1804: **(a)** comes last.`,
       ],
       answer: t`(c), (b), (d), (a).`,
+      figure: F.revolutionsWorked,
     },
     visualSpec: t`A timeline from 1765 to 1815 with an American and a French track; tapping an event shows who led it and what it changed.`,
   },

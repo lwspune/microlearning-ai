@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c03: Concept = {
       t`**Commercial crops**, such as indigo and cotton, were grown for sale, often for export.`,
       t`Indian nationalists argued that colonial rule was making India poorer while enriching Britain.`,
     ],
+    figure: F.revenueChain,
     formal: [
       {
         title: "Why land revenue mattered",
@@ -39,6 +41,7 @@ export const c03: Concept = {
       },
       {
         title: "Zamindars in trouble",
+        figure: F.zamindarTrouble,
         points: [
           t`The revenue was fixed very high, and at a time when crop prices were low.`,
           t`Ryots often could not pay their rent, so zamindars could not pay the Company.`,
@@ -70,6 +73,7 @@ export const c03: Concept = {
       },
       {
         title: "The mahalwari system (1822)",
+        figure: F.settlementTable,
         points: [
           t`In the North-Western Provinces, now mostly Uttar Pradesh, Holt Mackenzie devised a new system.`,
           t`It came into effect in 1822, and is called the **mahalwari** system.`,
@@ -80,6 +84,7 @@ export const c03: Concept = {
       },
       {
         title: "Indigo and the Blue Rebellion",
+        figure: F.indigoTable,
         points: [
           t`Britain's cloth industry wanted indigo, a blue dye; by 1810 Britain bought about 95 per cent of its indigo from India, mostly Bengal's.`,
           t`Under **nij** cultivation the planter grew indigo on land he controlled, with hired labour.`,
@@ -91,6 +96,7 @@ export const c03: Concept = {
       },
       {
         title: "Cotton and the Deccan riots",
+        figure: F.cottonChain,
         points: [
           t`The American Civil War (1861–65) cut off the American raw cotton that Britain's mills used.`,
           t`Britain turned to India, and Deccan ryots borrowed from **sahukars** (moneylenders) to grow more cotton.`,
@@ -102,6 +108,7 @@ export const c03: Concept = {
       },
       {
         title: "Weavers and mill cloth",
+        figure: F.clothTrade,
         points: [
           t`Indian cloth, such as Bengal's fine muslin, sold across the world in the 1700s.`,
           t`British cloth makers pressed for laws and duties that kept Indian cloth out of Britain.`,
@@ -123,6 +130,7 @@ export const c03: Concept = {
       },
       {
         title: "The drain of wealth",
+        figure: F.drainDiagram,
         points: [
           t`Dadabhai Naoroji argued the **drain of wealth** from the late 1860s and gathered his case in Poverty and Un-British Rule in India (1901).`,
           t`R. C. Dutt made a similar case in The Economic History of India.`,
@@ -134,6 +142,7 @@ export const c03: Concept = {
       },
       {
         title: "The Santhals and the hul",
+        figure: F.santhalChain,
         points: [
           t`The **Paharias** were hill people of the Rajmahal hills, who lived by hunting, gathering and shifting cultivation.`,
           t`The British encouraged the **Santhals** to settle the lower hills, clear the forest and plough the land.`,
@@ -145,6 +154,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.risingsAgainst,
       prompt: t`Whom was each rising mainly against? (a) the Blue Rebellion in Bengal, 1859; (b) the Santhal hul, 1855–56; (c) the Deccan riots, 1875.`,
       steps: [
         t`(a) Bengal ryots refused to grow indigo for the European planters who forced it on them.`,

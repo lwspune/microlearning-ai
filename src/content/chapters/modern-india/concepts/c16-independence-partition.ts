@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c16: Concept = {
       t`**Partition** means dividing one country into two or more; the Cabinet Mission (1946) tried to avoid it, and failed.`,
       t`Mountbatten's plan of 3 June 1947 divided British India; Pakistan and India became free on 14 and 15 August 1947.`,
     ],
+    figure: F.partitionIdea,
     formal: [
       {
         title: "The elections of 1945–46",
@@ -41,6 +43,7 @@ export const c16: Concept = {
       },
       {
         title: "Three sections of provinces",
+        figure: F.threeSections,
         points: [
           t`A **Union of India**, of British India and the princely states, would deal with foreign affairs, defence and communications.`,
           t`All other powers would stay with the provinces and the princely states.`,
@@ -52,6 +55,7 @@ export const c16: Concept = {
       },
       {
         title: "The plan breaks down",
+        figure: F.groupingDispute,
         points: [
           t`At first all the major parties accepted the plan; the League accepted it in June 1946.`,
           t`But they read it in opposite ways.`,
@@ -63,6 +67,7 @@ export const c16: Concept = {
       },
       {
         title: "The Constituent Assembly",
+        figure: F.assemblyLadder,
         points: [
           t`A **Constituent Assembly** is a body chosen to frame a constitution.`,
           t`In July 1946 the provincial assemblies elected the members from the provinces; the people did not elect them directly.`,
@@ -74,6 +79,7 @@ export const c16: Concept = {
       },
       {
         title: "Direct Action Day, 1946",
+        figure: F.directAction,
         points: [
           t`After leaving the plan, the League called for **direct action**, open mass struggle, to win Pakistan.`,
           t`It named 16 August 1946 as **Direct Action Day**.`,
@@ -104,6 +110,7 @@ export const c16: Concept = {
       },
       {
         title: "The 3 June Plan",
+        figure: F.june3Table,
         points: [
           t`Mountbatten soon judged that partition could not be avoided, and Congress leaders came to accept it.`,
           t`On 3 June 1947 he announced his plan: British India would become two **dominions**, India and Pakistan.`,
@@ -125,6 +132,7 @@ export const c16: Concept = {
       },
       {
         title: "The Radcliffe line",
+        figure: F.freedomDates,
         points: [
           t`Sir Cyril Radcliffe, a British lawyer, chaired the boundary commissions for Punjab and Bengal.`,
           t`His boundary awards were published on 17 August 1947, two days after independence.`,
@@ -133,6 +141,7 @@ export const c16: Concept = {
       },
       {
         title: "Violence and migration",
+        figure: F.partitionMigration,
         points: [
           t`Partition brought mass killing, worst of all in Punjab and Bengal.`,
           t`Several hundred thousand people were killed, and many women were abducted or raped.`,
@@ -144,6 +153,7 @@ export const c16: Concept = {
       },
     ],
     worked: {
+      figure: F.partitionOrder,
       prompt: t`Put these in order, earliest first: (a) the Interim Government took office; (b) the Cabinet Mission announced its plan; (c) Radcliffe's boundary awards were published; (d) the British Parliament passed the Indian Independence Act.`,
       steps: [
         t`(b) The Cabinet Mission announced its plan on 16 May 1946.`,

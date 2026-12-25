@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { endospermEmbryoIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c10: Concept = {
       t`The **primary endosperm nucleus** ($3n$) divides to form the endosperm.`,
       t`The zygote then grows into the **embryo**.`,
     ],
+    figure: endospermEmbryoIdea,
     formal: [
       {
         title: "Endosperm types",
@@ -24,6 +27,7 @@ export const c10: Concept = {
           t`**Cellular**: every division is followed by a wall.`,
           t`**Helobial**: a mix, with the first division making two cells.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/endosperm-types.webp", ratio: 1.03, book: BALBHARATI_XII_BIO, fig: "Fig. 1.14", alt: "The textbook's three types of endosperm: (i) nuclear, free nuclei before walls form; (ii) cellular, a wall after every division; (iii) helobial, the first division making two unequal cells; the embryo growing in each", marks: [mark([4.49, 5.37], 1.59, 0.44, 1), mark([3.01, 0.4], 1.64, 0.44, 3), mark([8.41, 0.4], 1.7, 0.44, 4)] }),
       },
       {
         title: "The embryo",
@@ -32,6 +36,7 @@ export const c10: Concept = {
           t`A monocot embryo has one shield-shaped cotyledon, the **scutellum**.`,
           t`Its plumule is sheathed by the **coleoptile**, its radicle by the **coleorhiza**.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/monocot-embryo.webp", ratio: 0.704, book: BALBHARATI_XII_BIO, fig: "Fig. 1.16 (H)", alt: "The textbook's monocot (grass) embryo: the shield-shaped scutellum; the coleoptile sheathing the shoot apex; the epiblast; the radicle and root cap sheathed by the coleorrhiza", marks: [mark([6.86, 13.47], 3.82, 0.89, 2), mark([7.17, 11.71], 3.92, 0.89, 3), mark([7.52, 1.08], 4.24, 0.89, 3)] }),
       },
     ],
     worked: {
@@ -41,6 +46,7 @@ export const c10: Concept = {
         t`The radicle's sheath in a monocot is the coleorhiza.`,
       ],
       answer: t`The coleorhiza`,
+      figure: bookFigure({ src: "/figures/reproduction-in-plants/maize-grain.webp", ratio: 1.543, book: BALBHARATI_XII_BIO, fig: "Fig. 1.18", alt: "The textbook's V.S. of a maize grain: seed coat and fruit wall, aleurone layer, endosperm, scutellum, and the embryo's coleoptile, plumule, radicle and coleorrhiza", marks: [mark([8.51, 1.31], 1.62, 0.48, 2), mark([8.68, 0.59], 2.3, 0.48, 2)] }),
     },
     visualSpec: t`A monocot embryo with its scutellum, coleoptile and coleorhiza labelled as they appear.`,
   },

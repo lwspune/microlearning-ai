@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { glandsIntoCanal, salivaryAndLiver } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`Salivary glands, the liver and the pancreas are the main ones.`,
       t`The pancreas makes both a juice and hormones.`,
     ],
+    figure: glandsIntoCanal,
     formal: [
       {
         title: "Salivary glands and liver",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`**Salivary amylase** converts starch to **maltose** at pH 6.8; **lysozyme** fights bacteria.`,
           t`The liver makes **bile**, which emulsifies fats; its **Kupffer cells** detoxify.`,
         ],
+        figure: salivaryAndLiver,
       },
       {
         title: "Pancreas",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Islets of Langerhans** are ductless: $\alpha$-cells make glucagon, $\beta$-cells make insulin.`,
           t`$\delta$-cells make somatostatin, which inhibits glucagon and insulin secretion.`,
         ],
+        figure: bookFigure({ src: "/figures/human-nutrition/pancreas-histology.webp", ratio: 1.546, book: BALBHARATI_XI_BIO, fig: "Fig. 14.4", alt: "The textbook's block of pancreas: round acini of acinar cells drained by interlobular ducts, and among them an islet of Langerhans with alpha, beta and delta cells and a capillary network", marks: [mark([8.83, 6.02], 2.19, 0.48, 1), mark([1.75, 6.15], 3.17, 0.48, 1), mark([4.08, 0.42], 3.36, 0.48, 2), mark([8.82, 2.36], 1.81, 0.36, 2), mark([8.68, 1.68], 1.57, 0.36, 2), mark([8.52, 0.98], 1.69, 0.36, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`Together they form the hepato-pancreatic duct, guarded by the sphincter of Oddi.`,
       ],
       answer: t`The hepato-pancreatic duct`,
+      figure: bookFigure({ src: "/figures/human-nutrition/liver-pancreas.webp", ratio: 1.116, book: BALBHARATI_XI_BIO, fig: "Fig. 14.3", alt: "The textbook's liver, gall bladder and pancreas: the hepatic and cystic ducts join as the common bile duct, which meets the pancreatic duct at the hepatopancreatic sphincter opening into the duodenum", marks: [mark([8.75, 4.5], 1.9, 0.96, 1), mark([1.4, 2.33], 1.65, 0.96, 1), mark([7.7, 0.99], 3.08, 0.96, 2)] }),
     },
     visualSpec: t`The liver, gall bladder and pancreas with their ducts joining at the duodenum.`,
   },

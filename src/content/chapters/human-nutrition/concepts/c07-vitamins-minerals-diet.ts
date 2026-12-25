@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dietJobs, dietPlate, ironAnaemia, mineralUses, vitaminNames, vitaminSources } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c07: Concept = {
       t`**Minerals** are inorganic elements, such as iron, iodine and calcium, taken in with food and water.`,
       t`A **balanced diet** gives every nutrient in the right amount, plus roughage and water.`,
     ],
+    figure: dietPlate,
     formal: [
       {
         title: "Chemical names of vitamins",
@@ -27,6 +29,7 @@ export const c07: Concept = {
           t`E is **tocopherol**, an antioxidant that protects cell membranes.`,
           t`K is **phylloquinone**, needed to make the blood clotting factors.`,
         ],
+        figure: vitaminNames,
       },
       {
         title: "Where vitamins come from",
@@ -37,6 +40,7 @@ export const c07: Concept = {
           t`Orange **carotene** in carrots and pumpkin is turned into vitamin A in the body.`,
           t`B and C dissolve in water: apart from B₁₂, the body stores little, and the extra leaves in urine.`,
         ],
+        figure: vitaminSources,
       },
       {
         title: "Minerals",
@@ -47,6 +51,7 @@ export const c07: Concept = {
           t`**Sodium** and **potassium** are needed to carry nerve impulses.`,
           t`Green leafy vegetables give iron and vitamins.`,
         ],
+        figure: mineralUses,
       },
       {
         title: "A balanced diet",
@@ -57,6 +62,7 @@ export const c07: Concept = {
           t`Water carries nutrients and wastes and helps keep body temperature steady.`,
           t`**Gout** comes from too much uric acid in the blood; it is made from purines, so patients cut purine-rich food.`,
         ],
+        figure: dietJobs,
       },
     ],
     worked: {
@@ -67,6 +73,7 @@ export const c07: Concept = {
         t`Too little haemoglobin is anaemia: pale skin and tiredness.`,
       ],
       answer: t`Iron; without it she makes too little haemoglobin and has anaemia`,
+      figure: ironAnaemia,
     },
     visualSpec: t`A plate split into the seven components of a balanced diet; tapping each shows its job and two foods.`,
   },

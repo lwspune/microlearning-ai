@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { betaOxidationEntry, krebsCycle, linkReaction } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`It becomes **acetyl CoA**, which feeds a cycle.`,
       t`The cycle ends where it began, with **oxaloacetate**.`,
     ],
+    figure: bookFigure({ src: "/figures/respiration-energy-transfer/mitochondrion.webp", ratio: 1.841, book: BALBHARATI_XI_BIO, fig: "Fig. 5.12", alt: "The textbook's mitochondrion cut open: an outer membrane and an inner membrane with the intermembrane space between, the inner one folded into cristae carrying F0 and F1 portions, and the matrix inside holding DNA and ribosomes", marks: [mark([7.4, 4.36], 2.9, 0.38, 1), mark([7.89, 3.86], 3.02, 0.38, 1), mark([5.2, 4.72], 1.3, 0.45, 2)] }),
     formal: [
       {
         title: "Link reaction",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`The 2C part joins coenzyme A: **acetyl CoA**.`,
           t`One $\ce{CO2}$ and one $\ce{NADH + H+}$ form per pyruvic acid.`,
         ],
+        figure: linkReaction,
       },
       {
         title: "Krebs cycle",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`Four dehydrogenations give $\ce{NADH + H+}$ and $\ce{FADH2}$; two steps release $\ce{CO2}$.`,
           t`Succinyl CoA $\to$ succinate makes one GTP: **substrate-level phosphorylation**.`,
         ],
+        figure: krebsCycle,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`Acetyl CoA goes straight to the Krebs cycle.`,
       ],
       answer: t`Glycolysis`,
+      figure: betaOxidationEntry,
     },
     visualSpec: t`A ring of ten steps from citrate round to oxaloacetate, with CO₂, NADH, FADH₂ and GTP leaving it.`,
   },

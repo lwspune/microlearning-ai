@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c14: Concept = {
       t`Talks with Britain followed: a pact with the Viceroy, and conferences in London.`,
       t`The talks failed, the movement was crushed, and it was withdrawn in 1934.`,
     ],
+    figure: F.cdmLadder,
     formal: [
       {
         title: "The Simon Commission",
@@ -43,6 +45,7 @@ export const c14: Concept = {
       },
       {
         title: "Jinnah's Fourteen Points",
+        figure: F.nehruVsJinnah,
         points: [
           t`Muhammad Ali Jinnah of the Muslim League wanted changes to the Nehru Report; they were not accepted.`,
           t`In 1929 he set out his **Fourteen Points**, the League's demands.`,
@@ -85,6 +88,7 @@ export const c14: Concept = {
       },
       {
         title: "The Dandi march",
+        figure: F.dandiMarch,
         points: [
           t`On 12 March 1930 Gandhi left his Sabarmati ashram with 78 trusted volunteers.`,
           t`They walked over 240 miles to Dandi, on the Gujarat coast, in about 24 days.`,
@@ -149,6 +153,7 @@ export const c14: Concept = {
       },
       {
         title: "The Poona Pact",
+        figure: F.poonaPact,
         points: [
           t`In September 1932 Ambedkar accepted Gandhi's position, and the **Poona Pact** was agreed.`,
           t`The depressed classes got seats reserved for them in the provincial and central legislatures.`,
@@ -169,6 +174,7 @@ export const c14: Concept = {
       },
     ],
     worked: {
+      figure: F.cdmOrder,
       prompt: t`Put these in order, earliest first: (a) the Lahore session adopts purna swaraj; (b) the Simon Commission reaches India; (c) Gandhi writes to Irwin with eleven demands; (d) the Nehru Report is drawn up.`,
       steps: [
         t`(b) The Simon Commission reached India in February 1928, and was boycotted.`,

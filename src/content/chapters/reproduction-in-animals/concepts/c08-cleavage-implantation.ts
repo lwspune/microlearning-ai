@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { cleavageFlow, implantationDays } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c08: Concept = {
       t`They form a solid ball, the **morula**, then a hollow **blastocyst**.`,
       t`The blastocyst sinks into the uterine lining: **implantation**.`,
     ],
+    figure: cleavageFlow,
     formal: [
       {
         title: "The blastocyst",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/cleavage.webp", ratio: 0.763, book: BALBHARATI_XII_BIO, fig: "Fig. 2.14", alt: "The textbook's cleavage: the 2-cell stage (12-15 hours), 4-cell stage (24-30 hours), 8-cell stage and morula, then the early and late blastocyst with its inner cell mass, blastocyst cavity and trophoblast", marks: [mark([4.92, 0.91], 2.55, 0.5, 1), mark([4.9, 4.48], 3.17, 0.5, 2), mark([5.0, 3.23], 2.23, 1.1, 4)] }),
         points: [
           t`Outer layer: the **trophoblast**, which forms the placenta.`,
           t`Inside: the **inner cell mass**, which forms the embryo.`,
@@ -27,6 +31,7 @@ export const c08: Concept = {
       },
       {
         title: "Implantation",
+        figure: implantationDays,
         points: [
           t`About day 7 after fertilization.`,
           t`Into the **endometrium**, usually in the fundus.`,
@@ -35,6 +40,7 @@ export const c08: Concept = {
     ],
     worked: {
       prompt: t`Which part of the blastocyst helps form the placenta?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/cleavage.webp", ratio: 0.763, book: BALBHARATI_XII_BIO, fig: "Fig. 2.14", alt: "The textbook's cleavage: the 2-cell stage (12-15 hours), 4-cell stage (24-30 hours), 8-cell stage and morula, then the early and late blastocyst with its inner cell mass, blastocyst cavity and trophoblast", marks: [mark([4.92, 0.91], 2.55, 0.5, 1)] }),
       steps: [
         t`The outer layer is the trophoblast.`,
         t`It forms the placenta.`,

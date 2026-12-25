@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { endomembraneFlow, erGolgi } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`ER, Golgi complex, lysosomes and vacuoles.`,
       t`They make, modify and move materials.`,
     ],
+    figure: endomembraneFlow,
     formal: [
       {
         title: "ER and Golgi",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Smooth ER**: no ribosomes; makes **lipids**, detoxifies, stores $\ce{Ca^{2+}}$.`,
           t`**Golgi**: proteins enter at the **cis** face, leave from the **trans** face.`,
         ],
+        figure: erGolgi,
       },
       {
         title: "Lysosomes",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`**Autophagy**: they digest worn-out parts of the cell.`,
           t`Route: rough ER → vesicle → Golgi → lysosome.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/lysosomes.webp", ratio: 1.608, book: BALBHARATI_XI_BIO, fig: "Fig. 5.10", alt: "The textbook's lysosomes at work: material passes from the rough ER by a transport vesicle to the Golgi apparatus, which buds off lysosomes; they fuse with food vacuoles taken in by phagocytosis, and digest worn-out parts in autophagy", marks: [mark([8.57, 2.69], 2.07, 0.49, 1), mark([8.87, 2.02], 2.10, 0.49, 2), mark([6.73, 5.62], 1.85, 0.49, 3), mark([8.20, 4.59], 3.17, 0.49, 3), mark([8.02, 3.61], 1.88, 0.97, 3)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`So smooth ER is abundant.`,
       ],
       answer: t`Smooth ER`,
+      figure: bookFigure({ src: "/figures/cell-structure/er.webp", ratio: 1.534, book: BALBHARATI_XI_BIO, fig: "Fig. 5.8", alt: "The textbook's endoplasmic reticulum joined to the nuclear envelope, its smooth part, without ribosomes, labelled", marks: [mark([7.13, 0.44], 5.38, 0.50, 1)] }),
     },
     visualSpec: t`An arrow path from rough ER through a vesicle to the Golgi stack and out to a lysosome.`,
   },

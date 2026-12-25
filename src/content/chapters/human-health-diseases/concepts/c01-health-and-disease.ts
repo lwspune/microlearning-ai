@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { communicableOrNot, diseaseTree, healthIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`A **disease** disturbs this.`,
       t`Diseases are grouped by when and how they arise.`,
     ],
+    figure: healthIdea,
     formal: [
       {
         title: "Kinds of disease",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`**Acquired**: develop after birth.`,
           t`Acquired diseases are communicable or non-communicable.`,
         ],
+        figure: diseaseTree("Disease splits into congenital and acquired; acquired splits into communicable and non-communicable", { cong: 1, acq: 2, split: 3 }),
       },
       {
         title: "Communicable or not",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`**Non-communicable**: do not spread, e.g. cancer, diabetes.`,
           t`Blood-borne germs can spread by shared needles; elephantiasis cannot, as its larvae must grow in a mosquito.`,
         ],
+        figure: communicableOrNot,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`It passes from person to person.`,
       ],
       answer: t`Acquired, communicable`,
+      figure: diseaseTree("The tree of disease types, with acquired and then communicable picked out", {}, { acq: 1, comm: 2 }),
     },
     visualSpec: t`A tree of disease types: congenital and acquired, acquired splitting into communicable and non-communicable.`,
   },

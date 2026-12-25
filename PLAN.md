@@ -1988,6 +1988,53 @@ kept full), an independent fact-check before approval; I review, register, seed 
 adds the export targets once PYQ Vault knows `polity` and `economics` (`LearnSubject`, `BANK_SUBJECTS`: "Polity",
 "Economics"); course titles are already PYQ Vault's chapter names, so the links resolve then. SUGGESTIONS.md holds it.
 
+## Figures in the text subjects: backfill (approved 2026-12-25, branch `figures-backfill`)
+
+Owner, 2026-12-25, after the 360 in chat (biology 7 of 245 concepts had a figure, history 8 of 39, polity 0 of 26,
+economics 0 of 3): "yes do all bio and related subjects backfill. use upto 20 agents". SUGGESTIONS.md "Backfill
+ledger: figures in the text subjects" holds the background and the owner's source rules (AUTHORING.md rule 30).
+
+- **Scope:** every concept of the 30 biology chapters still without figures (238 concepts), history (Ancient, Modern,
+  World, and Medieval's last concept), polity (4 chapters) and economics (1). Figures on the idea slide, the formal
+  slides where a picture teaches, and the worked example where it helps. No text, item or key changes.
+- **Sources:** complex anatomy, structures, sections and many-label pathways are cropped from the Balbharati Std XI and
+  XII Biology books (`scripts/crop-figure.py`, credited, `from: "textbook"`); flowcharts, cycles, crosses, pedigrees,
+  pyramids, charts, maps and timelines are our own drawings, checked against the book. History, polity and economics
+  have no book on disk: own drawings only, facts from the lesson text.
+- **Process:** one drafting agent per chapter, then an independent check agent against the book, up to 20 agents at
+  once; I review every chapter's figure sheet and commit per chapter. Order: Std XII biology, Std XI biology, history,
+  polity, economics. Merge and push in batches; seed with the other unseeded chapters once a Vercel production deploy
+  succeeds (the live code cannot draw these figure kinds yet).
+
+**Status: COMPLETE 2026-12-25 (see "Done" below). Earlier status, paused for a laptop restart; owner: "Don't issue anymore new agents".**
+- **Drafted and committed on the branch (20 chapters, all Std XII biology plus 4 Std XI: cell-structure,
+  plant-tissues, morphology-flowering-plants, animal-tissue, cockroach):** every concept passes check-concept. None is
+  reviewed. Per-chapter render status, readability risks, the biodiversity-conservation checker's findings and every
+  book-vs-lesson note are in `verify/figure-backfill-notes.md`.
+- **Next, per drafted chapter:** render every slug light and dark (most were never rendered: the dev server ran out of
+  memory), apply the biodiversity-conservation SHOULD-FIXes, a check agent against the book, my sheet review.
+- **Still to draft:** Std XI living-world, systematics, kingdom-plantae, kingdom-animalia, biomolecules-bio,
+  cell-division, respiration-energy-transfer, human-nutrition, excretion-osmoregulation, skeleton-movement; history
+  ancient-india, modern-india, world-history, medieval-india (1 concept); polity indian-constitution,
+  rights-and-local-government, union-and-state-government, world-polity; economics indian-economy.
+- **End gate before merge:** typecheck, tests, content:verify, lint; then merge, push, cleanup.
+- **Resumed 2026-12-25 with up to 10 agents, end to end** (owner: "Resume with upto 10 agents", "Can you do end to end
+  autonomously?", "All the backfill work?"). Check agents now also fix figure-only problems (brief "check and fix");
+  figure-sheet renders at most 3 at once.
+- **Then PYQ Vault** (owner: "Post that need to import in PYQ vault"): the export ships the images (9893b7a);
+  `verify/pyqvault-figures-handoff.md` says what PYQ Vault ports (box, area, image, credit). Its Learn session
+  ("UI layout, colors, user journey") waits for my "merged and pushed" message, then imports. GAT subjects stay out of
+  the export: PYQ Vault's Learn takes maths, physics, chemistry and biology only (a migration there; owner's call).
+- **Lesson:** 20 agents each rendering in Edge against one dev server exhausted memory (commit 26 of 28 GB, the
+  pagefile grew 3 GB and the disk fell to 1 GB). Next time: at most 8 drafting agents, one shared render queue (or
+  renders done by me per chapter), and delete a stale production `.next/server` before starting.
+- **Done 2026-12-25:** every chapter in scope drafted, checked by an independent agent (against the book for biology,
+  against the lesson text for history, polity and economics) and reviewed by me on its sheet; a commit per draft and
+  per check. The full gate caught 22 boxes narrower than their labels in 6 Std XII biology chapters committed before
+  the "check-concept on every concept file" rule (fixed 188d206); `scripts/check-concept.ts` on every file of a
+  chapter, or its vitest chapter test, is what catches it. Lesson-text questions for the owner are in
+  `verify/figure-backfill-notes.md` (none acted on). Seeding waits for a Vercel production deploy.
+
 ## Hindi and Marathi lessons (approved 2026-10-25, branch `lesson-languages`)
 
 Goal: Std XI MH Board maths students who think in Hindi or Marathi can read a

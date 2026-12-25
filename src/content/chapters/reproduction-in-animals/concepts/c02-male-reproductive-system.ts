@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { semenAndGlands } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +18,11 @@ export const c02: Concept = {
       t`Between the tubules, **Leydig cells** make **testosterone**.`,
       t`Ducts carry the sperms out; glands add fluid to make **semen**.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-animals/testis-ts.webp", ratio: 1.405, book: BALBHARATI_XII_BIO, fig: "Fig. 2.4", alt: "The textbook's T.S. of testis: seminiferous tubules lined by germinal epithelium with Sertoli cells and sperm bundles, interstitial (Leydig) cells between them, the tunica albuginea outside", marks: [mark([4.76, 6.48], 2.44, 0.98, 2), mark([8.05, 6.235], 2.84, 0.99, 3)] }),
     formal: [
       {
         title: "Ducts",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/testis-ls.webp", ratio: 1.4, book: BALBHARATI_XII_BIO, fig: "Fig. 2.3", alt: "The textbook's L.S. of testis: seminiferous tubules in lobules lead to the rete testis and vasa efferentia, then the head, body and tail of the epididymis and the vas deferens; tunica vaginalis and tunica albuginea outside", marks: [mark([8.18, 0.31], 3.15, 0.39, 1), mark([8.41, 3.61], 1.71, 0.39, 1), mark([8.57, 4.31], 2.48, 0.39, 1), mark([1.24, 4.34], 1.83, 0.87, 1), mark([8.38, 5.14], 2.1, 0.39, 2), mark([1.07, 2.64], 1.83, 0.87, 3), mark([1.07, 1.27], 1.83, 0.87, 3)] }),
         points: [
           t`Seminiferous tubules → rete testis → vasa efferentia → **epididymis**.`,
           t`Epididymis → **vas deferens** → ejaculatory duct → urethra.`,
@@ -27,6 +31,7 @@ export const c02: Concept = {
       },
       {
         title: "Accessory glands",
+        figure: semenAndGlands,
         points: [
           t`**Seminal vesicles**: about 60% of semen; fructose for energy.`,
           t`**Prostate**: about 30% of semen.`,
@@ -37,6 +42,7 @@ export const c02: Concept = {
     ],
     worked: {
       prompt: t`Which part of the male system both stores sperms and lets them mature?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/testis-ls.webp", ratio: 1.4, book: BALBHARATI_XII_BIO, fig: "Fig. 2.3", alt: "The textbook's L.S. of testis: seminiferous tubules in lobules lead to the rete testis and vasa efferentia, then the head, body and tail of the epididymis and the vas deferens; tunica vaginalis and tunica albuginea outside", marks: [mark([8.18, 0.31], 3.15, 0.39, 1), mark([1.24, 4.34], 1.83, 0.87, 2), mark([1.07, 2.64], 1.83, 0.87, 2), mark([1.07, 1.27], 1.83, 0.87, 2)] }),
       steps: [
         t`Sperms leave the testis immature.`,
         t`They mature and are stored in the epididymis.`,

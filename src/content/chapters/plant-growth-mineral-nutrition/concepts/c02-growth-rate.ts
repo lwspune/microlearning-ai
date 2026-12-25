@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { arithmeticGeometricBook, arithmeticGeometricCurves, leafBars, leafGrowthBook } from "../figures.ts";
 
 const t = String.raw;
 
@@ -10,6 +11,7 @@ export const c02: Concept = {
     reveal: t`In absolute terms, yes. But the small leaf doubled while the big one grew by a tenth: its relative growth rate is ten times higher.`,
   },
   explanation: {
+    figure: arithmeticGeometricBook,
     intuition: [
       t`**Growth rate** is the increase in growth per unit time.`,
       t`It can be arithmetic or geometric.`,
@@ -18,6 +20,7 @@ export const c02: Concept = {
     formal: [
       {
         title: "Arithmetic and geometric",
+        figure: arithmeticGeometricCurves,
         points: [
           t`**Arithmetic**: after mitosis, one daughter cell keeps dividing and the other matures; growth is a straight line.`,
           t`**Geometric**: both daughters keep dividing, so $n$ divisions give $2^n$ cells.`,
@@ -26,6 +29,7 @@ export const c02: Concept = {
       },
       {
         title: "AGR and RGR",
+        figure: leafGrowthBook,
         points: [
           t`**Absolute growth rate (AGR)**: total growth per unit time.`,
           t`**Relative growth rate (RGR)**: growth per unit time ÷ initial size.`,
@@ -34,6 +38,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: leafBars,
       prompt: t`Leaf A grows from 5 to 10 cm²; leaf B from 50 to 55 cm². Compare their RGR.`,
       steps: [
         t`Both have AGR 5 cm² per day.`,

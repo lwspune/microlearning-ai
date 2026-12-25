@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`Fundamental Rights mostly say what the State must not do; Directive Principles say what it should work towards.`,
       t`Together they aim at a **welfare state**: one that works for people's livelihood, health, education and justice.`,
     ],
+    figure: F.directivesIdea,
     formal: [
       {
         title: "What Part IV is",
+        figure: F.partIV,
         points: [
           t`The Directive Principles of State Policy fill Part IV of the Constitution, Articles 36 to 51.`,
           t`Article 36 gives 'the State' the same meaning as Article 12 gives it in Part III.`,
@@ -32,6 +35,7 @@ export const c03: Concept = {
       },
       {
         title: "Justice, livelihood and work",
+        figure: F.justiceCards,
         points: [
           t`Article 38: the State shall strive for a social order with justice, social, economic and political.`,
           t`Article 39(a): men and women equally should have an **adequate means of livelihood**.`,
@@ -43,6 +47,7 @@ export const c03: Concept = {
       },
       {
         title: "Workers, villages and families",
+        figure: F.workersCards,
         points: [
           t`Article 43: a **living wage** and a decent standard of life for workers, and cottage industries in rural areas.`,
           t`Article 40: the State shall organise **village panchayats** as units of self-government. It has been there since 1950.`,
@@ -53,6 +58,7 @@ export const c03: Concept = {
       },
       {
         title: "Weaker sections and health",
+        figure: F.weakerCards,
         points: [
           t`Article 46: promote with special care the educational and economic interests of the weaker sections.`,
           t`Article 46 names in particular the Scheduled Castes and the Scheduled Tribes, and asks the State to protect them from social injustice and exploitation.`,
@@ -64,6 +70,7 @@ export const c03: Concept = {
       },
       {
         title: "Environment, heritage, courts, peace",
+        figure: F.environmentCards,
         points: [
           t`Article 48A: protect and improve the **environment** and safeguard the forests and wild life.`,
           t`Article 49: protect monuments and places and objects of artistic or historic interest of national importance.`,
@@ -74,6 +81,7 @@ export const c03: Concept = {
       },
       {
         title: "Added by amendments",
+        figure: F.principlesAmendments,
         points: [
           t`The 42nd Amendment (1976) added Article 39A (free legal aid), Article 43A (workers in management) and Article 48A (environment).`,
           t`It also reworded Article 39(f), so children get chances to grow up in health, freedom and dignity.`,
@@ -85,6 +93,7 @@ export const c03: Concept = {
       },
       {
         title: "Rights and Principles compared",
+        figure: F.rightsVsPrinciples,
         points: [
           t`Fundamental Rights are in Part III; Directive Principles are in Part IV.`,
           t`A person can go to the Supreme Court under Article 32 to enforce a Fundamental Right. No court enforces a Directive Principle.`,
@@ -95,6 +104,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.threePartsWorked,
       prompt: t`Say whether each is a Fundamental Right, a Directive Principle or a Fundamental Duty: (a) a living wage for workers; (b) protecting monuments of national importance; (c) the freedom to practise any profession; (d) valuing India's composite culture.`,
       steps: [
         t`(a) A living wage is a goal for the State's laws: Article 43, a Directive Principle.`,

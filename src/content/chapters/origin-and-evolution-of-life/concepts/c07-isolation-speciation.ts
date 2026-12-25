@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure } from "../../../../figures/book.ts";
+import { speciation, isolatingMechanisms, seasonalFrogs } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c07: Concept = {
       t`**Isolation** stops gene flow between populations.`,
       t`Isolated populations can become new species: **speciation**.`,
     ],
+    figure: speciation,
     formal: [
       {
         title: "Isolating mechanisms",
+        figure: isolatingMechanisms,
         points: [
           t`**Pre-mating**: habitat, seasonal, behavioural (ethological), mechanical.`,
           t`**Post-mating**: gamete mortality, zygote mortality, **hybrid sterility** (the mule).`,
@@ -25,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Adaptive radiation",
+        figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/darwins-finches.webp", ratio: 1.865, book: BALBHARATI_XII_BIO, fig: "Fig. 5.10", alt: "The textbook's Darwin's finches: a seed-eating ancestral finch at the centre with arrows out to finches whose beaks differ for different foods" }),
         points: [
           t`One ancestor gives many forms suited to different niches.`,
           t`Darwin's finches; Australian marsupials.`,
@@ -33,6 +38,7 @@ export const c07: Concept = {
       },
     ],
     worked: {
+      figure: seasonalFrogs,
       prompt: t`Two frog species breed in the same pond, one in spring and one in autumn. What isolates them?`,
       steps: [
         t`They breed at different times.`,

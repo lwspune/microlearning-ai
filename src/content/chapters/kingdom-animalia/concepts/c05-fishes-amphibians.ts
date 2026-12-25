@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { vertebrateTree, amphibianLife } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`The simplest are jawless cyclostomes; then fishes and amphibians.`,
       t`Each class adapts to water or land.`,
     ],
+    figure: vertebrateTree,
     formal: [
       {
         title: "Cyclostomes and fishes",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`**Chondrichthyes** (*Scoliodon*): cartilage, **placoid** scales, ventral mouth, **no operculum**.`,
           t`**Osteichthyes** (*Catla*, Rohu): bone, cycloid or ctenoid scales, an **operculum**; two-chambered **venous heart**.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/scoliodon.webp", ratio: 1.972, book: BALBHARATI_XI_BIO, fig: "Fig. 4.20 a", alt: "The textbook's Scoliodon: eye, mouth on the underside, open gill clefts, dorsal fin, lateral line, pelvic fin, median ventral fin and caudal fin", marks: [mark([1.97, 0.62], 1.71, 0.48, 2), mark([0.74, 1.44], 1.15, 0.48, 2)] }),
       },
       {
         title: "Amphibia",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`Breathe by skin, lungs and buccopharynx.`,
           t`Develop by **metamorphosis** from an aquatic larva (tadpole).`,
         ],
+        figure: amphibianLife,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`That marks bony fishes.`,
       ],
       answer: t`Osteichthyes`,
+      figure: bookFigure({ src: "/figures/kingdom-animalia/catla.webp", ratio: 1.928, book: BALBHARATI_XI_BIO, fig: "Fig. 4.21 a", alt: "The textbook's Catla: eye, mouth, an operculum covering the gills, dorsal fin, pectoral fin, ventral fin, pelvic fin and forked tail", marks: [mark([2.64, 4.87], 1.94, 0.48, 1)] }),
     },
     visualSpec: t`Side views of Scoliodon (gill clefts open) and Catla (operculum covering the gills).`,
   },

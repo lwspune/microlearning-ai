@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { higherInvertebrateHallmarks, molluscEchinoderm, arthropodClues } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c03: Concept = {
       t`Each phylum has a hallmark structure.`,
       t`Circulation becomes closed in annelids.`,
     ],
+    figure: higherInvertebrateHallmarks,
     formal: [
       {
         title: "Annelida and Arthropoda",
@@ -23,6 +26,7 @@ export const c03: Concept = {
           t`**Arthropoda** (millipede, crab): jointed legs, **chitinous exoskeleton**, moulting.`,
           t`Arthropoda is the largest phylum.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-animalia/annelids.webp", ratio: 1.141, book: BALBHARATI_XI_BIO, fig: "Fig. 4.12", alt: "The textbook's photographs of annelids: Nereis, its segmented body fringed with parapodia; the leech Hirudo; and the earthworm Pheretima with its ringed body", marks: [mark([3.0, 4.25], 1.68, 0.51, 1)] }),
       },
       {
         title: "Mollusca and Echinodermata",
@@ -31,6 +35,7 @@ export const c03: Concept = {
           t`**Echinodermata** (sea star, sea urchin, *Antedon*): marine; **tube feet**; calcareous ossicles.`,
           t`Echinoderms are radial as adults.`,
         ],
+        figure: molluscEchinoderm,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c03: Concept = {
         t`That is Arthropoda.`,
       ],
       answer: t`Arthropoda`,
+      figure: arthropodClues,
     },
     visualSpec: t`Four animals, each with its hallmark: parapodia, jointed legs, radula, tube feet.`,
   },

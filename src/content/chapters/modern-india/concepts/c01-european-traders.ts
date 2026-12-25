@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`A **farman** was a royal order; Indian rulers used farmans to let a company trade in their lands.`,
       t`The European companies competed for the same goods, and fought one another at sea and on land.`,
     ],
+    figure: F.tradeTerms,
     formal: [
       {
         title: "The Portuguese came first",
+        figure: F.portugueseRoute,
         points: [
           t`Vasco da Gama sailed round Africa and reached Calicut, on the Malabar coast, in 1498.`,
           t`His voyage opened a direct sea route from Europe to India.`,
@@ -31,6 +34,7 @@ export const c01: Concept = {
       },
       {
         title: "The Dutch and the Danes",
+        figure: F.dutchDanes,
         points: [
           t`The Dutch East India Company was formed in 1602, soon after the English one (1600).`,
           t`Its main prize was the spice islands of Indonesia, ruled from Batavia (today's Jakarta).`,
@@ -40,6 +44,7 @@ export const c01: Concept = {
       },
       {
         title: "The English East India Company",
+        figure: F.englishCompany,
         points: [
           t`Queen Elizabeth I gave the Company a charter on 31 December 1600.`,
           t`The charter gave it the sole right among English merchants to trade with the East.`,
@@ -51,6 +56,7 @@ export const c01: Concept = {
       },
       {
         title: "Three English towns",
+        figure: F.englishTowns,
         points: [
           t`Madras: in 1639 the Company got land from a local Nayaka and built Fort St George.`,
           t`Bombay: Portugal gave it to Charles II of England in 1661, as Catherine of Braganza's dowry.`,
@@ -62,6 +68,7 @@ export const c01: Concept = {
       },
       {
         title: "Farrukhsiyar's farman (1717)",
+        figure: F.farmanChain,
         points: [
           t`Farrukhsiyar's farman of 1717 let the Company trade in Bengal free of customs duty, for a fixed yearly sum.`,
           t`Company officials issued **dastaks**, passes that let the Company's goods move without paying duty.`,
@@ -82,6 +89,7 @@ export const c01: Concept = {
       },
       {
         title: "The Carnatic Wars",
+        figure: F.carnaticWars,
         points: [
           t`The **Carnatic** was the south-east coast region, ruled by a Nawab under the Nizam of Hyderabad.`,
           t`Between the 1740s and 1763 the English and the French fought three Carnatic Wars there.`,
@@ -99,6 +107,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.coromandelSettlements,
       prompt: t`Name the European power behind each: (a) Pulicat; (b) Pondicherry; (c) Tranquebar; (d) Fort St George.`,
       steps: [
         t`(a) Pulicat, on the Coromandel coast, was a Dutch settlement.`,

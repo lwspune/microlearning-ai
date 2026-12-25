@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`Each gives food or useful products.`,
       t`Each needs care in rearing.`,
     ],
+    figure: F.husbandryBranches,
     formal: [
       {
         title: "Fisheries and bees",
+        figure: F.fisheryZones,
         points: [
           t`Fisheries: inland, marine and **estuarine** (where a river meets the sea, e.g. Sunderbans).`,
           t`By-products: fish oil, fish meal, guano, isinglass.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Lac culture",
+        figure: F.lacCycle,
         points: [
           t`The female lac insect *Tachardia lacca* secretes lac on twigs of ber, peepal, palas.`,
           t`Washed and filtered lac is **shellac**.`,
@@ -34,6 +38,7 @@ export const c04: Concept = {
       },
     ],
     worked: {
+      figure: F.shellacWorked,
       prompt: t`Why is lac washed and filtered before use?`,
       steps: [
         t`Raw lac is mixed with twigs and insects.`,

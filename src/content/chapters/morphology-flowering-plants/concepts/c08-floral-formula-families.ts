@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,9 +18,11 @@ export const c08: Concept = {
       t`Families of flowering plants each have their own formula.`,
       t`Three families: **Fabaceae** (pea), **Solanaceae** (potato) and **Liliaceae** (lily).`,
     ],
+    figure: F.formulaLetters("Floral formula letters: K for calyx (sepals), C for corolla (petals), A for androecium (stamens), G for gynoecium (carpels); K5 means five sepals, K(5) five fused sepals", 2),
     formal: [
       {
         title: "The symbols",
+        figure: F.formulaSymbols("A table of floral formula symbols: radial and zygomorphic symmetry; bisexual and bracteate; the whorl letters K, C, P, A, G; G underlined for a superior and overlined for an inferior ovary; K(5) for five fused sepals; a line over C and A for stamens joined to petals"),
         points: [
           t`$\oplus$: **actinomorphic** (radially symmetric) flower; $\%$: **zygomorphic** flower.`,
           t`⚥: bisexual flower; Br: bracteate (a bract below the flower).`,
@@ -30,6 +34,7 @@ export const c08: Concept = {
       },
       {
         title: "Joined stamens",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/stamen-cohesion.webp", ratio: 1.509, book: BALBHARATI_XI_BIO, fig: "Fig. 9.44", alt: "The textbook's cohesion of stamens: monoadelphous, diadelphous, polyadelphous, syngenesious and syngeny", marks: [mark([4.85, 0.32], 2.4, 0.51, 3)] }),
         points: [
           t`**Epipetalous** stamens are joined to the petals, as in brinjal.`,
           t`**Epiphyllous** stamens are joined to the perianth, as in lily.`,
@@ -39,6 +44,7 @@ export const c08: Concept = {
       },
       {
         title: "Fabaceae",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/pea-plant.webp", ratio: 1.321, book: BALBHARATI_XI_BIO, fig: "Fig. 9.48", alt: "The textbook's pea plant: L.S. of the flower with petal, stigma, style, ovary and sepal; the corolla opened into standard, wings and keel; a habit sketch with leaflets, tendrils, foliaceous stipules and a flower", marks: [mark([0.97, 1.9], 1.59, 0.48, 2), mark([0.63, 3.43], 0.95, 0.48, 2), mark([0.67, 1.21], 0.82, 0.48, 2), mark([0.69, 6.08], 1.11, 0.48, 4)] }),
         points: [
           t`Pea, gram, soybean and groundnut; zygomorphic, bisexual flowers.`,
           t`Petals in **vexillary** aestivation: a large standard, two wings and two keel petals.`,
@@ -49,6 +55,7 @@ export const c08: Concept = {
       },
       {
         title: "Solanaceae",
+        figure: bookFigure({ src: "/figures/morphology-flowering-plants/datura.webp", ratio: 0.852, book: BALBHARATI_XI_BIO, fig: "Fig. 9.49", alt: "The textbook's Datura, of the family Solanaceae: a floral diagram with five sepals, five petals, five stamens and the ovary at the centre; a twig with a funnel-shaped flower and a spiny capsule fruit", marks: [mark([9.18, 1.32], 1.18, 0.67, 4)] }),
         points: [
           t`Potato, brinjal, tomato and chilli; actinomorphic, bisexual flowers.`,
           t`Five united sepals (persistent), five united petals.`,

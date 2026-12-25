@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { bloodGroupTable, universalDonor } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c07: Concept = {
       t`Each binds one antigen, like a lock and key.`,
       t`**Blood groups** depend on antigens on RBCs.`,
     ],
+    figure: bookFigure({ src: "/figures/human-health-diseases/antigen-antibody.webp", ratio: 1.633, book: BALBHARATI_XII_BIO, fig: "Fig. 10.2", alt: "The textbook's antigen-antibody complex: Y-shaped antibodies bind by their paratopes to the antigen determinants (epitopes) on a virus and on globular protein antigens", marks: [mark([4.95, 5.85], 4.6, 0.35, 2), mark([5.66, 4.92], 3.15, 0.74, 2)] }),
     formal: [
       {
         title: "Antibody structure",
@@ -23,6 +26,7 @@ export const c07: Concept = {
           t`The variable tips are **paratopes**.`,
           t`They bind the antigen's **epitopes**.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/antibody.webp", ratio: 1.211, book: BALBHARATI_XII_BIO, fig: "Fig. 10.1", alt: "The textbook's antibody: a Y of two heavy chains and two light chains held by disulfide bonds, with a hinge; each chain has a variable region at the N end and a constant region; the variable regions at the arm tips form the antigen binding sites", marks: [mark([1.6, 2.39], 2.33, 0.43, 1), mark([1.3, 4.31], 2.11, 0.43, 1), mark([1.95, 7.78], 3.64, 0.43, 2), mark([8.86, 7.62], 2.14, 1.0, 2)] }),
       },
       {
         title: "Blood groups",
@@ -31,6 +35,7 @@ export const c07: Concept = {
           t`Group AB has both antigens, no antibodies; O has neither antigen, both antibodies.`,
           t`**Rh factor** is an antigen on RBCs (from the Rhesus monkey).`,
         ],
+        figure: bloodGroupTable,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c07: Concept = {
         t`So the recipient's antibodies have nothing to bind.`,
       ],
       answer: t`Universal donor`,
+      figure: universalDonor,
     },
     visualSpec: t`A Y-shaped antibody with heavy and light chains, paratopes at the tips binding an epitope.`,
   },

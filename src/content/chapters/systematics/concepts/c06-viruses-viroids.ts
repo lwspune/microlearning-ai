@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { outsideKingdoms, virusViroid } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`They have no cell machinery of their own.`,
       t`**Viroids** are even simpler.`,
     ],
+    figure: bookFigure({ src: "/figures/systematics/tmv.webp", ratio: 0.995, book: BALBHARATI_XI_BIO, fig: "Fig. 2.13", alt: "The textbook's tobacco mosaic virus: a rod of capsomeres wound in a helix around RNA, with a hollow core (radius 40 Å, pitch 23 Å); beside it, an opened turn of capsomeres along the RNA strand", marks: [mark([5.32, 4.47], 1.58, 0.83, 1), mark([7.26, 7.24], 3.69, 0.83, 1)] }),
     formal: [
       {
         title: "Viruses",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`**TMV** (tobacco mosaic virus): a rod of RNA inside capsomeres.`,
           t`**Bacteriophages** infect bacteria: head, collar, sheath, tail fibres; usually DNA.`,
         ],
+        figure: bookFigure({ src: "/figures/systematics/bacteriophage.webp", ratio: 0.851, book: BALBHARATI_XI_BIO, fig: "Fig. 2.14", alt: "The textbook's bacteriophage: a many-sided head with a core, a collar, a sheath, a basal plate and long tail fibers", marks: [mark([7.78, 9.71], 2.2, 1.13, 3), mark([1.63, 7.98], 2.6, 1.13, 3), mark([8.55, 6.54], 2.83, 1.13, 3), mark([4.06, 0.96], 4.2, 1.13, 3)] }),
       },
       {
         title: "Viroids",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`A small, **single-stranded RNA** with **no protein coat**.`,
           t`Animal viruses cause mumps, herpes and AIDS; plant viruses cause mosaics and leaf curl.`,
         ],
+        figure: virusViroid,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`They are active only inside a host.`,
       ],
       answer: t`They are acellular`,
+      figure: outsideKingdoms,
     },
     visualSpec: t`A rod-shaped TMV and a bacteriophage with its head and tail fibres.`,
   },

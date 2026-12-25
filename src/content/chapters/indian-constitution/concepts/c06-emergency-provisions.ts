@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c06: Concept = {
       t`In a national emergency some Fundamental Rights can be suspended, but never Articles 20 and 21.`,
       t`The 1975 Emergency showed how these powers could be misused, so the 44th Amendment (1978) added safeguards.`,
     ],
+    figure: F.emergencyIdea,
     formal: [
       {
         title: "Three emergencies in Part XVIII",
+        figure: F.threeEmergencies,
         points: [
           t`Part XVIII of the Constitution, Articles 352 to 360, holds the emergency provisions.`,
           t`Article 352: a **national emergency**, when India's security is threatened by war, external aggression or armed rebellion.`,
@@ -32,6 +35,7 @@ export const c06: Concept = {
       },
       {
         title: "Proclaiming a national emergency",
+        figure: F.proclaimNational,
         points: [
           t`Its grounds are war, external aggression or armed rebellion.`,
           t`The 44th Amendment (1978) put “armed rebellion” in place of the older ground, “internal disturbance”.`,
@@ -42,6 +46,7 @@ export const c06: Concept = {
       },
       {
         title: "Approval by Parliament",
+        figure: F.approvalNational,
         points: [
           t`Both Houses must approve the proclamation within one month, or it ceases to operate.`,
           t`Each House approves by a **special majority**: a majority of its total membership and two-thirds of those present and voting.`,
@@ -53,6 +58,7 @@ export const c06: Concept = {
       },
       {
         title: "Ending a national emergency",
+        figure: F.endingNational,
         points: [
           t`The President may **revoke** it (cancel it) at any time; this needs no approval by Parliament.`,
           t`The President must revoke it if the Lok Sabha passes a resolution disapproving it.`,
@@ -63,6 +69,7 @@ export const c06: Concept = {
       },
       {
         title: "Effects on the Union and states",
+        figure: F.effectsUnionStates,
         points: [
           t`The state governments go on, but the Union may direct how they use their executive power (Article 353).`,
           t`Article 250: Parliament may make laws on State List subjects while the emergency is in force.`,
@@ -74,6 +81,7 @@ export const c06: Concept = {
       },
       {
         title: "Effects on Fundamental Rights",
+        figure: F.effectsRights,
         points: [
           t`Article 358: in an emergency on war or external aggression, Article 19 stops limiting the state's laws, so its freedoms are suspended.`,
           t`Since the 44th Amendment, Article 358 applies only when the ground is war or external aggression, not armed rebellion.`,
@@ -84,6 +92,7 @@ export const c06: Concept = {
       },
       {
         title: "1962, 1971 and 1975",
+        figure: F.emergencies1962to1975,
         points: [
           t`October 1962: the first national emergency, on the ground of external aggression, in the war with China.`,
           t`December 1971: on the ground of external aggression, in the war with Pakistan.`,
@@ -94,6 +103,7 @@ export const c06: Concept = {
       },
       {
         title: "President's rule: Article 356",
+        figure: F.presidentsRule,
         points: [
           t`The President acts on a report from the state's Governor, or otherwise: a report is not required.`,
           t`The President may take over the state government's work, and Parliament may make the state's laws.`,
@@ -105,6 +115,7 @@ export const c06: Concept = {
       },
       {
         title: "Limits on President's rule",
+        figure: F.limitsPresidentsRule,
         points: [
           t`Past one year, it needs a national emergency in force in the whole of India, or in all or part of the state.`,
           t`The Election Commission must also certify that elections to the state's Assembly cannot yet be held.`,
@@ -116,6 +127,7 @@ export const c06: Concept = {
       },
       {
         title: "Financial emergency: Article 360",
+        figure: F.emergencyCompare,
         points: [
           t`Both Houses must approve it within two months, by a simple majority.`,
           t`Once approved, it stays in force until the President revokes it; it needs no renewal.`,
@@ -127,6 +139,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.presidentsRuleExtension,
       prompt: t`President's rule was proclaimed in a state and approved in time, and later extended once. Near the end of its first year the Centre wants to extend it again. What does the Constitution require?`,
       steps: [
         t`Under Article 356, an approved proclamation lasts six months at a time; each extension needs both Houses' approval.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c08: Concept = {
       t`They act on **target cells** with receptors.`,
       t`**Pheromones** are released outside the body and affect **behaviour** of others.`,
     ],
+    figure: F.hormoneVsPheromone,
     formal: [
       {
         title: "Two modes of action",
+        figure: F.surfaceReceptor,
         points: [
           t`**Protein hormones** cannot cross the membrane: they bind **surface receptors** and act through cAMP.`,
           t`**Steroid hormones** are lipid soluble: they enter, bind receptors, and the complex binds **DNA**.`,
@@ -26,6 +29,7 @@ export const c08: Concept = {
       },
       {
         title: "Glands",
+        figure: F.glandTypes,
         points: [
           t`Discrete endocrine glands: pituitary, thyroid, adrenal, thymus.`,
           t`Pancreas and gonads are mixed (exocrine and endocrine).`,
@@ -34,6 +38,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.intracellularReceptor,
       prompt: t`Why can estrogen act inside the nucleus but insulin cannot?`,
       steps: [
         t`Estrogen is a lipid-soluble steroid.`,

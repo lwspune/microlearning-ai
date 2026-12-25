@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`A law that takes away a Fundamental Right can be struck down by the courts.`,
       t`**Justiciable** means a court will enforce it. Fundamental Rights are justiciable; the Directive Principles in Part IV are not.`,
     ],
+    figure: F.rightsBindState,
     formal: [
       {
         title: "Six groups of rights",
+        figure: F.sixGroups,
         points: [
           t`**Right to Equality**: Articles 14 to 18.`,
           t`**Right to Freedom**: Articles 19 to 22.`,
@@ -32,6 +35,7 @@ export const c01: Concept = {
       },
       {
         title: "Right to Equality",
+        figure: F.article15Grounds,
         points: [
           t`Article 14: the State shall not deny to any person **equality before the law** or the **equal protection of the laws**.`,
           t`Article 15: no discrimination against a citizen on grounds only of religion, race, caste, sex or place of birth.`,
@@ -43,6 +47,7 @@ export const c01: Concept = {
       },
       {
         title: "Rule of law",
+        figure: F.ruleOfLaw,
         points: [
           t`The **rule of law** means the law is supreme, and the same ordinary law applies to everyone.`,
           t`Article 14 brings it into the Constitution; a few, such as the President and Governors (Article 361), are exempt from courts.`,
@@ -52,6 +57,7 @@ export const c01: Concept = {
       },
       {
         title: "Right to Freedom",
+        figure: F.rightToFreedom,
         points: [
           t`Article 19 gives citizens six freedoms: speech and expression, assembly, association, movement, residence and profession.`,
           t`These freedoms are not absolute: the State may place **reasonable restrictions** on them, for example for public order.`,
@@ -63,6 +69,7 @@ export const c01: Concept = {
       },
       {
         title: "Exploitation, religion and culture",
+        figure: F.exploitationReligionCulture,
         points: [
           t`Article 23 bans traffic in human beings and forced labour (begar).`,
           t`Article 24 bars children below 14 from work in factories, mines and other hazardous jobs.`,
@@ -74,6 +81,7 @@ export const c01: Concept = {
       },
       {
         title: "Citizens only, or everyone",
+        figure: F.citizensOnly,
         points: [
           t`Only citizens have the rights in Articles 15, 16, 19, 29 and 30.`,
           t`Most others, such as Articles 14, 20, 21 and 25, protect every person in India, foreigners included.`,
@@ -82,6 +90,7 @@ export const c01: Concept = {
       },
       {
         title: "The right to property",
+        figure: F.propertyRight,
         points: [
           t`In 1950 there was a seventh group: the right to property, in Articles 19(1)(f) and 31.`,
           t`The 44th Amendment (1978) removed it from Part III.`,
@@ -91,6 +100,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.sixGroupsPicks,
       prompt: t`Name the group of Fundamental Rights each article belongs to: (a) Article 23, no forced labour; (b) Article 16, public employment; (c) Article 29, language and culture; (d) Article 22, protection on arrest.`,
       steps: [
         t`(a) Forced labour is exploitation: Article 23 is in the Right against Exploitation (Articles 23 and 24).`,

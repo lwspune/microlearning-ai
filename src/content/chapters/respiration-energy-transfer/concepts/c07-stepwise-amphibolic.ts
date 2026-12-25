@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amphibolic, oxaloacetateWorked, stepwiseEnergy, whyStepsHelp } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c07: Concept = {
       t`Respiration releases it **step by step**, using enzymes.`,
       t`The steps also supply building blocks for the cell.`,
     ],
+    figure: stepwiseEnergy,
     formal: [
       {
         title: "Why steps help",
@@ -23,6 +25,7 @@ export const c07: Concept = {
           t`Enzymes can be enhanced or inhibited, so the rate fits the cell's need.`,
           t`In the ETS, stepwise release prevents damage to the cells.`,
         ],
+        figure: whyStepsHelp,
       },
       {
         title: "Amphibolic pathway",
@@ -31,6 +34,7 @@ export const c07: Concept = {
           t`Carbohydrates, fats and proteins all enter through acetyl CoA.`,
           t`Acetyl CoA makes fatty acids; α-ketoglutarate, glutamic acid; oxaloacetate, aspartic acid.`,
         ],
+        figure: amphibolic,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c07: Concept = {
         t`So the cycle also builds.`,
       ],
       answer: t`Aspartic acid`,
+      figure: oxaloacetateWorked,
     },
     visualSpec: t`Energy released as one tall drop for combustion beside a staircase of small drops for respiration.`,
   },

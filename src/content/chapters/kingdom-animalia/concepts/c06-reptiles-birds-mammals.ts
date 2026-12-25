@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amnioteClasses, reptileBird, mammalHallmarks, dolphinMammal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c06: Concept = {
       t`Birds evolved for flight.`,
       t`Mammals feed young on milk.`,
     ],
+    figure: amnioteClasses,
     formal: [
       {
         title: "Reptiles and birds",
@@ -23,6 +25,7 @@ export const c06: Concept = {
           t`No pinna: only a tympanum.`,
           t`**Aves**: feathers, **beak without teeth**, **hollow (pneumatic) bones**, air sacs; scales on the legs; nucleated RBCs.`,
         ],
+        figure: reptileBird,
       },
       {
         title: "Mammals",
@@ -31,6 +34,7 @@ export const c06: Concept = {
           t`Hair, and an external ear (**pinna**).`,
           t`Aquatic mammals include the dolphin and whale.`,
         ],
+        figure: mammalHallmarks,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`It breathes air with lungs.`,
       ],
       answer: t`It has mammary glands`,
+      figure: dolphinMammal,
     },
     visualSpec: t`A bird's hollow bone cut open beside a mammal's solid bone.`,
   },

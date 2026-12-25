@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c05: Concept = {
       t`The design leans towards a strong Centre, to hold a large and varied country together.`,
       t`India also has **Union Territories**: areas the Union governs directly, which are not states.`,
     ],
+    figure: F.federationIdea,
     formal: [
       {
         title: "Making and reshaping states",
+        figure: F.reshapingStates,
         points: [
           t`India is often called “an indestructible Union of destructible states”: the Union lasts, a state's shape can change.`,
           t`Article 2 lets Parliament admit or set up new states, by law.`,
@@ -32,6 +35,7 @@ export const c05: Concept = {
       },
       {
         title: "Subjects in the three Lists",
+        figure: F.threeListsSubjects,
         points: [
           t`**Union List**, where only Parliament makes laws: defence, foreign affairs, currency, banking, railways.`,
           t`**State List**, where the state legislatures make laws: police, public order, public health, agriculture, local government.`,
@@ -43,6 +47,7 @@ export const c05: Concept = {
       },
       {
         title: "Residuary powers and a strong Centre",
+        figure: F.strongCentre,
         points: [
           t`**Residuary powers** are powers over subjects in none of the Lists; Article 248 gives them to Parliament.`,
           t`Article 249: if two-thirds of the Rajya Sabha's members present and voting so resolve, Parliament may legislate on a State subject in the national interest.`,
@@ -54,6 +59,7 @@ export const c05: Concept = {
       },
       {
         title: "Money: funds and the Finance Commission",
+        figure: F.moneyFinance,
         points: [
           t`Article 266: the Union's revenues and loans go into the **Consolidated Fund of India**; money leaves it only under a law of Parliament.`,
           t`Article 267: the **Contingency Fund of India** is at the President's disposal for unforeseen spending, until Parliament approves it.`,
@@ -65,6 +71,7 @@ export const c05: Concept = {
       },
       {
         title: "Centre–state relations",
+        figure: F.sarkaria,
         points: [
           t`Article 263: the President may establish an **Inter-State Council** to advise on disputes between states and on matters of common interest.`,
           t`The **Sarkaria Commission** (1983–88) studied relations between the Centre and the states.`,
@@ -75,6 +82,7 @@ export const c05: Concept = {
       },
       {
         title: "States drawn by language",
+        figure: F.linguisticStates,
         points: [
           t`Andhra State was formed in 1953 for Telugu speakers, after a long movement.`,
           t`The **States Reorganisation Commission**, set up in 1953 under Fazl Ali, studied how to redraw state boundaries.`,
@@ -86,6 +94,7 @@ export const c05: Concept = {
       },
       {
         title: "Special provisions for some states",
+        figure: F.article371A,
         points: [
           t`States do not all stand on the same footing: Articles 371 to 371J make special provisions for some of them.`,
           t`Article 371A (1962) protects Naga religious and social practices, Naga customary law and procedure, and justice decided under it.`,
@@ -95,6 +104,7 @@ export const c05: Concept = {
       },
       {
         title: "Union Territories",
+        figure: F.unionTerritories,
         points: [
           t`Article 239: the President administers each Union Territory through an **administrator** the President appoints.`,
           t`The administrator may be called a Lieutenant Governor or an Administrator; some were once called Chief Commissioners.`,
@@ -105,6 +115,7 @@ export const c05: Concept = {
       },
       {
         title: "Legislative Councils",
+        figure: F.legislativeCouncils,
         points: [
           t`A state's legislature may have one House, the **Legislative Assembly**, or a **Legislative Council** as well.`,
           t`Article 169: Parliament may create or abolish a state's Council by law.`,
@@ -116,6 +127,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.statesOrder,
       prompt: t`Put these states in the order in which they became states: Goa, Telangana, Nagaland, Haryana.`,
       steps: [
         t`Nagaland was carved out of Assam and became a state in 1963.`,

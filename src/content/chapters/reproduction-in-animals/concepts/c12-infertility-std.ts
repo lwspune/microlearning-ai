@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { infertilityIdea, artTable, stdTable, ivfFlow } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c12: Concept = {
       t`**Assisted reproductive technologies** (ART) help.`,
       t`**Sexually transmitted diseases** (STDs) can also cause infertility.`,
     ],
+    figure: infertilityIdea,
     formal: [
       {
         title: "ART",
+        figure: artTable,
         points: [
           t`**IVF**: eggs fertilized outside the body (the test tube baby).`,
           t`**ZIFT**: zygote intrafallopian transfer.`,
@@ -27,6 +30,7 @@ export const c12: Concept = {
       },
       {
         title: "STDs",
+        figure: stdTable,
         points: [
           t`Gonorrhoea: the bacterium *Neisseria gonorrhoeae*.`,
           t`Syphilis: the bacterium *Treponema pallidum*.`,
@@ -36,6 +40,7 @@ export const c12: Concept = {
     ],
     worked: {
       prompt: t`In which technique is an egg fertilized by sperm outside the body, in a test tube or glass plate?`,
+      figure: ivfFlow,
       steps: [
         t`Fertilization outside the body is IVF.`,
         t`The zygote or early embryo is then transferred into the woman's fallopian tube.`,

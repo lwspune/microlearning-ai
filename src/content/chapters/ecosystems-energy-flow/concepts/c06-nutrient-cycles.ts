@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`**Gaseous** cycles have their reservoir in air or water.`,
       t`**Sedimentary** cycles have it in the Earth's crust.`,
     ],
+    figure: F.cycleTypes,
     formal: [
       {
         title: "Carbon cycle (gaseous)",
+        figure: F.carbonCycle,
         points: [
           t`Reservoirs: **atmosphere** and **oceans** (71% of global carbon, dissolved).`,
           t`Photosynthesis takes $\ce{CO2}$ in; respiration and burning release it.`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "Phosphorus cycle (sedimentary)",
+        figure: F.phosphorusCycle,
         points: [
           t`Reservoir: **rocks** of the Earth's crust; released slowly by weathering.`,
           t`Phosphorus is always short, so it is the **limiting** factor.`,
@@ -40,6 +44,7 @@ export const c06: Concept = {
         t`Fossil fuels are carbon sinks.`,
       ],
       answer: t`In a long-term sink`,
+      figure: F.coalBurning,
     },
     visualSpec: t`The carbon cycle: air, plants, animals, decomposers, oceans and fossil fuels joined by arrows.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`Orders, appointments and treaties are all made in the President's name.`,
       t`The President can also make a temporary law, pardon a convict, and be removed by Parliament.`,
     ],
+    figure: F.twoHeads,
     formal: [
       {
         title: "Electing the President",
+        figure: F.presidentElection,
         points: [
           t`An **electoral college** is a body of voters set up for one election; it elects the President.`,
           t`Article 54: it has the elected members of both Houses of Parliament and of every state Legislative Assembly.`,
@@ -43,6 +46,7 @@ export const c01: Concept = {
       },
       {
         title: "A head in name",
+        figure: F.adviceLoop,
         points: [
           t`Article 53: the executive power of the Union, the power to govern, is vested in the President.`,
           t`Article 74: a Council of Ministers, headed by the Prime Minister, aids and advises the President.`,
@@ -54,6 +58,7 @@ export const c01: Concept = {
       },
       {
         title: "Ordinances: Article 123",
+        figure: F.ordinanceTimeline,
         points: [
           t`An **ordinance** is a temporary law the President makes when Parliament cannot pass one in time.`,
           t`It can be made only when at least one House is not in session, and quick action is needed.`,
@@ -65,6 +70,7 @@ export const c01: Concept = {
       },
       {
         title: "Pardons: Article 72",
+        figure: F.pardonPresident,
         points: [
           t`A **pardon** frees a convict from both the sentence and the conviction; Article 72 also lets the President reduce a sentence or put it off.`,
           t`The power covers sentences passed by a **court martial** (a military court).`,
@@ -76,6 +82,7 @@ export const c01: Concept = {
       },
       {
         title: "Impeachment: Article 61",
+        figure: F.impeachment,
         points: [
           t`**Impeachment** is the process by which Parliament removes a President before the term ends.`,
           t`Its only ground is 'violation of the Constitution'.`,
@@ -87,6 +94,7 @@ export const c01: Concept = {
       },
       {
         title: "Impeachment is not election",
+        figure: F.electionVsImpeachment,
         points: [
           t`Only Parliament impeaches: state MLAs, who help elect the President, take no part.`,
           t`Nominated MPs, who cannot vote in the election, do vote on impeachment.`,
@@ -96,6 +104,7 @@ export const c01: Concept = {
       },
       {
         title: "Emergencies, defence and treaties",
+        figure: F.emergencies,
         points: [
           t`The President proclaims emergencies: national (Article 352), in a state (Article 356) and financial (Article 360).`,
           t`Since the 44th Amendment, a National Emergency needs the Union Cabinet's decision in writing.`,

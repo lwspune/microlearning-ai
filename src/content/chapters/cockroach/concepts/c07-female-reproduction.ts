@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { eggPath } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c07: Concept = {
       t`Eggs are fertilized inside her genital chamber.`,
       t`Fertilized eggs are packed in an egg case.`,
     ],
+    figure: bookFigure({ src: "/figures/cockroach/female-reproductive.webp", ratio: 1.621, book: BALBHARATI_XI_BIO, fig: "Fig. 11.15", alt: "The textbook's female reproductive system: two ovaries, oviducts, the common oviduct or vagina, spermatheca, collaterial glands, genital chamber, vestibulum and gonapophyses", marks: [mark([8.8, 0.745], 1.68, 0.75, 2), mark([8.85, 1.72], 2.0, 0.55, 3)] }),
     formal: [
       {
         title: "Organs",
@@ -23,6 +26,7 @@ export const c07: Concept = {
           t`Lateral oviducts join into the common oviduct (vagina), which opens into the **genital chamber**.`,
           t`The **spermatheca** (segment 6) stores sperms and opens into the genital chamber.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/female-reproductive.webp", ratio: 1.621, book: BALBHARATI_XI_BIO, fig: "Fig. 11.15", alt: "The textbook's female reproductive system: two ovaries, oviducts, the common oviduct or vagina, spermatheca, collaterial glands, genital chamber, vestibulum and gonapophyses", marks: [mark([8.11, 4.47], 1.25, 0.2, 1), mark([8.6, 3.93], 1.55, 0.2, 2), mark([8.89, 2.94], 1.84, 1.05, 2), mark([8.8, 0.745], 1.68, 0.75, 2), mark([1.25, 3.6], 2.36, 0.5, 3)] }),
       },
       {
         title: "Fertilization and ootheca",
@@ -31,6 +35,7 @@ export const c07: Concept = {
           t`**Colleterial glands** secrete the **ootheca** around fertilized eggs.`,
           t`Female gonapophyses: six chitinous plates around the genital pore.`,
         ],
+        figure: eggPath(true),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c07: Concept = {
         t`It passes by the oviduct and vagina into the genital chamber.`,
       ],
       answer: t`Ovary to genital chamber`,
+      figure: eggPath(false),
     },
     visualSpec: t`Two ovaries, oviducts joining at the vagina, and the genital chamber with spermatheca and colleterial glands.`,
   },

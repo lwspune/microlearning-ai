@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { glycolysisOverview, payoffPhase, preparatoryPhase, twoGlucose } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c02: Concept = {
       t`It needs no oxygen and is the first step of all respiration.`,
       t`It spends 2 ATP first, then earns 4 ATP.`,
     ],
+    figure: glycolysisOverview,
     formal: [
       {
         title: "Two phases",
@@ -23,6 +25,7 @@ export const c02: Concept = {
           t`**Preparatory phase**: glucose is phosphorylated twice, using 2 ATP.`,
           t`Fructose 1,6-bisphosphate splits into glyceraldehyde-3-phosphate and dihydroxyacetone phosphate.`,
         ],
+        figure: preparatoryPhase,
       },
       {
         title: "Pay-off phase",
@@ -31,6 +34,7 @@ export const c02: Concept = {
           t`Inorganic phosphate, not ATP, is added; 4 ATP form by substrate-level phosphorylation.`,
           t`Net per glucose: **2 ATP**, **2** $\ce{NADH + H+}$ and 2 pyruvic acid.`,
         ],
+        figure: payoffPhase,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c02: Concept = {
         t`$2 \times 2 = 4$.`,
       ],
       answer: t`4`,
+      figure: twoGlucose,
     },
     visualSpec: t`A glucose (6C) splitting into two 3C halves, each ending as pyruvic acid, with ATP used above and ATP formed below.`,
   },

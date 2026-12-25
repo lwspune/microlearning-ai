@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { agePyramids, colonyCount, populationChange, populationIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c03: Concept = {
           t`**Absolute** natality or mortality: under ideal conditions.`,
           t`**Realized**: when environmental pressures act.`,
         ],
+        figure: agePyramids,
       },
       {
         title: "Change in size",
@@ -31,6 +33,7 @@ export const c03: Concept = {
           t`Deaths (D) and **emigration** (E) remove.`,
           t`$N_{t+1} = N_t + B + I - D - E$`,
         ],
+        figure: populationChange,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c03: Concept = {
         t`There is no migration.`,
       ],
       answer: t`180`,
+      figure: colonyCount,
     },
+    figure: populationIdea,
     visualSpec: t`A population box with arrows in for births and immigration and out for deaths and emigration.`,
   },
   misconceptions: [

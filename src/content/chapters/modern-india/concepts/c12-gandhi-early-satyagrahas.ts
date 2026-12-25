@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c12: Concept = {
       t`In 1919 the Rowlatt Act let the government jail Indians without trial, and Gandhi called a nationwide protest.`,
       t`At Jallianwala Bagh in Amritsar, troops then fired on an unarmed crowd, and Indian anger grew.`,
     ],
+    figure: F.gandhiLadder,
     formal: [
       {
         title: "Gandhi in South Africa",
@@ -63,6 +65,7 @@ export const c12: Concept = {
       },
       {
         title: "Champaran, 1917",
+        figure: F.tinkathia,
         points: [
           t`Champaran is a district in north Bihar, where European planters grew **indigo**, a plant that gives blue dye.`,
           t`Under the **tinkathia** system, tenants had to grow indigo on three-twentieths of their land for the planters.`,
@@ -94,6 +97,7 @@ export const c12: Concept = {
       },
       {
         title: "Kheda, 1918",
+        figure: F.earlySatyagrahas,
         points: [
           t`In Kheda district, Gujarat, the crops failed in 1918, and plague had struck too.`,
           t`The peasants asked for **remission** (cancellation) of that year's land revenue; the government refused.`,
@@ -127,6 +131,7 @@ export const c12: Concept = {
       },
       {
         title: "Jallianwala Bagh, 13 April 1919",
+        figure: F.jallianwalaLadder,
         points: [
           t`On 13 April 1919, the festival of Baisakhi, a crowd gathered in Jallianwala Bagh, a walled ground in Amritsar.`,
           t`Some had come for the festival; others were at a meeting against the arrests.`,
@@ -147,6 +152,7 @@ export const c12: Concept = {
       },
     ],
     worked: {
+      figure: F.gandhiOrder,
       prompt: t`Put these in order, earliest first: (a) the Kheda satyagraha; (b) Gandhi's return to India from South Africa; (c) the passing of the Rowlatt Act; (d) the Champaran satyagraha.`,
       steps: [
         t`(b) Gandhi landed at Bombay in January 1915.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`At metaphase it has two **chromatids** joined at the **centromere**.`,
       t`Its shape depends on where the centromere lies.`,
     ],
+    figure: F.chromosomeBook,
     formal: [
       {
         title: "Parts",
+        figure: F.chromosomeParts,
         points: [
           t`**Centromere**: the **primary constriction**, holding the kinetochore.`,
           t`**Telomeres**: the sealed ends.`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Types",
+        figure: F.chromosomeTypes,
         points: [
           t`**Metacentric** (V): centromere in the middle.`,
           t`**Submetacentric** (L): slightly off-centre.`,

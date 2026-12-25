@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { seedMeiosesFormal, seedMeiosesWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c05: Concept = {
       t`This is **megasporogenesis**: a linear tetrad of four haploid megaspores.`,
       t`Usually only the chalazal one survives: the **functional megaspore**.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-plants/megasporogenesis.webp", ratio: 2.67, book: BALBHARATI_XII_BIO, fig: "Fig. 1.7", alt: "The textbook's megasporogenesis, the start of Fig. 1.7: the diploid megaspore mother cell divides by meiosis into four haploid megaspores in a row; three degenerate and one, the megaspore, grows on, nourished by the nucellus", marks: [mark([1.06, 2.42], 1.83, 1.29, 2), mark([3.24, 2.99], 1.21, 0.38, 2), mark([4.47, 0.58], 3.18, 0.84, 3), mark([7.72, 1.26], 2.21, 1.3, 4), mark([6.9, 3.4], 2.75, 0.38, 4)] }),
     formal: [
       {
         title: "The anatropous ovule",
@@ -25,6 +28,7 @@ export const c05: Concept = {
           t`One or two **integuments** cover the **nucellus**, the inner tissue.`,
           t`The **chalaza** is the base of the ovule, opposite the micropyle.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/anatropous-ovule.webp", ratio: 1.114, book: BALBHARATI_XII_BIO, fig: "Fig. 1.6", alt: "The textbook's anatropous ovule: turned over on its funicle so the micropyle lies beside it; outer and inner integuments around the nucellus; the embryo sac with egg, synergids, secondary nucleus and antipodals; the chalaza at the top; hilum and placenta", marks: [mark([3.14, 1.47], 2.0, 0.45, 2), mark([8.23, 1.97], 1.47, 0.45, 2), mark([8.42, 4.07], 3.1, 0.45, 3), mark([8.22, 3.45], 3.22, 0.45, 3), mark([0.94, 2.78], 1.61, 0.45, 3), mark([8.3, 8.65], 1.65, 0.45, 4)] }),
       },
       {
         title: "Counting meioses for seeds",
@@ -33,6 +37,7 @@ export const c05: Concept = {
           t`It also needs one pollen grain: a quarter of a meiosis on the male side.`,
           t`So $n$ seeds need $n + \frac{n}{4}$ meiotic divisions.`,
         ],
+        figure: seedMeiosesFormal,
       },
     ],
     worked: {
@@ -43,6 +48,7 @@ export const c05: Concept = {
         t`$100 + 25 = 125$`,
       ],
       answer: t`125`,
+      figure: seedMeiosesWorked,
     },
     visualSpec: t`An ovule that turns upside down as it grows, ending anatropous.`,
   },

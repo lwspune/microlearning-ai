@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { biomes, ecologyLevels, salinity } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`Abiotic: temperature, water, light, soil.`,
           t`Each organism is suited to a range of each factor.`,
         ],
+        figure: biomes,
       },
       {
         title: "Salinity",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`**Stenohaline**: narrow salinity range (most marine fish).`,
           t`**Euryhaline**: wide range.`,
         ],
+        figure: salinity,
       },
     ],
     worked: {
@@ -41,6 +44,7 @@ export const c01: Concept = {
       ],
       answer: t`Euryhaline`,
     },
+    figure: ecologyLevels,
     visualSpec: t`A habitat with biotic parts (plants, animals) and abiotic parts (sun, water, soil) labelled.`,
   },
   misconceptions: [

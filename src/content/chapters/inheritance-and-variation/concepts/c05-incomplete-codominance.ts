@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`In **incomplete dominance** the heterozygote is intermediate.`,
       t`In **codominance** both alleles show fully in the heterozygote.`,
     ],
+    figure: F.dominanceKinds,
     formal: [
       {
         title: "Incomplete dominance",
+        figure: F.mirabilisCross,
         points: [
           t`*Mirabilis jalapa*: red $RR$ × white $rr$ gives pink $Rr$.`,
           t`F₂: 1 red : 2 pink : 1 white.`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Codominance",
+        figure: F.codominance,
         points: [
           t`Roan cattle show red and white hairs side by side.`,
           t`Blood group AB shows both antigens A and B.`,
@@ -33,6 +37,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.pinkByWhite,
       prompt: t`A pink *Mirabilis* is crossed with a white one. What fraction of the offspring are pink?`,
       steps: [
         t`$Rr \times rr$ gives $Rr : rr = 1 : 1$.`,

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { protonTransport, starchSugar } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`Dicots have **kidney-shaped** guard cells; grasses have **dumbbell-shaped** ones.`,
       t`*Cyperus* has **both**.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-water-relation/guard-cell-types.webp", ratio: 1.772, book: BALBHARATI_XII_BIO, fig: "Fig. 6.9", alt: "The textbook's two kinds of guard cells: A, kidney-shaped guard cells with chloroplasts around a stomatal aperture, ringed by subsidiary cells and epidermal cells; B, dumbbell-shaped guard cells of a grass with subsidiary cells beside them, between epidermal cells", marks: [mark([5.3, 2.13], 2.17, 0.44, 1), mark([5.11, 3.89], 2.04, 0.98, 1), mark([2.37, 0.36], 3.59, 0.44, 2), mark([7.76, 0.34], 3.94, 0.44, 2)] }),
     formal: [
       {
         title: "Starch–sugar theory",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`Sugar raises O.P.; water enters; guard cells become turgid: **open**.`,
           t`At night sugar turns back to **starch**; water leaves: **closed**.`,
         ],
+        figure: starchSugar,
       },
       {
         title: "Proton transport theory",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`$\ce{K+}$ ions **enter**, raising O.P.; water follows: open.`,
           t`$\ce{K+}$ leaving in the dark closes the stoma.`,
         ],
+        figure: protonTransport,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`The guard cells become flaccid.`,
       ],
       answer: t`It closes`,
+      figure: bookFigure({ src: "/figures/plant-water-relation/stoma-open-closed.webp", ratio: 1.904, book: BALBHARATI_XII_BIO, fig: "Fig. 6.8 (b)", alt: "The textbook's stoma open (left: curved guard cells around a wide stomatal pore) and closed (right: straight guard cells pressed together); labelled guard cells, stomatal pore and chloroplast", marks: [mark([5.1, 4.9], 2.32, 0.47, 2)] }),
     },
     visualSpec: t`Two kidney-shaped guard cells, flaccid and closed, then turgid and open.`,
   },

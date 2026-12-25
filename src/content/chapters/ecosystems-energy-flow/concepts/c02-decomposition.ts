@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`Its raw material is **detritus**: dead remains and faecal matter.`,
       t`**Saprotrophs** (bacteria, fungi) do most of it.`,
     ],
+    figure: bookFigure({ src: "/figures/ecosystems-energy-flow/decomposition-cycle.webp", ratio: 1.016, book: BALBHARATI_XII_BIO, fig: "Fig. 14.3", alt: "The textbook's decomposition cycle: a tree grows in the soil; a leaf falls to the ground; some is eaten by herbivores and enters the food web; some nutrients leach into soil; leaves lose form and become litter; decomposers break it down further; mineralization returns it to soil rich in organic content", marks: [mark([2.26, 4.87], 3.3, 1.8, 2), mark([1.42, 2.25], 2.8, 1.4, 3)] }),
     formal: [
       {
         title: "Steps",
+        figure: F.decompositionSteps,
         points: [
           t`**Fragmentation**: detritivores such as earthworms break detritus into small pieces.`,
           t`**Leaching**: soluble nutrients percolate into the soil and precipitate as unavailable salts.`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "Humus",
+        figure: F.humusSteps,
         points: [
           t`**Humification**: forms dark, amorphous **humus**, resistant to microbes.`,
           t`**Mineralization**: humus is slowly degraded, releasing inorganic nutrients.`,
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Waterlogging cuts oxygen.`,
       ],
       answer: t`Low temperature and oxygen`,
+      figure: F.slowDecomposition,
     },
     visualSpec: t`A leaf passing through fragmentation, leaching, catabolism, humification and mineralization.`,
   },

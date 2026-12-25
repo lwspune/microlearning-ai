@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { evilQuartet, iucnCategories, fragmentation } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`Four main causes form the **evil quartet**.`,
       t`The IUCN Red List records each species' status.`,
     ],
+    figure: evilQuartet,
     formal: [
       {
         title: "The evil quartet",
+        figure: bookFigure({ src: "/figures/biodiversity-conservation/overexploitation.webp", ratio: 0.715, book: BALBHARATI_XII_BIO, fig: "Fig. 15.3", alt: "The textbook's examples of extinction due to over-exploitation: a. the dodo bird, b. the Steller's sea cow (printed Stellar sea cow), c. the passenger pigeon", marks: [mark([7.34, 10.8], 2.72, 0.51, 2), mark([2.77, 6.56], 3.74, 0.51, 2), mark([7.73, 2.09], 4.21, 0.51, 2)] }),
         points: [
           t`**Habitat loss and fragmentation**: the prime cause.`,
           t`**Over-exploitation** of wild species.`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "IUCN categories",
+        figure: iucnCategories,
         points: [
           t`**EX** Extinct; **EW** Extinct in the Wild: survives only in captivity.`,
           t`**EN** Endangered: very high risk, after a 50–70% fall in 10 years.`,
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`That is fragmentation.`,
       ],
       answer: t`Habitat loss and fragmentation`,
+      figure: fragmentation,
     },
     visualSpec: t`Four arrows labelled habitat loss, over-exploitation, alien species and co-extinction pointing at a shrinking species count.`,
   },

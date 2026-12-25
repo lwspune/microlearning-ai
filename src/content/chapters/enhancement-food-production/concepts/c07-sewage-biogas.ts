@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c07: Concept = {
       t`It is treated in steps before release.`,
       t`Microbes can also turn wastes into fuel: **biogas**.`,
     ],
+    figure: F.sewageIdea,
     formal: [
       {
         title: "Sewage treatment",
+        figure: F.sewageSteps,
         points: [
           t`**Preliminary/primary**: screens, grit chambers and settling remove debris physically.`,
           t`**Secondary**: aerobic bacteria form **flocs** in aeration tanks, lowering BOD.`,
@@ -26,6 +29,7 @@ export const c07: Concept = {
       },
       {
         title: "Biogas",
+        figure: F.biogasPlant,
         points: [
           t`Cattle dung slurry is digested anaerobically.`,
           t`Hydrolysis, acidogenesis, then **methanogens** (*Methanobacterium*) make methane.`,

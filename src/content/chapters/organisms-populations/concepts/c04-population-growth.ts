@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { doubling, exponentialCurve, growthCurves, logisticCurve } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c04: Concept = {
           t`A **J-shaped** curve.`,
           t`Seen in bacteria on fresh agar: a doubling population after $t$ doublings is $N \times 2^t$.`,
         ],
+        figure: exponentialCurve,
       },
       {
         title: "Logistic",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`An **S-shaped** (sigmoid) curve: lag, log, then a plateau.`,
           t`Also called Verhulst-Pearl logistic growth.`,
         ],
+        figure: logisticCurve,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`$50 \times 16$.`,
       ],
       answer: t`800`,
+      figure: doubling,
     },
+    figure: growthCurves,
     visualSpec: t`A J-shaped exponential curve and an S-shaped logistic curve levelling at K, on one set of axes.`,
   },
   misconceptions: [

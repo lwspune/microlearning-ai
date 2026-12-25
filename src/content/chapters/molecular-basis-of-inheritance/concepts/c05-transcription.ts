@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`**RNA polymerase** reads the **template strand**.`,
       t`It makes mRNA, tRNA and rRNA.`,
     ],
+    figure: F.templateCoding,
     formal: [
       {
         title: "The process",
+        figure: F.transcriptionUnit,
         points: [
           t`A transcription unit: promoter, structural gene, terminator.`,
           t`Initiation: RNA polymerase binds the promoter.`,
@@ -27,6 +30,7 @@ export const c05: Concept = {
       },
       {
         title: "Processing in eukaryotes",
+        figure: F.hnrnaProcessing,
         points: [
           t`The first transcript is **hnRNA**, with exons and introns.`,
           t`**Capping**: a cap is added at the $5'$ end.`,
@@ -36,6 +40,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.splicing,
       prompt: t`An hnRNA has four exons and three introns. After splicing, what does the mRNA hold?`,
       steps: [
         t`Splicing removes introns.`,

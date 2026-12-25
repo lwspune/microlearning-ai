@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c06: Concept = {
       t`They make drinks, acids, enzymes, vitamins and medicines.`,
       t`Each product has its own microbe.`,
     ],
+    figure: F.towerFermenter,
     formal: [
       {
         title: "Drinks and acids",
+        figure: F.drinksAcids,
         points: [
           t`*Saccharomyces cerevisiae* (brewer's yeast) ferments malted **barley** to beer, and makes ethanol, wine and whisky.`,
           t`*Acetobacter aceti*: acetic acid (vinegar).`,
@@ -26,6 +29,7 @@ export const c06: Concept = {
       },
       {
         title: "Medicines and vitamins",
+        figure: F.medicines,
         points: [
           t`Penicillin: *Penicillium chrysogenum*; streptomycin: *Streptomyces griseus*; chloromycetin: ***S. venezuelae***.`,
           t`Vitamin $\ce{B12}$: *Pseudomonas denitrificans*.`,
@@ -34,6 +38,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: F.clotWorked,
       prompt: t`A heart patient has a clot in a coronary artery. Which microbial enzyme can dissolve it?`,
       steps: [
         t`Streptokinase is fibrinolytic.`,

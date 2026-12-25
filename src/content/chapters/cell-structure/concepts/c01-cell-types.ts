@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { cellKinds } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`Cells are **prokaryotic** or **eukaryotic**.`,
       t`Eukaryotic cells are plant or animal cells.`,
     ],
+    figure: cellKinds,
     formal: [
       {
         title: "Prokaryotic and eukaryotic",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`Eukaryotic: a true nucleus, membrane-bound organelles, **80S** ribosomes.`,
           t`Both have a cell membrane, DNA and ribosomes.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/prokaryotic-cell.webp", ratio: 1.436, book: BALBHARATI_XI_BIO, fig: "Fig. 5.3", alt: "The textbook's prokaryotic cell: a rod with a flagellum and pili, wrapped in a capsule or slime layer, cell wall and plasma membrane; inside, the chromosome in a nucleoid region with no nuclear membrane, ribosomes, food granules, a plasmid and the cytosol", marks: [mark([6.10, 6.35], 5.50, 0.49, 1), mark([3.01, 5.33], 1.95, 0.49, 1), mark([7.98, 1.46], 3.29, 0.49, 3)] }),
       },
       {
         title: "Plant and animal",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`Animal cells: no wall, small vacuoles, **centrioles**.`,
           t`Higher plant cells usually lack centrioles.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell: a cell wall outside the cell membrane, chloroplasts, a large central vacuole with its vacuole membrane, a nucleus with nucleolus, ER, Golgi apparatus, mitochondria, an amyloplast and crystals", marks: [mark([8.56, 7.12], 1.70, 0.42, 1), mark([8.86, 5.24], 2.14, 0.48, 1), mark([1.41, 2.11], 2.43, 0.78, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`Not all plant cells have chloroplasts.`,
       ],
       answer: t`Plant`,
+      figure: bookFigure({ src: "/figures/cell-structure/plant-cell.webp", ratio: 1.346, book: BALBHARATI_XI_BIO, fig: "Fig. 5.4", alt: "The textbook's plant cell, its cell wall and chloroplasts labelled", marks: [mark([8.56, 7.12], 1.70, 0.42, 1), mark([8.86, 5.24], 2.14, 0.48, 2)] }),
     },
     visualSpec: t`A plant cell and an animal cell side by side, the wall, plastids and vacuole marked in the plant cell.`,
   },

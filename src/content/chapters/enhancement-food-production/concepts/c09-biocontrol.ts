@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c09: Concept = {
       t`Agents include bacteria, fungi, viruses and protozoans.`,
       t`They are safer than chemical pesticides.`,
     ],
+    figure: F.biocontrolIdea,
     formal: [
       {
         title: "Against pests",
+        figure: F.pestAgents,
         points: [
           t`***Bt***: caterpillars eat its spores; the **cry protein** toxin kills them.`,
           t`*Beauveria* attacks aphids, mealy bugs and white flies; ***Nosema*** attacks grasshoppers, crickets and some caterpillars.`,
@@ -26,6 +29,7 @@ export const c09: Concept = {
       },
       {
         title: "Against diseases and weeds",
+        figure: F.weedAgents,
         points: [
           t`***Trichoderma*** inhibits soil-borne fungal pathogens.`,
           t`Mycoherbicides: *Alternaria crassa* kills **water hyacinth**.`,

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { sarcomereBands, sarcomereWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c01: Concept = {
       t`Thin **actin** and thick **myosin** filaments overlap like crossed fingers.`,
       t`Muscles work in **antagonistic pairs** with opposite actions.`,
     ],
+    figure: bookFigure({ src: "/figures/skeleton-movement/myofibril.webp", ratio: 1.31, book: BALBHARATI_XI_BIO, fig: "Fig. 10.16", alt: "The textbook's myofibril: a striped cylinder whose repeating units between Z lines are sarcomeres; one sarcomere is enlarged below to show thin and thick filaments overlapping", marks: [mark([8.68, 5.96], 2.5, 0.6, 1), mark([3.18, 4.56], 2.3, 0.6, 1), mark([2.6, 0.33], 2.0, 0.3, 2)] }),
     formal: [
       {
         title: "The sarcomere",
@@ -23,6 +26,7 @@ export const c01: Concept = {
           t`The dark **A band** holds myosin with actin; its centre is the light **H zone** with the **M line**.`,
           t`The light **I bands** contain only actin; adjacent I bands are separated by a Z line.`,
         ],
+        figure: sarcomereBands,
       },
       {
         title: "Actin and myosin",
@@ -31,6 +35,7 @@ export const c01: Concept = {
           t`At rest tropomyosin covers the **active sites**; troponin has affinity for calcium ions.`,
           t`**Myosin** (thick) is made of meromyosins; its globular heads form **cross bridges** with **ATPase** activity.`,
         ],
+        figure: bookFigure({ src: "/figures/skeleton-movement/actin.webp", ratio: 3.837, book: BALBHARATI_XI_BIO, fig: "Fig. 16.3", alt: "The textbook's actin filament: a double chain of round G actin units, with tropomyosin strands lying along it and troponin attached at intervals", marks: [mark([1.94, 0.4], 1.0, 0.35, 1), mark([2.42, 2.28], 2.3, 0.3, 1), mark([5.78, 0.4], 1.65, 0.35, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c01: Concept = {
         t`The A band has myosin with actin; the I band has actin alone.`,
       ],
       answer: t`The I band`,
+      figure: sarcomereWorked,
     },
     visualSpec: t`A sarcomere strip between two Z lines: the dark A band in the middle, light I bands at the sides, the H zone and M line at the centre.`,
   },

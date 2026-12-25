@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c04: Concept = {
       t`**CSF** cushions it and brings nutrients.`,
       t`It has a forebrain, midbrain and hindbrain.`,
     ],
+    figure: F.brainCoverings,
     formal: [
       {
         title: "Coverings",
+        figure: F.ventricles,
         points: [
           t`Dura mater (outer), arachnoid (middle), **pia mater** (inner, touching the brain).`,
           t`**Choroid plexuses** in the ventricles secrete CSF.`,
@@ -26,6 +29,7 @@ export const c04: Concept = {
       },
       {
         title: "Parts",
+        figure: F.brainSection,
         points: [
           t`Forebrain: cerebrum, its hemispheres joined by the **corpus callosum**; hypothalamus.`,
           t`Midbrain: corpora quadrigemina (visual and auditory reflexes), red nucleus (posture).`,

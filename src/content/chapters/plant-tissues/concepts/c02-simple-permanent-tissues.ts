@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`The three are **parenchyma**, **collenchyma** and **sclerenchyma**.`,
       t`They differ mainly in their cell walls.`,
     ],
+    figure: F.simpleTissues,
     formal: [
       {
         title: "Parenchyma and collenchyma",
+        figure: bookFigure({ src: "/figures/plant-tissues/parenchyma.webp", ratio: 1.562, book: BALBHARATI_XI_BIO, fig: "Fig. 8.3", alt: "The textbook's parenchyma: round living cells with thin primary cell walls, cytoplasm, a nucleus, vacuoles and many chloroplasts, with intercellular air spaces between them", marks: [mark([7.8, 0.51], 4.25, 0.51, 1), mark([8.28, 4.48], 1.61, 0.3, 1)] }),
         points: [
           t`**Parenchyma**: living cells, thin cellulose walls; it stores food and photosynthesises.`,
           t`With many chloroplasts, as in leaf mesophyll, it is **chlorenchyma**.`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "Sclerenchyma",
+        figure: bookFigure({ src: "/figures/plant-tissues/sclerenchyma.webp", ratio: 1.629, book: BALBHARATI_XI_BIO, fig: "Fig. 8.5", alt: "The textbook's sclerenchyma in transverse section, cells with thick walls joined by simple pit pairs, and a long fibre in longitudinal section with a narrow lumen and lignified thick cell wall", marks: [mark([8.84, 2.985], 1.39, 1.02, 1), mark([5.07, 0.915], 2.73, 1.02, 2), mark([8.9, 5.06], 1.47, 1.01, 2)] }),
         points: [
           t`Living when formed, **dead at maturity**; no cytoplasm.`,
           t`Walls thick by **uniform deposition of lignin**; the lumen is narrow.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`Ireland gave the Directive Principles; the USSR gave the Fundamental Duties.`,
       t`Knowing where a feature came from helps you see how it works.`,
     ],
+    figure: F.borrowedIdea,
     formal: [
       {
         title: "From Britain",
+        figure: F.parliamentarySystem,
         points: [
           t`The **parliamentary system**: a nominal head of state, with real power in a Cabinet answerable to the legislature.`,
           t`The **rule of law**: no one is above the law, and all are equal before it.`,
@@ -32,6 +35,7 @@ export const c02: Concept = {
       },
       {
         title: "From the USA",
+        figure: F.usaFeatures,
         points: [
           t`The **Fundamental Rights** of Part III follow the US Bill of Rights.`,
           t`**Judicial review**: courts can strike down a law that breaks the Constitution.`,
@@ -42,6 +46,7 @@ export const c02: Concept = {
       },
       {
         title: "Ireland, Canada and Australia",
+        figure: F.irelandCanadaAustralia,
         points: [
           t`Ireland: the **Directive Principles of State Policy** (Part IV), goals the State must follow in making laws.`,
           t`Ireland also gave the method of electing the President and the nomination of members to the Rajya Sabha.`,
@@ -53,6 +58,7 @@ export const c02: Concept = {
       },
       {
         title: "USSR, France and others",
+        figure: F.ussrFranceOthers,
         points: [
           t`The USSR: the **Fundamental Duties** of citizens, added by the 42nd Amendment (1976).`,
           t`India's Five-Year Plans, though not part of the Constitution, also followed the Soviet model.`,
@@ -64,6 +70,7 @@ export const c02: Concept = {
       },
       {
         title: "The Government of India Act, 1935",
+        figure: F.act1935Legacy,
         points: [
           t`Much of the Constitution's structure, and some of its wording, comes from this British Act.`,
           t`The **federal scheme**: law-making powers divided between the Centre and the provinces in lists.`,
@@ -74,6 +81,7 @@ export const c02: Concept = {
       },
       {
         title: "Salient features",
+        figure: F.salientFeatures,
         points: [
           t`It is a **written** constitution, the longest of any country's in the world.`,
           t`It is **partly rigid and partly flexible**: some parts change easily, others need much more.`,
@@ -85,6 +93,7 @@ export const c02: Concept = {
       },
       {
         title: "Who holds real power",
+        figure: F.realPowerFormal,
         points: [
           t`Article 53 vests the executive power of the Union in the **President**.`,
           t`Article 74 provides a **Council of Ministers**, headed by the Prime Minister, to aid and advise the President.`,
@@ -95,6 +104,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: F.realPowerWorked,
       prompt: t`Which feature of the Constitution of India shows that real executive power lies with the Council of Ministers headed by the Prime Minister: federalism, universal adult franchise, a representative legislature, or parliamentary democracy?`,
       steps: [
         t`Formally, Article 53 vests executive power in the President.`,

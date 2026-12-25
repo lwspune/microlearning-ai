@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c10: Concept = {
       t`Bolder leaders, the **Extremists**, now challenged the cautious Moderates for the lead.`,
       t`The Congress split in 1907, came together again in 1916, and demanded self-rule.`,
     ],
+    figure: F.swadeshiLadder,
     formal: [
       {
         title: "Curzon divides Bengal",
+        figure: F.bengalPartition,
         points: [
           t`Bengal then also took in Bihar and parts of Orissa, with a population of nearly eight crore.`,
           t`Lord Curzon, Viceroy from 1899 to 1905, announced its partition in July 1905.`,
@@ -72,6 +75,7 @@ export const c10: Concept = {
       },
       {
         title: "Extremists and revolutionaries",
+        figure: F.extremistsVsRevolutionaries,
         points: [
           t`Some young men, angry at the repression, turned to secret societies and bombs.`,
           t`Bengal's Anushilan Samiti was one such society; the next concept, The Revolutionaries, tells their story.`,
@@ -81,6 +85,7 @@ export const c10: Concept = {
       },
       {
         title: "Calcutta 1906 and the Muslim League",
+        figure: F.events1906,
         points: [
           t`At its Calcutta session of 1906 the Congress, under Dadabhai Naoroji, declared **swaraj** its goal.`,
           t`Here swaraj meant self-government like Britain's self-governing colonies, not yet complete independence.`,
@@ -92,6 +97,7 @@ export const c10: Concept = {
       },
       {
         title: "The split at Surat, 1907",
+        figure: F.suratSplit,
         points: [
           t`Moderates and Extremists quarrelled over the methods and the pace of the struggle.`,
           t`At the Surat session of 1907 they clashed over the president; the Moderates had chosen Rash Behari Ghosh.`,
@@ -102,6 +108,7 @@ export const c10: Concept = {
       },
       {
         title: "Repression and the annulment",
+        figure: F.repressionLadder,
         points: [
           t`The government banned meetings, gagged the press and jailed or deported leaders.`,
           t`Lajpat Rai was deported to Mandalay in Burma in 1907.`,
@@ -113,6 +120,7 @@ export const c10: Concept = {
       },
       {
         title: "Lucknow, 1916",
+        figure: F.lucknowPact,
         points: [
           t`In December 1916 the Congress and the Muslim League both met at Lucknow.`,
           t`At this session the Moderates and the Extremists came together again in the Congress.`,
@@ -133,6 +141,7 @@ export const c10: Concept = {
       },
     ],
     worked: {
+      figure: F.swadeshiOrder,
       prompt: t`Put these in order, earliest first: (a) the annulment of the partition at the Delhi Durbar; (b) the split of the Congress at Surat; (c) the founding of the Home Rule Leagues; (d) the founding of the Muslim League at Dacca.`,
       steps: [
         t`(d) The Muslim League was founded at Dacca in December 1906.`,

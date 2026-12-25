@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { flowerFigure, flowerWhorls } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c02: Concept = {
       t`Its female whorl, the **gynoecium**, is made of one or more pistils.`,
       t`Sepals (calyx) and petals (corolla) protect and attract; they make no gametes.`,
     ],
+    figure: flowerWhorls,
     formal: [
       {
         title: "Stamen and pistil",
@@ -25,6 +27,7 @@ export const c02: Concept = {
           t`A **pistil** has a **stigma**, a **style** and an **ovary**.`,
           t`The stigma collects pollen; the ovary holds the **ovules**.`,
         ],
+        figure: flowerFigure("The textbook's flower with its parts labelled: petal, sepal, anther, filament, stigma, style, ovary and ovule", { petal: 0, sepal: 0, anther: 1, filament: 1, stigma: 3, style: 3, ovary: 3, ovule: 4 }),
       },
     ],
     worked: {
@@ -34,6 +37,7 @@ export const c02: Concept = {
         t`The style lies between them.`,
       ],
       answer: t`The style`,
+      figure: flowerFigure("The textbook's flower with the pistil's parts labelled: stigma, style and ovary, the style picked out", { stigma: 1, ovary: 1, style: [2, "good"] }),
     },
     visualSpec: t`A flower that pulls apart into calyx, corolla, androecium and gynoecium.`,
   },

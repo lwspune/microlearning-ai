@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c06: Concept = {
       t`In the far south, Tamil poems called **Sangam** poems describe the **Chera**, **Chola** and **Pandya** chiefs.`,
       t`Trade flourished: Roman ships came for pepper, and the silk routes carried Chinese silk westward.`,
     ],
+    figure: F.postMauryanMap,
     formal: [
       {
         title: "After the Mauryas",
+        figure: F.afterMauryas,
         points: [
           t`After Pushyamitra Shunga overthrew the last Maurya king, the **Shungas** and then the **Kanvas** ruled Magadha.`,
           t`The **Indo-Greeks** were Greek kings who ruled the north-western subcontinent from about the second century BCE.`,
@@ -31,6 +34,7 @@ export const c06: Concept = {
       },
       {
         title: "Coins and kings",
+        figure: F.coinsPostMaurya,
         points: [
           t`Earlier **punch-marked coins** of silver and copper, used under the Mauryas too, carried stamped symbols.`,
           t`They did not carry a ruler's name or portrait.`,
@@ -41,6 +45,7 @@ export const c06: Concept = {
       },
       {
         title: "The Shakas and Rudradaman",
+        figure: F.sudarshanaLake,
         points: [
           t`The **Shakas** were a people from Central Asia who set up kingdoms in the north-west and west.`,
           t`**Rudradaman** was one of the best-known Shaka rulers; his lands included present-day Gujarat.`,
@@ -52,6 +57,7 @@ export const c06: Concept = {
       },
       {
         title: "The Kushanas",
+        figure: F.kushanaMap,
         points: [
           t`The **Kushanas** ruled Central Asia and north-west India about 2,000 years ago.`,
           t`Their two major centres of power were **Peshawar** and **Mathura**; Taxila was in their kingdom too.`,
@@ -63,6 +69,7 @@ export const c06: Concept = {
       },
       {
         title: "The Satavahanas",
+        figure: F.satavahanaMap,
         points: [
           t`The **Satavahanas** became powerful in the Deccan and western India.`,
           t`A major capital was **Pratishthana**, present-day **Paithan** in Maharashtra.`,
@@ -73,6 +80,7 @@ export const c06: Concept = {
       },
       {
         title: "Names from mothers",
+        figure: F.metronymic,
         points: [
           t`A **metronymic** is a name drawn from one's mother's name.`,
           t`Many Satavahana kings had one: Gautami-putra means 'son of Gautami'.`,
@@ -83,6 +91,7 @@ export const c06: Concept = {
       },
       {
         title: "The Sangam poems",
+        figure: F.sangamSouth,
         points: [
           t`The **Sangam** poems are early poems in **Tamil**; NCERT's Class 6 book dates them to about 2,300 years ago.`,
           t`They are called Sangam after the assemblies (sangams) of poets traditionally held in **Madurai**.`,
@@ -103,6 +112,7 @@ export const c06: Concept = {
       },
       {
         title: "Trade with the Romans",
+        figure: F.romanTrade,
         points: [
           t`South India was famous for spices, especially **pepper**, and for precious stones.`,
           t`The Romans valued pepper so much that it was called **black gold**.`,
@@ -114,6 +124,7 @@ export const c06: Concept = {
       },
       {
         title: "The silk routes",
+        figure: F.silkRoutes,
         points: [
           t`The **silk routes** carried Chinese silk **westward**, towards West Asia and Rome.`,
           t`There were several of them, over land and by sea, joining Asia with Europe and northern Africa.`,

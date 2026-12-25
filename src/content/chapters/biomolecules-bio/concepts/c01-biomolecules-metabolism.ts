@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { buildingBlocks, krebsWorked, metabolismFlow, monomersToPolymer } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`Small subunits (**monomers**) join into **macromolecules**.`,
       t`**Metabolism** is the sum of all the cell's chemical reactions.`,
     ],
+    figure: monomersToPolymer,
     formal: [
       {
         title: "Building blocks",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`Amino acids → polypeptides (proteins).`,
           t`Nucleotides → polynucleotides (nucleic acids).`,
         ],
+        figure: buildingBlocks,
       },
       {
         title: "Metabolism",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`The **metabolic pool**: a reservoir of biomolecules enzymes draw on.`,
           t`**Secondary metabolites** are not essential to the organism but useful to people: medicines, and anti-fertility pills from yam.`,
         ],
+        figure: metabolismFlow,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`It also supplies building materials to the pool.`,
       ],
       answer: t`Catabolic, feeding the metabolic pool`,
+      figure: krebsWorked,
     },
     visualSpec: t`Three columns of monomers joining into chains: sugars, amino acids and nucleotides.`,
   },

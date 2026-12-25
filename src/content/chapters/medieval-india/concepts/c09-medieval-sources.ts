@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c09: Concept = {
       t`Before printing, every book was a **manuscript**, a text copied out by hand.`,
       t`Each source shows its writer's point of view, so historians compare one source with another.`,
     ],
+    figure: F.sourcesIdea,
     formal: [
       {
         title: "Why historians read travellers",
+        figure: F.travellersEye,
         points: [
           t`Travellers noticed things that local people took for granted, such as food, dress, customs and markets.`,
           t`They wrote for readers back home, so they kept comparing what they saw with their own lands.`,
@@ -31,6 +34,7 @@ export const c09: Concept = {
       },
       {
         title: "Al-Biruni and the Kitab-ul-Hind",
+        figure: F.alBiruniLife,
         points: [
           t`**Al-Biruni** was born in 973 in Khwarizm, in present-day Uzbekistan.`,
           t`When Mahmud of Ghazni conquered Khwarizm in 1017, al-Biruni was taken to Ghazni.`,
@@ -42,6 +46,7 @@ export const c09: Concept = {
       },
       {
         title: "Al-Biruni's barriers",
+        figure: F.biruniBarriers,
         points: [
           t`Al-Biruni named barriers that made India hard for an outsider to understand.`,
           t`The first was language: Sanskrit was very different from Arabic and Persian.`,
@@ -53,6 +58,7 @@ export const c09: Concept = {
       },
       {
         title: "Ibn Battuta",
+        figure: F.ibnBattutaLife,
         points: [
           t`**Ibn Battuta** was born in Tangier, Morocco, into a family of scholars of Islamic law.`,
           t`After travelling through West Asia and beyond, he reached Sind in 1333.`,
@@ -63,6 +69,7 @@ export const c09: Concept = {
       },
       {
         title: "What Ibn Battuta described",
+        figure: F.postSystem,
         points: [
           t`He described the coconut and **paan**, the betel leaf, as strange new things.`,
           t`He described Delhi as a vast and crowded city.`,
@@ -73,6 +80,7 @@ export const c09: Concept = {
       },
       {
         title: "François Bernier",
+        figure: F.bernierLife,
         points: [
           t`**François Bernier** was a French doctor, political philosopher and historian.`,
           t`He was in the Mughal empire for twelve years, from 1656 to 1668.`,
@@ -83,6 +91,7 @@ export const c09: Concept = {
       },
       {
         title: "Bernier on land",
+        figure: F.bernierLand,
         points: [
           t`Bernier held that the Mughal emperor owned all the land, so there was no **private property** in land.`,
           t`He argued that holders who could not pass land to their children did not invest in it.`,
@@ -94,6 +103,7 @@ export const c09: Concept = {
       },
       {
         title: "Other travellers",
+        figure: F.otherTravellers,
         points: [
           t`**Marco Polo** of Venice describes the south Indian coast, reached late in the thirteenth century on his way home from China.`,
           t`Vijayanagara's visitors, such as Abdur Razzaq, Nicolo de Conti, Paes and Nuniz, are covered with that kingdom.`,
@@ -103,6 +113,7 @@ export const c09: Concept = {
       },
       {
         title: "Chroniclers of the Sultanate",
+        figure: F.sultanateChroniclers,
         points: [
           t`**Minhaj-i Siraj** wrote the **Tabaqat-i Nasiri**, a history that covers the early Delhi Sultans.`,
           t`**Ziauddin Barani** wrote the **Tarikh-i Firuz Shahi** in the reign of Firuz Shah Tughluq.`,
@@ -114,6 +125,7 @@ export const c09: Concept = {
       },
       {
         title: "Mughal chronicles",
+        figure: F.mughalChronicles,
         points: [
           t`**Babur** wrote his memoirs, the **Babur Nama**, in Turki, his mother tongue.`,
           t`**Gulbadan Begum**, Babur's daughter, wrote the **Humayun Nama** about her half-brother Humayun.`,
@@ -124,6 +136,7 @@ export const c09: Concept = {
       },
       {
         title: "Persian at court",
+        figure: F.persianCourt,
         points: [
           t`The Sultans and the Mughals used **Persian** as the language of the court and of written history.`,
           t`The Mughals' mother tongue was Turki, but Akbar chose Persian as the main language of his court.`,
@@ -135,6 +148,7 @@ export const c09: Concept = {
       },
       {
         title: "Manuscripts and the kitabkhana",
+        figure: F.kitabkhana,
         points: [
           t`Mughal manuscripts were made in the imperial **kitabkhana**, where the emperor's books were kept and new ones produced.`,
           t`Paper makers, scribes, gilders, painters and bookbinders each did part of the work.`,
@@ -163,6 +177,7 @@ export const c09: Concept = {
         t`So the historian reads the two side by side and gives most weight to what they agree on.`,
       ],
       answer: t`Barani gives the court's view in a Persian chronicle; Ibn Battuta gives an outsider's eyewitness account in Arabic. Each has a point of view, so the historian compares them.`,
+      figure: F.twoSources,
     },
     visualSpec: t`A map with a slider from the eleventh to the seventeenth century: al-Biruni's, Ibn Battuta's and Bernier's journeys light up in turn, each tagged with the ruler he met and the language he wrote in.`,
   },

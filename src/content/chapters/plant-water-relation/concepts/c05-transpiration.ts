@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { humidityGradient, transpirationFactors, transpirationUses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`Most of it is **stomatal**; a little is cuticular or lenticular.`,
       t`Curtis called it a **necessary evil**.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-water-relation/transpiration.webp", ratio: 0.783, book: BALBHARATI_XII_BIO, fig: "Fig. 6.6", alt: "The textbook's plant: roots take up water from the soil, water is drawn up the stem, veins carry it into the leaves, and water evaporates from the leaves", marks: [mark([8.11, 12.07], 3.64, 1.1, 1)] }),
     formal: [
       {
         title: "Why necessary",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`It creates transpiration pull for water and minerals.`,
           t`It cools the leaf.`,
         ],
+        figure: transpirationUses,
       },
       {
         title: "Factors",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`**High humidity** decreases it.`,
           t`Light, temperature and wind increase it.`,
         ],
+        figure: transpirationFactors,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`The vapour gradient from leaf to air falls.`,
       ],
       answer: t`The gradient is smaller`,
+      figure: humidityGradient,
     },
     visualSpec: t`A leaf section with water vapour leaving through an open stoma.`,
   },

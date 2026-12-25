@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`The **WTO** runs the rules of trade among its members and settles their trade disputes.`,
       t`India was a founding member of all three.`,
     ],
+    figure: F.worldBodies,
     formal: [
       {
         title: "The Bretton Woods Conference",
+        figure: F.brettonWoods,
         points: [
           t`In July 1944, delegates of the Allied nations met at Bretton Woods, New Hampshire, in the USA.`,
           t`The conference set up the **International Monetary Fund** (IMF).`,
@@ -32,6 +35,7 @@ export const c03: Concept = {
       },
       {
         title: "What the IMF does",
+        figure: F.imfJobs,
         points: [
           t`An **exchange rate** is the price of one currency in another, such as rupees per dollar.`,
           t`A **balance-of-payments** problem: a country cannot earn or borrow enough foreign currency to pay for its imports and debts.`,
@@ -43,6 +47,7 @@ export const c03: Concept = {
       },
       {
         title: "Special Drawing Rights",
+        figure: F.sdr,
         points: [
           t`A **reserve asset** is something a central bank holds to pay other countries, such as gold or US dollars.`,
           t`In 1969 the IMF created the **Special Drawing Right** (SDR), a reserve asset of its own.`,
@@ -53,6 +58,7 @@ export const c03: Concept = {
       },
       {
         title: "India's 1991 crisis",
+        figure: F.crisis1991,
         points: [
           t`By 1991 India's foreign exchange reserves could pay for only about two weeks of imports.`,
           t`India came close to failing to repay its foreign loans, and prices were rising fast.`,
@@ -63,6 +69,7 @@ export const c03: Concept = {
       },
       {
         title: "The World Bank Group",
+        figure: F.worldBankGroup,
         points: [
           t`The **IBRD** (1944) gives long-term loans, mainly to member governments: first to rebuild after the war, then for development.`,
           t`The **International Development Association** (IDA, 1960) gives **soft loans**, at little or no interest, and grants to the poorest countries.`,
@@ -74,6 +81,7 @@ export const c03: Concept = {
       },
       {
         title: "Twins with different jobs",
+        figure: F.twins,
         points: [
           t`The IMF looks after short-term stability: exchange rates and the balance of payments.`,
           t`The World Bank lends for long-term development: projects such as power, roads and schools.`,
@@ -83,6 +91,7 @@ export const c03: Concept = {
       },
       {
         title: "From GATT to the WTO",
+        figure: F.gattWto,
         points: [
           t`A **tariff** is a tax on imported goods.`,
           t`The **General Agreement on Tariffs and Trade** (GATT), signed in 1947, cut tariffs through rounds of talks.`,
@@ -94,6 +103,7 @@ export const c03: Concept = {
       },
       {
         title: "WTO principles",
+        figure: F.wtoPrinciples,
         points: [
           t`**Most-favoured-nation** (MFN): as a rule, a member gives every other member the best terms it gives any one.`,
           t`So a tariff cut for one member must go to all; free-trade areas and help for poorer countries are exceptions.`,
@@ -104,6 +114,7 @@ export const c03: Concept = {
       },
       {
         title: "WTO agreements",
+        figure: F.wtoAgreements,
         points: [
           t`**Intellectual property** is a right over a creation of the mind, such as an invention, a book or a brand name.`,
           t`**TRIPS** (Trade-Related Aspects of Intellectual Property Rights) sets rules on patents, copyrights and trademarks.`,
@@ -114,6 +125,7 @@ export const c03: Concept = {
       },
       {
         title: "Farm subsidy boxes",
+        figure: F.subsidyBoxes,
         points: [
           t`The Agreement on Agriculture sorts farm subsidies into coloured boxes.`,
           t`**Amber box**: support that distorts trade, such as price support; it is capped, and the cap was to come down.`,
@@ -123,6 +135,7 @@ export const c03: Concept = {
       },
     ],
     worked: {
+      figure: F.c03Worked,
       prompt: t`Country X (a) cannot pay for its imports this year; (b) wants a 25-year loan to build a power station; (c) finds that another member taxes X's goods more than it taxes the same goods from other members. To which body can X turn in each case?`,
       steps: [
         t`(a) Too little foreign currency for imports is a balance-of-payments problem: the IMF gives short-term help.`,

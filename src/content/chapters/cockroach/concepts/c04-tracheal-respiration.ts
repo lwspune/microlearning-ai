@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { gasExchange, spiracleRow } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c04: Concept = {
       t`Air enters through openings called **spiracles**.`,
       t`Air tubes carry it straight to the cells.`,
     ],
+    figure: bookFigure({ src: "/figures/cockroach/respiratory-system.webp", ratio: 1.662, book: BALBHARATI_XI_BIO, fig: "Fig. 11.12", alt: "The textbook's tracheal system: a spiracle in the chitin of the body wall opens into a trachea with chitinous lining, epithelium and lumen; it branches into small tracheae, then at a tracheole cell into tracheoles that end in tracheole fluid on a muscle fibre", marks: [mark([1.2, 1.6], 1.6, 0.5, 2), mark([7.26, 4.27], 2.08, 0.5, 3)] }),
     formal: [
       {
         title: "Air tubes",
@@ -23,6 +26,7 @@ export const c04: Concept = {
           t`**Tracheae**: about 1 mm thick, with spiral or annular chitin thickenings that stop collapse.`,
           t`**Tracheoles**: fine tubes, not lined with chitin, ending blindly in cells in a watery fluid.`,
         ],
+        figure: bookFigure({ src: "/figures/cockroach/respiratory-system.webp", ratio: 1.662, book: BALBHARATI_XI_BIO, fig: "Fig. 11.12", alt: "The textbook's tracheal system: a spiracle in the chitin of the body wall opens into a trachea with chitinous lining, epithelium and lumen; it branches into small tracheae, then at a tracheole cell into tracheoles that end in tracheole fluid on a muscle fibre", marks: [mark([1.2, 1.6], 1.6, 0.5, 1), mark([4.14, 5.68], 2.89, 0.5, 2), mark([6.69, 5.12], 1.65, 1.0, 2), mark([7.26, 4.27], 2.08, 0.5, 3), mark([8.99, 5.23], 1.7, 1.0, 3)] }),
       },
       {
         title: "Gas exchange",
@@ -31,6 +35,7 @@ export const c04: Concept = {
           t`Body fluid does not carry gases; it is only a medium for diffusion.`,
           t`Thoracic and abdominal muscle movements renew the air.`,
         ],
+        figure: gasExchange,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c04: Concept = {
         t`The other spiracles stay open.`,
       ],
       answer: t`The other spiracles admit air`,
+      figure: spiracleRow,
     },
     visualSpec: t`Spiracles along the side opening into branching tracheae and fine tracheoles.`,
   },

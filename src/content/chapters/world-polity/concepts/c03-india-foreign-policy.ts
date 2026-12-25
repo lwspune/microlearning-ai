@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`Later India tested nuclear devices, and adopted a policy of not being the first to use nuclear weapons.`,
       t`Since 1991 India has also looked east, building ties with South-East Asia.`,
     ],
+    figure: F.foreignPolicyYears,
     formal: [
       {
         title: "Article 51 and the UN",
+        figure: F.article51,
         points: [
           t`Article 51 asks the State to promote international peace and security.`,
           t`It asks for just and honourable relations between nations, and respect for international law and treaty obligations.`,
@@ -31,6 +34,7 @@ export const c03: Concept = {
       },
       {
         title: "Panchsheel, 1954",
+        figure: F.panchsheel,
         points: [
           t`**Panchsheel** means five principles: rules for peaceful relations between states.`,
           t`They were first formally set out in an agreement that India and China signed on 29 April 1954.`,
@@ -42,6 +46,7 @@ export const c03: Concept = {
       },
       {
         title: "The Cold War and non-alignment",
+        figure: F.coldWarBlocs,
         points: [
           t`After the Second World War, the **Cold War** split much of the world into two blocs.`,
           t`The US led one bloc and the Soviet Union the other, each with military alliances such as NATO and the Warsaw Pact.`,
@@ -51,6 +56,7 @@ export const c03: Concept = {
       },
       {
         title: "Bandung and the NAM",
+        figure: F.bandungNam,
         points: [
           t`In 1955 Asian and African states met at **Bandung**, in Indonesia: the Afro-Asian conference.`,
           t`Bandung's ten principles took in the five principles of Panchsheel.`,
@@ -61,6 +67,7 @@ export const c03: Concept = {
       },
       {
         title: "Wars and agreements",
+        figure: F.warsAgreements,
         points: [
           t`In 1962 China and India fought a border war; it ended when China declared a ceasefire on its own.`,
           t`After the 1965 war, India and Pakistan signed the **Tashkent Agreement** (1966), with Soviet help.`,
@@ -72,6 +79,7 @@ export const c03: Concept = {
       },
       {
         title: "Nuclear policy",
+        figure: F.nuclearPolicy,
         points: [
           t`India's first nuclear test, **Pokhran I** (1974), was called a peaceful nuclear explosion.`,
           t`After the **Pokhran II** tests (1998), India declared itself a state with nuclear weapons.`,
@@ -83,6 +91,7 @@ export const c03: Concept = {
       },
       {
         title: "Neighbours and the East",
+        figure: F.neighboursEast,
         points: [
           t`The **Gujral Doctrine** (1996 to 1997) is named after I. K. Gujral, foreign minister and then Prime Minister.`,
           t`Under it, India helps its smaller neighbours without asking for **reciprocity**: an equal favour in return.`,
@@ -94,6 +103,7 @@ export const c03: Concept = {
       },
       {
         title: "Groupings India belongs to",
+        figure: F.groupings,
         points: [
           t`**SAARC**, the South Asian Association for Regional Cooperation, was founded at Dhaka in 1985.`,
           t`SAARC's secretariat, its permanent office, is in Kathmandu.`,
@@ -113,6 +123,7 @@ export const c03: Concept = {
         t`Brazil and South Africa are on other continents, so BRICS is not a regional group.`,
       ],
       answer: t`SAARC and BIMSTEC are groups of India's region; BRICS is a group of large emerging economies on several continents.`,
+      figure: F.regionalGroups,
     },
     visualSpec: t`A timeline from 1947 to 2014: tapping each marker (Panchsheel, Bandung, NAM, the wars, the agreements, the nuclear tests, Look East, Act East) shows its year and one line.`,
   },

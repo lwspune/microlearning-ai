@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { mitosisIdea, mitosisStages, mitosisUses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`It has four stages, then cytokinesis.`,
       t`It keeps the chromosome number constant: a **homotypic** division.`,
     ],
+    figure: mitosisIdea,
     formal: [
       {
         title: "Stages",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Metaphase**: chromosomes line up on the **equatorial plate**, spindle fibres on their centromeres.`,
           t`**Anaphase**: chromatids separate and move to **opposite poles**. **Telophase**: nuclear membranes reappear; **daughter nuclei** form.`,
         ],
+        figure: mitosisStages,
       },
       {
         title: "Significance",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`Equal sharing of chromosomes and cytoplasm.`,
           t`Asexual reproduction in many organisms.`,
         ],
+        figure: mitosisUses,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`That is the metaphase plate.`,
       ],
       answer: t`Metaphase`,
+      figure: bookFigure({ src: "/figures/cell-division/metaphase.webp", ratio: 1.756, book: BALBHARATI_XI_BIO, fig: "Fig. 7.3", alt: "The textbook's metaphase: the chromosomes lined up on the metaphase plate across the middle of the cell, spindle fibres running from the two poles to their centromeres", marks: [mark([8.14, 5.44], 3.57, 0.57, 2)] }),
     },
     visualSpec: t`Four cells in a row: prophase, metaphase, anaphase and telophase.`,
   },

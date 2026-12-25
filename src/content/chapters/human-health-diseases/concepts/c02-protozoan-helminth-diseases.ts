@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { amoebiasisFilariasis, protozoanWormIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Many are carried by mosquitoes.`,
       t`Others spread through dirty food and water.`,
     ],
+    figure: protozoanWormIdea,
     formal: [
       {
         title: "Malaria",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`A female *Anopheles* injects **sporozoites**, the infective stage.`,
           t`In liver cells and RBCs, **schizonts** divide into merozoites, which burst the RBCs.`,
         ],
+        figure: bookFigure({ src: "/figures/human-health-diseases/plasmodium-cycle.webp", ratio: 1.642, book: BALBHARATI_XII_BIO, fig: "Fig. 10.5", alt: "The textbook's life cycle of Plasmodium. In the mosquito: microgamete and macrogamete, zygote, ookinete in the mosquito midgut, oocyst, bursting oocyst and sporozoites to the salivary gland. In the human: through the skin to the hepatic cell, hypnozoite, mature schizont, merozoites, then erythrocyte, trophozoite, erythrocytic schizont, ruptured erythrocyte, newly infected erythrocyte and gametocyte", marks: [mark([1.46, 4.985], 1.81, 0.54, 2), mark([8.94, 4.12], 1.58, 0.23, 3), mark([6.0, 3.73], 1.11, 0.23, 3), mark([5.76, 1.945], 1.12, 0.54, 3)] }),
       },
       {
         title: "Amoebiasis and filariasis",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`**Filariasis** (elephantiasis): *Wuchereria bancrofti*, carried by the female **Culex**.`,
           t`The worms block lymph vessels, and limbs swell.`,
         ],
+        figure: amoebiasisFilariasis,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`Each burst releases toxins that cause fever.`,
       ],
       answer: t`Synchronized bursting of RBCs`,
+      figure: bookFigure({ src: "/figures/human-health-diseases/plasmodium-human.webp", ratio: 0.861, book: BALBHARATI_XII_BIO, fig: "Fig. 10.5", alt: "The textbook's cycle in the human: hepatic cell, mature schizont and merozoites; merozoites enter erythrocytes, which become trophozoites and erythrocytic schizonts; the ruptured erythrocyte frees merozoites again; some form gametocytes", marks: [mark([1.83, 3.735], 2.15, 1.04, 1), mark([8.48, 3.36], 2.35, 1.03, 1)] }),
     },
     visualSpec: t`The malaria cycle: mosquito bite, liver, red blood cells bursting, back to a mosquito.`,
   },

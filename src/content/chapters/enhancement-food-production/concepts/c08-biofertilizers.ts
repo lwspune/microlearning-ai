@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c08: Concept = {
       t`Most fix nitrogen.`,
       t`They are cheaper and cleaner than chemical fertilizers.`,
     ],
+    figure: F.rootNodules,
     formal: [
       {
         title: "Nitrogen fixers",
+        figure: F.azollaLeaf,
         points: [
           t`Symbiotic: ***Rhizobium*** in legume root nodules.`,
           t`Free-living aerobic: ***Azotobacter***, *Beijerinckia*; anaerobic: ***Rhodospirillum***.`,
@@ -26,6 +29,7 @@ export const c08: Concept = {
       },
       {
         title: "Fungi",
+        figure: F.mycorrhiza,
         points: [
           t`**Mycorrhiza**: a fungus in symbiosis with the roots of higher plants.`,
           t`Ecto- and endomycorrhiza.`,
@@ -34,6 +38,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.nitrogenFixerWorked,
       prompt: t`A farmer grows wheat, a non-legume. Which bacterial biofertilizer suits it?`,
       steps: [
         t`*Rhizobium* needs legume roots.`,

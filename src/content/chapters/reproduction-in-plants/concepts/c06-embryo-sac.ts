@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 
 const t = String.raw;
 
@@ -16,6 +17,7 @@ export const c06: Concept = {
       t`Walls form around six of them; two stay together in the middle.`,
       t`So the mature embryo sac has **7 cells** and **8 nuclei**, all haploid until the two polar nuclei fuse.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-plants/embryo-sac-development.webp", ratio: 1.235, book: BALBHARATI_XII_BIO, fig: "Fig. 1.7", alt: "The textbook's development of the female gametophyte: the haploid megaspore grows, nourished by the nucellus; three mitoses give 2, 4 and 8 nuclei; the mature embryo sac has three antipodal cells, two polar nuclei, the egg and two synergids; then the polar nuclei fuse", marks: [mark([4.29, 5.98], 1.88, 1.11, 1), mark([8.2, 6.08], 1.59, 0.33, 2), mark([9.07, 2.34], 1.76, 0.33, 2), mark([5.71, 0.76], 1.84, 0.33, 2), mark([3.82, 3.595], 2.08, 0.72, 3), mark([2.27, 2.375], 1.42, 0.72, 3), mark([0.61, 1.305], 1.13, 0.72, 4)] }),
     formal: [
       {
         title: "Its cells",
@@ -26,6 +28,7 @@ export const c06: Concept = {
           t`In the middle, the **central cell** with two **polar nuclei**.`,
           t`The polar nuclei fuse into the diploid **secondary nucleus**.`,
         ],
+        figure: bookFigure({ src: "/figures/reproduction-in-plants/embryo-sac.webp", ratio: 1.049, book: BALBHARATI_XII_BIO, fig: "Fig. 1.7", alt: "The textbook's mature embryo sac: three antipodal cells at one end, two polar nuclei in the middle, and the egg with two synergids at the other end", marks: [mark([3.57, 2.965], 2.77, 2.62, 1), mark([2.61, 0.67], 4.7, 0.77, 1), mark([7.06, 8.535], 4.94, 1.7, 3), mark([3.36, 5.63], 3.38, 1.69, 4)] }),
       },
     ],
     worked: {

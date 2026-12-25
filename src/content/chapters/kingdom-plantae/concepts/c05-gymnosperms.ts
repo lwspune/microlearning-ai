@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure } from "../../../../figures/book.ts";
+import { nakedSeed, recordGymnosperms } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c05: Concept = {
       t`Their seeds are **naked**, borne on megasporophylls.`,
       t`There is no ovary and no fruit.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/megasporophyll.webp", ratio: 0.630, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 e", alt: "The textbook's photo of a Cycas megasporophyll: a feathery, leaf-like structure with large naked seeds attached along its lower stalk" }),
     formal: [
       {
         title: "Record plants",
@@ -23,6 +26,7 @@ export const c05: Concept = {
           t`***Taxodium mucronatum***: famous for girth, about 125 ft.`,
           t`***Zamia pygmaea***: smallest, about 25 cm. ***Ginkgo biloba***: a living fossil.`,
         ],
+        figure: recordGymnosperms,
       },
       {
         title: "Features",
@@ -31,6 +35,7 @@ export const c05: Concept = {
           t`Pollen reaches the egg through a pollen tube.`,
           t`Examples: *Cycas*, *Pinus*.`,
         ],
+        figure: bookFigure({ src: "/figures/kingdom-plantae/cycas-plant.webp", ratio: 0.788, book: BALBHARATI_XI_BIO, fig: "Fig. 3.7 a", alt: "The textbook's photo of a Cycas plant: a woody, unbranched stem crowned by green foliage leaves" }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c05: Concept = {
         t`A gymnosperm seed lies exposed.`,
       ],
       answer: t`It is naked, not enclosed`,
+      figure: nakedSeed,
     },
     visualSpec: t`A pine cone scale with two naked seeds on it.`,
   },

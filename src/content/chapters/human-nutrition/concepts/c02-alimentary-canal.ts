@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { digestiveSystem, peristalsis } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c02: Concept = {
       t`Muscle waves push food; sphincters let it pass one way.`,
       t`The wall's inner layer, the **mucosa**, makes and protects.`,
     ],
+    figure: digestiveSystem,
     formal: [
       {
         title: "Oesophagus and intestine",
@@ -23,6 +26,7 @@ export const c02: Concept = {
           t`**Peristalsis**: rhythmic waves of longitudinal and circular muscles push the food; mucus lubricates it.`,
           t`The **gastro-oesophageal (cardiac) sphincter** prevents back flow; **mesenteries** hold the intestine's coils.`,
         ],
+        figure: peristalsis,
       },
       {
         title: "Stomach wall",
@@ -31,6 +35,7 @@ export const c02: Concept = {
           t`Chief cells secrete pepsinogen; parietal cells secrete $\ce{HCl}$ and intrinsic factor.`,
           t`Mucus of goblet cells protects the lining from $\ce{HCl}$; the mucosa absorbs very little.`,
         ],
+        figure: bookFigure({ src: "/figures/human-nutrition/gut-wall.webp", ratio: 1.552, book: BALBHARATI_XI_BIO, fig: "Fig. 14.3", alt: "The textbook's wall of the alimentary canal in section: serosa outside, then the longitudinal and circular muscle layers, the submucosa with a blood vessel, and the folded glandular epithelium of the mucosa innermost", marks: [mark([8.5, 4.195], 2.44, 1.53, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c02: Concept = {
         t`It lets food in and prevents back flow.`,
       ],
       answer: t`The gastro-oesophageal (cardiac) sphincter`,
+      figure: bookFigure({ src: "/figures/human-nutrition/stomach.webp", ratio: 1.469, book: BALBHARATI_XI_BIO, fig: "Fig. 14.2", alt: "The textbook's stomach: the oesophagus enters at the gastroesophageal junction beside the cardia; the fundus, the body, the lesser and greater curvatures, and the pylorus opening into the duodenum", marks: [mark([3.4, 5.98], 3.26, 0.98, 1), mark([8.33, 6.38], 2.25, 0.48, 1)] }),
     },
     visualSpec: t`A cross-section of the stomach wall with the folded mucosa (rugae) as the innermost layer.`,
   },

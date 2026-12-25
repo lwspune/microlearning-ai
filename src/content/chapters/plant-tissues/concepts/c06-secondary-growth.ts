@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c06: Concept = {
       t`It is seen in dicots and gymnosperms.`,
       t`It is made by lateral meristems.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-tissues/secondary-growth.webp", ratio: 1.326, book: BALBHARATI_XI_BIO, fig: "Fig. 8.13", alt: "The textbook's dicot stem before and after secondary growth: a young stem with a ring of bundles, then an older stem with a vascular cambium ring, a wide band of secondary xylem, secondary phloem, cork cambium, cork and bark", marks: [mark([4.67, 6.46], 1.96, 0.96, 1), mark([6.43, 0.59], 1.96, 0.96, 1), mark([3.91, 2.16], 1.75, 0.7, 3)] }),
     formal: [
       {
         title: "Cambial ring",
+        figure: F.cambialRing,
         points: [
           t`**Intrafascicular cambium** lies between primary xylem and phloem.`,
           t`Medullary ray cells divide again (**dedifferentiation**): **interfascicular cambium**.`,
@@ -26,6 +30,7 @@ export const c06: Concept = {
       },
       {
         title: "Roots and monocots",
+        figure: bookFigure({ src: "/figures/plant-tissues/monocot-stem.webp", ratio: 1.638, book: BALBHARATI_XI_BIO, fig: "Fig. 8.17", alt: "The textbook's monocot stem in section: epidermis, hypodermis, and many vascular bundles scattered through the ground tissue", marks: [mark([8.28, 4.18], 3.28, 0.54, 2), mark([8.15, 2.95], 2.71, 0.54, 2)] }),
         points: [
           t`In dicot roots, **conjunctive parenchyma** becomes the cambium.`,
           t`Monocot bundles are closed and scattered: no ring, no secondary growth.`,
@@ -34,6 +39,7 @@ export const c06: Concept = {
       },
     ],
     worked: {
+      figure: bookFigure({ src: "/figures/plant-tissues/secondary-growth.webp", ratio: 1.326, book: BALBHARATI_XI_BIO, fig: "Fig. 8.13", alt: "The textbook's dicot stem after secondary growth: secondary xylem inside the vascular cambium and secondary phloem outside it", marks: [mark([4.67, 6.46], 1.96, 0.96, 2)] }),
       prompt: t`The cambial ring cuts off a cell towards the outside. What does it become?`,
       steps: [
         t`Outer side faces the periphery.`,

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { nucleolusChain } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c06: Concept = {
       t`It is bounded by a double **nuclear envelope**.`,
       t`Inside are nucleoplasm, chromatin and the nucleolus.`,
     ],
+    figure: bookFigure({ src: "/figures/cell-structure/nucleus.webp", ratio: 1.969, book: BALBHARATI_XI_BIO, fig: "Fig. 5.15", alt: "The textbook's nucleus cut open: a nuclear membrane with nuclear pores around the nucleoplasm, and a dark nucleolus inside", marks: [mark([8.83, 4.49], 1.97, 1.00, 2), mark([1.84, 4.60], 2.43, 0.48, 3), mark([1.07, 2.66], 1.77, 0.48, 3)] }),
     formal: [
       {
         title: "Parts",
@@ -23,6 +26,7 @@ export const c06: Concept = {
           t`**Nucleoplasm** (karyolymph): nucleic acids, proteins, salts.`,
           t`**Chromatin**: DNA with histone and non-histone proteins.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/nucleus-ultrastructure.webp", ratio: 1.36, book: BALBHARATI_XI_BIO, fig: "Fig. 5.16", alt: "The textbook's ultrastructure of the nucleus: outer and inner nuclear membranes with the perinuclear space and nuclear pores, chromatin threads with heterochromatin and chromocentres in the karyolymph, a karyosome and a nucleolus", marks: [mark([4.76, 7.02], 4.60, 0.50, 1), mark([8.11, 6.31], 2.50, 1.04, 1), mark([8.43, 5.14], 1.55, 1.04, 1), mark([1.37, 0.82], 2.39, 0.50, 2), mark([8.62, 1.85], 2.05, 1.04, 3)] }),
       },
       {
         title: "Nucleolus",
@@ -31,6 +35,7 @@ export const c06: Concept = {
           t`Made of **rRNA and ribosomal proteins**.`,
           t`Site of **ribosome biogenesis**; the subunits leave the nucleus and join into ribosomes in the cytoplasm.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/nucleus-ultrastructure.webp", ratio: 1.36, book: BALBHARATI_XI_BIO, fig: "Fig. 5.16", alt: "The textbook's ultrastructure of the nucleus, its nucleolus labelled: a dotted body lying free in the nucleus with no membrane round it", marks: [mark([1.52, 6.14], 1.81, 0.50, 1)] }),
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c06: Concept = {
         t`Without ribosomes, protein synthesis stops.`,
       ],
       answer: t`Ribosome and protein production`,
+      figure: nucleolusChain,
     },
     visualSpec: t`A nucleus with its pored envelope joined to ER, chromatin threads and a dark nucleolus.`,
   },

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`Different leaders had different jobs: one moved its aims, one presided, one chaired the drafting.`,
       t`Two dates matter most: 26 November 1949, when it was adopted, and 26 January 1950, when it came into force.`,
     ],
+    figure: F.assemblyIdea,
     formal: [
       {
         title: "Company rule to Crown rule",
+        figure: F.companyActs,
         points: [
           t`The **East India Company**, a British trading company, ruled much of India; Britain's Parliament passed Acts to control it.`,
           t`The **Regulating Act of 1773**, the first of these, set up a Supreme Court at Calcutta. It opened in 1774.`,
@@ -31,6 +34,7 @@ export const c01: Concept = {
       },
       {
         title: "The 1935 Act and the Assembly",
+        figure: F.assembly1946,
         points: [
           t`The **Government of India Act, 1935** planned an All-India Federation and gave the provinces **autonomy**: elected ministries ran their own subjects.`,
           t`The **Constituent Assembly** was formed in 1946 under the Cabinet Mission Plan.`,
@@ -41,6 +45,7 @@ export const c01: Concept = {
       },
       {
         title: "Who did what",
+        figure: F.whoDidWhat,
         points: [
           t`**Rajendra Prasad** was elected the Assembly's permanent president on 11 December 1946.`,
           t`**Jawaharlal Nehru** moved the **Objectives Resolution**, a statement of the Constitution's aims, on 13 December 1946.`,
@@ -52,6 +57,7 @@ export const c01: Concept = {
       },
       {
         title: "Flag, debate and signing",
+        figure: F.flagDebateSigning,
         points: [
           t`On 22 July 1947, on a resolution moved by Nehru, the Assembly adopted the **national flag**.`,
           t`To frame the Constitution, the Assembly held 11 sessions (165 days of sittings) over about 2 years, 11 months and 18 days.`,
@@ -62,6 +68,7 @@ export const c01: Concept = {
       },
       {
         title: "Adopted, then in force",
+        figure: F.adoptedInForce,
         points: [
           t`**Adopted** means passed as final; **in force** means it starts to work as law.`,
           t`Some provisions, such as those on citizenship and elections, took effect on 26 November 1949 itself.`,
@@ -72,6 +79,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.assemblyDuration,
       prompt: t`The Constituent Assembly took about 2 years, 11 months and 18 days to frame the Constitution. Between which two events is this time counted?`,
       steps: [
         t`The work began when the Assembly first met, on 9 December 1946.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`**Martin Luther**'s protest split the Western Church; this movement is called the **Reformation**.`,
       t`Sailors found sea routes to India and the Americas, and astronomers put the Sun at the centre.`,
     ],
+    figure: F.renaissanceIdea,
     formal: [
       {
         title: "Rebirth in Italian cities",
+        figure: F.italianCities,
         points: [
           t`**Renaissance** means 'rebirth': a revival of interest in the learning and art of ancient Greece and Rome.`,
           t`It began in the city-states of Italy, such as Florence and Venice, from the fourteenth century.`,
@@ -32,6 +35,7 @@ export const c01: Concept = {
       },
       {
         title: "Humanism",
+        figure: F.humanities,
         points: [
           t`The **humanities** were grammar, rhetoric, poetry, history and moral philosophy; scholars of them were called **humanists**.`,
           t`Humanists read ancient Greek and Roman authors closely and wanted to learn from them.`,
@@ -43,6 +47,7 @@ export const c01: Concept = {
       },
       {
         title: "Writers of the age",
+        figure: F.writers,
         points: [
           t`**Dante**, a poet of Florence and a forerunner of the Renaissance, wrote the **Divine Comedy**.`,
           t`He wrote it in Italian, the language people spoke, rather than in Latin.`,
@@ -53,6 +58,7 @@ export const c01: Concept = {
       },
       {
         title: "Artists",
+        figure: F.artists,
         points: [
           t`Renaissance artists aimed at **realism**: showing people and things as they really look.`,
           t`They studied the human body, and used **perspective**, which makes a flat picture look deep.`,
@@ -64,6 +70,7 @@ export const c01: Concept = {
       },
       {
         title: "Constantinople and printing",
+        figure: F.constantinoplePrinting,
         points: [
           t`In 1453 the **Ottoman Turks** captured **Constantinople**, the capital of the Byzantine Empire.`,
           t`Some Greek scholars moved west to Italy, and this is often said to have helped the study of Greek.`,
@@ -75,6 +82,7 @@ export const c01: Concept = {
       },
       {
         title: "Luther and the Reformation",
+        figure: F.reformation,
         points: [
           t`An **indulgence** was a document sold by the Church, said to free the buyer from punishment for sins.`,
           t`In 1517 **Martin Luther**, a German monk, wrote his **Ninety-five Theses** against the sale of indulgences.`,
@@ -86,6 +94,7 @@ export const c01: Concept = {
       },
       {
         title: "England and the Catholic reply",
+        figure: F.catholicReply,
         points: [
           t`In the 1530s **Henry VIII** broke with the Pope and made the king head of the **Church of England**.`,
           t`Thomas More refused to accept the king as head of the Church, and was executed.`,
@@ -97,6 +106,7 @@ export const c01: Concept = {
       },
       {
         title: "The new astronomy",
+        figure: F.astronomy,
         points: [
           t`The Church taught the old Greek view that the Earth stood still at the centre of the universe.`,
           t`**Copernicus**, a Polish astronomer, put the Sun at the centre, with the Earth and planets moving round it.`,
@@ -108,6 +118,7 @@ export const c01: Concept = {
       },
       {
         title: "Portugal sails round Africa",
+        figure: F.portugalRoute,
         points: [
           t`Europeans wanted a sea route to the spices and other riches of Asia.`,
           t`Prince **Henry the Navigator** of Portugal sponsored voyages down the west coast of Africa.`,
@@ -118,6 +129,7 @@ export const c01: Concept = {
       },
       {
         title: "Spain sails west",
+        figure: F.spainWest,
         points: [
           t`**Christopher Columbus**, from Genoa, sailed west across the Atlantic for Spain in 1492.`,
           t`He reached islands in the Caribbean, believing he had reached Asia; he never reached India.`,
@@ -128,6 +140,7 @@ export const c01: Concept = {
       },
       {
         title: "Round the world, and conquest",
+        figure: F.roundTheWorld,
         points: [
           t`**Ferdinand Magellan**, a Portuguese sailing for Spain, set out west in 1519.`,
           t`He crossed the ocean he named the Pacific, and was killed in the Philippines in 1521.`,
@@ -147,6 +160,7 @@ export const c01: Concept = {
         t`(d) **Michelangelo** painted the Sistine Chapel ceiling; he also carved the statue David.`,
       ],
       answer: t`(a) Dante, (b) Machiavelli, (c) Thomas More, (d) Michelangelo.`,
+      figure: F.renaissanceWorked,
     },
     visualSpec: t`A timeline from Petrarch to Newton beside a world map; tapping a voyage traces its route, and tapping a name shows the person's work.`,
   },

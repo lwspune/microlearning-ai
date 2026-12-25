@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { asexualMethods, asexualVsSexual } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c01: Concept = {
       t`Only mitosis is involved, so the offspring are genetically identical.`,
       t`It is common in simple animals: protozoa, sponges, cnidarians.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-animals/hydra-budding.webp", ratio: 1.491, book: BALBHARATI_XII_BIO, fig: "Fig. 2.2", alt: "The textbook's budding in Hydra: a bud, a developing bud and a fully mature bud on the parent, then the young Hydra separates", marks: [mark([1.19, 1.17], 0.89, 0.47, 1), mark([9.0, 0.86], 1.8, 1.49, 2)] }),
     formal: [
       {
         title: "Methods",
+        figure: asexualMethods,
         points: [
           t`**Binary fission**: the parent splits into two, as in *Amoeba*.`,
           t`**Budding**: an outgrowth grows into a new animal, as in *Hydra*.`,
@@ -27,6 +31,7 @@ export const c01: Concept = {
       },
       {
         title: "Versus sexual reproduction",
+        figure: asexualVsSexual,
         points: [
           t`Sexual reproduction needs meiosis and the fusion of gametes.`,
           t`So sexual offspring vary; asexual ones do not.`,
@@ -35,6 +40,7 @@ export const c01: Concept = {
     ],
     worked: {
       prompt: t`A planarian is cut into three pieces and each grows into a whole worm. What kind of reproduction is this?`,
+      figure: bookFigure({ src: "/figures/reproduction-in-animals/planaria.webp", ratio: 1.704, book: BALBHARATI_XII_BIO, fig: "p. 19", alt: "The textbook's planarian cut across the middle: each of the two pieces grows the missing part and becomes a whole worm" }),
       steps: [
         t`One parent, no gametes.`,
         t`Pieces regrow into whole animals: fragmentation, with regeneration of lost parts.`,

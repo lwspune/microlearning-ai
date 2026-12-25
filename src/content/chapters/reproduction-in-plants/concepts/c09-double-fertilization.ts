@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { ploidyTable, twoFusions } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c09: Concept = {
       t`In flowering plants **both** male gametes fuse: **double fertilization**.`,
       t`It was discovered by Nawaschin in *Lilium* and *Fritillaria*.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-plants/double-fertilization.webp", ratio: 1.235, book: BALBHARATI_XII_BIO, fig: "Fig. 1.13", alt: "The textbook's double fertilization: a pollen grain on the stigma grows a pollen tube down the style into the ovule through the micropyle; one male gamete fuses with the egg (syngamy), the other with the secondary nucleus (triple fusion); synergids beside the egg", marks: [mark([8.36, 5.85], 2.26, 0.47, 1), mark([8.71, 1.435], 2.38, 1.6, 3), mark([2.2, 6.185], 4.08, 1.61, 3)] }),
     formal: [
       {
         title: "The two fusions",
@@ -25,6 +28,7 @@ export const c09: Concept = {
           t`**Triple fusion**: the other + secondary nucleus → **primary endosperm nucleus** ($3n$).`,
           t`So one ovule uses both gametes of one pollen grain.`,
         ],
+        figure: twoFusions,
       },
       {
         title: "Ploidy",
@@ -33,6 +37,7 @@ export const c09: Concept = {
           t`Endosperm: $3n$, so with $2n = 16$ it has 24.`,
           t`Egg, synergids, antipodals: $n$.`,
         ],
+        figure: ploidyTable,
       },
     ],
     worked: {

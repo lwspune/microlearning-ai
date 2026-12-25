@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c09: Concept = {
       t`Humans are XX (female) and XY (male).`,
       t`The male is **heterogametic**: half his sperms carry X, half Y.`,
     ],
+    figure: F.humanSex,
     formal: [
       {
         title: "Other systems",
+        figure: F.sexSystems,
         points: [
           t`XX–XO: grasshoppers; the male has one X (XO).`,
           t`ZW–ZZ: birds; the female is ZW.`,
@@ -28,6 +31,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: F.birdSex,
       prompt: t`In birds, which parent decides the sex of the chick?`,
       steps: [
         t`Females are ZW, males ZZ.`,

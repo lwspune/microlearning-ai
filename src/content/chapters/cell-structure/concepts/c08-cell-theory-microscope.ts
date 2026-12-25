@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { cellFromCell, cellTimeline, compoundLenses, microscopeParts, microscopeTable, schleidenSchwann } from "../figures.ts";
 
 const t = String.raw;
 
@@ -16,6 +18,7 @@ export const c08: Concept = {
       t`A **microscope** uses lenses to make a tiny object look much larger.`,
       t`The **cell theory** sums up two findings: what living things are made of, and where cells come from.`,
     ],
+    figure: cellTimeline,
     formal: [
       {
         title: "Discovering the cell",
@@ -26,6 +29,7 @@ export const c08: Concept = {
           t`He was the first to see and describe **live cells**, and he saw bacteria in scrapings from his teeth.`,
           t`**Robert Brown** discovered the **nucleus** in 1831.`,
         ],
+        figure: bookFigure({ src: "/figures/cell-structure/leeuwenhoek-microscope.webp", ratio: 1.932, book: BALBHARATI_XI_BIO, fig: "Fig. 5.1", alt: "The textbook's Leeuwenhoek microscope of the late 1600s: a small flat metal plate holding a single lens, with a screw to bring the specimen into place", marks: [mark([8.14, 4.01], 3.26, 1.96, 3)] }),
       },
       {
         title: "Schleiden and Schwann",
@@ -37,6 +41,7 @@ export const c08: Concept = {
           t`Together, Schleiden and Schwann formulated the **cell theory**.`,
           t`Their theory did not explain how new cells are formed.`,
         ],
+        figure: schleidenSchwann,
       },
       {
         title: "Virchow and the modern theory",
@@ -48,6 +53,7 @@ export const c08: Concept = {
           t`Second: all cells arise from pre-existing cells.`,
           t`So no cell forms from non-living matter, and no old cell turns into a new one.`,
         ],
+        figure: cellFromCell,
       },
       {
         title: "Lenses and magnification",
@@ -58,6 +64,7 @@ export const c08: Concept = {
           t`So the powers multiply: total magnification is eyepiece power times objective power.`,
           t`A $10\times$ eyepiece with a $10\times$ objective gives $100\times$.`,
         ],
+        figure: compoundLenses("A compound microscope as a light path from the bottom up: specimen, objective 10×, which enlarges first and forms an enlarged image, eyepiece 10×, which enlarges again, then the eye; beside it, 10 × 10 = 100×", 10, 10, { lenses: 1, objective: 2, eyepiece: 3, total: 5 }),
       },
       {
         title: "Other parts",
@@ -68,6 +75,7 @@ export const c08: Concept = {
           t`The **coarse adjustment** knob focuses roughly; the **fine adjustment** knob gives the sharp focus.`,
           t`The retina belongs to the eye, not the microscope: a common trick option.`,
         ],
+        figure: microscopeParts,
       },
       {
         title: "Light and electron microscopes",
@@ -78,6 +86,7 @@ export const c08: Concept = {
           t`It shows far finer detail, such as ribosomes and the layers of membranes.`,
           t`Its specimens are dead, because they must sit in a vacuum.`,
         ],
+        figure: microscopeTable,
       },
     ],
     worked: {
@@ -88,6 +97,7 @@ export const c08: Concept = {
         t`So the powers multiply: $10 \times 100 = 1000$.`,
       ],
       answer: t`$1000\times$; the objective enlarges the specimen first.`,
+      figure: compoundLenses("A compound microscope as a light path from the bottom up: specimen, objective 100×, which enlarges first and forms an enlarged image, eyepiece 10×, which enlarges again, then the eye; beside it, 10 × 100 = 1000×", 10, 100, { lenses: 0, objective: 1, eyepiece: 2, total: 3 }),
     },
     visualSpec: t`A timeline from Hooke (1665) to Virchow (1855); tapping each name shows what he saw or said.`,
   },

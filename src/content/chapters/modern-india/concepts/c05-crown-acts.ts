@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c05: Concept = {
       t`At first Indians were **nominated** (picked by the government); later some were **elected** (chosen by voters).`,
       t`Each Act gave Indians a little more say, until the Indian Independence Act of 1947.`,
     ],
+    figure: F.viceroyCouncils,
     formal: [
       {
         title: "1861: Indians join the council",
@@ -52,6 +54,7 @@ export const c05: Concept = {
       },
       {
         title: "The Morley–Minto reforms (1909)",
+        figure: F.separateElectorate,
         points: [
           t`The **Indian Councils Act 1909** is named after John Morley, the Secretary of State, and Lord Minto, the Viceroy.`,
           t`It enlarged the councils: the central one's additional members grew from 16 to 60.`,
@@ -63,6 +66,7 @@ export const c05: Concept = {
       },
       {
         title: "The Montagu–Chelmsford reforms (1919)",
+        figure: F.dyarchyTree,
         points: [
           t`In August 1917 Edwin Montagu, the Secretary of State, announced the goal of **responsible government** for India.`,
           t`Responsible government means ministers who answer to an elected legislature.`,
@@ -74,6 +78,7 @@ export const c05: Concept = {
       },
       {
         title: "Dyarchy in the provinces",
+        figure: F.dyarchyTable,
         points: [
           t`Transferred subjects, such as education, health and local government, went to ministers answerable to the legislature.`,
           t`Reserved subjects, such as police, law and order, and land revenue, stayed with the Governor and his executive council.`,
@@ -94,6 +99,7 @@ export const c05: Concept = {
       },
       {
         title: "The Government of India Act 1935",
+        figure: F.threeLists,
         points: [
           t`The **Government of India Act 1935** planned an **All-India Federation** of the provinces and the princely states.`,
           t`The Federation needed the princes to join; they did not, so it never came into being.`,
@@ -116,6 +122,7 @@ export const c05: Concept = {
       },
       {
         title: "The Indian Independence Act 1947",
+        figure: F.twoDominions1947,
         points: [
           t`The **Indian Independence Act 1947** was based on the Mountbatten plan of June 1947.`,
           t`From 15 August 1947 it made two independent dominions, India and Pakistan.`,
@@ -127,6 +134,7 @@ export const c05: Concept = {
       },
       {
         title: "Six Acts at a glance",
+        figure: F.sixActs,
         points: [
           t`1861: Indians nominated to the Viceroy's council for making laws.`,
           t`1892: indirect election, without the word; the budget could be discussed.`,
@@ -138,6 +146,7 @@ export const c05: Concept = {
       },
     ],
     worked: {
+      figure: F.crownActsOrder,
       prompt: t`Put these in order, earliest first: (a) dyarchy in the provinces; (b) Indians first nominated to the Viceroy's council for making laws; (c) a Federal Court begins work; (d) indirect election, with the word 'election' avoided.`,
       steps: [
         t`Indians were first nominated under the Indian Councils Act 1861: (b).`,

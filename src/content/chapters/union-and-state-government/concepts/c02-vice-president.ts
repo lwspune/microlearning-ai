@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c02: Concept = {
       t`Removal is easier than the President's impeachment: the Rajya Sabha starts it and the Lok Sabha agrees.`,
       t`The US Vice-President also presides over the US Senate, but becomes President on a vacancy; India's only acts as President.`,
     ],
+    figure: F.vpRoles,
     formal: [
       {
         title: "Electing the Vice-President",
+        figure: F.vpElection,
         points: [
           t`Article 66: an **electoral college** (a body of voters for one election) of all members of both Houses elects the Vice-President.`,
           t`Nominated members of Parliament vote too, along with the elected members.`,
@@ -51,6 +54,7 @@ export const c02: Concept = {
       },
       {
         title: "Removal: Article 67(b)",
+        figure: F.vpRemoval,
         points: [
           t`A resolution to remove the Vice-President can be moved only in the Rajya Sabha.`,
           t`At least 14 days' notice must be given before it is moved.`,
@@ -62,6 +66,7 @@ export const c02: Concept = {
       },
       {
         title: "Chairman of the Rajya Sabha",
+        figure: F.vpChairman,
         points: [
           t`Article 64: the Vice-President is **ex officio** Chairman of the Rajya Sabha: Chairman because of holding the office.`,
           t`The Chairman presides over the Rajya Sabha but is not one of its members.`,
@@ -72,6 +77,7 @@ export const c02: Concept = {
       },
       {
         title: "Acting as President: Article 65",
+        figure: F.vpActing,
         points: [
           t`If the President's office falls vacant, by death, resignation or removal, the Vice-President acts as President.`,
           t`That lasts until a newly elected President takes office.`,
@@ -93,6 +99,7 @@ export const c02: Concept = {
       },
       {
         title: "President and Vice-President compared",
+        figure: F.presidentVsVp,
         points: [
           t`Electors: for the President, elected MPs and MLAs; for the Vice-President, all MPs, nominated ones included.`,
           t`Qualified for: the Lok Sabha (President); the Rajya Sabha (Vice-President).`,

@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { spermatidCount } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c04: Concept = {
       t`It starts at puberty and goes on through life.`,
       t`Meiosis halves the chromosomes: a human sperm has 23.`,
     ],
+    figure: bookFigure({ src: "/figures/reproduction-in-animals/testis-ts.webp", ratio: 1.405, book: BALBHARATI_XII_BIO, fig: "Fig. 2.4", alt: "The textbook's T.S. of testis: seminiferous tubules lined by germinal epithelium with Sertoli cells and sperm bundles, interstitial (Leydig) cells between them, the tunica albuginea outside", marks: [mark([4.76, 6.48], 2.44, 0.98, 1), mark([8.94, 3.15], 1.98, 0.98, 1), mark([1.0, 2.2], 1.3, 0.98, 3)] }),
     formal: [
       {
         title: "Stages",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/spermatogenesis.webp", ratio: 0.809, book: BALBHARATI_XII_BIO, fig: "Fig. 2.9", alt: "The textbook's spermatogenesis: a primordial cell (2n) multiplies by mitosis into spermatogonia (2n); one grows into a primary spermatocyte (2n); meiosis I gives two secondary spermatocytes (n); meiosis II gives four spermatids (n); spermiogenesis turns them into four spermatozoa (n)", marks: [mark([8.53, 8.71], 2.79, 0.95, 1), mark([7.83, 7.23], 4.15, 0.95, 2), mark([7.6, 5.9], 4.58, 0.95, 3), mark([7.28, 4.55], 2.09, 0.95, 4), mark([7.53, 2.96], 2.42, 0.95, 5), mark([1.37, 3.03], 0.39, 2.47, 5)] }),
         points: [
           t`**Spermatogonia** (2n) multiply by mitosis.`,
           t`Some grow into **primary spermatocytes** (2n).`,
@@ -28,6 +32,7 @@ export const c04: Concept = {
       },
       {
         title: "The sperm",
+        figure: bookFigure({ src: "/figures/reproduction-in-animals/sperm.webp", ratio: 1.199, book: BALBHARATI_XII_BIO, fig: "Fig. 2.10", alt: "The textbook's sperm: a head with the acrosome over the nucleus, a neck with the proximal and distal centrioles, a middle piece of mitochondria, and a tail of principal piece and end piece", marks: [mark([1.33, 7.26], 1.08, 0.45, 1), mark([7.43, 7.25], 1.57, 0.45, 1), mark([7.3, 7.99], 1.94, 0.45, 2), mark([1.17, 5.44], 1.4, 1.09, 3), mark([7.78, 5.48], 2.56, 0.45, 3), mark([1.2, 2.34], 0.71, 0.45, 4)] }),
         points: [
           t`Head: the haploid nucleus under a cap, the **acrosome**, made by the Golgi body.`,
           t`The acrosome holds lytic enzymes.`,
@@ -38,6 +43,7 @@ export const c04: Concept = {
     ],
     worked: {
       prompt: t`How many spermatids do 30 secondary spermatocytes give?`,
+      figure: spermatidCount,
       steps: [
         t`Each secondary spermatocyte divides once (meiosis II).`,
         t`$30 \times 2 = 60$`,

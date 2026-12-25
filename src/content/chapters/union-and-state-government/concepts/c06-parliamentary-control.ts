@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,6 +19,7 @@ export const c06: Concept = {
       t`Committees of MPs check, among other things, how public money is spent.`,
       t`The Rajya Sabha can question and criticise ministers, but only the Lok Sabha can remove the Council.`,
     ],
+    figure: F.controlTools,
     formal: [
       {
         title: "The basis: Article 75(3)",
@@ -30,6 +32,7 @@ export const c06: Concept = {
       },
       {
         title: "Question Hour and Zero Hour",
+        figure: F.questionHour,
         points: [
           t`In the Lok Sabha, the first hour of a sitting is normally **Question Hour**: members question ministers.`,
           t`A **starred question** (marked with an asterisk) is answered orally, and members may ask **supplementary** (follow-up) questions.`,
@@ -41,6 +44,7 @@ export const c06: Concept = {
       },
       {
         title: "No-confidence and censure",
+        figure: F.motionsCompare,
         points: [
           t`A **no-confidence motion** says the Lok Sabha has lost confidence in the Council of Ministers as a whole.`,
           t`It can be moved only in the Lok Sabha, and needs the support of at least 50 members to be admitted.`,
@@ -52,6 +56,7 @@ export const c06: Concept = {
       },
       {
         title: "Raising an urgent matter",
+        figure: F.urgentMotions,
         points: [
           t`An **adjournment motion** sets aside the House's listed business to discuss a definite matter of urgent public importance.`,
           t`It needs the support of 50 members to be admitted; the Rajya Sabha cannot use this device.`,
@@ -63,6 +68,7 @@ export const c06: Concept = {
       },
       {
         title: "The Public Accounts Committee",
+        figure: F.pacFlow,
         points: [
           t`A **committee** is a small group of MPs that studies a subject in depth and reports to the House.`,
           t`The **CAG** (Comptroller and Auditor-General) audits the Union's accounts; under Article 151 the President has them laid before Parliament.`,
@@ -74,6 +80,7 @@ export const c06: Concept = {
       },
       {
         title: "Other financial committees",
+        figure: F.committees,
         points: [
           t`The **Estimates Committee** has 30 members, all from the Lok Sabha, elected every year by proportional representation.`,
           t`It examines the estimates and suggests economies, so it is called a 'continuous economy committee'.`,

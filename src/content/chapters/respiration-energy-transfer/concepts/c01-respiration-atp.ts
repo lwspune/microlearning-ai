@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gasesWorked, respirationCell, respirationVsPhotosynthesis, substrates } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +16,7 @@ export const c01: Concept = {
       t`The energy is not used at once: it is stored as **ATP**.`,
       t`It is a **catabolic** process: complex substances become simple ones.`,
     ],
+    figure: respirationCell,
     formal: [
       {
         title: "Respiratory substrates",
@@ -23,6 +25,7 @@ export const c01: Concept = {
           t`Carbohydrates, fats and proteins can all be used.`,
           t`The most common substrate is **glucose**.`,
         ],
+        figure: substrates,
       },
       {
         title: "Respiration and photosynthesis",
@@ -31,6 +34,7 @@ export const c01: Concept = {
           t`Aerobic respiration takes in $\ce{O2}$ and gives out $\ce{CO2}$.`,
           t`ATP forms by **substrate-level** and **oxidative phosphorylation**, not photophosphorylation.`,
         ],
+        figure: respirationVsPhotosynthesis,
       },
     ],
     worked: {
@@ -40,6 +44,7 @@ export const c01: Concept = {
         t`Its carbon leaves as $\ce{CO2}$.`,
       ],
       answer: t`$\ce{O2}$ used, $\ce{CO2}$ given out`,
+      figure: gasesWorked,
     },
     visualSpec: t`Glucose and O₂ entering a cell, CO₂, water and ATP leaving it.`,
   },

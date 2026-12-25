@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c05: Concept = {
       t`Most work by **fermentation**.`,
       t`Some also make food healthier.`,
     ],
+    figure: F.homeFoods,
     formal: [
       {
         title: "Curd and idli",
+        figure: F.curdIdli,
         points: [
           t`**Lactic acid bacteria** (*Lactobacillus*) curdle milk and partly digest casein.`,
           t`They check the growth of disease-causing microbes.`,
@@ -26,6 +29,7 @@ export const c05: Concept = {
       },
       {
         title: "Bread",
+        figure: F.breadRise,
         points: [
           t`Baker's yeast *Saccharomyces cerevisiae* ferments the dough.`,
           t`$\ce{CO2}$ makes the bread rise.`,

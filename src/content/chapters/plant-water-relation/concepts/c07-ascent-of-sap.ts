@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { brokenColumn, cohesionTension, liftHeights } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c07: Concept = {
       t`**Root pressure** (+1 to +2 bars) pushes water up only **10–20 m**.`,
       t`**Capillarity** lifts it even less.`,
     ],
+    figure: bookFigure({ src: "/figures/plant-water-relation/root-pressure.webp", ratio: 1.527, book: BALBHARATI_XII_BIO, fig: "Fig. 6.4", alt: "The textbook's experiment: a cut stump in a pot is joined by a tube to a manometer; sap pushed out of the stump by root pressure raises the manometer from the initial level to the final level", marks: [mark([7.71, 2.19], 1.14, 0.43, 1), mark([1.18, 3.565], 2.02, 1.12, 2)] }),
     formal: [
       {
         title: "Cohesion–tension theory",
@@ -23,6 +26,7 @@ export const c07: Concept = {
           t`Transpiration creates **tension** at the top.`,
           t`Cohesion and adhesion keep the column unbroken.`,
         ],
+        figure: cohesionTension,
       },
       {
         title: "Limits",
@@ -31,6 +35,7 @@ export const c07: Concept = {
           t`Fast-transpiring trees show **negative** root pressure.`,
           t`Root pressure matters only in small plants, at night.`,
         ],
+        figure: brokenColumn,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c07: Concept = {
         t`Tall trees need a pull from above.`,
       ],
       answer: t`It is too weak`,
+      figure: liftHeights,
     },
     visualSpec: t`A tall tree with a water column under tension, from leaf to root.`,
   },

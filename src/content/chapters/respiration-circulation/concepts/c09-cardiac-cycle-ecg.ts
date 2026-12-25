@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cardiacCycle, cardiacOutput, conductingSystem, ecgTrace } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +16,11 @@ export const c09: Concept = {
       t`The **SA node** is the pacemaker; impulses pass via the AV node, bundle of His and Purkinje fibres.`,
       t`One beat is one **cardiac cycle**.`,
     ],
+    figure: conductingSystem,
     formal: [
       {
         title: "Cardiac cycle (0.8 s)",
+        figure: cardiacCycle,
         points: [
           t`Atrial systole **0.1 s**.`,
           t`Ventricular systole **0.3 s**.`,
@@ -26,6 +29,7 @@ export const c09: Concept = {
       },
       {
         title: "ECG",
+        figure: ecgTrace,
         points: [
           t`**P wave**: atrial depolarization.`,
           t`**QRS complex**: ventricular depolarization.`,
@@ -34,6 +38,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: cardiacOutput,
       prompt: t`A heart beats 72 times a minute with stroke volume 70 ml. Find the cardiac output.`,
       steps: [
         t`CO = SV × HR.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fourResponses, lizardDay, regulateConform, suspendActivity } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c02: Concept = {
           t`**Conform**: let it change with the surroundings (**ectotherms**).`,
           t`**Migrate**: move away for the season.`,
         ],
+        figure: regulateConform,
       },
       {
         title: "Suspending activity",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`**Aestivation**: summer (snails, some fish).`,
           t`**Dormancy**: plant seeds lower their metabolism. Desert animals hide by day and conserve water.`,
         ],
+        figure: suspendActivity,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`That is behavioural regulation.`,
       ],
       answer: t`Behavioural regulation`,
+      figure: lizardDay,
     },
+    figure: fourResponses,
     visualSpec: t`Two calendars: a polar bear asleep in winter, a snail sealed in summer.`,
   },
   misconceptions: [

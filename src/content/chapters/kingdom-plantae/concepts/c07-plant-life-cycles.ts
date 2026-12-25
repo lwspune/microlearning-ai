@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { lifeCycleLoop, lifeCycleTypes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,6 +17,7 @@ export const c07: Concept = {
       t`The **sporophyte** (2n) and the **gametophyte** (n).`,
       t`This is **alternation of generations**.`,
     ],
+    figure: bookFigure({ src: "/figures/kingdom-plantae/alternation.webp", ratio: 1.211, book: BALBHARATI_XI_BIO, fig: "Fig. 3.11", alt: "The textbook's alternation of generations: a circle whose upper half is the sporophyte phase and lower half the gametophyte phase; the sporophyte (2n) undergoes meiosis to form spores (1n), which grow into the gametophyte (1n); it forms gametes (1n), and fertilization gives the zygote (2n), which grows into the sporophyte", marks: [mark([3.28, 7.56], 2.91, 0.5, 2), mark([5.36, 0.38], 3.29, 0.5, 2), mark([5.26, 4.53], 2.17, 0.75, 3), mark([5.17, 3.28], 2.54, 0.75, 3)] }),
     formal: [
       {
         title: "The cycle",
@@ -23,6 +26,7 @@ export const c07: Concept = {
           t`Spores → gametophyte (n) → gametes (n).`,
           t`Gametes → **fertilization** → zygote (2n) → sporophyte.`,
         ],
+        figure: lifeCycleLoop,
       },
       {
         title: "Types",
@@ -31,6 +35,7 @@ export const c07: Concept = {
           t`**Haplo-diplontic** (land plants, many algae): both phases are multicellular.`,
           t`Which phase dominates differs: gametophyte in mosses, sporophyte in ferns and seed plants.`,
         ],
+        figure: lifeCycleTypes,
       },
     ],
     worked: {
@@ -40,6 +45,7 @@ export const c07: Concept = {
         t`It forms spores by meiosis.`,
       ],
       answer: t`The sporophyte`,
+      figure: bookFigure({ src: "/figures/kingdom-plantae/alternation.webp", ratio: 1.211, book: BALBHARATI_XI_BIO, fig: "Fig. 3.11", alt: "The textbook's alternation of generations: a circle whose upper half is the sporophyte phase and lower half the gametophyte phase; the sporophyte (2n) undergoes meiosis to form spores (1n), which grow into the gametophyte (1n); it forms gametes (1n), and fertilization gives the zygote (2n), which grows into the sporophyte", marks: [mark([3.28, 7.56], 2.91, 0.5, 1), mark([8.84, 3.74], 1.2, 0.42, 2)] }),
     },
     visualSpec: t`A loop: sporophyte, meiosis, spores, gametophyte, gametes, fertilization, zygote.`,
   },

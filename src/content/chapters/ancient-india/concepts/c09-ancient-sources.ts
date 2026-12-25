@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c09: Concept = {
       t`Each kind of source shows some things and hides others, so historians compare them.`,
       t`Many sources could be read only after scholars **deciphered** (worked out) their forgotten scripts.`,
     ],
+    figure: F.sourcesTree,
     formal: [
       {
         title: "Manuscripts and inscriptions",
+        figure: F.manuscriptInscription,
         points: [
           t`A **manuscript** is a book written by hand.`,
           t`Ancient manuscripts were written on **palm leaves**, or on the bark of the **birch**, a tree of the Himalayas.`,
@@ -32,6 +35,7 @@ export const c09: Concept = {
       },
       {
         title: "Reading the old scripts",
+        figure: F.scriptDirections,
         points: [
           t`The earliest inscriptions are mostly in **Prakrit**, a spoken language of the people, not in Sanskrit.`,
           t`Most use one of two scripts: **Brahmi** across most of India, and **Kharosthi** in the north-west.`,
@@ -54,6 +58,7 @@ export const c09: Concept = {
       },
       {
         title: "Coins and numismatics",
+        figure: F.coinsSources,
         points: [
           t`**Numismatics** is the study of coins: their scripts, images and metal, and where they are found.`,
           t`**Punch-marked** coins of silver and copper, from about the sixth century BCE, were among the earliest.`,
@@ -65,6 +70,7 @@ export const c09: Concept = {
       },
       {
         title: "Sacred texts and epics",
+        figure: F.sacredTexts,
         points: [
           t`The **Vedas**, the oldest Indian texts, were passed on by word of mouth for centuries before being written down.`,
           t`By tradition, **Valmiki** composed the **Ramayana**, and **Vyasa** the **Mahabharata**.`,
@@ -75,6 +81,7 @@ export const c09: Concept = {
       },
       {
         title: "Law books and the critical edition",
+        figure: F.criticalEdition,
         points: [
           t`The **Dharmashastras**, written in Sanskrit by Brahmanas, laid down rules for social life.`,
           t`The best known, the **Manusmriti**, was compiled c. 200 BCE to 200 CE; it sets out each varna's duties.`,
@@ -86,6 +93,7 @@ export const c09: Concept = {
       },
       {
         title: "Treatises on grammar, yoga, statecraft",
+        figure: F.treatisesTable,
         points: [
           t`A **treatise** is a book that sets out one subject in order.`,
           t`**Panini's Ashtadhyayi**, 'eight chapters', is a grammar of Sanskrit.`,
@@ -97,6 +105,7 @@ export const c09: Concept = {
       },
       {
         title: "Plays, poems and biographies",
+        figure: F.playsTable,
         points: [
           t`**Kalidasa**, of the Gupta age, wrote the play Abhijnana Shakuntalam and the poem Meghaduta.`,
           t`**Bhasa** was an early playwright; **Shudraka** wrote the **Mricchakatika**, 'the little clay cart'.`,
@@ -108,6 +117,7 @@ export const c09: Concept = {
       },
       {
         title: "Accounts by foreigners",
+        figure: F.foreignAccounts,
         points: [
           t`**Megasthenes**, a Greek envoy at Chandragupta's court, wrote the **Indica**; it survives only in later writers' quotations.`,
           t`**Pliny the Elder**, a Roman, wrote the **Natural History** in Latin, in the first century CE.`,
@@ -118,6 +128,7 @@ export const c09: Concept = {
       },
     ],
     worked: {
+      figure: F.sourcesSort,
       prompt: t`Sort these four sources into texts by Indians, inscriptions and foreign accounts, and say what each tells: the Harshacharita, the Junagadh inscription of Rudradaman, the Periplus of the Erythraean Sea and the Mudrarakshasa.`,
       steps: [
         t`The **Harshacharita** is a text: Bana's life of King Harsha, in Sanskrit.`,

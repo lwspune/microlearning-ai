@@ -1,4 +1,6 @@
 import type { Concept } from "../../../types.ts";
+import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
+import { organTypes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -15,9 +17,11 @@ export const c02: Concept = {
       t`Comparing their organs is one line of evidence.`,
       t`Fossils that link two groups are another.`,
     ],
+    figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/homologous-forelimbs.webp", ratio: 1.532, book: BALBHARATI_XII_BIO, fig: "Fig. 5.12 A", alt: "The textbook's forelimb skeletons of a lizard, horse, whale, bat, bird and man, each built of the same bones: humerus, radius, ulna, carpals, metacarpals and phalanges" }),
     formal: [
       {
         title: "Organs",
+        figure: organTypes,
         points: [
           t`**Homologous**: same plan, different use: forelimbs of whale, bat and man.`,
           t`**Analogous**: different plan, same use: wings of a butterfly and a bat.`,
@@ -26,6 +30,7 @@ export const c02: Concept = {
       },
       {
         title: "Connecting links",
+        figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/archaeopteryx.webp", ratio: 1.532, book: BALBHARATI_XII_BIO, fig: "Fig. 5.11", alt: "The textbook's Archaeopteryx, labelled beak, teeth, clawed digits, scales on the body, wings and feathers", marks: [mark([8.72, 2.98], 1.46, 0.42, 1), mark([7.09, 2.68], 1.2, 0.42, 1), mark([0.68, 4.66], 1.04, 0.42, 1)] }),
         points: [
           t`***Archaeopteryx***: feathers and wings, but teeth and a tail: birds and reptiles.`,
           t`***Seymouria***: amphibians and reptiles.`,
@@ -34,6 +39,7 @@ export const c02: Concept = {
       },
     ],
     worked: {
+      figure: bookFigure({ src: "/figures/origin-and-evolution-of-life/analogous-wings.webp", ratio: 1.616, book: BALBHARATI_XII_BIO, fig: "Fig. 5.13", alt: "The textbook's analogous organs: an insect with its fore wing and hind wing, and a bird's wing with its humerus, radius, ulna and feathers", marks: [mark([3.85, 5.71], 1.93, 0.45, 1), mark([5.77, 1.52], 1.07, 1.78, 1)] }),
       prompt: t`Are the wings of a butterfly and a bird homologous or analogous?`,
       steps: [
         t`Both fly, but they are built differently.`,
