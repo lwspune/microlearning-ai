@@ -43,12 +43,12 @@ function match(alt: string, rows: [left: string, right: string, step?: number][]
 function citizensWithin(
   alt: string,
   inner: { lines: string[]; step?: number },
-  outer: { line: string; step?: number },
+  outer: { line: string; step?: number; frame?: number },
   outsider: { label: string; step?: number },
 ): Figure {
   return fig(alt, [0, 6], [
-    { kind: "ellipse", centre: [5, 3], rx: 4.8, ry: 2.8, ...opt(outer.step, "muted") },
-    text([2.45, 3.9], "Every person", outer.step, "muted"),
+    { kind: "ellipse", centre: [5, 3], rx: 4.8, ry: 2.8, ...opt(outer.frame ?? outer.step, "muted") },
+    text([2.45, 3.9], "Every person", outer.frame ?? outer.step, "muted"),
     text([2.45, 3.0], outer.line, outer.step),
     { kind: "ellipse", centre: [7.1, 3], rx: 2.35, ry: 1.9, ...opt(inner.step) },
     text([7.1, 4.0], "Citizens", inner.step),
@@ -61,7 +61,7 @@ function citizensWithin(
 
 /** Idea slide: Part III binds the State (a few articles bind private persons), courts strike down a law. */
 export const rightsBindState = fig(
-  "A diagram: a right is a claim others must respect; Part III, the Fundamental Rights, mainly limits the State (governments and legislatures) and, through Articles 17, 23 and 24 only, private persons; a law taking a right away is struck down; Part III is justiciable, Part IV is not",
+  "A diagram: a right is a claim others must respect; Part III, the Fundamental Rights, mainly limits the State (governments and legislatures) and, through a few articles such as 17, 23 and 24, private persons; a law taking a right away is struck down; Part III is justiciable, Part IV is not",
   [0.1, 7.2],
   [
     text([5, 6.6], "A right: a claim others must respect", 1),
@@ -70,7 +70,7 @@ export const rightsBindState = fig(
     note([2.7, 3.85], "governments, legislatures", 3),
     arrow([4.0, 5.4], [3.2, 4.7], 4),
     box([7.6, 4.3], 3.8, "Private persons", 4, "muted"),
-    note([7.7, 3.85], "only Arts 17, 23, 24", 4),
+    note([7.7, 3.85], "e.g. Arts 17, 23, 24", 4),
     arrow([6.0, 5.4], [6.8, 4.7], 4, "muted"),
     box([3.0, 2.5], 5.4, "Law taking a right away", 5),
     arrow([5.7, 2.5], [6.5, 2.5], 5),
@@ -115,19 +115,23 @@ export const sixGroupsPicks = fig(
   ],
 );
 
-/** "Right to Equality": Article 15's five barred grounds, language outside them, special provisions allowed. */
+/** "Right to Equality": Article 14, Article 15's five barred grounds, then Articles 16, 17 and 18. */
 export const article15Grounds = fig(
-  "Article 15's five barred grounds as chips: religion, race, caste, sex and place of birth; below, language marked as not in the list, and special provisions marked as still allowed",
-  [0.2, 5.9],
+  "Article 14, equality before the law; Article 15's five barred grounds as chips: religion, race, caste, sex and place of birth; language marked as not in the list, and special provisions marked as still allowed; below, Article 16, equal chance in public jobs, Article 17, no untouchability, and Article 18, no titles",
+  [-0.05, 7.75],
   [
-    box([5, 5.3], 7.4, "Article 15: five barred grounds"),
-    box([1.7, 4.0], 3.0, "Religion", 2, "bad"),
-    box([5, 4.0], 3.0, "Race", 2, "bad"),
-    box([8.3, 4.0], 3.0, "Caste", 2, "bad"),
-    box([3.35, 3.0], 3.0, "Sex", 2, "bad"),
-    box([6.65, 3.0], 3.3, "Place of birth", 2, "bad"),
-    box([5, 1.8], 5.8, "Language: not in the list", 3, "muted"),
-    box([5, 0.7], 7.4, "Special provisions still allowed", 4, "good"),
+    box([5, 7.2], 7.4, "Art 14: equality before the law", 1),
+    box([5, 6.2], 7.4, "Art 15: five barred grounds", 2),
+    box([1.7, 5.2], 3.0, "Religion", 2, "bad"),
+    box([5, 5.2], 3.0, "Race", 2, "bad"),
+    box([8.3, 5.2], 3.0, "Caste", 2, "bad"),
+    box([3.35, 4.3], 3.0, "Sex", 2, "bad"),
+    box([6.65, 4.3], 3.3, "Place of birth", 2, "bad"),
+    box([5, 3.3], 5.8, "Language: not in the list", 3, "muted"),
+    box([5, 2.35], 7.4, "Special provisions still allowed", 4, "good"),
+    box([5, 1.3], 8.6, "Art 16: equal chance in public jobs", 5),
+    box([3.0, 0.4], 5.6, "Art 17: no untouchability", 6),
+    box([7.9, 0.4], 3.9, "Art 18: no titles", 6),
   ],
 );
 
@@ -163,16 +167,17 @@ export const rightToFreedom = fig(
   ],
 );
 
-/** "Exploitation, religion and culture": one card per article, one per point. */
-export const exploitationReligionCulture = cards(
-  "Six cards in three rows: Article 23, no forced labour, and 24, no child labour; Article 25, practise religion, and 26 to 28, religious affairs and taxes; Article 29, language and culture, and 30, minority schools",
+/** "Exploitation, religion and culture": one card per point; Articles 25 and 26 to 28 get a full row each. */
+export const exploitationReligionCulture = fig(
+  "Cards in four rows: Article 23, no forced labour, and 24, no child labour; Article 25, profess, practise and propagate religion; Articles 26 to 28, religious affairs, taxes and instruction; Article 29, language and culture, and 30, minority schools",
+  [0, 4.3],
   [
-    ["23: no forced labour", 1, "bad"],
-    ["24: no child labour", 2, "bad"],
-    ["25: practise religion", 3],
-    ["26–28: affairs, taxes", 4],
-    ["29: language, culture", 5, "good"],
-    ["30: minority schools", 6, "good"],
+    box([2.5, 3.65], 4.9, "23: no forced labour", 1, "bad", 0.75),
+    box([7.5, 3.65], 4.9, "24: no child labour", 2, "bad", 0.75),
+    box([5, 2.65], 9.9, "25: profess, practise, propagate religion", 3, undefined, 0.75),
+    box([5, 1.65], 9.9, "26–28: religious affairs, taxes, instruction", 4, undefined, 0.75),
+    box([2.5, 0.65], 4.9, "29: language, culture", 5, "good", 0.75),
+    box([7.5, 0.65], 4.9, "30: minority schools", 6, "good", 0.75),
   ],
 );
 
@@ -373,24 +378,25 @@ export const justiceCards = cards(
 );
 
 export const workersCards = cards(
-  "Four cards: Article 43, a living wage; 40, village panchayats; 44, a uniform civil code; 45, care up to the age of six",
+  "Five cards: Article 43, a living wage; 40, village panchayats; 44, a uniform civil code, which means one set of laws for all citizens; 45, care up to the age of six",
   [
     ["43: living wage", 1],
     ["40: village panchayats", 2],
     ["44: uniform civil code", 3],
+    ["UCC: one set of laws", 4, "muted"],
     ["45: care up to age 6", 5],
   ],
 );
 
 export const weakerCards = cards(
-  "Six cards: Article 46, weaker sections and the SCs and STs; Article 47, nutrition and health, and prohibition; Article 48, modern agriculture and protecting cattle",
+  "Six cards: Article 46, weaker sections and the SCs and STs; Article 47, nutrition and health, and prohibition; Article 48, modern agriculture, and no slaughter of cows and other cattle",
   [
     ["46: weaker sections", 1],
     ["46: SCs and STs", 2],
     ["47: nutrition, health", 3],
     ["47: prohibition", 4],
     ["48: modern agriculture", 5],
-    ["48: protect cattle", 6],
+    ["48: no cow slaughter", 6],
   ],
 );
 
@@ -405,13 +411,15 @@ export const environmentCards = cards(
   ],
 );
 
-/** "Added by amendments": each amendment and what it added. */
+/** "Added by amendments": each amendment and what it did, one row per point. */
 export const principlesAmendments = match(
-  "Four rows: the 42nd Amendment, 1976, added Articles 39A, 43A and 48A and reworded 39(f); the 44th, 1978, added 38(2) on income inequality; the 86th, 2002, added 21A and rewrote Article 45; the 97th, 2011, added 43B on co-operatives",
+  "Six rows: the 42nd Amendment, 1976, added Articles 39A, 43A and 48A, and reworded 39(f); the 44th, 1978, added 38(2) on income inequality; the 86th, 2002, added 21A and rewrote Article 45; the 97th, 2011, added 43B on co-operatives",
   [
-    ["42nd, 1976", "39A, 43A, 48A, 39(f)", 1],
+    ["42nd, 1976", "Adds 39A, 43A, 48A", 1],
+    ["42nd, 1976", "Rewords 39(f)", 2],
     ["44th, 1978", "38(2): income inequality", 3],
-    ["86th, 2002", "21A; Art 45 rewritten", 4],
+    ["86th, 2002", "21A: education, 6–14", 4],
+    ["86th, 2002", "Art 45 rewritten", 5],
     ["97th, 2011", "43B: co-operatives", 6],
   ],
   3.2,
@@ -521,7 +529,7 @@ export const dutiesFtoK = cards(
 export const dutiesCitizensOnly = citizensWithin(
   "Two nested ovals: citizens, who carry the duties of Article 51A, inside every person in India, who have rights such as Articles 14 and 21; a foreigner sits in the outer oval only",
   { lines: ["Duties: Art 51A"], step: 1 },
-  { line: "Rights: Arts 14, 21", step: 3 },
+  { line: "Rights: Arts 14, 21", step: 3, frame: 2 },
   { label: "Foreigner", step: 2 },
 );
 
@@ -667,7 +675,7 @@ export const adultFranchise = fig(
     text([5, 5.05], "Every adult citizen, whatever their", 2),
     ...["caste", "religion", "sex", "education", "wealth"].map((label, i) => text([1 + i * 2, 4.25], label, 2, "muted")),
     text([5, 3.4], "Article 326: adult suffrage", 3),
-    { kind: "segment", from: [0.8, 2.4], to: [9.2, 2.4], tone: "muted" },
+    { kind: "segment", from: [0.8, 2.4], to: [9.2, 2.4], step: 4, tone: "muted" },
     { kind: "point", at: [1.6, 2.4], label: "1950: age 21", labelAt: "n", step: 4 },
     { kind: "point", at: [7.0, 2.4], label: "1988: age 18", labelAt: "n", step: 5, tone: "good" },
     note([7.0, 2.4], "61st Amendment", 5),
