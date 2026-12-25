@@ -114,9 +114,9 @@ export const assemblyIdea = fig(
   [0.75, 6.15],
   [
     box([5, 5.7], 6.0, "The Constitution of India"),
-    box([2.4, 4.1], 4.6, "Constituent Assembly", 2),
+    box([2.35, 4.1], 4.5, "Constituent Assembly", 2),
     arrow([2.9, 4.45], [3.8, 5.35], 2),
-    box([7.4, 4.1], 5.1, "Govt of India Act, 1935", 4, "muted"),
+    box([7.45, 4.1], 4.9, "Govt of India Act 1935", 4, "muted"),
     arrow([6.9, 4.45], [6.2, 5.35], 4),
     seg([0.8, 1.9], [9.2, 1.9], 3),
     dot([1.2, 1.9], "9 Dec 1946", 3),
@@ -258,11 +258,11 @@ export const parliamentarySystem = fig(
 );
 
 export const usaFeatures = fig(
-  "Features from the USA: Fundamental Rights in Part III; courts strike down a law of Parliament by judicial review; the courts are independent; Parliament can remove the President by impeachment; the Vice-President chairs the Rajya Sabha",
+  "Features from the USA: Fundamental Rights in Part III; courts strike down a law by judicial review; the courts are independent; Parliament can remove the President by impeachment; the Vice-President chairs the Rajya Sabha",
   [0.3, 6.4],
   [
     box([5, 5.9], 7.0, "Fundamental Rights (Part III)", 1),
-    box([2.3, 4.3], 4.2, "Law of Parliament", 2, "muted"),
+    box([2.3, 4.3], 4.2, "A law", 2, "muted"),
     box([7.9, 4.3], 2.6, "Courts", 2),
     arrow([6.6, 4.3], [4.4, 4.3], 2, "bad"),
     text([5.4, 4.95], "judicial review", 2),
@@ -307,13 +307,17 @@ export const act1935Legacy = fig(
     box([5, 5.2], 6.0, "Govt of India Act, 1935", 1),
     text([5, 4.57], "much of the structure, some wording", 1),
     seg([1.0, 5.2], [2.0, 5.2], 2),
-    seg([1.0, 5.2], [1.0, 1.25], 2),
+    // The spine grows with the rows, so it never hangs below the last row shown.
+    seg([1.0, 5.2], [1.0, 3.95], 2),
     arrow([1.0, 3.95], [1.45, 3.95], 2),
     box([5.65, 3.95], 8.4, "Federal scheme: lists of powers", 2),
+    seg([1.0, 3.95], [1.0, 3.05], 3),
     arrow([1.0, 3.05], [1.45, 3.05], 3),
     box([5.65, 3.05], 8.4, "Governor at the head of a province", 3),
+    seg([1.0, 3.05], [1.0, 2.15], 4),
     arrow([1.0, 2.15], [1.45, 2.15], 4),
     box([5.65, 2.15], 8.4, "Emergency provisions", 4),
+    seg([1.0, 2.15], [1.0, 1.25], 5),
     arrow([1.0, 1.25], [1.45, 1.25], 5),
     box([5.65, 1.25], 8.4, "Public service commissions", 5),
   ],
@@ -607,7 +611,7 @@ export const whereToLook = grouped(
 // ==== C05 Union, states and the three lists =================================================================
 
 export const federationIdea = fig(
-  "A federation with two levels: the Union, the Centre, the stronger partner, which runs the Union Territories directly; the Seventh Schedule's three Lists between them; a row of states; Article 1 calls India a Union of States that none may leave",
+  "A federation with two levels: the Union (the Centre), a strong Centre, which runs the Union Territories directly; the Seventh Schedule's three Lists between them; a row of states; Article 1 calls India a Union of States that none may leave",
   [0.55, 6.6],
   [
     text([5, 6.3], "A federation: two levels of government"),
@@ -707,11 +711,13 @@ export const sarkaria = fig(
     box([5, 5.4], 7.6, "Article 263: Inter-State Council", 1),
     box([5, 4.1], 6.8, "Sarkaria Commission, 1983–88", 2),
     seg([1.6, 4.1], [0.8, 4.1], 3),
-    seg([0.8, 4.1], [0.8, 0.8], 3),
+    seg([0.8, 4.1], [0.8, 3.0], 3),
     arrow([0.8, 3.0], [1.2, 3.0], 3),
     box([5.5, 3.0], 8.6, "Permanent Inter-State Council: 1990", 3, "good"),
+    seg([0.8, 3.0], [0.8, 1.9], 4),
     arrow([0.8, 1.9], [1.2, 1.9], 4),
     box([5.5, 1.9], 8.6, "Keep Governors; consult Chief Minister", 4),
+    seg([0.8, 1.9], [0.8, 0.8], 5),
     arrow([0.8, 0.8], [1.2, 0.8], 5),
     box([5.5, 0.8], 8.6, "Article 356 only as a last resort", 5),
   ],
@@ -739,11 +745,13 @@ export const article371A = fig(
     arrow([5, 4.45], [5, 3.95], 2),
     box([5, 3.6], 7.0, "Article 371A (1962): Nagaland", 2, "good"),
     seg([1.5, 3.6], [0.8, 3.6], 2),
-    seg([0.8, 3.6], [0.8, 0.6], 2),
+    seg([0.8, 3.6], [0.8, 2.5], 2),
     arrow([0.8, 2.5], [1.2, 2.5], 2),
     box([5.5, 2.5], 8.6, "Naga customs and customary law", 2),
+    seg([0.8, 2.5], [0.8, 1.55], 3),
     arrow([0.8, 1.55], [1.2, 1.55], 3),
     box([5.5, 1.55], 8.6, "Land and its resources", 3),
+    seg([0.8, 1.55], [0.8, 0.6], 4),
     arrow([0.8, 0.6], [1.2, 0.6], 4),
     box([5.5, 0.6], 8.6, "Acts apply only if Assembly resolves", 4),
   ],
@@ -787,11 +795,11 @@ export const legislativeCouncils = fig(
 );
 
 export const statesOrder = milestones(
-  "Four states in the order they were formed: 1963, Nagaland, out of Assam; 1966, Haryana, out of Punjab; 1987, Goa, a Union Territory till then; 2014, Telangana, out of Andhra Pradesh",
+  "Four states in the order they were formed: 1963, Nagaland, out of Assam; 1966, Haryana, out of Punjab; 1987, Goa, once part of a Union Territory; 2014, Telangana, out of Andhra Pradesh",
   [
     { date: "1963", text: "Nagaland, out of Assam", step: 1 },
     { date: "1966", text: "Haryana, out of Punjab", step: 2 },
-    { date: "1987", text: "Goa, a Union Territory till then", step: 3 },
+    { date: "1987", text: "Goa, once part of a Union Territory", step: 3 },
     { date: "2014", text: "Telangana, out of Andhra Pradesh", step: 4 },
   ],
 );
