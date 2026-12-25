@@ -410,7 +410,7 @@ export const drainDiagram: Figure = diagram(
     box([5, 2.55], "Salaries and pensions", 4, undefined, 5.2, 0.6),
     box([5, 1.7], "Interest on loans", 4, undefined, 5.2, 0.6),
     box([5, 0.85], "Profits", 4, undefined, 5.2, 0.6),
-    box([5, 0], "Home Charges", 5, "bad", 5.2, 0.6),
+    box([5, 0], "Home Charges", 4, "bad", 5.2, 0.6),
   ],
 );
 
@@ -636,8 +636,6 @@ export const crownActsOrder: Figure = ladder(
 // C06 Revolt of 1857
 // =============================================================================================================
 
-const REVOLT = { lon: [75, 88.5] as [number, number], lat: [23.8, 30] as [number, number] };
-
 export const revoltMap: Figure = indiaFigure(
   "A map of north India in 1857: the rising at Meerut and Delhi in May, then centres of revolt at Bareilly, Kanpur, Lucknow, Jhansi and Jagdishpur",
   [
@@ -703,7 +701,7 @@ export const leadersEast: Figure = table(
   "A table of places and leaders: Jagdishpur in Bihar, Kunwar Singh; Faizabad, Ahmadullah Shah; Chinhat, a British defeat in 1857; Bareilly, Khan Bahadur Khan",
   [
     { head: "Place", cells: ["Jagdishpur, Bihar", "Faizabad", "Chinhat", "Bareilly"] },
-    { head: "Leader", cells: ["Kunwar Singh", "Ahmadullah Shah", { label: "British defeat, 1857", tone: "bad" }, "Khan Bahadur Khan"] },
+    { head: "Leader or event", cells: ["Kunwar Singh", "Ahmadullah Shah", { label: "British defeat, 1857", tone: "bad" }, "Khan Bahadur Khan"] },
   ],
   { rowSteps: [1, 2, 3, 4] },
 );
@@ -741,7 +739,7 @@ export const brahmoLineage: Figure = chain(
 
 export const casteMap: Figure = indiaFigure(
   "A map of south and west India: Sree Narayana Guru in Kerala, Periyar in the Tamil region, and Jyotirao Phule at Pune in Maharashtra",
-  [place(76.21, 10.52, "Narayana Guru", "w", 1), region(78.5, 10.3, "Periyar", 3), place(73.86, 18.52, "Phule, Pune", "e", 4)],
+  [text(geo(75.75, 8.7), "Narayana Guru: Kerala", "w", 1, "muted"), region(78.5, 10.3, "Periyar", 3), place(73.86, 18.52, "Phule, Pune", "e", 4)],
   { lon: [70, 84], lat: [7.5, 19.5] },
 );
 
@@ -1123,9 +1121,10 @@ export const ncmProgramme: Figure = chain(
 );
 
 export const nationalInstitutions: Figure = indiaFigure(
-  "A map of north and west India with national institutions: Jamia Millia Islamia at Aligarh in 1920, later moved to Delhi; Gujarat Vidyapith at Ahmedabad; Kashi Vidyapith at Varanasi",
+  "A map of north and west India with national institutions: Jamia Millia Islamia at Aligarh in 1920, with an arrow to Delhi, where it later moved; Gujarat Vidyapith at Ahmedabad; Kashi Vidyapith at Varanasi",
   [
-    place(78.08, 27.88, "Aligarh: Jamia, 1920", "e", 2),
+    place(78.08, 27.88, "Aligarh: Jamia, 1920", "s", 2),
+    move([77.98, 27.97], [77.33, 28.53], 2, "muted"),
     place(...DELHI, "Delhi", "w", 2),
     place(72.58, 23.03, "Gujarat Vidyapith", "e", 3),
     place(82.97, 25.32, "Kashi Vidyapith", "s", 3),
@@ -1412,20 +1411,21 @@ export const freedomDates: Figure = ladder(
 );
 
 export const partitionMigration: Figure = indiaFigure(
-  "A map of north and east India: Punjab and Bengal, where the killing was worst; arrows both ways across the new borders for refugees; Noakhali, where Gandhi walked for peace; Calcutta, where he was on 15 August",
+  "A map of north and east India: Punjab and Bengal, where the killing was worst; pairs of arrows both ways across the new borders in Punjab and Bengal, marked refugees; Noakhali, where Gandhi walked for peace; Calcutta, where he was on 15 August",
   [
     region(76.6, 29.6, "Punjab", 1),
     region(88.0, 23.0, "Bengal", 1),
-    move([73.4, 31.75], [74.8, 31.75], 3),
-    move([74.8, 31.45], [73.4, 31.45], 3),
-    move([87.8, 25.0], [89.0, 25.0], 3),
-    move([89.0, 24.7], [87.8, 24.7], 3),
+    move([72.4, 32.1], [76.0, 32.1], 3),
+    move([76.0, 31.4], [72.4, 31.4], 3),
+    note(geo(72.3, 31.75), "refugees", "w", 3, "bad"),
+    move([87.5, 25.2], [89.6, 25.2], 3),
+    move([89.6, 24.6], [87.5, 24.6], 3),
     { kind: "point", at: geo(91.1, 22.87), step: 4 },
     { kind: "segment", from: geo(91.1, 22.87), to: geo(90.5, 21.3), tone: "muted", step: 4 },
     text(geo(90.5, 21.3), "Noakhali", "s", 4),
     place(...CALCUTTA, "Calcutta", "w", 5),
   ],
-  { lon: [70, 93], lat: [20, 34] },
+  { lon: [68, 93], lat: [20, 34] },
 );
 
 export const partitionOrder: Figure = ladder(
