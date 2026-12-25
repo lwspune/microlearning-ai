@@ -226,7 +226,7 @@ const wrote = (y: number, who: string, work: string, step: number, xs = { who: 2
 
 /** The idea slide: two kinds of written source, one point at a time. */
 export const sourcesIdea: Figure = {
-  alt: "A diagram: written sources split into travellers' accounts (al-Biruni, Ibn Battuta, François Bernier) and court histories (a reign in order, by a courtier, in Persian); both were manuscripts copied by hand; historians compare sources",
+  alt: "A diagram: written sources split into travellers' accounts (al-Biruni, Ibn Battuta, François Bernier) and court histories (a reign in order, usually by a courtier, mostly in Persian); both were manuscripts copied by hand; historians compare sources",
   axes: "none",
   view: { x: [0, 10], y: [0, 6.7] },
   elements: [
@@ -239,8 +239,8 @@ export const sourcesIdea: Figure = {
     note([2.5, 3.75], "Ibn Battuta", 2),
     note([2.5, 3.25], "François Bernier", 2),
     note([7.5, 4.25], "a reign, in order", 3),
-    note([7.5, 3.75], "by a courtier", 3),
-    note([7.5, 3.25], "in Persian", 4),
+    note([7.5, 3.75], "usually by a courtier", 3),
+    note([7.5, 3.25], "mostly in Persian", 4),
     arrow([2.5, 2.55], [3.5, 2.12], 5),
     arrow([7.5, 2.55], [6.5, 2.12], 5),
     box([5, 1.7], 6.4, "Manuscripts: copied by hand", 5),
@@ -252,7 +252,7 @@ export const sourcesIdea: Figure = {
 export const travellersEye: Figure = {
   alt: "A flowchart: a traveller notices food, dress, customs and markets; he compares them with his own land; this shows everyday life left out by chronicles, but can also make him misunderstand or judge by home; so historians check each account against other sources",
   axes: "none",
-  view: { x: [0, 10], y: [0.4, 6.4] },
+  view: { x: [0, 10], y: [0.3, 6.4] },
   elements: [
     box([5, 5.8], 8.4, "Notices food, dress, customs, markets", 1),
     arrow([5, 5.4], [5, 4.87], 2),
@@ -263,9 +263,9 @@ export const travellersEye: Figure = {
     note([2.5, 2.42], "left out by chronicles", 3),
     box([7.5, 2.85], 4.6, "Misunderstands", 4, "bad"),
     note([7.5, 2.42], "or judges by home", 4),
-    arrow([2.5, 1.85], [3.9, 1.37], 5),
-    arrow([7.5, 1.85], [6.1, 1.37], 5),
-    box([5, 0.95], 6.4, "Check against other sources", 5),
+    arrow([2.5, 1.72], [3.9, 1.22], 5),
+    arrow([7.5, 1.72], [6.1, 1.22], 5),
+    box([5, 0.8], 6.4, "Check against other sources", 5),
   ],
 };
 
@@ -273,19 +273,19 @@ export const travellersEye: Figure = {
 export const alBiruniLife: Figure = {
   alt: "A flowchart of al-Biruni's life: born in 973 in Khwarizm, in present-day Uzbekistan; taken to Ghazni in 1017 after Mahmud of Ghazni took Khwarizm; learns Sanskrit with Brahmanas; writes the Kitab-ul-Hind in Arabic in 80 chapters, on religion, festivals, astronomy and laws; translates Sanskrit into Arabic",
   axes: "none",
-  view: { x: [0, 10], y: [1.7, 9.5] },
+  view: { x: [0, 10], y: [1.6, 9.5] },
   elements: [
     box([5, 9.0], 5.6, "973: born in Khwarizm", 1),
     note([5, 8.55], "present-day Uzbekistan", 1),
-    arrow([5, 7.98], [5, 7.62], 2),
-    box([5, 7.2], 5.6, "1017: taken to Ghazni", 2),
-    note([5, 6.75], "Mahmud of Ghazni took Khwarizm", 2),
-    arrow([5, 6.18], [5, 5.82], 3),
-    box([5, 5.4], 7.4, "Learns Sanskrit with Brahmanas", 3),
-    arrow([5, 5.0], [5, 4.62], 4),
-    box([5, 4.2], 8.0, "Kitab-ul-Hind: Arabic, 80 chapters", 4, "good"),
-    note([5, 3.75], "religion, festivals, astronomy, laws", 5),
-    box([5, 2.4], 7.4, "Translates Sanskrit into Arabic", 6, "muted"),
+    arrow([5, 7.88], [5, 7.42], 2),
+    box([5, 7.0], 5.6, "1017: taken to Ghazni", 2),
+    note([5, 6.55], "Mahmud of Ghazni took Khwarizm", 2),
+    arrow([5, 5.88], [5, 5.42], 3),
+    box([5, 5.0], 7.4, "Learns Sanskrit with Brahmanas", 3),
+    arrow([5, 4.6], [5, 4.22], 4),
+    box([5, 3.8], 8.0, "Kitab-ul-Hind: Arabic, 80 chapters", 4, "good"),
+    note([5, 3.35], "religion, festivals, astronomy, laws", 5),
+    box([5, 2.2], 7.4, "Translates Sanskrit into Arabic", 6, "muted"),
   ],
 };
 
@@ -378,19 +378,19 @@ export const bernierLand: Figure = {
   elements: [
     box([5, 9.0], 5.4, "Emperor owns all land", 1),
     note([5, 8.55], "no private property in land", 1),
-    arrow([5, 7.98], [5, 7.62], 2),
-    box([5, 7.2], 5.4, "Holders do not invest", 2),
-    note([5, 6.75], "cannot pass land to children", 2),
-    arrow([5, 6.18], [5, 5.82], 3),
-    box([5, 5.4], 5.8, "Decline (Bernier's view)", 3, "bad"),
-    arrow([3.6, 5.0], [2.7, 4.32], 4),
-    arrow([6.4, 5.0], [7.3, 4.32], 5),
-    box([2.4, 3.9], 3.6, "Montesquieu", 4),
-    note([2.4, 3.45], "oriental despotism", 4),
-    box([7.6, 3.9], 3.6, "Karl Marx", 5),
-    note([7.6, 3.45], "Asiatic mode", 5),
-    note([7.6, 3.0], "of production", 5),
-    box([5, 1.7], 6.8, "Not shown in Mughal documents", 6, "good"),
+    arrow([5, 7.88], [5, 7.42], 2),
+    box([5, 7.0], 5.4, "Holders do not invest", 2),
+    note([5, 6.55], "cannot pass land to children", 2),
+    arrow([5, 5.88], [5, 5.42], 3),
+    box([5, 5.0], 5.8, "Decline (Bernier's view)", 3, "bad"),
+    arrow([3.6, 4.6], [2.7, 3.92], 4),
+    arrow([6.4, 4.6], [7.3, 3.92], 5),
+    box([2.4, 3.5], 3.6, "Montesquieu", 4),
+    note([2.4, 3.05], "oriental despotism", 4),
+    box([7.6, 3.5], 3.6, "Karl Marx", 5),
+    note([7.6, 3.05], "Asiatic mode", 5),
+    note([7.6, 2.6], "of production", 5),
+    box([5, 1.5], 6.8, "Not shown in Mughal documents", 6, "good"),
   ],
 };
 
@@ -495,9 +495,9 @@ export const kitabkhana: Figure = {
     arrow([6.65, 3.75], [6.05, 4.18], 2),
     arrow([5, 3.3], [5, 4.18], 2),
     note([8.15, 5.25], "nastaliq style", 3),
-    box([1.9, 1.0], 2.6, "One copy", 6),
-    above([5, 0.85], "compare copies", 6),
-    box([8.1, 1.0], 3.0, "Another copy", 6),
+    box([1.6, 1.0], 2.6, "One copy", 6),
+    above([5, 0.7], "compare copies", 6),
+    box([8.4, 1.0], 3.0, "Another copy", 6),
   ],
 };
 
