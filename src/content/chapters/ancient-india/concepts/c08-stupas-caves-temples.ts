@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c08: Concept = {
       t`The caves at **Ajanta** are famous for paintings; those at **Ellora** include a whole temple cut from rock.`,
       t`The first Hindu **temples** were small shrines; later ones grew tall towers and halls.`,
     ],
+    figure: F.monumentsMap,
     formal: [
       {
         title: "Mauryan pillars and capitals",
+        figure: F.ashokanPillar,
         points: [
           t`Ashoka's pillars were cut from **Chunar sandstone**, from near Varanasi, and polished till they shone.`,
           t`Each tall shaft was one piece of stone; a carved animal **capital** (the top part) was fixed on it.`,
@@ -32,6 +35,7 @@ export const c08: Concept = {
       },
       {
         title: "The parts of a stupa",
+        figure: F.stupaParts,
         points: [
           t`**Stupa** means 'mound'; relics, such as bones or ashes, were placed in a small box at its centre.`,
           t`The solid, half-round dome is the **anda**; no one goes inside it.`,
@@ -43,6 +47,7 @@ export const c08: Concept = {
       },
       {
         title: "Sanchi, Bharhut and Amaravati",
+        figure: F.stupaSites,
         points: [
           t`The **Great Stupa at Sanchi**, near Bhopal, was begun in brick under Ashoka.`,
           t`In later centuries it was enlarged and cased in stone, and its four carved gateways were added.`,
@@ -54,6 +59,7 @@ export const c08: Concept = {
       },
       {
         title: "Showing the Buddha",
+        figure: F.buddhaSymbols,
         points: [
           t`The early sculptors at Sanchi and Bharhut did not show the Buddha in human form.`,
           t`They showed his presence through symbols instead.`,
@@ -65,6 +71,7 @@ export const c08: Concept = {
       },
       {
         title: "Schools of sculpture",
+        figure: F.sculptureSchools,
         points: [
           t`Three schools flourished in the centuries around the start of the Common Era (CE).`,
           t`**Gandhara**, in the north-west, shows Greek and Roman influence, with wavy hair and heavy robes.`,
@@ -76,6 +83,7 @@ export const c08: Concept = {
       },
       {
         title: "Rock-cut caves",
+        figure: F.cavePlans,
         points: [
           t`A **rock-cut** cave is hollowed out of a hillside, not built up from blocks or bricks.`,
           t`Among the earliest are caves in the **Barabar hills** near Gaya, cut on Ashoka's orders for **Ajivika** monks.`,
@@ -87,6 +95,7 @@ export const c08: Concept = {
       },
       {
         title: "Ajanta, Ellora and Elephanta",
+        figure: F.maharashtraCaves,
         points: [
           t`**Ajanta**, in Maharashtra, is a group of Buddhist caves, most of them viharas.`,
           t`Cut over centuries, they hold paintings, many from the fifth century CE, of **Jataka tales**, stories of the Buddha's earlier lives.`,
@@ -98,6 +107,7 @@ export const c08: Concept = {
       },
       {
         title: "The first Hindu temples",
+        figure: F.templeParts,
         points: [
           t`The heart of a temple is the **garbhagriha**, a small room where the main image is kept.`,
           t`A tower, the **shikhara**, rose above it; a hall in front, the **mandapa**, was where people gathered.`,
@@ -109,6 +119,7 @@ export const c08: Concept = {
       },
       {
         title: "Nagara and Dravida",
+        figure: F.templeStyles,
         points: [
           t`Temples came to be built in two main styles, named for their regions.`,
           t`**Nagara** temples are found mainly between the Himalayas and the Vindhyas, in north India.`,
@@ -120,6 +131,7 @@ export const c08: Concept = {
       },
     ],
     worked: {
+      figure: F.stupaWorked,
       prompt: t`A student walks up to the Great Stupa at Sanchi. Name each part she sees: (a) a carved stone gateway; (b) a stone fence round the mound; (c) the path she walks round it on; (d) the solid dome; (e) the box and umbrella on its top.`,
       steps: [
         t`(a) The carved gateway is a **torana**; Sanchi has four, one at each direction.`,

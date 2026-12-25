@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c03: Concept = {
       t`Their rulers built fortified capitals, kept armies and collected regular taxes.`,
       t`Between the sixth and fourth centuries BCE, **Magadha**, in present-day Bihar, became the most powerful of them.`,
     ],
+    figure: F.janapadasIdea,
     formal: [
       {
         title: "A turning point",
+        figure: F.turningPoint,
         points: [
           t`Historians often see the sixth century BCE as a turning point in early Indian history.`,
           t`It is linked with early states, growing towns and a wider use of iron.`,
@@ -32,6 +35,7 @@ export const c03: Concept = {
       },
       {
         title: "Sixteen mahajanapadas",
+        figure: F.janapadasList,
         points: [
           t`A **janapada** was the land where a jana (a people or clan) settled; a mahajanapada was a great janapada.`,
           t`Buddhist and Jaina texts list sixteen mahajanapadas.`,
@@ -43,6 +47,7 @@ export const c03: Concept = {
       },
       {
         title: "Some capitals to know",
+        figure: F.janapadaCapitals,
         points: [
           t`Magadha, in south Bihar: **Rajagriha**, called Rajagaha in Prakrit.`,
           t`Kosala: **Shravasti**.`,
@@ -54,6 +59,7 @@ export const c03: Concept = {
       },
       {
         title: "Kingdoms and ganas",
+        figure: F.kingdomGana,
         points: [
           t`Most mahajanapadas were kingdoms, each ruled by a **raja** (king).`,
           t`Some were **ganas** or **sanghas**: states ruled not by one ruler but by many.`,
@@ -65,6 +71,7 @@ export const c03: Concept = {
       },
       {
         title: "How the rajas ruled",
+        figure: F.rajasRule,
         points: [
           t`Most mahajanapadas had a capital city; many capitals were fortified with huge walls of wood, brick or stone.`,
           t`Their rulers kept armies, and soldiers were paid regular salaries all year round.`,
@@ -76,6 +83,7 @@ export const c03: Concept = {
       },
       {
         title: "Why Magadha grew strongest",
+        figure: F.magadhaStrength,
         points: [
           t`Magadha's land was fertile, so its farms gave large harvests.`,
           t`Iron mines, in present-day Jharkhand, were within reach, for tools and weapons.`,
@@ -87,6 +95,7 @@ export const c03: Concept = {
       },
       {
         title: "Rajagriha to Pataliputra",
+        figure: F.magadhaDynasties,
         points: [
           t`Magadha's first capital was **Rajagriha** (Rajgir), a fortified town among hills; the name means 'house of the king'.`,
           t`Later the capital moved to **Pataliputra** (present-day Patna), on the Ganga; it was the capital by the fourth century BCE.`,

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import * as F from "../figures.ts";
 
 const t = String.raw;
 
@@ -18,9 +19,11 @@ export const c01: Concept = {
       t`Its sites spread far beyond the Indus, into today's Rajasthan, Gujarat, Haryana and even Afghanistan.`,
       t`Its script is still undeciphered, so we know it mainly from **material remains**: buildings, seals, pottery and bones.`,
     ],
+    figure: F.harappanSites,
     formal: [
       {
         title: "How it was discovered",
+        figure: F.harappanDiscovery,
         points: [
           t`Alexander Cunningham, first Director-General of the Archaeological Survey of India (ASI), reported a Harappan seal in 1875.`,
           t`He did not realise how old Harappa was.`,
@@ -32,6 +35,7 @@ export const c01: Concept = {
       },
       {
         title: "Where and when",
+        figure: F.harappanWhereWhen,
         points: [
           t`The Mature Harappan phase: c. 2600 to 1900 BCE.`,
           t`Earlier cultures in the region are called Early Harappan; those after it, Late Harappan.`,
@@ -41,6 +45,7 @@ export const c01: Concept = {
       },
       {
         title: "Town planning",
+        figure: F.mohenjodaroPlan,
         points: [
           t`Mohenjodaro had two parts: a smaller, higher **Citadel** and a much larger **Lower Town**.`,
           t`The Citadel stood on mud-brick platforms and was walled; the Lower Town was walled too.`,
@@ -52,6 +57,7 @@ export const c01: Concept = {
       },
       {
         title: "Special structures",
+        figure: F.greatBath,
         points: [
           t`The **Great Bath** is a large rectangular tank on the Citadel at Mohenjodaro, with a corridor on all four sides.`,
           t`Steps led down into it; bricks set on edge in gypsum mortar kept it watertight.`,
@@ -62,6 +68,7 @@ export const c01: Concept = {
       },
       {
         title: "Farming and food",
+        figure: F.kalibanganField,
         points: [
           t`Grains found include wheat, barley, lentil, chickpea and sesame; finds of rice are rare.`,
           t`Bones show that cattle, sheep, goat, buffalo and pig were kept.`,
@@ -73,6 +80,7 @@ export const c01: Concept = {
       },
       {
         title: "Crafts, seals and weights",
+        figure: F.harappanWeights,
         points: [
           t`Beads were made of stones such as red carnelian, jasper and steatite, and of copper, gold and shell.`,
           t`Chanhudaro was a craft town: bead-making, shell-cutting, metal-working, seal-making and weight-making.`,
@@ -84,6 +92,7 @@ export const c01: Concept = {
       },
       {
         title: "Trade",
+        figure: F.harappanTrade,
         points: [
           t`Copper came from the Khetri area of Rajasthan, and probably from Oman; gold perhaps from south India.`,
           t`Texts from Mesopotamia (today's Iraq) name regions called Dilmun (probably Bahrain), Magan and Meluhha.`,
@@ -92,6 +101,7 @@ export const c01: Concept = {
       },
       {
         title: "The script",
+        figure: F.harappanScript,
         points: [
           t`Signs appear on seals, copper tools, jar rims, ornaments and even a signboard at Dholavira.`,
           t`Most inscriptions are short; the longest has about 26 signs.`,
@@ -102,6 +112,7 @@ export const c01: Concept = {
       },
       {
         title: "The decline",
+        figure: F.harappanDecline,
         points: [
           t`By c. 1800 BCE most Mature Harappan sites in regions such as Cholistan had been abandoned.`,
           t`At the same time, new settlements grew in Gujarat, Haryana and western Uttar Pradesh.`,
@@ -113,6 +124,7 @@ export const c01: Concept = {
       },
     ],
     worked: {
+      figure: F.harappanWorked,
       prompt: t`Name the Harappan site for each find: (a) the Great Bath; (b) fire altars and an Early Harappan ploughed field; (c) a brick basin read as a dockyard; (d) a settlement by the best lapis lazuli source.`,
       steps: [
         t`(a) The Great Bath is on the Citadel at Mohenjodaro, in Sindh.`,
