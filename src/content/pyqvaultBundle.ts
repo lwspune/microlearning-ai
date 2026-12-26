@@ -43,7 +43,9 @@ export type PyqVaultBundle = { courses: BundleCourse[]; chapters: SeedPayload[] 
  * (owner, 2026-11-22); every other course with chapters, in every subject (owner, 2026-11-27). A board course
  * goes one standard per PYQ Vault exam (CBSE Class 11 and 12 are two exams there); an entrance exam takes
  * every year. NEET biology joined once PYQ Vault's link step looked for a biology chapter in its Botany and Zoology
- * too (2026-12-23). CDS, AFCAT and CAPF have no chapters.
+ * too (2026-12-23). NDA's General Ability subjects (polity, economics, history, geography, english) and Std XII
+ * Computer Science joined once PYQ Vault's Learn took those subjects (owner, 2026-12-26; its migration 0386).
+ * CDS, AFCAT and CAPF have no chapters.
  */
 export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "mh-board", exam: "mh-hsc-12", subject: "maths", standard: 12 },
@@ -78,6 +80,12 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "nda", exam: "nda", subject: "physics" },
   { course: "nda", exam: "nda", subject: "chemistry" },
   { course: "nda", exam: "nda", subject: "biology" },
+  { course: "nda", exam: "nda", subject: "polity" },
+  { course: "nda", exam: "nda", subject: "economics" },
+  { course: "nda", exam: "nda", subject: "history" },
+  { course: "nda", exam: "nda", subject: "geography" },
+  { course: "nda", exam: "nda", subject: "english" },
+  { course: "mh-board", exam: "mh-hsc-12", subject: "computer-science", standard: 12 },
 ];
 
 /** `verified` must only be true when the sympy verifier has passed for these chapters. */
