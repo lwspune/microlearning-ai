@@ -656,3 +656,44 @@ describe("validateChapter", () => {
   });
 
 });
+
+describe("book markers (AUTHORING rule 31)", () => {
+  const mark = (mh: string, ncert: string) => `⟦${mh}‖${ncert}⟧`;
+
+  it("accepts markers in lesson text, solutions and remediation", () => {
+    const errors = errorsAfter((ch) => {
+      c3(ch).hook.reveal = `Brown, in ${mark("1881", "1831")}.`;
+      c3(ch).explanation.formal = [{ title: "Examples", points: ["P.", mark("The cobra.", "")] }];
+      c3(ch).explanation.worked.steps = [`In ${mark("1881", "1831")}.`];
+      c3(ch).items[0].solution.steps[0] = `By ${mark("tonsils", "bone marrow")}.`;
+      c3(ch).misconceptions[0].remediation = `It is ${mark("bursal tissue", "bone marrow")}.`;
+    });
+    expect(errors).toEqual([]);
+  });
+
+  it("rejects a marker in a question's stem or options, which every course answers alike", () => {
+    const errors = errorsAfter((ch) => {
+      c3(ch).items[0].stem = `When? ${mark("1881", "1831")}`;
+      c3(ch).items[0].options[1].text = mark("1881", "1831");
+    });
+    expect(errors).toContainEqual(expect.stringMatching(/C3 items\.0\.stem: a book marker can't go here/));
+    expect(errors).toContainEqual(expect.stringMatching(/C3 items\.0\.options\.1\.text: a book marker can't go here/));
+  });
+
+  it("rejects a marker in a figure label, where it would show raw", () => {
+    const errors = errorsAfter((ch) => {
+      makeVisual(ch);
+      c3(ch).explanation.figure!.elements[0].label = mark("1881", "1831");
+    });
+    expect(errors).toContainEqual(expect.stringMatching(/C3 explanation\.figure\.elements\.0\.label: a book marker can't go here/));
+  });
+
+  it("rejects a broken marker, and one that leaves a field empty for a book", () => {
+    const errors = errorsAfter((ch) => {
+      c3(ch).hook.prompt = "⟦1881‖1831";
+      c3(ch).hook.reveal = mark("Only MH.", "");
+    });
+    expect(errors).toContainEqual(expect.stringMatching(/C3 hook\.prompt: a broken book marker/));
+    expect(errors).toContainEqual(expect.stringMatching(/C3 hook\.reveal: empty for NCERT's students \(only a list point may be\)/));
+  });
+});

@@ -182,6 +182,16 @@ describe("validateChapter: translations", () => {
     expect(errorsAfter((tr) => (tr.worked.steps[1] += " $x$"))).toContainEqual(expect.stringMatching(/hi C2: worked.steps.1 maths differs.*extra \$x\$/));
   });
 
+  it("rejects a translation that drops or adds a book marker (AUTHORING rule 31)", () => {
+    const kept = errorsAfter((tr, ch) => {
+      ch.concepts[0].misconceptions[0].remediation += " ⟦1881‖1831⟧";
+      tr.remediation["C2-M1"] += " ⟦1881‖1831⟧";
+    });
+    expect(kept.filter((e) => e.includes("book marker"))).toEqual([]);
+    const dropped = errorsAfter((_, ch) => (ch.concepts[0].misconceptions[0].remediation += " ⟦1881‖1831⟧"));
+    expect(dropped).toContainEqual(expect.stringMatching(/hi C2: remediation\.C2-M1 has 0 book markers; the English has 1/));
+  });
+
   it("accepts the same maths in another order", () => {
     expect(errorsAfter((tr) => (tr.worked.prompt = t`$30^\circ$ के साथ, क्या $-330^\circ$ co-terminal है?`))).toEqual([]);
   });

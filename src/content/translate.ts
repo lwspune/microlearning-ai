@@ -120,6 +120,8 @@ function fieldProblems(en: Map<string, string>, tr: Map<string, string>, glossar
       const diff = [...(missing.length ? [`missing ${missing.join(" ")}`] : []), ...(extra.length ? [`extra ${extra.join(" ")}`] : [])];
       errors.push(`${path} maths differs from the English: ${diff.join(", ")}`);
     }
+    const [eb, tb] = [e, t].map((x) => x.split("⟦").length - 1);
+    if (eb !== tb) errors.push(`${path} has ${tb} book markers; the English has ${eb} (AUTHORING rule 31)`);
     if (/[a-z]/i.test(prose(e)) && !DEVANAGARI.test(prose(t))) errors.push(`${path} has no Devanagari: still in English?`);
     for (const term of glossary) {
       const re = termPattern(term);
