@@ -2,6 +2,7 @@ import katex from "katex";
 // The same \ce and \pu the app renders (src/lib/richText.ts).
 import "katex/contrib/mhchem";
 import { type Inline, parseRichText } from "../lib/richText.ts";
+import { type Book, bookMarkerProblems, hasBookMarker, resolveBook } from "../lib/bookText.ts";
 import { CODE_LANGS } from "../lib/renderedText.ts";
 import { LABEL_CHAR_PX, WIDTH } from "../figures/geometry.ts";
 import { leadIn } from "./leadIn.ts";
@@ -110,11 +111,34 @@ function codeProblems(v: string, at: string): string[] {
   return errors;
 }
 
+/**
+ * Where a book marker (byBook) may go: lesson text, solutions and remediation. Never a stem, an option or an
+ * answer (every course answers a question alike) or a figure label (figures show text as it is).
+ */
+const BOOK_PATH =
+  /^(hook\.(prompt|reveal)|explanation\.(intuition(\.\d+)?|formal(\.\d+\.(title|body|points\.\d+))?|worked\.(prompt|steps\.\d+|answer))|items\.\d+\.solution\.steps\.\d+|misconceptions\.\d+\.remediation)$/;
+/** A list point, which one book may lack: the lesson drops it for the other book's students. */
+const BOOK_LIST_PATH = /^explanation\.(intuition\.\d+|formal\.\d+\.points\.\d+)$/;
+const BOOK_STUDENTS: Record<Book, string> = { mh: "the MH Board book's", ncert: "NCERT's" };
+
+function bookProblems(v: string, path: string): string[] {
+  if (!hasBookMarker(v)) return [];
+  if (!BOOK_PATH.test(path)) return ["a book marker can't go here (only in lesson text, solutions and remediation)"];
+  const errors = bookMarkerProblems(v);
+  if (errors.length === 0 && !BOOK_LIST_PATH.test(path)) {
+    for (const book of ["mh", "ncert"] as const) {
+      if (!resolveBook(v, book).trim()) errors.push(`empty for ${BOOK_STUDENTS[book]} students (only a list point may be)`);
+    }
+  }
+  return errors;
+}
+
 function validateText(c: Concept): string[] {
   const errors: string[] = [];
   const walk = (v: unknown, path: string) => {
     if (typeof v === "string") {
       errors.push(...codeProblems(v, `${c.id} ${path}`));
+      errors.push(...bookProblems(v, path).map((e) => `${c.id} ${path}: ${e}`));
       const m = CONTROL.exec(v);
       if (m) errors.push(`${c.id} ${path}: control character U+${m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`);
       for (const [, env, body] of v.matchAll(ROWS)) {

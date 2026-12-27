@@ -1,3 +1,4 @@
+import { type Book, resolveBookDeep } from "../lib/bookText.ts";
 import { type Course, partScope, partsOf, resolveEntry } from "./courses.ts";
 import { type SeedPayload, toSeedPayload } from "./seedPayload.ts";
 import type { Chapter, ConceptId, Standard, SubjectId } from "./types.ts";
@@ -33,6 +34,11 @@ export type BundleCourse = {
   subject: SubjectId;
   /** The target's standard, or the highest of its chapters' when it takes every year. */
   standard: Standard;
+  /**
+   * The book the course follows (AUTHORING rule 31). The chapters ship facts the books state differently
+   * labelled, both versions, because one chapter serves exams of both books.
+   */
+  book: Book;
   chapters: BundleCourseChapter[];
 };
 
@@ -115,12 +121,13 @@ export function pyqvaultBundle(targets: BundleTarget[], catalog: Course[], chapt
       exam: target.exam,
       subject: target.subject,
       standard: target.standard ?? highest,
+      book: course.book,
       chapters: courseChapters,
     };
   });
   return {
     courses: out,
-    chapters: chapters.filter((c) => used.has(c.slug)).map((c) => toSeedPayload(c, verified)),
+    chapters: chapters.filter((c) => used.has(c.slug)).map((c) => resolveBookDeep(toSeedPayload(c, verified))),
   };
 }
 

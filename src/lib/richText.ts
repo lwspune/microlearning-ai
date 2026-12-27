@@ -1,6 +1,7 @@
 import katex from "katex";
 // Registers \ce and \pu (chemical formulas, equations and units) on KaTeX.
 import "katex/contrib/mhchem";
+import { resolveBook } from "./bookText.ts";
 import type { RenderedBlock, RenderedInline } from "./renderedText";
 
 /**
@@ -179,9 +180,12 @@ function renderInline(nodes: Inline[]): RenderedInline[] {
   return out.filter((n) => n.type === "math" || n.text !== "");
 }
 
-/** Parses and pre-renders math on the server; the result is safe to send to the client. */
+/**
+ * Parses and pre-renders math on the server; the result is safe to send to the client. Book markers the
+ * caller didn't resolve for a course show both versions, labelled (bookText.ts), never raw.
+ */
 export function renderRichText(src: string): RenderedBlock[] {
-  return parseRichText(src).map((b) => {
+  return parseRichText(resolveBook(src)).map((b) => {
     if (b.type === "math") return { type: "math", html: renderMath(b.tex, true) };
     if (b.type === "code") return b;
     if (b.type === "list") return { type: "list", items: b.items.map(renderInline) };
@@ -191,5 +195,5 @@ export function renderRichText(src: string): RenderedBlock[] {
 
 /** Single line (no paragraphs), pre-rendered. */
 export function renderInlineText(src: string): RenderedInline[] {
-  return renderInline(parseInline(src));
+  return renderInline(parseInline(resolveBook(src)));
 }

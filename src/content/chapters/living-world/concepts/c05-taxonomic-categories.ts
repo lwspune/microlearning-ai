@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { byBook } from "../../../rawText.ts";
 import { animalTaxa, charactersShared, lionCat, plantTaxa, rankLadder, rankTree, sevenRanks } from "../figures.ts";
 
 const t = String.raw;
@@ -35,7 +36,7 @@ export const c05: Concept = {
           t`A **genus** groups related species: *Panthera* holds the lion, tiger and leopard.`,
           t`A **family** groups related genera: Felidae holds *Panthera* and *Felis* (the cat).`,
           t`An **order** groups families: Carnivora holds Felidae and Canidae (dogs).`,
-          t`A **class** groups orders: Mammalia holds Carnivora and Primata (NCERT; the MH Board book spells it Primates).`,
+          t`A **class** groups orders: Mammalia holds Carnivora and ${byBook("Primates", "Primata")}.`,
           t`A **phylum** groups classes, and a kingdom groups phyla.`,
         ],
         figure: rankTree,
@@ -52,9 +53,9 @@ export const c05: Concept = {
       {
         title: "Animals: examples",
         points: [
-          t`Man: *Homo sapiens*, family Hominidae, order Primata, class Mammalia, phylum Chordata.`,
+          t`Man: *Homo sapiens*, family Hominidae, order ${byBook("Primates", "Primata")}, class Mammalia, phylum Chordata.`,
           t`Housefly: *Musca domestica*, family Muscidae, order Diptera, class Insecta, phylum Arthropoda.`,
-          t`The MH Board book (MH Board, CET) uses the cobra: *Naja naja*, family Elapidae, order Squamata, class Reptilia, phylum Chordata.`,
+          byBook(t`Cobra: *Naja naja*, family Elapidae, order Squamata, class Reptilia, phylum Chordata.`, ""),
         ],
         figure: animalTaxa,
       },
@@ -63,7 +64,7 @@ export const c05: Concept = {
         points: [
           t`Mango: *Mangifera indica*, family Anacardiaceae, order Sapindales, class Dicotyledonae, division Angiospermae.`,
           t`Wheat: *Triticum aestivum*, family Poaceae, order Poales, class Monocotyledonae, division Angiospermae.`,
-          t`The MH Board book (MH Board, CET) uses the China-rose: *Hibiscus rosa-sinensis*, family Malvaceae, order Malvales, class Dicotyledonae, division Angiospermae.`,
+          byBook(t`China-rose: *Hibiscus rosa-sinensis*, family Malvaceae, order Malvales, class Dicotyledonae, division Angiospermae.`, ""),
           t`Plant family names end in **-aceae**; plant order names end in **-ales**.`,
         ],
         figure: plantTaxa,

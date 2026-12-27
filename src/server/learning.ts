@@ -8,6 +8,7 @@ import { isReviewDue } from "@/engine/review";
 import { isRepeatedMisconception } from "@/engine/routing";
 import { buildDeck } from "@/lessons/deck";
 import { type RenderedSlide, renderDeck } from "@/lessons/renderDeck";
+import { type Book, resolveBook, resolveBookDeep } from "@/lib/bookText";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { RenderedBlock, RenderedInline } from "@/lib/renderedText";
 import { renderInlineText, renderRichText } from "@/lib/richText";
@@ -187,7 +188,7 @@ export async function getConceptSession(
   chapterSlug: string,
   conceptSlug: string,
   userId: string,
-  options: { allowLocked?: boolean; scope?: Set<ConceptId>; gate?: boolean; lang?: LessonLanguage } = {},
+  options: { allowLocked?: boolean; scope?: Set<ConceptId>; gate?: boolean; lang?: LessonLanguage; book?: Book } = {},
 ): Promise<ConceptSession | null> {
   const loaded = await loadGraph(chapterSlug);
   if (!loaded) return null;
@@ -232,8 +233,9 @@ export async function getConceptSession(
   if (ae) throw ae;
 
   const translated = options.lang && options.lang !== "en" ? translations.find((t) => t.lang === options.lang) : undefined;
-  // A translation is the English body with its text translated (seedPayload).
-  const content = (translated ?? body).body as Pick<Concept, "hook" | "explanation">;
+  // A translation is the English body with its text translated (seedPayload). Facts the books state
+  // differently show the course's book's version, or both labelled with no course (bookText.ts).
+  const content = resolveBookDeep((translated ?? body).body as Pick<Concept, "hook" | "explanation">, options.book);
   const own = rows.find((r) => r.concept_id === concept.id);
 
   return {
@@ -294,7 +296,7 @@ export type RenderedSolution = { steps: RenderedInline[][]; figure: Figure | nul
  * The solution to a published item. Call only after the learner's attempt is
  * recorded: it gives the answer away.
  */
-export async function solutionFor(itemId: string, lang: LessonLanguage = "en"): Promise<RenderedSolution | null> {
+export async function solutionFor(itemId: string, lang: LessonLanguage = "en", book?: Book): Promise<RenderedSolution | null> {
   const db = createAdminClient();
   const [{ data, error }, { data: translated, error: te }] = await Promise.all([
     db.from("published_items").select("solution").eq("id", itemId).single(),
@@ -304,7 +306,7 @@ export async function solutionFor(itemId: string, lang: LessonLanguage = "en"): 
   if (te) throw te;
   // Shape enforced by the items_solution_shape constraints and the content validator.
   const s = (translated ?? data).solution as unknown as Solution | null;
-  return s ? { steps: s.steps.map(renderInlineText), figure: s.figure ?? null, lang: translated ? lang : "en" } : null;
+  return s ? { steps: s.steps.map((step) => renderInlineText(resolveBook(step, book))), figure: s.figure ?? null, lang: translated ? lang : "en" } : null;
 }
 
 /**

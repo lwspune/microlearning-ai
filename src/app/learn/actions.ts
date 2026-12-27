@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeLearnPath } from "@/lib/safeNext";
 import { createSessionClient, currentUserId } from "@/lib/supabase/server";
+import { bookFor } from "@/content/courses";
 import type { LessonLanguage } from "@/content/languages";
+import { resolveBook } from "@/lib/bookText";
 import type { RenderedBlock } from "@/lib/renderedText";
 import { renderRichText } from "@/lib/richText";
 import { rememberedLanguage } from "@/server/language";
@@ -74,8 +76,11 @@ type RecordAttemptResult = {
   next_review_at: string | null;
 };
 
-/** Grades an answer server-side for the signed-in learner and returns the next question. */
-export async function submitAnswer(itemId: string, optionKey: string): Promise<ActionResult<AnswerResult>> {
+/**
+ * Grades an answer server-side for the signed-in learner and returns the next question. `course` is the
+ * course the learner came from: its book picks the solution's and remediation's text (bookText.ts).
+ */
+export async function submitAnswer(itemId: string, optionKey: string, course?: string): Promise<ActionResult<AnswerResult>> {
   if (!UUID.test(itemId) || !OPTION_KEY.test(optionKey)) return { ok: false, error: "Invalid answer." };
 
   const userId = await currentUserId();
@@ -90,9 +95,10 @@ export async function submitAnswer(itemId: string, optionKey: string): Promise<A
 
   try {
     const lang = await rememberedLanguage();
+    const book = bookFor(course);
     const [next, solution, route, remediation] = await Promise.all([
       nextQuestionFor(itemId, userId),
-      solutionFor(itemId, lang),
+      solutionFor(itemId, lang, book),
       r.correct ? null : routeAfterMiss(itemId, userId),
       r.remediation ? translatedRemediation(itemId, userId, lang) : null,
     ]);
@@ -101,7 +107,7 @@ export async function submitAnswer(itemId: string, optionKey: string): Promise<A
       data: {
         correct: r.correct,
         correctKey: r.correct_key,
-        remediation: r.remediation ? renderRichText(remediation ?? r.remediation) : null,
+        remediation: r.remediation ? renderRichText(resolveBook(remediation ?? r.remediation, book)) : null,
         remediationLang: remediation ? lang : "en",
         streak: r.streak,
         toRetry: r.to_retry,

@@ -2130,3 +2130,14 @@ and stays the only place lessons are written; PYQ Vault takes a copy.
 - **Scope:** `PYQVAULT_TARGETS` in `src/content/pyqvaultBundle.ts`: `mh-board` and `cbse`,
   Std XII, Maths (15 and 13 chapters). Physics and translations are not exported yet.
 - **After a content change** to one of these chapters, export again and re-import on PYQ Vault.
+
+## Per-course lesson text (approved and built 2026-12-27, branch `per-course-text`)
+
+Where the MH Board book and NCERT state a fact differently, a lesson shows each course its own book's version
+(AUTHORING rule 31): `byBook(mh, ncert)` writes both into the text; `book` on each course in `courses.ts` picks
+(MH Board, MHT-CET: `mh`; CBSE, JEE Main, NEET, NDA: `ncert`); `src/lib/bookText.ts` resolves. No database change:
+the markers live in the body JSON and are resolved when the lesson, a solution or a remediation is read, from the
+lesson page's `?course=`. No course: both versions, labelled, and the renderer labels any marker left unresolved.
+The PYQ Vault bundle ships the labelled form (one chapter serves exams of both books) and names each course's book.
+Not covered: figure labels (they keep a hand-written label), question stems and options (the validator refuses
+markers there: one answer for every course).

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { byBook } from "../../../rawText.ts";
 import { BALBHARATI_XI_BIO, bookFigure, mark } from "../../../../figures/book.ts";
 import { cellFromCell, cellTimeline, compoundLenses, microscopeParts, microscopeTable, schleidenSchwann } from "../figures.ts";
 
@@ -27,7 +28,7 @@ export const c08: Concept = {
           t`He named them **cells**; they were dead, so he saw only their walls.`,
           t`**Anton van Leeuwenhoek** made his own simple, single-lens microscopes.`,
           t`He was the first to see and describe **live cells**, and he saw bacteria in scrapings from his teeth.`,
-          t`**Robert Brown** discovered the **nucleus**: in 1831 by NCERT (NEET, CBSE, NDA); the MH Board book (MH Board, CET) gives 1881.`,
+          t`**Robert Brown** discovered the **nucleus** in ${byBook("1881", "1831")}.`,
         ],
         figure: bookFigure({ src: "/figures/cell-structure/leeuwenhoek-microscope.webp", ratio: 1.932, book: BALBHARATI_XI_BIO, fig: "Fig. 5.1", alt: "The textbook's Leeuwenhoek microscope of the late 1600s: a small flat metal plate holding a single lens, with a screw to bring the specimen into place", marks: [mark([8.14, 4.01], 3.26, 1.96, 3)] }),
       },
@@ -111,7 +112,7 @@ export const c08: Concept = {
     {
       id: "C08-M2",
       mistake: "Thinks Robert Brown discovered the cell.",
-      remediation: "Robert Brown discovered the nucleus (1831 by NCERT; 1881 in the MH Board book). Robert Hooke first saw and named the cell (1665).",
+      remediation: `Robert Brown discovered the nucleus, in ${byBook("1881", "1831")}. Robert Hooke first saw and named the cell (1665).`,
       fallback: { kind: "none" },
     },
     {

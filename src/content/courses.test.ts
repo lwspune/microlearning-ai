@@ -28,6 +28,7 @@ import {
   withCourse,
   byStandard,
   openingStandard,
+  bookFor,
 } from "./courses";
 import type { Chapter, GraphNode, Standard } from "./types";
 
@@ -41,10 +42,31 @@ function chapter(slug: string, group: Chapter["group"] = "school"): Chapter {
 }
 
 function course(slug: string, overrides: Partial<Course> = {}): Course {
-  return { slug, title: slug, short: slug, group: "school", tagline: "", chapters: [{ chapter: "ch" }], ...overrides };
+  return { slug, title: slug, short: slug, group: "school", tagline: "", book: "ncert", chapters: [{ chapter: "ch" }], ...overrides };
 }
 
 const ch = chapter("ch");
+
+describe("the book each course follows (AUTHORING rule 31)", () => {
+  it("is the MH Board book for MH Board and MHT-CET, NCERT for every other course", () => {
+    expect(Object.fromEntries(courses.map((c) => [c.slug, c.book]))).toEqual({
+      "mh-board": "mh",
+      "mht-cet": "mh",
+      cbse: "ncert",
+      "jee-main": "ncert",
+      neet: "ncert",
+      nda: "ncert",
+    });
+  });
+
+  it("bookFor takes a course slug from the browser and ignores anything else", () => {
+    expect(bookFor("mht-cet")).toBe("mh");
+    expect(bookFor("neet")).toBe("ncert");
+    expect(bookFor("no-such-course")).toBeUndefined();
+    expect(bookFor(undefined)).toBeUndefined();
+    expect(bookFor(["mh-board"])).toBeUndefined();
+  });
+});
 
 describe("validateCatalog", () => {
   it("accepts a valid catalog", () => {
