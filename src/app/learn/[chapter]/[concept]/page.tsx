@@ -62,6 +62,7 @@ async function ConceptSection({
     scope: course ? coveredIds(course, ch) : undefined,
     gate: gateFor(viewer.profile?.role ?? null),
     lang: await rememberedLanguage(),
+    book: course?.book,
   });
   if (!session) notFound();
   if (session.kind === "locked") {

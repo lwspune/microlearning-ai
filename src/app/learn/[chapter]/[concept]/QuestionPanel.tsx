@@ -117,7 +117,7 @@ export function QuestionPanel({
     setSelected(key);
     setError(null);
     startTransition(async () => {
-      const res = await submitAnswer(question.itemId, key);
+      const res = await submitAnswer(question.itemId, key, course);
       if (!res.ok) {
         setError(res.error);
         return;

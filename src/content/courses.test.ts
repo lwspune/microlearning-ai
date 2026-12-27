@@ -28,6 +28,7 @@ import {
   withCourse,
   byStandard,
   openingStandard,
+  bookFor,
 } from "./courses";
 import type { Chapter, GraphNode, Standard } from "./types";
 
@@ -56,6 +57,14 @@ describe("the book each course follows (AUTHORING rule 31)", () => {
       neet: "ncert",
       nda: "ncert",
     });
+  });
+
+  it("bookFor takes a course slug from the browser and ignores anything else", () => {
+    expect(bookFor("mht-cet")).toBe("mh");
+    expect(bookFor("neet")).toBe("ncert");
+    expect(bookFor("no-such-course")).toBeUndefined();
+    expect(bookFor(undefined)).toBeUndefined();
+    expect(bookFor(["mh-board"])).toBeUndefined();
   });
 });
 

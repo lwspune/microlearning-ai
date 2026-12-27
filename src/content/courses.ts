@@ -1425,6 +1425,11 @@ export function findCourse(slug: string | null | undefined, list: Course[] = cou
   return list.find((c) => c.slug === slug) ?? null;
 }
 
+/** The book of the course a learner came from; a value from the browser that names no course gives none. */
+export function bookFor(slug: unknown): Book | undefined {
+  return typeof slug === "string" ? findCourse(slug)?.book : undefined;
+}
+
 /** A group id from untrusted input (a cookie), or null. */
 export function parseGroup(value: string | null | undefined): GroupId | null {
   return GROUPS.find((g) => g.id === value)?.id ?? null;
