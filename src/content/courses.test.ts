@@ -41,10 +41,23 @@ function chapter(slug: string, group: Chapter["group"] = "school"): Chapter {
 }
 
 function course(slug: string, overrides: Partial<Course> = {}): Course {
-  return { slug, title: slug, short: slug, group: "school", tagline: "", chapters: [{ chapter: "ch" }], ...overrides };
+  return { slug, title: slug, short: slug, group: "school", tagline: "", book: "ncert", chapters: [{ chapter: "ch" }], ...overrides };
 }
 
 const ch = chapter("ch");
+
+describe("the book each course follows (AUTHORING rule 31)", () => {
+  it("is the MH Board book for MH Board and MHT-CET, NCERT for every other course", () => {
+    expect(Object.fromEntries(courses.map((c) => [c.slug, c.book]))).toEqual({
+      "mh-board": "mh",
+      "mht-cet": "mh",
+      cbse: "ncert",
+      "jee-main": "ncert",
+      neet: "ncert",
+      nda: "ncert",
+    });
+  });
+});
 
 describe("validateCatalog", () => {
   it("accepts a valid catalog", () => {

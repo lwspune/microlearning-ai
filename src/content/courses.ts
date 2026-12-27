@@ -1,5 +1,6 @@
 import type { ChapterMeta } from "./chapterMeta.ts";
 import type { Chapter, ConceptId, GroupId, Standard, SubjectId } from "./types.ts";
+import type { Book } from "../lib/bookText.ts";
 
 /**
  * The course catalog: group → course → chapters (PLAN.md "Courses").
@@ -62,6 +63,8 @@ export type Course = {
   defaultStandard?: Standard;
   /** The course's exam and subject on PYQ Vault (its URL slugs), for chapters that link there. */
   pyqvault?: { exam: string; subject: string };
+  /** The book its lessons follow where the books differ (AUTHORING rule 31, src/lib/bookText.ts). */
+  book: Book;
   chapters: CourseChapter[];
 };
 
@@ -412,6 +415,7 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
 export const courses: Course[] = [
   {
     slug: "mh-board",
+    book: "mh",
     title: "Maharashtra Board",
     short: "MH Board",
     group: "school",
@@ -603,6 +607,7 @@ export const courses: Course[] = [
   },
   {
     slug: "cbse",
+    book: "ncert",
     title: "CBSE",
     short: "CBSE",
     group: "school",
@@ -700,6 +705,7 @@ export const courses: Course[] = [
   },
   {
     slug: "mht-cet",
+    book: "mh",
     title: "MHT-CET",
     short: "MHT-CET",
     group: "school",
@@ -831,6 +837,7 @@ export const courses: Course[] = [
   },
   {
     slug: "jee-main",
+    book: "ncert",
     title: "JEE Main",
     short: "JEE Main",
     group: "school",
@@ -895,6 +902,7 @@ export const courses: Course[] = [
   },
   {
     slug: "neet",
+    book: "ncert",
     title: "NEET",
     short: "NEET",
     group: "school",
@@ -904,6 +912,7 @@ export const courses: Course[] = [
   },
   {
     slug: "nda",
+    book: "ncert",
     title: "NDA",
     short: "NDA",
     group: "school",
