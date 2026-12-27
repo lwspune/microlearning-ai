@@ -112,7 +112,7 @@ export const c08: Concept = {
     {
       id: "C08-M2",
       mistake: "Thinks Robert Brown discovered the cell.",
-      remediation: `Robert Brown discovered the nucleus (${byBook("1881", "1831")}). Robert Hooke first saw and named the cell (1665).`,
+      remediation: `Robert Brown discovered the nucleus, in ${byBook("1881", "1831")}. Robert Hooke first saw and named the cell (1665).`,
       fallback: { kind: "none" },
     },
     {
