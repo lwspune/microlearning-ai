@@ -5,3 +5,4 @@
  */
 export const t = (strings: TemplateStringsArray, ...values: unknown[]): string =>
   String.raw({ raw: strings.raw.map((s) => s.replaceAll("\\`", "`")) }, ...values);
+export { byBook } from "../lib/bookText.ts";
