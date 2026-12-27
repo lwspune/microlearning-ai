@@ -192,7 +192,10 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
     `courses.ts`): MH Board and MHT-CET students see the MH Board book's
     version, CBSE, JEE Main, NEET and NDA students NCERT's, and a student who
     came from no course sees both, labelled. A point only one book makes is
-    `byBook(point, "")`: the other book's students don't see it. Markers go in
+    `byBook(point, "")`: the other book's students don't see it. Write the
+    marker so the no-course text reads well: "nucleus, in 1831 (NCERT; MH
+    Board book: 1881)." Never inside brackets (the validator refuses it).
+    Markers go in
     lesson text, solutions and remediation only, never in a stem, an option or
     a figure label (the validator refuses them): a question must have one
     answer for every course, so don't ask about a fact the books dispute.

@@ -83,6 +83,13 @@ describe("bookMarkerProblems", () => {
     expect(bookMarkerProblems(`⟦${byBook("a", "b")}‖c⟧`)).toEqual(["a broken book marker (write it with byBook)"]);
   });
 
+  it("rejects a marker inside brackets, where the labelled form would nest its own", () => {
+    expect(bookMarkerProblems(`the nucleus (${byBook("1881", "1831")}).`)).toEqual([
+      "a book marker inside brackets: the no-course text adds its own (write \"…, in 1831\", not \"(1831)\")",
+    ]);
+    expect(bookMarkerProblems(`(Hooke) named it; Brown, ${byBook("1881", "1831")} (nucleus).`)).toEqual([]);
+  });
+
   it("rejects a marker inside maths or code", () => {
     expect(bookMarkerProblems(`$x = ${byBook("1", "2")}$`)).toEqual(["a book marker inside maths or code"]);
     expect(bookMarkerProblems(`\`${byBook("a", "b")}\``)).toEqual(["a book marker inside maths or code"]);

@@ -13,6 +13,8 @@ const SEP = "‖";
 const CLOSE = "⟧";
 const MARKER = /⟦([^⟦⟧‖]*)‖([^⟦⟧‖]*)⟧/g;
 const ANY = /[⟦⟧‖]/;
+/** A marker within one pair of round brackets: "(⟦1881‖1831⟧)" would label as "(1831 (NCERT; …))". */
+const IN_BRACKETS = /\([^()]*⟦[^⟦⟧]*⟧[^()]*\)/;
 const MATH_OR_CODE = /\$\$[\s\S]+?\$\$|\$[^$]+?\$|(`+)[\s\S]*?\1/g;
 
 /** Both books' versions of one fact; either may be "" for a point only one book makes. */
@@ -52,5 +54,6 @@ export function bookMarkerProblems(s: string): string[] {
     else if (mh === ncert) errors.push(`a book marker with the same text for both books ("${mh}")`);
   }
   if ([...s.matchAll(MATH_OR_CODE)].some((m) => ANY.test(m[0]))) errors.push("a book marker inside maths or code");
+  if (IN_BRACKETS.test(s)) errors.push('a book marker inside brackets: the no-course text adds its own (write "…, in 1831", not "(1831)")');
   return errors;
 }
