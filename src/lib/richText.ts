@@ -1,7 +1,7 @@
 import katex from "katex";
 // Registers \ce and \pu (chemical formulas, equations and units) on KaTeX.
 import "katex/contrib/mhchem";
-import { resolveBook } from "./bookText";
+import { resolveBook } from "./bookText.ts";
 import type { RenderedBlock, RenderedInline } from "./renderedText";
 
 /**
