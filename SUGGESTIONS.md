@@ -447,6 +447,10 @@ leading 0 (`LXI H, C20FH`); an assembler reads those as labels, but the textbook
 - `e2e/golden-path.ts` expects MHT-CET to have Maths, Physics and Chemistry only; MHT-CET biology shipped 2026-12-23
   (9acbe72). Fix: add Biology (Std XI, Std XII) to the expected subjects.
 
+**Fixed 2026-12-27** (75e4bb6, 8bc3dfa): the seed test passes (21/21). The golden-path check matches the MHT-CET page's
+headings (read from the page); a full golden-path run was blocked that day by a slow network to Supabase (2-9 s a
+request, course pages 20-55 s), so rerun `npm run e2e` once the network is back to normal.
+
 ## NDA Polity and Economics in the PYQ Vault export (logged 2026-12-24)
 
 NDA's Polity and Economics chapters are in the course but not in `PYQVAULT_TARGETS`: PYQ Vault's bundle reader refuses
