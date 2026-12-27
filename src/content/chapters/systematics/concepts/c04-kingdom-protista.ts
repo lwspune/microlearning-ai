@@ -20,11 +20,11 @@ export const c04: Concept = {
     figure: protistaLinks,
     formal: [
       {
-        title: "Plant-like",
+        title: "Chrysophytes, dinoflagellates, euglenoids",
         points: [
-          t`**Chrysophytes** (diatoms): walls of two soap-box-like **silica** covers.`,
+          t`**Plant-like protists**, or **Chrysophytes** (diatoms): walls of two soap-box-like **silica** covers.`,
           t`**Dinoflagellates**: *Gonyaulax* causes the **red tide**.`,
-          t`**Euglenoids**: *Euglena* has a flagellum and chloroplasts.`,
+          t`**Euglenoids**: *Euglena* has two flagella, one short and one long, and chloroplasts.`,
         ],
         figure: bookFigure({ src: "/figures/systematics/euglena.webp", ratio: 1.755, book: BALBHARATI_XI_BIO, fig: "Fig. 2.7", alt: "The textbook's Euglena: a spindle-shaped cell with a long flagellum at the front; labelled nucleus, nucleolus, mitochondria, chloroplasts, stored carbohydrate, endoplasmic reticulum, Golgi apparatus, contractile vacuole and photoreceptor", marks: [mark([0.96, 3.77], 1.57, 0.47, 3), mark([3.84, 4.1], 1.96, 0.47, 3)] }),
       },
@@ -125,13 +125,13 @@ export const c04: Concept = {
     {
       id: "C04-M13",
       mistake: "Says cilia.",
-      remediation: "*Euglena* has a flagellum.",
+      remediation: "*Euglena* has two flagella.",
       fallback: { kind: "none" },
     },
     {
       id: "C04-M14",
       mistake: "Says pseudopodia.",
-      remediation: "*Euglena* has a flagellum.",
+      remediation: "*Euglena* has two flagella.",
       fallback: { kind: "none" },
     },
     {
@@ -221,7 +221,7 @@ export const c04: Concept = {
       verify: { kind: "value", inputs: {  }, params: { q: "euglena" } },
       options: [
         { key: "A", text: t`no means of movement`, correct: false, misconceptionId: "C04-M15", value: "no_locomotion" },
-        { key: "B", text: t`a flagellum and also chloroplasts`, correct: true, value: "flagellum_chloroplasts" },
+        { key: "B", text: t`flagella and also chloroplasts`, correct: true, value: "flagellum_chloroplasts" },
         { key: "C", text: t`cilia only`, correct: false, misconceptionId: "C04-M13", value: "cilia_only" },
         { key: "D", text: t`pseudopodia only`, correct: false, misconceptionId: "C04-M14", value: "pseudopodia_only" },
       ],

@@ -8,7 +8,7 @@ export const c06: Concept = {
   status: "approved",
   hook: {
     prompt: t`Two kinds of lymphocytes look alike under a microscope, yet one makes antibodies and the other kills infected cells. Where do they differ?`,
-    reveal: t`In where they mature: B cells in the bone marrow, T cells in the thymus. That decides their jobs.`,
+    reveal: t`In where they mature: B cells in the bone marrow (the MH Board book: gut-associated bursal lymphoid tissue), T cells in the thymus. That decides their jobs.`,
   },
   explanation: {
     intuition: [
@@ -21,7 +21,7 @@ export const c06: Concept = {
       {
         title: "B cells",
         points: [
-          t`Mature in the **bone marrow**.`,
+          t`Mature in the **bone marrow** by NCERT (NEET, CBSE, NDA); the MH Board book (MH Board, CET) says gut-associated **bursal lymphoid tissue**: tonsils, Peyer's patches.`,
           t`Become **plasma cells**, which make antibodies (about 2000 per second).`,
           t`They form the humoral (antibody-mediated) system.`,
         ],

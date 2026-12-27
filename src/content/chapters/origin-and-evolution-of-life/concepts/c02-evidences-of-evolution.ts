@@ -24,7 +24,7 @@ export const c02: Concept = {
         figure: organTypes,
         points: [
           t`**Homologous**: same plan, different use: forelimbs of whale, bat and man.`,
-          t`**Analogous**: different plan, same use: wings of a butterfly and a bat.`,
+          t`**Analogous**: different plan, same use: wings of a butterfly and a bird (or a bat).`,
           t`**Vestigial**: reduced, non-functional: the human appendix, wisdom teeth, coccyx.`,
         ],
       },

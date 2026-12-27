@@ -27,7 +27,7 @@ export const c08: Concept = {
           t`He named them **cells**; they were dead, so he saw only their walls.`,
           t`**Anton van Leeuwenhoek** made his own simple, single-lens microscopes.`,
           t`He was the first to see and describe **live cells**, and he saw bacteria in scrapings from his teeth.`,
-          t`**Robert Brown** discovered the **nucleus** in 1831.`,
+          t`**Robert Brown** discovered the **nucleus**: in 1831 by NCERT (NEET, CBSE, NDA); the MH Board book (MH Board, CET) gives 1881.`,
         ],
         figure: bookFigure({ src: "/figures/cell-structure/leeuwenhoek-microscope.webp", ratio: 1.932, book: BALBHARATI_XI_BIO, fig: "Fig. 5.1", alt: "The textbook's Leeuwenhoek microscope of the late 1600s: a small flat metal plate holding a single lens, with a screw to bring the specimen into place", marks: [mark([8.14, 4.01], 3.26, 1.96, 3)] }),
       },
@@ -80,7 +80,7 @@ export const c08: Concept = {
       {
         title: "Light and electron microscopes",
         points: [
-          t`A **light microscope** uses light and glass lenses, magnifying up to about $1500\times$.`,
+          t`A **light microscope** uses light and glass lenses, magnifying 1000 times or more.`,
           t`It can show living cells.`,
           t`An **electron microscope** uses a beam of electrons, focused by magnets.`,
           t`It shows far finer detail, such as ribosomes and the layers of membranes.`,
@@ -111,7 +111,7 @@ export const c08: Concept = {
     {
       id: "C08-M2",
       mistake: "Thinks Robert Brown discovered the cell.",
-      remediation: "Robert Brown discovered the nucleus (1831). Robert Hooke first saw and named the cell (1665).",
+      remediation: "Robert Brown discovered the nucleus (1831 by NCERT; 1881 in the MH Board book). Robert Hooke first saw and named the cell (1665).",
       fallback: { kind: "none" },
     },
     {

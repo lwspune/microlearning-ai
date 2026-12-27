@@ -181,6 +181,17 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
     (Added 2026-10-21: equal scales had flattened Std X charts and hidden their
     numbers.)
 
+31. **[R]** **Which book is right depends on the exam** (owner, 2026-12-25:
+    "book wins for that exam"; "mh board book is for mh board and cet only.
+    ncert is for neet and cbse and nda"). Pool chapters are shared, so one
+    lesson serves every course. Where the MH Board (Balbharati) book and the
+    lesson differ: follow the book when NCERT agrees or is silent; when the
+    book and NCERT disagree, state both in the lesson, labelled "the MH Board
+    book (MH Board, CET)" and "NCERT (NEET, CBSE, NDA)", even when one of them
+    is a misprint (Brown's nucleus: NCERT 1831, the book 1881). Where the book
+    contradicts itself (text against its own figure), keep the version its
+    text gives. A lesson can't show different text per course yet.
+
 ## Lesson slides
 
 Asked for 2026-10-15 after the owner's review of Angle C01: terms used before
