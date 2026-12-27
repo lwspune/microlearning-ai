@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { PYQVAULT_TARGETS, bundleImages, pyqvaultBundle } from "./pyqvaultBundle";
 import { toSeedPayload } from "./seedPayload";
+import { byBook, resolveBookDeep } from "../lib/bookText";
 
 describe("pyqvaultBundle", () => {
   const bundle = pyqvaultBundle(PYQVAULT_TARGETS, courses, chapters, true);
@@ -112,8 +113,21 @@ describe("pyqvaultBundle", () => {
     expect(new Set(bundle.chapters.map((c) => c.slug))).toEqual(used);
     for (const payload of bundle.chapters) {
       const chapter = chapters.find((c) => c.slug === payload.slug)!;
-      expect(payload).toEqual(toSeedPayload(chapter, true));
+      expect(payload).toEqual(resolveBookDeep(toSeedPayload(chapter, true)));
     }
+  });
+
+  it("names the book each exam follows: the MH Board book for MH Board and CET, NCERT for the rest", () => {
+    for (const c of bundle.courses) expect([c.slug, c.book]).toEqual([c.slug, /^(mh-|mht-cet)/.test(c.exam) ? "mh" : "ncert"]);
+  });
+
+  it("ships both books' versions labelled, never a raw book marker: one chapter serves exams of both books", () => {
+    const marked = chapters.map((c) =>
+      c.slug === "cell-structure" ? { ...c, concepts: c.concepts.map((k, i) => (i ? k : { ...k, hook: { ...k.hook, prompt: `In ${byBook("1881", "1831")}.` } })) } : c,
+    );
+    const out = JSON.stringify(pyqvaultBundle([{ course: "nda", exam: "nda", subject: "biology" }], courses, marked, true).chapters);
+    expect(out).not.toMatch(/[⟦⟧‖]/);
+    expect(out).toContain("In 1831 (NCERT; MH Board book: 1881).");
   });
 
   it("names only concepts that exist in their pool chapter", () => {

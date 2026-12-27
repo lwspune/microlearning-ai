@@ -31,6 +31,8 @@ export function resolveBook(s: string, book?: Book): string {
 
 /** resolveBook on every string in a value; a list item that only the other book has is dropped. */
 export function resolveBookDeep<T>(value: T, book?: Book): T {
+  // Most bodies have no marker: one native scan instead of rebuilding every object.
+  if (!JSON.stringify(value)?.includes(OPEN)) return value;
   const walk = (v: unknown): unknown => {
     if (typeof v === "string") return resolveBook(v, book);
     if (Array.isArray(v)) return v.flatMap((x) => (typeof x === "string" && x !== "" && resolveBook(x, book) === "" ? [] : [walk(x)]));
