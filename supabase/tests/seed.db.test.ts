@@ -164,8 +164,11 @@ describe("seed_chapter", () => {
     it("stores a concept's translation with its remediation and solutions", async () => {
       const rows = await rolledBackSelect(
         seed(payload({ translations: [HINDI] })),
-        `select t.lang, t.body, (select m.remediation from misconception_translations m where m.lang = 'hi') as remediation,
-           (select array_agg(i.solution) from item_translations i where i.lang = 'hi') as solutions
+        `select t.lang, t.body,
+           (select mt.remediation from misconception_translations mt join misconceptions m on m.id = mt.misconception_id
+              join concepts mc on mc.id = m.concept_id where mc.chapter_id = ${T} and mt.lang = 'hi') as remediation,
+           (select array_agg(it.solution) from item_translations it join items i on i.id = it.item_id
+              join concepts ic on ic.id = i.concept_id where ic.chapter_id = ${T} and it.lang = 'hi') as solutions
          from concept_translations t join concepts c on c.id = t.concept_id where c.chapter_id = ${T};`,
       );
       expect(rows).toEqual([{ lang: "hi", body: HINDI.body, remediation: "सुधार", solutions: [SOLUTION, SOLUTION] }]);
