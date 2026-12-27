@@ -101,6 +101,10 @@ it, so the list decides how much English stays on the slide.
 - **The maths is copied, never retyped.** Don't repeat a value as maths that
   the English says once (`$0$` twice fails), and don't drop one (`शून्य` for
   `$0$` fails). Spacing inside `$…$` counts: `= 2` is not `=2`.
+- **Book markers stay markers.** Where the English writes `⟦mh‖ncert⟧` (a
+  fact the MH Board book and NCERT state differently, AUTHORING rule 31),
+  translate both sides inside the same brackets and keep the `‖` between them;
+  a side the English leaves empty stays empty. The check counts them.
 - A sentence after a danda or full stop still starts with a capital when it
   starts with an English word: `… बाहर। Imaginary part …`.
 - Names stay names in Devanagari: Riya → रिया, Sameer → समीर.

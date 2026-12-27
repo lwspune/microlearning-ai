@@ -74,6 +74,9 @@ pieces, osteoporosis causes (sex hormones, thyrocalcitonin). Both versions label
 where B cells mature (bone marrow / bursal lymphoid tissue), China-rose and cobra beside NCERT's examples, Primata /
 Primates. No change where the book's text agrees with the lesson (13% vs 1.3%, 75 vs 55 mm Hg, atlas, T tubule,
 respiration slips, banyan) or the point is only a figure caption (Linder, two Fig. 14.3s, Cnidaria grade).
+**2026-12-27:** the four "both versions" facts now show per course (`byBook`, AUTHORING rule 31): MH Board and CET
+students see the MH Board book's version, NEET, CBSE, NDA and JEE students NCERT's, students from no course both,
+labelled. The cell-structure timeline figure keeps its "MH book: 1881" label (figure labels show text as it is).
 
 
 - reproduction-in-animals C01 worked example says the planarian is cut into three pieces; the book's picture (now
