@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { statesIdea, stateRange, stableIons, highestStable, titanium } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c02: Concept = {
           t`Past manganese, paired $3d$ electrons are held firmly: iron gives only its two $4s$ and four unpaired $3d$ electrons, $+6$.`,
           t`Manganese, in the middle, shows the most states: $+2$ to $+7$.`,
         ],
+        figure: stateRange,
       },
       {
         title: "Extra stable configurations",
@@ -38,6 +40,7 @@ export const c02: Concept = {
           t`So $\ce{Mn^2+}$ ($3d^5$) resists oxidation to $\ce{Mn^3+}$ ($3d^4$).`,
           t`And $\ce{Fe^2+}$ ($3d^6$) is easily oxidised to $\ce{Fe^3+}$ ($3d^5$).`,
         ],
+        figure: stableIons,
       },
       {
         title: "Highest and most stable differ",
@@ -48,6 +51,7 @@ export const c02: Concept = {
           t`Manganese reaches $+7$ in $\ce{KMnO4}$, but its most stable state is $+2$.`,
           t`High states are found mostly in oxides and oxoanions, such as $\ce{CrO4^2-}$ and $\ce{MnO4-}$.`,
         ],
+        figure: highestStable,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c02: Concept = {
         t`$\ce{Ti^4+}$ is $[\mathrm{Ar}]\,3d^0$, an empty $3d$ subshell, so $+4$ is also its most stable state.`,
       ],
       answer: t`$+4$; $\ce{Ti^4+}$ has the stable argon configuration`,
+      figure: titanium,
     },
+    figure: statesIdea,
     visualSpec: t`Slide a 3d metal along the series and peel electrons off one at a time, 4s first, lighting up each state it reaches and glowing when the 3d box is empty, half-full or full.`,
   },
   misconceptions: [

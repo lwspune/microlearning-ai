@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lanthIdea, lanthShells, lanthStates, lanthMagnet, contraction, contractionEffects, terbium } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c08: Concept = {
           t`An ion loses its $6s$ electrons first, then $5d$, then $4f$.`,
           t`So every $+3$ ion is $[\mathrm{Xe}]\,4f^n$: for example $\ce{Gd^3+}$ is $[\mathrm{Xe}]\,4f^7$.`,
         ],
+        figure: lanthShells,
       },
       {
         title: "Oxidation states",
@@ -40,6 +42,7 @@ export const c08: Concept = {
           t`$\ce{Eu^2+}$ ($4f^7$) and $\ce{Yb^2+}$ ($4f^{14}$) lose an electron to reach $+3$: reducing agents.`,
           t`Ce(IV) even oxidises water, $\ce{4Ce^4+ + 2H2O}$ $\ce{-> 4Ce^3+ + O2 + 4H+}$, so its solutions are kept acidic.`,
         ],
+        figure: lanthStates,
       },
       {
         title: "Magnetic properties",
@@ -50,6 +53,7 @@ export const c08: Concept = {
           t`$\ce{La^3+}$ ($4f^0$) and $\ce{Lu^3+}$ ($4f^{14}$) have none, so they are diamagnetic.`,
           t`$\ce{Gd^3+}$ ($4f^7$) has the most: seven unpaired electrons.`,
         ],
+        figure: lanthMagnet,
       },
       {
         title: "Lanthanoid contraction",
@@ -60,6 +64,7 @@ export const c08: Concept = {
           t`So atomic and ionic radii fall steadily across the series.`,
           t`This steady decrease in size from La to Lu is the **lanthanoid contraction**.`,
         ],
+        figure: contraction,
       },
       {
         title: "Effects of the contraction",
@@ -69,6 +74,7 @@ export const c08: Concept = {
           t`The contraction cancels the size the extra shell would add to the $5d$ element.`,
           t`Basic strength falls across the series: $\ce{La(OH)3}$ is the strongest base, $\ce{Lu(OH)3}$ the weakest.`,
         ],
+        figure: contractionEffects,
       },
     ],
     worked: {
@@ -80,7 +86,9 @@ export const c08: Concept = {
         t`$\ce{Tb^4+}$ gains an electron to return to the common $+3$ state, so it is the oxidising agent.`,
       ],
       answer: t`$\ce{Tb^3+}$ $4f^8$ (6 unpaired), $\ce{Tb^4+}$ $4f^7$ (7 unpaired); $\ce{Tb^4+}$ is the oxidising agent`,
+      figure: terbium,
     },
+    figure: lanthIdea,
     visualSpec: t`A row of lanthanoid ions that shrink as you step from La to Lu, with a 4f box diagram that fills singly to f7 and then pairs, counting unpaired electrons.`,
   },
   misconceptions: [

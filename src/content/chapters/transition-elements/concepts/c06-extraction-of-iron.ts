@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { metalIdea, metalSteps, furnaceCharge, furnaceZones, slagLayers, ironKinds, vanArkel, titaniumPure } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c06: Concept = {
           t`**Refining** purifies the crude metal: liquation, distillation, oxidation or electro-refining.`,
           t`Heat alone does not give the metal: a reducing agent must take the oxygen away.`,
         ],
+        figure: metalSteps,
       },
       {
         title: "Charging the blast furnace",
@@ -39,6 +41,7 @@ export const c06: Concept = {
           t`The charge sinks while hot gases rise past it.`,
           t`So the furnace is hottest at the bottom, about 2000 K, and coolest at the top, about 500 K.`,
         ],
+        figure: furnaceCharge,
       },
       {
         title: "Combustion and reduction zones",
@@ -49,6 +52,7 @@ export const c06: Concept = {
           t`$\ce{Fe2O3 + 3CO -> 2Fe + 3CO2}$, giving porous **spongy iron**.`,
           t`Coke reduces a little of the ore directly: $\ce{Fe2O3 + 3C}$ $\ce{-> 2Fe + 3CO}$.`,
         ],
+        figure: furnaceZones,
       },
       {
         title: "Slag formation and fusion",
@@ -60,6 +64,7 @@ export const c06: Concept = {
           t`**Zone of fusion**: spongy iron melts and dissolves C, Si, Mn, P and S.`,
           t`The light slag floats on the molten iron, and each is tapped off separately.`,
         ],
+        figure: slagLayers,
       },
       {
         title: "Cast iron, wrought iron, steel",
@@ -70,6 +75,7 @@ export const c06: Concept = {
           t`**Wrought iron**, below 0.2% carbon: very soft; bolts, rivets and bars.`,
           t`**Steel**, 0.2 to 2% carbon: neither too hard nor too soft; tools, ships, buildings.`,
         ],
+        figure: ironKinds,
       },
       {
         title: "Van Arkel refining",
@@ -80,6 +86,7 @@ export const c06: Concept = {
           t`On a tungsten filament at about 1800 K, $\ce{ZrI4 -> Zr + 2I2}$.`,
           t`Pure Zr coats the filament, and the iodine goes back to react again.`,
         ],
+        figure: vanArkel,
       },
     ],
     worked: {
@@ -91,7 +98,9 @@ export const c06: Concept = {
         t`There $\ce{TiI4 -> Ti + 2I2}$: pure Ti builds up on the filament, and the iodine is used again.`,
       ],
       answer: t`Ti leaves the impurities as volatile $\ce{TiI4}$, which splits on the hot filament into pure Ti and iodine`,
+      figure: titaniumPure,
     },
+    figure: metalIdea,
     visualSpec: t`A cut-away blast furnace where the charge sinks and hot gases rise; tap a zone to see its temperature and the reaction that happens there.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { shieldIdea, effectiveCharge, radiusCurve, ionRadii, ionEnergies, downGroup, radiusOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`$d$ orbitals are diffuse and less penetrating, so $d$ electrons shield poorly.`,
           t`So across a series the effective nuclear charge rises, but slowly.`,
         ],
+        figure: effectiveCharge,
       },
       {
         title: "Atomic radii across the series",
@@ -37,6 +39,7 @@ export const c03: Concept = {
           t`Near a full $3d^{10}$, repulsion among the $d$ electrons outweighs the extra pull.`,
           t`The fall is far smaller than across a p-block period, where the new electron is an outer one.`,
         ],
+        figure: radiusCurve,
       },
       {
         title: "Ionic radii",
@@ -45,6 +48,7 @@ export const c03: Concept = {
           t`For one element, a higher charge means a smaller ion: $\ce{M^3+}$ is smaller than $\ce{M^2+}$.`,
           t`Transition-metal ions are smaller than the ions of s-block metals of the same period.`,
         ],
+        figure: ionRadii,
       },
       {
         title: "Ionisation enthalpies",
@@ -56,6 +60,7 @@ export const c03: Concept = {
           t`Forming $\ce{M^q+(g)}$ from $\ce{M(g)}$ needs the sum $\mathrm{IE_1} + \dots + \mathrm{IE_q}$.`,
           t`Iron: $\ce{Fe^2+(g)}$ needs $762 + 1561$ $= 2323\ \mathrm{kJ\,mol^{-1}}$.`,
         ],
+        figure: ionEnergies,
       },
       {
         title: "Down a group",
@@ -65,6 +70,7 @@ export const c03: Concept = {
           t`So the valence electrons feel a greater nuclear pull and are harder to remove.`,
           t`Fairly low ionisation enthalpies make the transition elements typical metals.`,
         ],
+        figure: downGroup,
       },
     ],
     worked: {
@@ -76,7 +82,9 @@ export const c03: Concept = {
         t`So the order of increasing radius is $\mathrm{Fe} < \mathrm{Cu} < \mathrm{V}$.`,
       ],
       answer: t`$\mathrm{Fe} < \mathrm{Cu} < \mathrm{V}$`,
+      figure: radiusOrder,
     },
+    figure: shieldIdea,
     visualSpec: t`Step from Sc to Zn adding one proton and one 3d electron at a time; a gauge shows the effective nuclear charge creeping up and the atom shrinking, levelling off, then swelling at Cu and Zn.`,
   },
   misconceptions: [

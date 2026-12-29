@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { saltIdea, groupReagents, colourTests, copperTest } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c10: Concept = {
           t`Group III: $\ce{NH4OH}$ with $\ce{NH4Cl}$ precipitates $\ce{Fe^3+}$, $\ce{Al^3+}$ as hydroxides.`,
           t`Group IV: $\ce{H2S}$ in ammoniacal solution precipitates $\ce{Ni^2+}$, $\ce{Zn^2+}$.`,
         ],
+        figure: groupReagents,
       },
       {
         title: "Confirmatory colours",
@@ -35,6 +37,7 @@ export const c10: Concept = {
           t`$\ce{Fe^3+}$ + potassium ferrocyanide: Prussian blue precipitate.`,
           t`$\ce{Ni^2+}$ + dimethylglyoxime (ammoniacal): rosy red precipitate.`,
         ],
+        figure: colourTests,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c10: Concept = {
         t`Deep blue with excess ammonia confirms $\ce{Cu^2+}$.`,
       ],
       answer: t`$\ce{Cu^2+}$`,
+      figure: copperTest,
     },
+    figure: saltIdea,
     visualSpec: t`A flow chart of group reagents that sorts a mixture of cations, ending in each ion's colour test.`,
   },
   misconceptions: [

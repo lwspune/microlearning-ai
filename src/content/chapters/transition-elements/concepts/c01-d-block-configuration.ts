@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dIdea, fourSeries, crCu, ionShells, manganese } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c01: Concept = {
           t`A **transition element** has a partly filled $d$ subshell in the atom or in a common ion.`,
           t`Zn, Cd and Hg are $d^{10}$ in the atom and in their ions, so they are not typical transition elements.`,
         ],
+        figure: fourSeries,
       },
       {
         title: "Configurations of the 3d series",
@@ -37,6 +39,7 @@ export const c01: Concept = {
           t`Copper is $[\mathrm{Ar}]\,3d^{10}\,4s^1$, not $3d^9\,4s^2$: the full $3d^{10}$ is extra stable.`,
           t`$3d$ and $4s$ are close in energy, so one electron moves to $3d$ to reach that stability.`,
         ],
+        figure: crCu,
       },
       {
         title: "Configurations of the ions",
@@ -48,6 +51,7 @@ export const c01: Concept = {
           t`$\ce{Zn^2+}$: Zn $3d^{10}\,4s^2$ loses its $4s$ pair, giving $3d^{10}\,4s^0$.`,
           t`A cation of charge $+q$ has $q$ electrons fewer than its atom; never add them.`,
         ],
+        figure: ionShells,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c01: Concept = {
         t`So $\ce{Mn^2+}$ is $[\mathrm{Ar}]\,3d^5\,4s^0$, with a half-filled $3d$ subshell.`,
       ],
       answer: t`Mn $[\mathrm{Ar}]\,3d^5\,4s^2$; $\ce{Mn^2+}$ $[\mathrm{Ar}]\,3d^5\,4s^0$`,
+      figure: manganese,
     },
+    figure: dIdea,
     visualSpec: t`Drag electrons into 3d and 4s boxes from Sc to Zn, watch Cr and Cu jump to d5 and d10, then pull electrons off to form ions, 4s first.`,
   },
   misconceptions: [

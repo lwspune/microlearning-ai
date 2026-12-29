@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { metalUses, meltCurve, catalystPath, complexGrip, interstices, alloyKinds, crVersusZn } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c05: Concept = {
           t`Zn, Cd and Hg have a full $d^{10}$ subshell, so they are soft and low-melting; Hg is a liquid.`,
           t`A high melting point comes from strong bonds, not heavy atoms: heavy Hg is a liquid.`,
         ],
+        figure: meltCurve,
       },
       {
         title: "Catalytic activity",
@@ -38,6 +40,7 @@ export const c05: Concept = {
           t`Solid catalysts also adsorb reactants on their surface, which weakens the reactants' bonds.`,
           t`The catalyst is returned unchanged at the end; it is not used up.`,
         ],
+        figure: catalystPath,
       },
       {
         title: "Complex formation",
@@ -49,6 +52,7 @@ export const c05: Concept = {
           t`They also have vacant $d$ orbitals of suitable energy to accept the lone pairs.`,
           t`Diamagnetic $\ce{Zn^2+}$ forms complexes too, so unpaired electrons are not the reason.`,
         ],
+        figure: complexGrip,
       },
       {
         title: "Interstitial compounds",
@@ -59,6 +63,7 @@ export const c05: Concept = {
           t`They are harder and higher-melting than the pure metal, and chemically fairly inert.`,
           t`They keep the metal's lustre and electrical conductivity; they are not ionic salts.`,
         ],
+        figure: interstices,
       },
       {
         title: "Alloys",
@@ -69,6 +74,7 @@ export const c05: Concept = {
           t`**Nichrome** is an alloy of Ni and Cr, used in the heating coils of heaters.`,
           t`Stainless steel is Fe with Cr and Ni; brass is Cu with Zn.`,
         ],
+        figure: alloyKinds,
       },
     ],
     worked: {
@@ -80,7 +86,9 @@ export const c05: Concept = {
         t`So chromium's metallic bonds are much stronger, and it melts far higher.`,
       ],
       answer: t`Cr has six unpaired electrons for metallic bonding; zinc's full $3d^{10}$ adds none.`,
+      figure: crVersusZn,
     },
+    figure: metalUses,
     visualSpec: t`Slide across the 3d series and watch the number of unpaired d electrons and the melting point bar rise and fall together, dropping sharply at zinc.`,
   },
   misconceptions: [

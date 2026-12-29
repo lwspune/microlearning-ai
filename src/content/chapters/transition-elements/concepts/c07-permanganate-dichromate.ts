@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxoIdea, oxoStates, makeDichromate, makePermanganate, electronGain, electronBalance, permanganateUses, dichromateMoles } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c07: Concept = {
           t`With two metal atoms, the sum counts both, so divide by 2 at the end.`,
           t`$\ce{MnO4^2-}$ is a different ion, green **manganate**; don't confuse it with permanganate.`,
         ],
+        figure: oxoStates,
       },
       {
         title: "Potassium dichromate from chromite",
@@ -39,6 +41,7 @@ export const c07: Concept = {
           t`Potassium chloride then gives the less soluble potassium salt: $\ce{Na2Cr2O7 + 2KCl}$ $\ce{-> K2Cr2O7 + 2NaCl}$.`,
           t`Orange-red crystals of $\ce{K2Cr2O7}$ separate and are purified by recrystallisation.`,
         ],
+        figure: makeDichromate,
       },
       {
         title: "Potassium permanganate from pyrolusite",
@@ -48,6 +51,7 @@ export const c07: Concept = {
           t`The green manganate is then oxidised, for example electrolytically, to purple permanganate.`,
           t`$\ce{MnO4^2- -> MnO4- + e-}$: each manganese loses one more electron.`,
         ],
+        figure: makePermanganate,
       },
       {
         title: "Oxidising action in acid",
@@ -58,6 +62,7 @@ export const c07: Concept = {
           t`Two Cr atoms each fall by 3, so one dichromate ion gains 6 electrons.`,
           t`In neutral or alkaline solution permanganate stops at $\ce{MnO2}$, gaining only 3 electrons.`,
         ],
+        figure: electronGain,
       },
       {
         title: "Balancing by electrons",
@@ -67,6 +72,7 @@ export const c07: Concept = {
           t`$\ce{2I- -> I2 + 2e-}$ and $\ce{H2S -> S + 2H+ + 2e-}$.`,
           t`Moles of reductant = electrons the oxidant gains ÷ electrons each reductant gives.`,
         ],
+        figure: electronBalance,
       },
       {
         title: "Uses of potassium permanganate",
@@ -76,6 +82,7 @@ export const c07: Concept = {
           t`In volumetric analysis of reducing agents, where its own purple colour is the indicator.`,
           t`To detect halides in qualitative analysis, and as a strong oxidant in industry.`,
         ],
+        figure: permanganateUses,
       },
     ],
     worked: {
@@ -87,7 +94,9 @@ export const c07: Concept = {
         t`Each $\ce{Fe^2+}$ gives one electron, so 1.8 mol of $\ce{Fe^2+}$ is oxidised.`,
       ],
       answer: t`$1.8$ mol of $\ce{Fe^2+}$`,
+      figure: dichromateMoles,
     },
+    figure: oxoIdea,
     visualSpec: t`A titration flask where each drop of purple permanganate or orange dichromate takes electrons from iron(II), with an electron counter that balances both sides.`,
   },
   misconceptions: [

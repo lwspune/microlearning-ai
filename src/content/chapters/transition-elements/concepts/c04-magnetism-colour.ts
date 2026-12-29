@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { magnetIdea, paraDia, momentSteps, momentTable, ddJump, nickelMoment } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`Zinc ($3d^{10}\,4s^2$) and $\ce{Sc^3+}$ ($3d^0$) are diamagnetic.`,
           t`Many transition-metal ions, such as $\ce{Fe^3+}$ ($3d^5$), are paramagnetic.`,
         ],
+        figure: paraDia,
       },
       {
         title: "Spin-only magnetic moment",
@@ -38,6 +40,7 @@ export const c04: Concept = {
           t`So $d^1$ to $d^5$ have $1$ to $5$ unpaired electrons, and $d^6$ to $d^9$ have $4$ down to $1$.`,
           t`Working back: $\mu = 5.9$ B.M. means $n(n+2) \approx 35$, so $n = 5$.`,
         ],
+        figure: momentSteps,
       },
       {
         title: "Unpaired electrons and moments",
@@ -49,6 +52,7 @@ export const c04: Concept = {
           t`$d^5$: $n = 5$, $\mu = \sqrt{35} = 5.92$ B.M.`,
           t`$d^0$ or $d^{10}$: $n = 0$, $\mu = 0$, so the ion is diamagnetic.`,
         ],
+        figure: momentTable,
       },
       {
         title: "Why transition-metal ions are coloured",
@@ -60,6 +64,7 @@ export const c04: Concept = {
           t`$d^0$ ions ($\ce{Sc^3+}$, $\ce{Ti^4+}$) and $d^{10}$ ions ($\ce{Zn^2+}$, $\ce{Cu+}$) are colourless.`,
           t`The colour depends on the number of $d$ electrons and on the groups around the ion.`,
         ],
+        figure: ddJump,
       },
     ],
     worked: {
@@ -71,7 +76,9 @@ export const c04: Concept = {
         t`$\mu = \sqrt{2(2+2)} = \sqrt{8}$ $= 2.83$ B.M.`,
       ],
       answer: t`$2.83$ B.M.`,
+      figure: nickelMoment,
     },
+    figure: magnetIdea,
     visualSpec: t`Pick a 3d ion, drop its electrons into five d boxes by Hund's rule, read off n and mu = sqrt(n(n+2)), then shine white light and see which colour a partly filled d subshell absorbs.`,
   },
   misconceptions: [

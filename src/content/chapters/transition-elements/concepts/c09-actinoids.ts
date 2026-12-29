@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { actIdea, actShells, actStates, actMagnet, compareRows, plutonium } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c09: Concept = {
           t`Later actinoids are mostly $[\mathrm{Rn}]\,5f^n\,7s^2$.`,
           t`An ion loses its $7s$ electrons first, then $6d$, then $5f$.`,
         ],
+        figure: actShells,
       },
       {
         title: "Oxidation states",
@@ -38,6 +40,7 @@ export const c09: Concept = {
           t`Nobelium, $[\mathrm{Rn}]\,5f^{14}\,7s^2$, loses its $7s$ pair to give $\ce{No^2+}$.`,
           t`$\ce{No^2+}$ has a full $5f^{14}$ subshell, so nobelium is the only actinoid with a $+2$ state.`,
         ],
+        figure: actStates,
       },
       {
         title: "Magnetic behaviour",
@@ -48,6 +51,7 @@ export const c09: Concept = {
           t`Uranium has three $5f$ and one $6d$ electron unpaired: four in all.`,
           t`Past $5f^7$, electrons pair up, so $5f^{14}$ has none unpaired.`,
         ],
+        figure: actMagnet,
       },
       {
         title: "Lanthanoids and actinoids compared",
@@ -59,6 +63,7 @@ export const c09: Concept = {
           t`The **actinoid contraction** is steeper: $5f$ electrons shield even more poorly than $4f$.`,
           t`Both series show $+3$, fill their f orbitals gradually and shrink across the series.`,
         ],
+        figure: compareRows,
       },
     ],
     worked: {
@@ -70,7 +75,9 @@ export const c09: Concept = {
         t`So $\ce{Pu^3+}$ is paramagnetic.`,
       ],
       answer: t`$[\mathrm{Rn}]\,5f^5$, with 5 unpaired electrons`,
+      figure: plutonium,
     },
+    figure: actIdea,
     visualSpec: t`Two f-block rows side by side, lanthanoids and actinoids, where tapping an element lights up the oxidation states it shows and marks it radioactive or not.`,
   },
   misconceptions: [

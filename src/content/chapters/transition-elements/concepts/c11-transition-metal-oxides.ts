@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxideIdea, oxideTable, oxideTrend, vanadiumOxides } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`$\ce{CrO3}$ ($+6$): acidic, giving chromic acid, $\ce{H2CrO4}$.`,
           t`$\ce{V2O5}$ ($+5$): amphoteric, though mainly acidic.`,
         ],
+        figure: oxideTable,
       },
       {
         title: "The trend",
@@ -34,6 +36,7 @@ export const c11: Concept = {
           t`It polarises oxygen strongly, so the bond is more covalent.`,
           t`So acidity rises with the oxidation state of the metal.`,
         ],
+        figure: oxideTrend,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c11: Concept = {
         t`Acidity rises with oxidation state.`,
       ],
       answer: t`VO $<$ $\ce{V2O3}$ $<$ $\ce{V2O5}$`,
+      figure: vanadiumOxides,
     },
+    figure: oxideIdea,
     visualSpec: t`A slider for manganese's oxidation state that turns its oxide from basic, through amphoteric, to acidic.`,
   },
   misconceptions: [
