@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { usesIdea, adsorbUses, catalysis, vanadium } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Activated charcoal in gas masks adsorbs poisonous gases.`,
           t`Silica gel removes moisture; adsorption separates mixtures in chromatography.`,
         ],
+        figure: adsorbUses,
       },
       {
         title: "Catalysis",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`Promoter: $\ce{K2O}$ or Mo in Haber's process.`,
           t`Inhibitor (negative catalyst): slows a reaction.`,
         ],
+        figure: catalysis,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c04: Concept = {
         t`Different phases: heterogeneous.`,
       ],
       answer: t`Heterogeneous`,
+      figure: vanadium,
     },
+    figure: usesIdea,
     visualSpec: t`Watch reactant molecules land on a catalyst surface, react and leave.`,
   },
   misconceptions: [

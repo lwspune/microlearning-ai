@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { adsorbIdea, adsorbFeatures, adVsAb, charcoalDye } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`It is exothermic: $\Delta H$ is negative.`,
           t`Examples: chalk dust on a blackboard; moisture on silica gel; dyes on charcoal.`,
         ],
+        figure: adsorbFeatures,
       },
       {
         title: "Adsorption and absorption",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`Adsorption: concentration higher at the surface than in the bulk.`,
           t`Absorption: the substance spreads uniformly through the bulk (water in a sponge).`,
         ],
+        figure: adVsAb,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`Charcoal is the adsorbent; the dye is the adsorbate.`,
       ],
       answer: t`Adsorbent: charcoal; adsorbate: dye`,
+      figure: charcoalDye,
     },
+    figure: adsorbIdea,
     visualSpec: t`Zoom into a solid and watch gas molecules settle only on its surface.`,
   },
   misconceptions: [

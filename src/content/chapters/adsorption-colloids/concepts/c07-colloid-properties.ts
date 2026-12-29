@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { tyndallIdea, threeProperties, coagulate, ferricCoagulate } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`**Brownian motion**: zig-zag motion from uneven bombardment by medium molecules.`,
           t`**Electrophoresis**: charged particles move to the oppositely charged electrode.`,
         ],
+        figure: threeProperties,
       },
       {
         title: "Coagulation and emulsions",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`For a negative sol: $\ce{Al^{3+}}$ > $\ce{Ba^{2+}}$ > $\ce{Na+}$.`,
           t`Emulsions: oil-in-water (milk) and water-in-oil (butter).`,
         ],
+        figure: coagulate,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`Highest charge: $\ce{PO4^{3-}}$.`,
       ],
       answer: t`$\ce{PO4^{3-}}$`,
+      figure: ferricCoagulate,
     },
+    figure: tyndallIdea,
     visualSpec: t`Shine a beam through a sol, then switch on an electric field and watch the particles drift.`,
   },
   misconceptions: [

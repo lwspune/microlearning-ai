@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sorptionIdea, physiFeatures, chemiFeatures, nickelHydrogen } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Reversible and not specific; multilayers possible.`,
           t`Decreases as temperature rises.`,
         ],
+        figure: physiFeatures,
       },
       {
         title: "Chemisorption",
@@ -32,6 +34,7 @@ export const c02: Concept = {
           t`Specific and irreversible; one layer only.`,
           t`Needs activation energy, so first rises with temperature.`,
         ],
+        figure: chemiFeatures,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c02: Concept = {
         t`So it is chemisorption.`,
       ],
       answer: t`Chemisorption`,
+      figure: nickelHydrogen,
     },
+    figure: sorptionIdea,
     visualSpec: t`Compare molecules loosely resting on a surface with molecules bonded into it.`,
   },
   misconceptions: [

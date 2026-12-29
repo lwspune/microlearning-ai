@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { makeIdea, bredig, dialysis, peptise } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`The metal vaporises and condenses into colloidal particles; KOH stabilises the sol.`,
           t`**Peptisation**: a little electrolyte disperses a fresh precipitate into a sol.`,
         ],
+        figure: bredig,
       },
       {
         title: "Purification",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`**Dialysis**: the sol is kept in a parchment or cellophane bag in running water.`,
           t`Small ions and molecules pass through; colloidal particles do not.`,
         ],
+        figure: dialysis,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`That is peptisation.`,
       ],
       answer: t`Peptisation`,
+      figure: peptise,
     },
+    figure: makeIdea,
     visualSpec: t`Strike an arc between metal rods under water and watch a coloured sol form.`,
   },
   misconceptions: [

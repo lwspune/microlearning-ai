@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { colloidIdea, colloidTypes, micelles, fog } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`Lyophilic sols (gum, starch) attract the medium and are stable.`,
           t`Lyophobic sols (gold, $\ce{As2S3}$) repel it and coagulate easily.`,
         ],
+        figure: colloidTypes,
       },
       {
         title: "Micelles",
@@ -33,6 +35,7 @@ export const c05: Concept = {
           t`Hydrocarbon tails point inward; ionic heads face the water.`,
           t`Oily dirt is trapped inside micelles and washed away.`,
         ],
+        figure: micelles,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c05: Concept = {
         t`Liquid in gas: an aerosol.`,
       ],
       answer: t`Water droplets in air`,
+      figure: fog,
     },
+    figure: colloidIdea,
     visualSpec: t`Zoom from a true solution to a colloid to a suspension and compare particle sizes.`,
   },
   misconceptions: [
