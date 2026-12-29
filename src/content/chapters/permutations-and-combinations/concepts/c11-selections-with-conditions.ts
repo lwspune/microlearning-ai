@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ruleIdea, pickFig, doubleFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c11: Concept = {
           t`Every choice of boys goes with every choice of girls, so multiply.`,
           t`So there are $^6C_3 \times {}^4C_2$ selections, which is $20 \times 6 = 120$.`,
         ],
+        figure: pickFig,
       },
       {
         title: "Particular people in or out",
@@ -75,6 +77,7 @@ export const c11: Concept = {
           t`This counts a team with two girls twice, once with each of them as 'the' girl.`,
           t`So the shortcut gives too many: use all $-$ none, or add the cases.`,
         ],
+        figure: doubleFig,
       },
     ],
     worked: {
@@ -87,6 +90,7 @@ export const c11: Concept = {
       ],
       answer: t`$^{26}C_6 + {}^{26}C_{10} = 5541965$ selections.`,
     },
+    figure: ruleIdea,
     visualSpec: t`Slide the number of doctors in the team from $1$ up to $4$: each case shows its product of choices and the running total, and a switch shows all − none landing on the same number.`,
   },
   misconceptions: [
