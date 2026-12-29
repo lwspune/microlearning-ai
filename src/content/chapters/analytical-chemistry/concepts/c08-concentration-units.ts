@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { concIdea, concUnits, molarToMolal, saltMolar } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`Molarity $M = \dfrac{\text{mol solute}}{\text{L of solution}}$.`,
           t`Molality $m = \dfrac{\text{mol solute}}{\text{kg of solvent}}$.`,
         ],
+        figure: concUnits,
       },
       {
         title: "Molarity to molality",
@@ -32,6 +34,7 @@ export const c08: Concept = {
           t`Take 1 L of solution: its mass = 1000 × density (g).`,
           t`Solvent mass = solution mass − solute mass.`,
         ],
+        figure: molarToMolal,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c08: Concept = {
         t`0.1 ÷ 0.5 L = 0.2 M.`,
       ],
       answer: t`0.2 M`,
+      figure: saltMolar,
     },
+    figure: concIdea,
     visualSpec: t`Fill flasks to compare a litre of solution with a kilogram of solvent for the same moles of solute.`,
   },
   misconceptions: [

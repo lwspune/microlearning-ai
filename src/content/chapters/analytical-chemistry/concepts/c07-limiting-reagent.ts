@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { limitIdea, limitSteps, waterLimit } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`Base all product amounts on the limiting reagent.`,
           t`Excess left = amount taken − amount used.`,
         ],
+        figure: limitSteps,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c07: Concept = {
         t`$\ce{H2}$ gives the smaller value.`,
       ],
       answer: t`$\ce{H2}$`,
+      figure: waterLimit,
     },
+    figure: limitIdea,
     visualSpec: t`Pair up reactant molecules by the equation's ratio and see which kind runs out.`,
   },
   misconceptions: [

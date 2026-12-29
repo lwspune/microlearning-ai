@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sciIdea, sciNotation, countFigures, zerosWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Moving the point left raises $n$; moving it right lowers $n$: $0.0003498 = 3.498 \times 10^{-4}$.`,
           t`Multiply: multiply the $N$'s and add the exponents.`,
         ],
+        figure: sciNotation,
       },
       {
         title: "Counting significant figures",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`Trailing zeros after a decimal point count: 1.50 has three.`,
           t`The power of ten never counts.`,
         ],
+        figure: countFigures,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c01: Concept = {
         t`2, 0, 3 and the trailing 0 after the decimal do.`,
       ],
       answer: t`4`,
+      figure: zerosWorked,
     },
+    figure: sciIdea,
     visualSpec: t`Highlight the significant digits of a number and slide its decimal point to write it in scientific notation.`,
   },
   misconceptions: [

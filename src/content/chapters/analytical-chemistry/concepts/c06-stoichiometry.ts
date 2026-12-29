@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { recipeIdea, recipeSteps, methaneBurns } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`Convert to the mass or volume asked for.`,
           t`Percentage purity = pure mass found ÷ sample mass × 100.`,
         ],
+        figure: recipeSteps,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c06: Concept = {
         t`1.5 × 44 = 66 g.`,
       ],
       answer: t`66 g`,
+      figure: methaneBurns,
     },
+    figure: recipeIdea,
     visualSpec: t`Follow a mass through the chain: grams, moles, mole ratio, moles, grams.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { accuracyIdea, errorLine, errorGraph, errorWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`Percentage error $= \dfrac{\text{absolute error}}{\text{true value}} \times 100$.`,
           t`Divide by the true value, not the observed one.`,
         ],
+        figure: errorLine,
       },
       {
         title: "Graphs",
@@ -31,6 +33,7 @@ export const c03: Concept = {
           t`When two properties are related, plotting a graph reveals the relation.`,
           t`A straight-line graph gives a constant ratio or slope.`,
         ],
+        figure: errorGraph,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c03: Concept = {
         t`Percentage error = 0.05 ÷ 2.00 × 100 = 2.5 %.`,
       ],
       answer: t`+0.05 g; 2.5 %`,
+      figure: errorWorked,
     },
+    figure: accuracyIdea,
     visualSpec: t`Throw darts at a target and sort the patterns into accurate, precise, both or neither.`,
   },
   misconceptions: [

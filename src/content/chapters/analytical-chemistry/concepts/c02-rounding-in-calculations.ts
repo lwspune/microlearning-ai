@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { roundIdea, roundRules, roundSums, addWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Next digit 5 or more: raise the last kept digit: 25.55 → 26.`,
           t`Keep the size of the number: 199 to two figures is $2.0 \times 10^2$.`,
         ],
+        figure: roundRules,
       },
       {
         title: "In calculations",
@@ -32,6 +34,7 @@ export const c02: Concept = {
           t`Multiplication and division: keep as many significant figures as the least precise number.`,
           t`Round only the final answer.`,
         ],
+        figure: roundSums,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c02: Concept = {
         t`18.0 has one decimal place, so round to 31.1.`,
       ],
       answer: t`31.1`,
+      figure: addWorked,
     },
+    figure: roundIdea,
     visualSpec: t`Line up numbers by their decimal points and shade the columns that every number actually measured.`,
   },
   misconceptions: [

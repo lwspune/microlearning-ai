@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { percentIdea, percentFormula, carbonPercent } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`For hydrates, include $n\ \ce{H2O}$ in the molar mass.`,
           t`The percentages add up to 100.`,
         ],
+        figure: percentFormula,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c04: Concept = {
         t`12 ÷ 44 × 100 = 27.3 %.`,
       ],
       answer: t`27.3 %`,
+      figure: carbonPercent,
     },
+    figure: percentIdea,
     visualSpec: t`Slice a pie chart of one mole of a compound into each element's share of the mass.`,
   },
   misconceptions: [

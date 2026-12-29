@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { equivIdea, equivMass, normality, limeNormal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c09: Concept = {
           t`A base's is its replaceable $\ce{OH-}$: $\ce{Ca(OH)2}$ 2.`,
           t`An oxidant's is the electrons it takes: $\ce{MnO4-}$ to $\ce{Mn^2+}$ is 5 (in acid).`,
         ],
+        figure: equivMass,
       },
       {
         title: "Normality",
@@ -34,6 +36,7 @@ export const c09: Concept = {
           t`At the end point: $N_1V_1 = N_2V_2$.`,
           t`Volumes may stay in mL on both sides, since they cancel.`,
         ],
+        figure: normality,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c09: Concept = {
         t`$N = 2 \times 0.1 = 0.2\ \mathrm{N}$`,
       ],
       answer: t`$0.2\ \mathrm{N}$`,
+      figure: limeNormal,
     },
+    figure: equivIdea,
     visualSpec: t`Two burettes emptying until their equivalents match, with the end point marked.`,
   },
   misconceptions: [

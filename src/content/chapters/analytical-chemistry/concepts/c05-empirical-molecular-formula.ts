@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { formulaIdea, empiricalSteps, molecularSteps, oxideFormula } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`Divide by the smallest; multiply to clear halves (1.5 → ×2).`,
           t`Find any missing element by difference from 100 %.`,
         ],
+        figure: empiricalSteps,
       },
       {
         title: "Molecular formula",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`$n = \dfrac{\text{molar mass}}{\text{empirical formula mass}}$.`,
           t`Molecular formula = $n$ × empirical formula.`,
         ],
+        figure: molecularSteps,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`Ratio 1 : 1.5 = 2 : 3.`,
       ],
       answer: t`$\ce{M2O3}$`,
+      figure: oxideFormula,
     },
+    figure: formulaIdea,
     visualSpec: t`Turn percentage bars into mole bars, then into a whole-number ratio of atoms.`,
   },
   misconceptions: [
