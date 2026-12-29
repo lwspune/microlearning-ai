@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inductorsIdea, inductorSeries, inductorParallel, inductorsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c09: Concept = {
           t`Same current $I$ in each, so $e$ $= -L_1\dfrac{dI}{dt} - L_2\dfrac{dI}{dt}$.`,
           t`So $L = L_1 + L_2 + \dots$, more than any one coil.`,
         ],
+        figure: inductorSeries,
       },
       {
         title: "Parallel",
@@ -32,6 +34,7 @@ export const c09: Concept = {
           t`So $L$ is less than the smallest coil; $n$ equal coils give $\dfrac{L_1}{n}$.`,
           t`These rules hold only when the coils are far apart, with no mutual inductance.`,
         ],
+        figure: inductorParallel,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c09: Concept = {
         t`So $L = 24\ \mathrm{mH}$, less than either coil.`,
       ],
       answer: t`$100\ \mathrm{mH}$ in series; $24\ \mathrm{mH}$ in parallel`,
+      figure: inductorsWorked,
     },
+    figure: inductorsIdea,
     visualSpec: t`Join two coils in series and then in parallel, and watch the total opposition to a changing current grow or shrink.`,
   },
   misconceptions: [

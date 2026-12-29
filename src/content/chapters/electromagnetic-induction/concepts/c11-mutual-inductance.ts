@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { mutualIdea, mutualDef, mutualEmf, coilRound, mutualWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c11: Concept = {
           t`So $M = \dfrac{N_2\Phi_2}{I_1}$, in henry; the same $M$ gives $N_1\Phi_1 = MI_2$.`,
           t`$M$ depends on the coils' shapes, turns, separation, orientation and core.`,
         ],
+        figure: mutualDef,
       },
       {
         title: "The induced emf",
@@ -32,6 +34,7 @@ export const c11: Concept = {
           t`For a steady change, $|e_2|$ $= M\dfrac{\Delta I_1}{\Delta t}$; and $M = \dfrac{|e_2|}{dI_1/dt}$.`,
           t`The change of flux linkage is $M\,\Delta I_1$.`,
         ],
+        figure: mutualEmf,
       },
       {
         title: "A coil round a solenoid",
@@ -40,6 +43,7 @@ export const c11: Concept = {
           t`A coil of $N_2$ turns round its middle links $N_2BA$.`,
           t`So $M = \dfrac{\mu_0N_1N_2A}{l}$.`,
         ],
+        figure: coilRound,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c11: Concept = {
         t`$M = 0.08\ \mathrm{H}$ $= 80\ \mathrm{mH}$.`,
       ],
       answer: t`$80\ \mathrm{mH}$`,
+      figure: mutualWorked,
     },
+    figure: mutualIdea,
     visualSpec: t`Ramp the current in one coil and watch flux thread a neighbouring coil and drive a current round it.`,
   },
   misconceptions: [

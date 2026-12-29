@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { selfIdea, selfInductance, selfEmf, solenoidL, toroidWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`So $L = \dfrac{N\Phi}{I}$, the flux linkage per unit current.`,
           t`Unit: the **henry**, $1\ \mathrm{H} = 1\ \mathrm{Wb/A}$ $= 1\ \mathrm{V\,s/A}$.`,
         ],
+        figure: selfInductance,
       },
       {
         title: "The self-induced emf",
@@ -32,6 +34,7 @@ export const c08: Concept = {
           t`For a steady change, $|e| = L\dfrac{\Delta I}{\Delta t}$, with $\Delta I$ the change in current.`,
           t`The minus sign: the emf opposes the change in current (Lenz's law).`,
         ],
+        figure: selfEmf,
       },
       {
         title: "A solenoid and a toroid",
@@ -41,6 +44,7 @@ export const c08: Concept = {
           t`A toroid of $N$ turns, mean radius $R$ and cross-section radius $r$: $L = \dfrac{\mu_0N^2r^2}{2R}$.`,
           t`$L$ depends only on the coil's shape, its turns and its core, not on the current.`,
         ],
+        figure: solenoidL,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c08: Concept = {
         t`$L \approx 2.41 \times 10^{-3}\ \mathrm{H}$, or $2.41\ \mathrm{mH}$.`,
       ],
       answer: t`$2.41\ \mathrm{mH}$`,
+      figure: toroidWorked,
     },
+    figure: selfIdea,
     visualSpec: t`Ramp the current in a coil up and down and watch the self-induced emf push against each change.`,
   },
   misconceptions: [

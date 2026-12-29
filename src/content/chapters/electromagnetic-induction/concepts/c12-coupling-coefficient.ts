@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { couplingIdea, couplingScale, couplingWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c12: Concept = {
           t`$K$ depends on the coils' placement and core, not on their currents.`,
           t`As a percentage, $K$ is the share of one coil's flux that reaches the other.`,
         ],
+        figure: couplingScale,
       },
     ],
     worked: {
@@ -36,7 +38,9 @@ export const c12: Concept = {
         t`$M = 2\ \mathrm{H}$.`,
       ],
       answer: t`$2\ \mathrm{H}$`,
+      figure: couplingWorked,
     },
+    figure: couplingIdea,
     visualSpec: t`Slide two coils together and apart and watch the shared flux, and K, rise and fall.`,
   },
   misconceptions: [

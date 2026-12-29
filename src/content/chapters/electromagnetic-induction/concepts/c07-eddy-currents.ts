@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { eddyIdea, eddyRules, damping, eddyHeating, laminated, slottedWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`A faster change gives a larger emf round each loop, so larger eddy currents.`,
           t`The metal has resistance, so eddy currents turn energy into heat.`,
         ],
+        figure: eddyRules,
       },
       {
         title: "Damping and braking",
@@ -39,6 +41,7 @@ export const c07: Concept = {
           t`**Electromagnetic brakes**: a strong field across a metal disc on a train's axle slows the wheels without contact.`,
           t`The braking force falls with the speed and vanishes at rest, so these brakes cannot hold a parked train.`,
         ],
+        figure: damping,
       },
       {
         title: "Heating and sensing",
@@ -50,6 +53,7 @@ export const c07: Concept = {
           t`**Speedometers and energy meters** use the drag of eddy currents on a moving aluminium disc.`,
           t`In an **induction motor**, eddy currents in the rotor, pushed by a rotating field, turn it.`,
         ],
+        figure: eddyHeating,
       },
       {
         title: "Unwanted eddy currents",
@@ -61,6 +65,7 @@ export const c07: Concept = {
           t`Each current is confined to a thin sheet, so the eddy currents and the heat they waste fall sharply.`,
           t`Slots cut deep into a metal plate break up its eddy currents the same way.`,
         ],
+        figure: laminated,
       },
     ],
     worked: {
@@ -72,7 +77,9 @@ export const c07: Concept = {
         t`The slotted plate is damped far less, so it swings for longer.`,
       ],
       answer: t`The slotted plate, since its slots break up the eddy currents.`,
+      figure: slottedWorked,
     },
+    figure: eddyIdea,
     visualSpec: t`Swing a solid and a slotted copper plate between magnet poles and watch the eddy-current loops and how soon each stops.`,
   },
   misconceptions: [

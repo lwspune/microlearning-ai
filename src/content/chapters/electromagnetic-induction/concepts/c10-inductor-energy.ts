@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coilEnergyIdea, coilEnergy, fieldEnergy, coilEnergyWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c10: Concept = {
           t`$U$ depends on the final current only, not on how quickly it was built up.`,
           t`Doubling the current stores four times the energy.`,
         ],
+        figure: coilEnergy,
       },
       {
         title: "Energy in the field",
@@ -33,6 +35,7 @@ export const c10: Concept = {
           t`The energy per unit volume of a magnetic field is $u = \dfrac{B^2}{2\mu_0}$.`,
           t`This holds for any magnetic field, not only inside a solenoid.`,
         ],
+        figure: fieldEnergy,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c10: Concept = {
         t`$U = 2.5\ \mathrm{J}$.`,
       ],
       answer: t`$2.5\ \mathrm{J}$`,
+      figure: coilEnergyWorked,
     },
+    figure: coilEnergyIdea,
     visualSpec: t`Raise the current in a coil step by step and watch the stored energy grow as the square of the current.`,
   },
   misconceptions: [
