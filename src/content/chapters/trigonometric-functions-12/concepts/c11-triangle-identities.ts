@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { roundFig, twoWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c11: Concept = {
           t`When every term has the same number of side factors, the $2R$ cancels.`,
           t`Example: $\frac{a - b}{c}$ $= \frac{\sin A - \sin B}{\sin C}$.`,
         ],
+        figure: roundFig,
       },
       {
         title: "Cosines into sides",
@@ -71,6 +73,7 @@ export const c11: Concept = {
         t`$2A = \pi - 2B$ gives $A + B = \frac{\pi}{2}$; the angle sum then gives $C = \frac{\pi}{2}$.`,
       ],
       answer: t`Isosceles ($a = b$) or right angled at $C$. Keep both: dropping $2A = \pi - 2B$ loses the right angle.`,
+      figure: twoWorked,
     },
     visualSpec: t`Drag the vertices of a triangle; both sides of an identity are shown live as numbers, and they stay equal however the triangle changes.`,
   },

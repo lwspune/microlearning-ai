@@ -1,0 +1,12 @@
+import type { Pt } from "../../types.ts";
+import { circle, fig, line, text } from "../../../figures/draw.ts";
+import { dot } from "../../../figures/data.ts";
+
+/** Trigonometric Functions (Std 12) drawings: a triangle inside its circle, and the two shapes one condition allows. */
+
+const on = (c: Pt, r: number, deg: number): Pt => [c[0] + r * Math.cos((deg * Math.PI) / 180), c[1] + r * Math.sin((deg * Math.PI) / 180)];
+
+// C11
+const O: Pt = [3, 5.9], A = on(O, 2, 110), B = on(O, 2, 205), C = on(O, 2, 335), D = on(O, 2, 25);
+export const roundFig = fig("Triangle ABC in its circle, with a diameter from B making a right-angled triangle on side a.", 8.6, circle(O, 2, { step: 1, tone: "muted" }), line(A, B, { step: 1 }), line(B, C, { step: 1, tone: "bad" }), line(C, A, { step: 1 }), dot(O, { step: 1 }), text([A[0] - 0.1, A[1] + 0.45], "A", { step: 1 }), text([B[0] - 0.4, B[1]], "B", { step: 1 }), text([C[0] + 0.4, C[1] - 0.1], "C", { step: 1 }), text([3, 4.65], "a", { step: 1, tone: "bad" }), line(B, D, { step: 2, tone: "good" }), line(D, C, { step: 2, tone: "good", dashed: true }), text([3.6, 6.6], "2R", { step: 2, tone: "good" }), text([7.6, 7.6], "a ÷ sin A = 2R", { step: 2, tone: "good" }), text([7.6, 6.6], "a = 2R sin A", { step: 3 }), text([7.6, 5.8], "b = 2R sin B", { step: 3 }), text([7.6, 5], "c = 2R sin C", { step: 3 }), text([5, 3], "sin A = a ÷ 2R, not a", { step: 4, tone: "bad" }), text([5, 2.1], "same number of sides: 2R cancels", { step: 5 }), text([5, 1], "(a − b)/c = (sin A − sin B)/sin C", { step: 6 }));
+export const twoWorked = fig("An isosceles triangle with a = b, and a triangle with a right angle at C.", 6, text([5, 5.5], "2 sin A cos A = 2 sin B cos B", { step: 1 }), text([5, 4.7], "sin 2A = sin 2B", { step: 2 }), text([5, 3.9], "2A = 2B, or 2A + 2B = π", { step: 3 }), line([1, 1.4], [3.8, 1.4], { step: 4 }), line([1, 1.4], [2.4, 3.2], { step: 4, tone: "good" }), line([3.8, 1.4], [2.4, 3.2], { step: 4, tone: "good" }), text([0.6, 1.4], "A", { step: 4 }), text([4.2, 1.4], "B", { step: 4 }), text([1.95, 3.2], "C", { step: 4 }), text([2.4, 0.6], "a = b", { step: 4, tone: "good" }), line([6, 1.4], [9.2, 1.4], { step: 5 }), line([6, 1.4], [7.15, 2.93], { step: 5, tone: "bad" }), line([9.2, 1.4], [7.15, 2.93], { step: 5, tone: "bad" }), text([5.6, 1.4], "A", { step: 5 }), text([9.6, 1.4], "B", { step: 5 }), text([7.15, 3.3], "C", { step: 5 }), text([7.6, 0.6], "C = 90°", { step: 5, tone: "bad" }));
