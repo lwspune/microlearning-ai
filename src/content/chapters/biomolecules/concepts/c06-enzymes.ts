@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { enzymeIdea, enzymePath, enzymeJobs, maltaseName } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`They lower the activation energy; they do not shift the equilibrium.`,
           t`Heat or extreme pH denatures them and stops their action.`,
         ],
+        figure: enzymePath,
       },
       {
         title: "Examples",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`Zymase: glucose → ethanol + $\ce{CO2}$.`,
           t`Chymotrypsin cuts peptide bonds whose C=O comes from Phe, Tyr or Trp.`,
         ],
+        figure: enzymeJobs,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c06: Concept = {
         t`Maltose → maltase.`,
       ],
       answer: t`Maltase`,
+      figure: maltaseName,
     },
+    figure: enzymeIdea,
     visualSpec: t`Fit different substrate shapes into an enzyme's active site and see which ones lock in.`,
   },
   misconceptions: [

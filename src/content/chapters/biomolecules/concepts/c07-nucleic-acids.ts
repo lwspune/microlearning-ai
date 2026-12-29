@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nucleotideIdea, dnaRna, basePairs, complement } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`RNA: ribose; bases A, G, C, U (uracil in place of thymine); usually a single strand.`,
           t`A and G are purines; C, T and U are pyrimidines.`,
         ],
+        figure: dnaRna,
       },
       {
         title: "Base pairing",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`So DNA has equal amounts of A and T, and of G and C.`,
           t`The two strands run in opposite directions: 5′-ACG-3′ pairs with 3′-TGC-5′.`,
         ],
+        figure: basePairs,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`The new strand runs the opposite way.`,
       ],
       answer: t`3′-GCAAATTC-5′`,
+      figure: complement,
     },
+    figure: nucleotideIdea,
     visualSpec: t`Zip two DNA strands together, matching each base to its only partner.`,
   },
   misconceptions: [

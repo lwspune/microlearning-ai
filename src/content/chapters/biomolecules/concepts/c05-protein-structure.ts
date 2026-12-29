@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { proteinIdea, peptideBond, fourLevels, glyAla } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c05: Concept = {
           t`COOH of one amino acid + $\ce{NH2}$ of the next → $\ce{-CO-NH-}$ + $\ce{H2O}$.`,
           t`Two amino acids make a dipeptide; many make a polypeptide.`,
         ],
+        figure: peptideBond,
       },
       {
         title: "Levels of structure",
@@ -33,6 +35,7 @@ export const c05: Concept = {
           t`**Quaternary**: the arrangement of two or more chains.`,
           t`Denaturation destroys secondary and tertiary structure; the primary structure stays.`,
         ],
+        figure: fourLevels,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c05: Concept = {
         t`$\ce{H2N-CH2-CO-}$ $\ce{NH-CH(CH3)-COOH}$.`,
       ],
       answer: t`$\ce{H2N-CH2-CO-}$ $\ce{NH-CH(CH3)-COOH}$`,
+      figure: glyAla,
     },
+    figure: proteinIdea,
     visualSpec: t`Build a protein up level by level: a chain of beads, a coil, a folded ball, then several balls together.`,
   },
   misconceptions: [

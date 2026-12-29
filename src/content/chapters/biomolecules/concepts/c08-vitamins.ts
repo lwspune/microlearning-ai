@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vitaminIdea, fatWater, deficiencies, ricketsCase } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`**Water-soluble**: B group and C, which pass out in urine.`,
           t`So B and C must be eaten regularly (B12 is the exception, stored in the liver).`,
         ],
+        figure: fatWater,
       },
       {
         title: "Deficiency diseases",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`E: fragile red blood cells and muscular weakness.`,
           t`K: a longer blood clotting time.`,
         ],
+        figure: deficiencies,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c08: Concept = {
         t`Vitamin D is fat-soluble, so it is stored.`,
       ],
       answer: t`Vitamin D, a fat-soluble vitamin the body stores`,
+      figure: ricketsCase,
     },
+    figure: vitaminIdea,
     visualSpec: t`A card for each vitamin that flips to show its foods and its deficiency disease.`,
   },
   misconceptions: [

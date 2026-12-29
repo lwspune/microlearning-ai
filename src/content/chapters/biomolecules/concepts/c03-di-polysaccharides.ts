@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { linkIdea, threeDisac, starchCellulose, lactoseFree } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`**Lactose** = $\beta$-galactose + glucose, $\beta$-1,4: reducing.`,
           t`Hydrolysis of sucrose turns (+) rotation to (−): **invert sugar**.`,
         ],
+        figure: threeDisac,
       },
       {
         title: "Polysaccharides",
@@ -33,6 +35,7 @@ export const c03: Concept = {
           t`Glycogen, the animal store, is like amylopectin but more branched.`,
           t`Cellulose: unbranched $\beta$-1,4 chains, which human enzymes cannot break.`,
         ],
+        figure: starchCellulose,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c03: Concept = {
         t`Glucose's C-1 stays free, so its ring can open.`,
       ],
       answer: t`Yes`,
+      figure: lactoseFree,
     },
+    figure: linkIdea,
     visualSpec: t`Join two sugar rings and see which anomeric carbons are used up and which stay free.`,
   },
   misconceptions: [

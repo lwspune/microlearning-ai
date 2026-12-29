@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { glucoseIdea, glucoseClues, anomers, acetylCount } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`Acetic anhydride gives a pentaacetate: five OH groups.`,
           t`Nitric acid gives saccharic acid: a primary OH group as well as the CHO.`,
         ],
+        figure: glucoseClues,
       },
       {
         title: "Rings and isomers",
@@ -35,6 +37,7 @@ export const c02: Concept = {
           t`The open chain has four chiral carbons, so $2^4 = 16$ stereoisomers.`,
           t`D-glucose has the OH of C-5 on the right in the Fischer projection.`,
         ],
+        figure: anomers,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c02: Concept = {
         t`174 − 90 = 84 = 2 × 42.`,
       ],
       answer: t`2 OH groups`,
+      figure: acetylCount,
     },
+    figure: glucoseIdea,
     visualSpec: t`Fold the open chain of glucose so the C-5 OH reaches the CHO and closes into a ring.`,
   },
   misconceptions: [

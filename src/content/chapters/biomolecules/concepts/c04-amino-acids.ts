@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { aminoIdea, aminoClasses, amphoteric, alanineIon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`**Essential** amino acids cannot be made by the body and must come from food.`,
           t`Glycine ($\ce{R = H}$) has no chiral carbon, so it is neither D nor L.`,
         ],
+        figure: aminoClasses,
       },
       {
         title: "Amphoteric behaviour",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`In acid the $\ce{COO-}$ takes a proton: $\ce{H3N+-CHR-COOH}$.`,
           t`In base the $\ce{NH3+}$ loses a proton: $\ce{H2N-CHR-COO-}$.`,
         ],
+        figure: amphoteric,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`$\ce{NH2}$ gains it to become $\ce{NH3+}$.`,
       ],
       answer: t`$\ce{CH3CH(NH3+)COO-}$`,
+      figure: alanineIon,
     },
+    figure: aminoIdea,
     visualSpec: t`Shift the pH and watch glycine change between its cation, zwitterion and anion.`,
   },
   misconceptions: [

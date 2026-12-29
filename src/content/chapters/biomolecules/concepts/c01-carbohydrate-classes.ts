@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sugarIdea, aldoseKetose, reducingSugars, riboseChain } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Count all the carbons: triose, tetrose, pentose, hexose, heptose.`,
           t`Glucose is an aldohexose; fructose is a ketohexose.`,
         ],
+        figure: aldoseKetose,
       },
       {
         title: "Reducing sugars",
@@ -32,6 +34,7 @@ export const c01: Concept = {
           t`All monosaccharides, maltose and lactose are reducing sugars.`,
           t`Sucrose is nonreducing.`,
         ],
+        figure: reducingSugars,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c01: Concept = {
         t`Carbons: 1 + 3 + 1 = 5, a pentose.`,
       ],
       answer: t`An aldopentose`,
+      figure: riboseChain,
     },
+    figure: sugarIdea,
     visualSpec: t`Sort sugars into a tree: by number of units, then by aldose or ketose and carbon count.`,
   },
   misconceptions: [
