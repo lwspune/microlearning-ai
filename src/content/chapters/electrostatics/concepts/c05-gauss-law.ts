@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { elecFluxIdea, fluxAngle, gaussSphere, densities, elecFluxWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`Facing the field, $\theta = 0^\circ$ and $\phi = EA$; edge-on, $\theta = 90^\circ$ and $\phi = 0$.`,
           t`Flux is a scalar, in $\mathrm{N\,m^2/C}$, the same as $\mathrm{V\,m}$.`,
         ],
+        figure: fluxAngle,
       },
       {
         title: "Gauss' law",
@@ -37,6 +39,7 @@ export const c05: Concept = {
           t`For $q$ at the centre of a sphere of radius $r$: $\phi = E \times 4\pi r^2$ $= \dfrac{q}{4\pi\varepsilon_0 r^2} \times 4\pi r^2$ $= \dfrac{q}{\varepsilon_0}$.`,
           t`The $r^2$ cancels: the flux is the same through every closed surface round the charge, whatever its size or shape.`,
         ],
+        figure: gaussSphere,
       },
       {
         title: "Continuous charge distribution",
@@ -47,6 +50,7 @@ export const c05: Concept = {
           t`Through a volume $V$: **volume charge density** $\rho = \dfrac{q}{V}$, in $\mathrm{C/m^3}$.`,
           t`The field of the body is the vector sum of the fields of all its pieces.`,
         ],
+        figure: densities,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c05: Concept = {
         t`Doubling $r$ makes $E$ a quarter and the area four times, so $\phi$ is unchanged, as Gauss' law $\dfrac{q}{\varepsilon_0}$ says.`,
       ],
       answer: t`$5.65 \times 10^{11}\ \mathrm{N\,m^2/C}$, unchanged when the radius is doubled`,
+      figure: elecFluxWorked,
     },
+    figure: elecFluxIdea,
     visualSpec: t`Tilt a square in a uniform field and watch the number of lines crossing it fall as $\cos\theta$; grow a sphere round a charge and watch the count stay fixed.`,
   },
   misconceptions: [

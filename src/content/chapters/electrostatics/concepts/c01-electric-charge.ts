@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chargeIdea, quantised, conserved, rubTouch, induction, combWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`Any charge is a whole number of these: $q = \pm ne$, with $n$ an integer. Charge is **quantised**.`,
           t`So the number of electrons moved is $n = \dfrac{q}{e}$.`,
         ],
+        figure: quantised,
       },
       {
         title: "Conservation and additivity",
@@ -37,6 +39,7 @@ export const c01: Concept = {
           t`Charge is a scalar and **additive**: total charge is the algebraic sum, $+5e$ and $-2e$ give $+3e$.`,
           t`Neutral matter is full of charge: its protons and electrons are equal in number, so they cancel.`,
         ],
+        figure: conserved,
       },
       {
         title: "Charging by friction and conduction",
@@ -47,6 +50,7 @@ export const c01: Concept = {
           t`Two touching metal spheres share charge in the ratio of their radii: equal spheres share equally.`,
           t`The total charge after contact equals the charge before it.`,
         ],
+        figure: rubTouch,
       },
       {
         title: "Charging by induction",
@@ -57,6 +61,7 @@ export const c01: Concept = {
           t`Earth the body while the rod is near: electrons flow up from the earth and cancel the far-end positive charge.`,
           t`Break the earth connection, then remove the rod: the body keeps a negative charge, opposite to the rod's.`,
         ],
+        figure: induction,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c01: Concept = {
         t`Charge is conserved: the hair lost those electrons, so it carries $+8.0 \times 10^{-9}\ \mathrm{C}$.`,
       ],
       answer: t`$5.0 \times 10^{10}$ electrons, from hair to comb; the hair carries $+8.0 \times 10^{-9}\ \mathrm{C}$`,
+      figure: combWorked,
     },
+    figure: chargeIdea,
     visualSpec: t`Rub two materials together and watch electrons hop from one to the other, while a counter shows the total charge stays zero.`,
   },
   misconceptions: [

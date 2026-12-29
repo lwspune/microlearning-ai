@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coulombIdea, coulombLaw, oneCoulomb, inMedium, forceGravity, protonsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`Put charges in coulomb and $r$ in metre: convert $\mathrm{cm}$ to $\mathrm{m}$ first.`,
           t`The force on $q_1$ and the force on $q_2$ are equal and opposite, even when $q_1 \ne q_2$.`,
         ],
+        figure: coulombLaw,
       },
       {
         title: "The unit of charge",
@@ -36,6 +38,7 @@ export const c02: Concept = {
           t`That is an enormous force: the coulomb is a very large unit.`,
           t`Everyday charges are in $\mu\mathrm{C}$ ($10^{-6}\ \mathrm{C}$) or $\mathrm{nC}$ ($10^{-9}\ \mathrm{C}$).`,
         ],
+        figure: oneCoulomb,
       },
       {
         title: "Force in a medium",
@@ -46,6 +49,7 @@ export const c02: Concept = {
           t`It is a ratio of like quantities, so it is a pure number: about $1$ for air, $80$ for water.`,
           t`So in a medium $F$ $= \dfrac{1}{4\pi\varepsilon_0\varepsilon_r}\dfrac{q_1q_2}{r^2}$.`,
         ],
+        figure: inMedium,
       },
       {
         title: "Electric and gravitational force",
@@ -55,6 +59,7 @@ export const c02: Concept = {
           t`Between two protons the electric force is about $10^{36}$ times the gravitational force.`,
           t`Gravity rules planets because big bodies are neutral: their charges cancel.`,
         ],
+        figure: forceGravity,
       },
     ],
     worked: {
@@ -65,7 +70,9 @@ export const c02: Concept = {
         t`$\dfrac{F_e}{F_g} \approx 1.24 \times 10^{36}$: the electric force is far stronger.`,
       ],
       answer: t`$F_e \approx 230\ \mathrm{N}$, $F_g \approx 1.86 \times 10^{-34}\ \mathrm{N}$, ratio $\approx 1.24 \times 10^{36}$`,
+      figure: protonsWorked,
     },
+    figure: coulombIdea,
     visualSpec: t`Drag two charges closer or farther and watch the force arrows grow four times when the distance halves.`,
   },
   misconceptions: [
