@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { solveIdea, squareFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -62,6 +63,7 @@ export const c01: Concept = {
           t`So $x = -2 + \sqrt{5}$ or $x = -2 - \sqrt{5}$, written $x = -2 \pm \sqrt{5}$.`,
           t`Such roots contain a **surd**, a square root like $\sqrt{5}$ that no fraction equals.`,
         ],
+        figure: squareFig,
       },
       {
         title: "The quadratic formula",
@@ -95,6 +97,7 @@ export const c01: Concept = {
       ],
       answer: t`$x = 1$ or $x = \frac{c}{a + b}$.`,
     },
+    figure: solveIdea,
     visualSpec: t`Drag $a$, $b$ and $c$: the parabola $y = ax^2 + bx + c$ moves, and its crossings with the $x$-axis, the roots, follow the two values of the formula.`,
   },
   misconceptions: [
