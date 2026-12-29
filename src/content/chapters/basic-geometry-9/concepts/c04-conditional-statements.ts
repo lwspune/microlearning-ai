@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ifIdea, sixFig, apartWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -60,6 +61,7 @@ export const c04: Concept = {
           t`Some converses are true: 'If a number is divisible by $3$, then the sum of its digits is divisible by $3$.'`,
           t`A false statement can even have a true converse.`,
         ],
+        figure: sixFig,
       },
       {
         title: "Indirect proof",
@@ -83,7 +85,9 @@ export const c04: Concept = {
         t`They are supplementary, as $130^\circ + 50^\circ = 180^\circ$, but they do not form a linear pair. So the converse is false.`,
       ],
       answer: t`Converse: 'If two angles are supplementary, then they form a linear pair.' It is false, though the statement is true.`,
+      figure: apartWorked,
     },
+    figure: ifIdea,
     visualSpec: t`A card reading 'If [p], then [q]' whose two boxes the student drags to swap, building the converse, then marks it true or false.`,
   },
   misconceptions: [
