@@ -1,0 +1,10 @@
+import { arrow, box, fig, text } from "../../../figures/draw.ts";
+
+/** Mathematical Logic's drawings: a promise kept or broken, and the four forms of one conditional. */
+
+// C02
+export const promiseFig = fig("The four cases of p → q as a table; only p true with q false breaks the promise.", 9, text([5, 8.5], "if it rains, I bring an umbrella", { step: 1 }), text([2.4, 7.5], "p: rain", { step: 2 }), text([5, 7.5], "q: umbrella", { step: 2 }), text([7.9, 7.5], "promise", { step: 2 }), ([["T", "T", "kept", 5], ["T", "F", "broken", 3], ["F", "T", "not tested", 4], ["F", "F", "not tested", 4]] as [string, string, string, number][]).flatMap(([p, q, w, step], i) => [box([2.4, 6.5 - i], 1.2, 0.8, p, { step: 2 }), box([5, 6.5 - i], 1.2, 0.8, q, { step: 2 }), box([7.9, 6.5 - i], 2.8, 0.8, w, { step, tone: w === "broken" ? "bad" : "good" })]), text([5, 2.2], "F only for T then F", { step: 3, tone: "bad" }), text([5, 1.4], "no rain: the promise is not broken", { step: 4 }), text([5, 0.5], "T, F, T, T down the table", { step: 5, tone: "good" }));
+
+// C06
+const at = (x: number, y: number, t: string, step: number, tone?: "good" | "bad" | "accent") => box([x, y], 2.5, 0.95, t, { step, tone });
+export const formsIdea = fig("Four boxes in a square: p → q, its converse, inverse and contrapositive, joined by swaps and nots.", 9.2, text([5, 8.7], "if p then q", { step: 1 }), at(2, 7.2, "p → q", 1, "good"), text([8, 5.2], "~ : not", { step: 2 }), arrow([3.35, 7.2], [6.65, 7.2], { step: 3 }), text([5, 7.55], "swap", { step: 3 }), at(8, 7.2, "q → p", 3), text([8, 6.3], "converse", { step: 3 }), arrow([2, 5.2], [2, 4.3], { step: 4 }), text([2, 5.5], "not both", { step: 4 }), at(2, 3.7, "~p → ~q", 4), text([2, 2.8], "inverse", { step: 4 }), arrow([3.35, 6.7], [6.65, 4.2], { step: 5, tone: "good" }), at(8, 3.7, "~q → ~p", 5, "good"), text([8, 2.8], "contrapositive", { step: 5, tone: "good" }), text([5, 1.7], "green pair: always the same truth", { step: 6, tone: "good" }), text([5, 0.8], "blue pair: the same as each other", { step: 6 }));

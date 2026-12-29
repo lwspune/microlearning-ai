@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { formsIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -62,6 +63,7 @@ export const c06: Concept = {
       ],
       answer: t`The contrapositive, 'If a function is not continuous then it is not differentiable', is the equivalent one.`,
     },
+    figure: formsIdea,
     visualSpec: t`Two cards, 'if' and 'then', that the student swaps and stamps with 'not', beside a truth-table strip showing which result still matches $p \to q$ in every row.`,
   },
   misconceptions: [
