@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gasIdea, gasProperties, pressureUnits, atmToKpa } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`Gases have no fixed shape or volume; they fill their container.`,
           t`They are highly compressible and mix by **diffusion**.`,
         ],
+        figure: gasProperties,
       },
       {
         title: "Units",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`$1\ \mathrm{atm} = 1.013 \times 10^5\ \mathrm{Pa} = 760$ mm Hg.`,
           t`$T(\mathrm{K}) = t(^\circ\mathrm{C}) + 273.15$.`,
         ],
+        figure: pressureUnits,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`$= 202.6$ kPa.`,
       ],
       answer: t`202.6 kPa`,
+      figure: atmToKpa,
     },
+    figure: gasIdea,
     visualSpec: t`Release gas molecules into a box and watch them spread and push on the walls.`,
   },
   misconceptions: [

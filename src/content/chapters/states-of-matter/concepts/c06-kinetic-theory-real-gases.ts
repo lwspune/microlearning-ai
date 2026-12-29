@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kineticIdea, postulates, realGases, carbonDioxideTc } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Molecules move randomly; collisions are perfectly elastic.`,
           t`Average kinetic energy is proportional to kelvin temperature.`,
         ],
+        figure: postulates,
       },
       {
         title: "Real gases",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`Critical temperature $T_c$: above it a gas cannot be liquefied by pressure.`,
           t`Water: $T_c$ = 647.1 K, $P_c$ = 220.6 bar.`,
         ],
+        figure: realGases,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c06: Concept = {
         t`No pressure can liquefy it there.`,
       ],
       answer: t`No`,
+      figure: carbonDioxideTc,
     },
+    figure: kineticIdea,
     visualSpec: t`Crowd gas molecules together and see their size and attractions start to matter.`,
   },
   misconceptions: [

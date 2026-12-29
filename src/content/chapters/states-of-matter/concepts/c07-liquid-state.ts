@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vapourIdea, boilingPressure, tensionViscosity, pressureCooker } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c07: Concept = {
           t`Boiling: vapour pressure = external pressure.`,
           t`Lower external pressure, lower boiling point (mountains); higher, higher (pressure cookers).`,
         ],
+        figure: boilingPressure,
       },
       {
         title: "Surface tension and viscosity",
@@ -31,6 +33,7 @@ export const c07: Concept = {
           t`Viscosity: resistance to flow; higher for stronger forces; unit poise.`,
           t`Both decrease as temperature rises.`,
         ],
+        figure: tensionViscosity,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c07: Concept = {
         t`Water boils above 100 °C, so food is hotter.`,
       ],
       answer: t`Water boils at a higher temperature`,
+      figure: pressureCooker,
     },
+    figure: vapourIdea,
     visualSpec: t`Heat liquids under different pressures and watch when bubbles form.`,
   },
   misconceptions: [

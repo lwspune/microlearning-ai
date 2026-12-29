@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { daltonIdea, partialSum, gasOverWater, oxygenShare } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`$p_i = x_i P_{\text{total}}$, where $x_i$ is the mole fraction.`,
           t`Convert masses to moles first.`,
         ],
+        figure: partialSum,
       },
       {
         title: "Gas over water",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`Gas collected over water contains water vapour.`,
           t`$p_{\text{dry gas}} = P_{\text{total}} -$ aqueous tension.`,
         ],
+        figure: gasOverWater,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`$p_{\ce{O2}} = 0.25 \times 2 = 0.5$ atm.`,
       ],
       answer: t`0.5 atm`,
+      figure: oxygenShare,
     },
+    figure: daltonIdea,
     visualSpec: t`Split a column of mixed gas into slices, one for each gas, in proportion to its moles.`,
   },
   misconceptions: [

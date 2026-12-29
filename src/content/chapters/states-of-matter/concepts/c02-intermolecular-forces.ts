@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { forcesIdea, forceKinds, threeStates, etheneForces } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`**Dipole–dipole**: between polar molecules ($\ce{CHCl3}$, $\ce{CH2Cl2}$).`,
           t`**Hydrogen bonds**: H on N, O or F to a lone pair ($\ce{CH3OH}$, $\ce{HNO3}$).`,
         ],
+        figure: forceKinds,
       },
       {
         title: "States",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`Forces: solids > liquids > gases.`,
           t`Stronger forces mean higher melting and boiling points.`,
         ],
+        figure: threeStates,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`Only dispersion forces.`,
       ],
       answer: t`London dispersion forces`,
+      figure: etheneForces,
     },
+    figure: forcesIdea,
     visualSpec: t`Zoom into molecules and show the attractions between neighbours, from weak dispersion to hydrogen bonds.`,
   },
   misconceptions: [

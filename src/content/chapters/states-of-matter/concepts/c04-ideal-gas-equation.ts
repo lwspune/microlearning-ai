@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { idealGasIdea, gasConstant, gasEquationUses, molarVolume } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Use $R$ in units that match $P$ and $V$.`,
           t`$T$ is always in kelvin.`,
         ],
+        figure: gasConstant,
       },
       {
         title: "Uses",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`Combined gas law: $\dfrac{P_1V_1}{T_1} = \dfrac{P_2V_2}{T_2}$.`,
           t`Molar mass: $M = \dfrac{dRT}{P}$; at fixed $T$ and $P$, density is proportional to $M$.`,
         ],
+        figure: gasEquationUses,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`$= 22.4$ L.`,
       ],
       answer: t`22.4 L`,
+      figure: molarVolume,
     },
+    figure: idealGasIdea,
     visualSpec: t`Set any three of $P$, $V$, $n$ and $T$ and let the equation fix the fourth.`,
   },
   misconceptions: [
