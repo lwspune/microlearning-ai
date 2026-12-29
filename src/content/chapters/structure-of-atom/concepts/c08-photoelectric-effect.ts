@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { photoelectricIdea, einsteinEquation, brightnessFrequency } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`So the largest kinetic energy is $\tfrac12 mv^2 = h(\nu - \nu_0)$.`,
           t`In wavelengths: $\tfrac12 mv^2 = \dfrac{hc}{\lambda} - W_0$.`,
         ],
+        figure: einsteinEquation,
       },
       {
         title: "Brightness and frequency",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`Below $\nu_0$, more photons still free nothing: no electrons, no delay.`,
           t`Light behaving as particles here is why it is said to have a **dual nature**.`,
         ],
+        figure: brightnessFrequency,
       },
     ],
     worked: {
@@ -47,6 +50,7 @@ export const c08: Concept = {
       ],
       answer: t`$1.66 \times 10^{-19}\ \mathrm{J}$`,
     },
+    figure: photoelectricIdea,
     visualSpec: t`Slide the frequency past the threshold and watch electrons start to leave; slide the brightness and watch only their number change.`,
   },
   misconceptions: [

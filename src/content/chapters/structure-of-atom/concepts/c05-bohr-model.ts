@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bohrIdea, bohrOrbits, hydrogenSpectra, secondOrbit } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`$E_n = -2.18 \times 10^{-18}\,\dfrac{Z^2}{n^2}$ J.`,
           t`The negative energy means the electron is bound.`,
         ],
+        figure: bohrOrbits,
       },
       {
         title: "Spectra",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`Falls to $n = 2$ give visible (Balmer) lines.`,
           t`The model fails for atoms with more than one electron.`,
         ],
+        figure: hydrogenSpectra,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`$= -5.45 \times 10^{-19}$ J.`,
       ],
       answer: t`$-5.45 \times 10^{-19}$ J`,
+      figure: secondOrbit,
     },
+    figure: bohrIdea,
     visualSpec: t`Drop an electron down a ladder of orbits and see the colour of each photon emitted.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { goldFoil, rutherfordModel, rutherfordDrawbacks, thomsonTest } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`The nucleus is about $10^{-15}$ m across; the atom about $10^{-10}$ m.`,
           t`Electrons revolve around the nucleus.`,
         ],
+        figure: rutherfordModel,
       },
       {
         title: "Drawbacks",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`It cannot explain why atoms give line spectra.`,
           t`It says nothing about how electrons are arranged.`,
         ],
+        figure: rutherfordDrawbacks,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`Only a concentrated nucleus can.`,
       ],
       answer: t`It could not explain the rebounds`,
+      figure: thomsonTest,
     },
+    figure: goldFoil,
     visualSpec: t`Fire α-particles at a row of atoms and trace which pass, which swerve and which rebound.`,
   },
   misconceptions: [

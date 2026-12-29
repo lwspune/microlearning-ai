@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { particlesIdea, particlesTable, nuclideSymbol } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Neutron: no charge, mass about 1 u.`,
           t`Electron: charge $-1.6 \times 10^{-19}$ C, mass $9.1 \times 10^{-31}$ kg.`,
         ],
+        figure: particlesTable,
       },
       {
         title: "Counting",
@@ -32,6 +34,7 @@ export const c01: Concept = {
           t`Neutrons $= A - Z$.`,
           t`A neutral atom has $Z$ electrons; an ion of charge $+q$ has $Z - q$.`,
         ],
+        figure: nuclideSymbol,
       },
     ],
     worked: {
@@ -42,6 +45,7 @@ export const c01: Concept = {
       ],
       answer: t`17 p, 18 n, 18 e`,
     },
+    figure: particlesIdea,
     visualSpec: t`Build an atom from protons, neutrons and electrons and watch its symbol change.`,
   },
   misconceptions: [

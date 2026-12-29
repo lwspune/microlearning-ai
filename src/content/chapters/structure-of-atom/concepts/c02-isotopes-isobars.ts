@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { isotopesIdea, isotopesTable, chlorineAverage } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`Isotones: $^{14}_{6}\mathrm{C}$, $^{16}_{8}\mathrm{O}$ (8 neutrons each).`,
           t`Isoelectronic: $\ce{O^{2-}}$, $\ce{Na+}$, Ne (10 electrons each).`,
         ],
+        figure: isotopesTable,
       },
       {
         title: "Average atomic mass",
@@ -32,6 +34,7 @@ export const c02: Concept = {
           t`Weight each isotope's mass by its share of the atoms.`,
           t`Chlorine, 3 : 1 of $^{35}\mathrm{Cl}$ and $^{37}\mathrm{Cl}$: $(3 \times 35 + 37)/4 = 35.5$ u.`,
         ],
+        figure: chlorineAverage,
       },
     ],
     worked: {
@@ -42,6 +45,7 @@ export const c02: Concept = {
       ],
       answer: t`Yes`,
     },
+    figure: isotopesIdea,
     visualSpec: t`Sort nuclides into a grid of protons and neutrons and trace rows, columns and diagonals.`,
   },
   misconceptions: [

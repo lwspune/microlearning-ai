@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { matterWaves, deBroglieSizes, uncertainty } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`An electron's wavelength is near $10^{-10}\ \mathrm{m}$: it diffracts through crystals.`,
           t`A ball's is near $10^{-34}\ \mathrm{m}$: far too small to notice.`,
         ],
+        figure: deBroglieSizes,
       },
       {
         title: "The uncertainty principle",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`This is nature's limit, not a fault of instruments.`,
           t`It rules out Bohr's exact orbits; the quantum model uses orbitals instead.`,
         ],
+        figure: uncertainty,
       },
     ],
     worked: {
@@ -47,6 +50,7 @@ export const c09: Concept = {
       ],
       answer: t`$3.31 \times 10^{-34}\ \mathrm{m}$: far too small to detect`,
     },
+    figure: matterWaves,
     visualSpec: t`Shrink the box an electron is confined to and watch the spread of its possible speeds widen.`,
   },
   misconceptions: [

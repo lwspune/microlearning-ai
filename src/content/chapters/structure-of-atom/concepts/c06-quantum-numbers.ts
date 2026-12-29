@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { orbitalsIdea, quantumTable, orbitalShapes, mShell } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`$m_l$ = $-l$ to $+l$: orientation.`,
           t`$m_s$ = $+\tfrac12$ or $-\tfrac12$: spin.`,
         ],
+        figure: quantumTable,
       },
       {
         title: "Counting and shapes",
@@ -32,6 +34,7 @@ export const c06: Concept = {
           t`Shell $n$ has $n^2$ orbitals and holds $2n^2$ electrons.`,
           t`s orbitals are spherical; p orbitals dumbbell-shaped.`,
         ],
+        figure: orbitalShapes,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c06: Concept = {
         t`Electrons: $2 \times 9 = 18$.`,
       ],
       answer: t`9 orbitals, 18 electrons`,
+      figure: mShell,
     },
+    figure: orbitalsIdea,
     visualSpec: t`Expand each shell into its subshells and orbitals, and fill the boxes with spin arrows.`,
   },
   misconceptions: [

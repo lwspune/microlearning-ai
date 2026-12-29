@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lightIdea, waveQuantities, photonEnergies } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Wavenumber $\bar\nu = 1/\lambda$ (in $\mathrm{m^{-1}}$ or $\mathrm{cm^{-1}}$).`,
           t`Convert nm to m: $1\ \mathrm{nm} = 10^{-9}$ m.`,
         ],
+        figure: waveQuantities,
       },
       {
         title: "Quanta",
@@ -32,6 +34,7 @@ export const c04: Concept = {
           t`Blue (400 nm) photons carry more energy than red (750 nm).`,
           t`Hydrogen gives the simplest line spectrum.`,
         ],
+        figure: photonEnergies,
       },
     ],
     worked: {
@@ -42,6 +45,7 @@ export const c04: Concept = {
       ],
       answer: t`$4.00 \times 10^{14}$ Hz`,
     },
+    figure: lightIdea,
     visualSpec: t`Slide along the spectrum and watch wavelength, frequency and photon energy change together.`,
   },
   misconceptions: [

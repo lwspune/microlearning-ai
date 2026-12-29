@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { configurationIdea, fillingRules, crCuFe, siliconBoxes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`**Pauli**: no two electrons share all four quantum numbers.`,
           t`**Hund**: fill degenerate orbitals singly, with parallel spins, before pairing.`,
         ],
+        figure: fillingRules,
       },
       {
         title: "Exceptions and ions",
@@ -31,6 +33,7 @@ export const c07: Concept = {
           t`Cr: $[\mathrm{Ar}]\,3d^5\,4s^1$; Cu: $[\mathrm{Ar}]\,3d^{10}\,4s^1$.`,
           t`Cations lose 4s electrons before 3d: $\ce{Fe^{2+}}$ is $[\mathrm{Ar}]\,3d^6$.`,
         ],
+        figure: crCuFe,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c07: Concept = {
         t`The two 3p electrons sit in separate orbitals (Hund).`,
       ],
       answer: t`2 unpaired electrons`,
+      figure: siliconBoxes,
     },
+    figure: configurationIdea,
     visualSpec: t`Fill orbital boxes in order, one arrow at a time, following the three rules.`,
   },
   misconceptions: [
