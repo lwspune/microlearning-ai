@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { engineIdea, engineFig, secondLawFig, engineWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`**Efficiency**: $\eta = \dfrac{W}{Q_H} = 1 - \dfrac{Q_C}{Q_H}$.`,
           t`Since $Q_C$ can never be zero, $\eta < 1$; car engines reach only about $30\%$.`,
         ],
+        figure: engineFig,
       },
       {
         title: "The second law",
@@ -36,6 +38,7 @@ export const c10: Concept = {
           t`The first law says energy is conserved; the second says which way heat and energy flow.`,
           t`What limits an engine is the temperatures of its reservoirs, not just friction.`,
         ],
+        figure: secondLawFig,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c10: Concept = {
         t`$Q_C = 5000 - 1000 = 4000\ \mathrm{J}$ rejected to the cold reservoir.`,
       ],
       answer: t`$W = 1000\ \mathrm{J}$, $Q_C = 4000\ \mathrm{J}$`,
+      figure: engineWorked,
     },
+    figure: engineIdea,
     visualSpec: t`Run an engine between a hot and a cold reservoir and watch each cycle's heat split into a work arrow and a rejected-heat arrow.`,
   },
   misconceptions: [

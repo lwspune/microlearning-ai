@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stressIdea, stressFig, strainFig, hookeFig, steelRodWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`A load of $m\ \mathrm{kg}$ exerts a force $F = mg$ newtons; convert areas to $\mathrm{m^2}$: $1\ \mathrm{cm^2}$ $= 10^{-4}\ \mathrm{m^2}$.`,
           t`Tensile and compressive stress act along the length; shearing stress acts along the surface.`,
         ],
+        figure: stressFig,
       },
       {
         title: "Strain",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`Volume strain $= \dfrac{\Delta V}{V}$; shearing strain is the angle of shear $\theta$.`,
           t`Strain is a ratio of two like quantities, so it has no unit or dimensions; put $\Delta l$ and $l$ in the same unit.`,
         ],
+        figure: strainFig,
       },
       {
         title: "Hooke's law",
@@ -42,6 +45,7 @@ export const c01: Concept = {
           t`So $\dfrac{\text{stress}}{\text{strain}}$ is a constant for the material, its **modulus of elasticity**.`,
           t`Beyond the elastic limit the body no longer returns to its original size, and the law fails.`,
         ],
+        figure: hookeFig,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c01: Concept = {
         t`Strain $= \dfrac{0.5 \times 10^{-3}}{2}$ $= 2.5 \times 10^{-4}$.`,
       ],
       answer: t`$4.9 \times 10^{7}\ \mathrm{N/m^2}$; $2.5 \times 10^{-4}$`,
+      figure: steelRodWorked,
     },
+    figure: stressIdea,
     visualSpec: t`Hang loads on wires of different thickness and compare the force, the stress and the strain in each.`,
   },
   misconceptions: [

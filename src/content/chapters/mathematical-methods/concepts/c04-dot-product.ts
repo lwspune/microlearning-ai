@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dotIdea, dotDefinition, dotProperties, dotComponents, perpendicularWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`It is positive for $\theta < 90^\circ$, zero at $90^\circ$, negative for $\theta > 90^\circ$.`,
           t`Example: work $W = \vec{F} \cdot \vec{s}$ $= Fs\cos\theta$.`,
         ],
+        figure: dotDefinition,
       },
       {
         title: "Properties",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`$\hat{i} \cdot \hat{i}$ $= \hat{j} \cdot \hat{j}$ $= \hat{k} \cdot \hat{k}$ $= 1$.`,
           t`$\hat{i} \cdot \hat{j}$ $= \hat{j} \cdot \hat{k}$ $= \hat{k} \cdot \hat{i}$ $= 0$: they are perpendicular.`,
         ],
+        figure: dotProperties,
       },
       {
         title: "Using components",
@@ -46,6 +49,7 @@ export const c04: Concept = {
           t`So $\cos\theta$ $= \dfrac{A_xB_x + A_yB_y + A_zB_z}{AB}$.`,
           t`Two non-zero vectors are perpendicular exactly when $\vec{A} \cdot \vec{B} = 0$.`,
         ],
+        figure: dotComponents,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c04: Concept = {
         t`Neither vector is zero, so $\cos\theta = 0$ and $\theta = 90^\circ$.`,
       ],
       answer: t`Yes: $\vec{a} \cdot \vec{b} = 0$, so they are perpendicular`,
+      figure: perpendicularWorked,
     },
+    figure: dotIdea,
     visualSpec: t`Turn $\vec{B}$ round $\vec{A}$ and watch its shadow $B\cos\theta$ on $\vec{A}$, and the dot product with it, shrink to zero at $90^\circ$ and go negative beyond.`,
   },
   misconceptions: [

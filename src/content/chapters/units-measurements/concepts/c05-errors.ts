@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { errorIdea, absoluteErrors, relativeError, errorWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Mean absolute error: $\Delta a_m$ $= \dfrac{\left|\Delta a_1\right| + \dots + \left|\Delta a_n\right|}{n}$.`,
           t`Report the result as $a_m \pm \Delta a_m$.`,
         ],
+        figure: absoluteErrors,
       },
       {
         title: "Relative and percentage error",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`**Percentage error** $= \dfrac{\Delta a_m}{a_m} \times 100\%$.`,
           t`They let us compare measurements of different sizes: $1\ \mathrm{mm}$ in $1\ \mathrm{m}$ is far better than in $1\ \mathrm{cm}$.`,
         ],
+        figure: relativeError,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c05: Concept = {
         t`Percentage error $= \dfrac{0.02}{1.21} \times 100$ $\approx 1.65\%$.`,
       ],
       answer: t`$\left(1.21 \pm 0.02\right)\ \mathrm{mm}$; about $1.65\%$`,
+      figure: errorWorked,
     },
+    figure: errorIdea,
     visualSpec: t`Scatter several readings about their mean and watch the mean absolute error mark out the band of trust.`,
   },
   misconceptions: [

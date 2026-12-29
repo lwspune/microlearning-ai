@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { idealIdea, gasEquation, realGas, idealWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`For a fixed amount of gas, $\dfrac{PV}{T}$ stays the same.`,
           t`At constant $T$, $PV$ is constant (**Boyle's law**): halve the pressure and the volume doubles.`,
         ],
+        figure: gasEquation,
       },
       {
         title: "Ideal and real gases",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`No real gas is ideal, but most come close at low pressure and high temperature.`,
           t`At high pressure or low temperature, real gases stray from $PV = nRT$ and can even turn to liquid.`,
         ],
+        figure: realGas,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c01: Concept = {
         t`$V_2 = 12\ \mathrm{L}$.`,
       ],
       answer: t`$V_2 = 12\ \mathrm{L}$`,
+      figure: idealWorked,
     },
+    figure: idealIdea,
     visualSpec: t`Squeeze, heat and fill a gas cylinder with sliders and watch $P$, $V$ and $T$ change together, with $\dfrac{PV}{nT}$ staying fixed.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { homogeneityIdea, checkEquation, convertUnits, findFormula, pendulumWorkedU } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Each term of $v = at + \dfrac{b}{t + c}$ is a velocity, and $c$ must be a time, since it is added to $t$.`,
           t`A dimensionally correct equation may still have a wrong number in it.`,
         ],
+        figure: checkEquation,
       },
       {
         title: "Converting units",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`With dimensions $\left[M^aL^bT^c\right]$: $n_2$ $= n_1\left(\dfrac{M_1}{M_2}\right)^a\left(\dfrac{L_1}{L_2}\right)^b\left(\dfrac{T_1}{T_2}\right)^c$.`,
           t`Example: $1\ \mathrm{N}$ $= 1\ \mathrm{kg\,m\,s^{-2}}$ $= 1000\ \mathrm{g} \times 100\ \mathrm{cm\,s^{-2}}$ $= 10^5$ dyne.`,
         ],
+        figure: convertUnits,
       },
       {
         title: "Finding a formula",
@@ -41,6 +44,7 @@ export const c04: Concept = {
           t`Equate the powers of $M$, $L$ and $T$ on both sides, and solve for $a$, $b$, ...`,
           t`Limits: $k$ stays unknown, sums of terms cannot be found, and only three unknown powers can be fixed with $M$, $L$, $T$.`,
         ],
+        figure: findFormula,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c04: Concept = {
         t`So $T = k\sqrt{\dfrac{l}{g}}$; experiment gives $k = 2\pi$.`,
       ],
       answer: t`$a = \dfrac{1}{2}$, $b = -\dfrac{1}{2}$`,
+      figure: pendulumWorkedU,
     },
+    figure: homogeneityIdea,
     visualSpec: t`Swap the parts of a remembered formula around and watch the dimensions catch the wrong versions.`,
   },
   misconceptions: [

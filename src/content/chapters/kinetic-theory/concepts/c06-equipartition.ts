@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dofIdea, dofFig, equiFig, dofWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c06: Concept = {
           t`At high temperatures a diatomic molecule also vibrates, adding 2 more (kinetic and potential): 7.`,
           t`A non-linear polyatomic molecule has $3 + 3 = 6$, plus 2 for each vibrational mode.`,
         ],
+        figure: dofFig,
       },
       {
         title: "Equipartition and specific heats",
@@ -37,6 +39,7 @@ export const c06: Concept = {
           t`Monatomic: $C_V = \dfrac{3}{2}R$, $\gamma = \dfrac{5}{3}$. Rigid diatomic: $C_V = \dfrac{5}{2}R$, $\gamma = \dfrac{7}{5}$.`,
           t`Non-linear polyatomic with $f$ vibrational modes: $C_V = (3 + f)R$, $\gamma = \dfrac{4 + f}{3 + f}$.`,
         ],
+        figure: equiFig,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c06: Concept = {
         t`$U \approx 1.50 \times 10^4\ \mathrm{J}$.`,
       ],
       answer: t`$U \approx 1.50 \times 10^4\ \mathrm{J}$`,
+      figure: dofWorked,
     },
+    figure: dofIdea,
     visualSpec: t`Give a monatomic, a diatomic and a polyatomic molecule the same temperature and watch the energy share out equally over each one's ways of moving, spinning and vibrating.`,
   },
   misconceptions: [

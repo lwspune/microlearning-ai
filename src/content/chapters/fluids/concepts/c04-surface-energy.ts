@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { surfaceEnergyIdea, surfaceFrame, bubblesDrops, bubbleWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`The new area is $dA = 2L\,dx$, counting both surfaces, so $dW = T\,dA$.`,
           t`So surface energy per unit area equals the surface tension: $T = \dfrac{W}{\Delta A}$, in J/m² or N/m.`,
         ],
+        figure: surfaceFrame,
       },
       {
         title: "Bubbles, films and drops",
@@ -36,6 +38,7 @@ export const c04: Concept = {
           t`Stretching a film on a frame takes $2T\,\Delta A$, where $\Delta A$ is the change in the frame's area.`,
           t`Convert first: $1\ \mathrm{dyne/cm} = 10^{-3}\ \mathrm{N/m}$, and lengths go into metres.`,
         ],
+        figure: bubblesDrops,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c04: Concept = {
         t`$W \approx 2.51 \times 10^{-3}\ \mathrm{J}$.`,
       ],
       answer: t`$W \approx 2.51 \times 10^{-3}\ \mathrm{J}$`,
+      figure: bubbleWorked,
     },
+    figure: surfaceEnergyIdea,
     visualSpec: t`Blow up a bubble with a slider and watch its two surfaces' area, and the work stored in them, grow with $r^2$.`,
   },
   misconceptions: [

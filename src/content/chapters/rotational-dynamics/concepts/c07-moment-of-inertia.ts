@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inertiaIdea, inertiaFormula, inertiaResults, gyration, discWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`SI unit: kg m²; dimensions $[M^1L^2T^0]$.`,
           t`For a body with its mass spread out, $I = \int r^2\,dm$.`,
         ],
+        figure: inertiaFormula,
       },
       {
         title: "Standard results",
@@ -37,6 +39,7 @@ export const c07: Concept = {
           t`Thin rod about a perpendicular axis through its centre: $\dfrac{1}{12}ML^2$. Solid sphere about a diameter: $\dfrac{2}{5}MR^2$.`,
           t`Only the spread of mass about the axis matters, so different shapes can share a formula.`,
         ],
+        figure: inertiaResults,
       },
       {
         title: "Radius of gyration",
@@ -48,6 +51,7 @@ export const c07: Concept = {
           t`$K$ depends on the shape and the axis, not on the mass: it describes how the mass is spread.`,
           t`Like the centre of mass, it lets us picture a whole body as a single point.`,
         ],
+        figure: gyration,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c07: Concept = {
         t`Check: $K = \dfrac{R}{\sqrt{2}} = \dfrac{0.5}{1.414}$ $\approx 0.354\ \mathrm{m}$.`,
       ],
       answer: t`$I = 0.5\ \mathrm{kg\,m^2}$, $K \approx 0.354\ \mathrm{m}$`,
+      figure: discWorked,
     },
+    figure: inertiaIdea,
     visualSpec: t`Slide beads along the spokes of a wheel and watch $I = \sum mr^2$ and the radius of gyration change, while the total mass stays fixed.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { momentumIdea, momentumLaw, impulseFig, conserveFig, recoilFig, skatersWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`So a force acting for a time $dt$ changes the momentum by $d\vec{p} = \vec{F}\,dt$.`,
           t`Momentum is a vector: a ball that bounces back has its momentum reversed, not just reduced.`,
         ],
+        figure: momentumLaw,
       },
       {
         title: "Impulse",
@@ -36,6 +38,7 @@ export const c04: Concept = {
           t`We use impulse for large forces lasting a short time, like a bat hitting a ball.`,
           t`The average force is $F_{av}$ $= \dfrac{\Delta p}{\Delta t}$, so a longer stop means a smaller force.`,
         ],
+        figure: impulseFig,
       },
       {
         title: "Conservation of momentum",
@@ -46,6 +49,7 @@ export const c04: Concept = {
           t`So $m_1\vec{u}_1 + m_2\vec{u}_2$ $= m_1\vec{v}_1 + m_2\vec{v}_2$ for two bodies.`,
           t`The law holds in collisions and explosions alike, however large the internal forces.`,
         ],
+        figure: conserveFig,
       },
       {
         title: "Recoil and explosions",
@@ -56,6 +60,7 @@ export const c04: Concept = {
           t`Kinetic energy is **not** conserved in an explosion: the burst supplies extra energy.`,
           t`That energy comes from the chemical energy of the explosive.`,
         ],
+        figure: recoilFig,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c04: Concept = {
         t`The minus sign means the $70\ \mathrm{kg}$ skater moves the opposite way at $1\ \mathrm{m/s}$.`,
       ],
       answer: t`$1\ \mathrm{m/s}$, opposite to the first skater`,
+      figure: skatersWorked,
     },
+    figure: momentumIdea,
     visualSpec: t`Set the masses of two skaters pushing apart and watch their speeds share out so that the total momentum stays zero.`,
   },
   misconceptions: [

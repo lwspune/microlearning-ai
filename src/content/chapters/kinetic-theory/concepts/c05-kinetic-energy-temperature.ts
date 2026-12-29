@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { keIdea, keMeaning, keSample, keWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`It depends only on $T$, not on which gas it is.`,
           t`$k_B = 1.38 \times 10^{-23}\ \mathrm{J/K}$ is **Boltzmann's constant**.`,
         ],
+        figure: keMeaning,
       },
       {
         title: "Kinetic energy of a sample",
@@ -35,6 +37,7 @@ export const c05: Concept = {
           t`For a sample at pressure $P$ and volume $V$, the total is $\dfrac{3}{2}PV$.`,
           t`Use SI units: $1\ \mathrm{L} = 1000\ \mathrm{cc} = 10^{-3}\ \mathrm{m^3}$.`,
         ],
+        figure: keSample,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c05: Concept = {
         t`$\approx 1.04 \times 10^{-20}\ \mathrm{J}$.`,
       ],
       answer: t`$\approx 1.04 \times 10^{-20}\ \mathrm{J}$`,
+      figure: keWorked,
     },
+    figure: keIdea,
     visualSpec: t`Heat a box of gas with a slider and watch a bar for the average kinetic energy per molecule rise in step with $T$, the same for any gas.`,
   },
   misconceptions: [

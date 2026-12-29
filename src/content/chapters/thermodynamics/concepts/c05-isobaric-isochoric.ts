@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { processIdea, isobaricFig, isochoricFig, isobaricWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`For a monatomic gas $C_V = \dfrac{3}{2}R$; for a diatomic gas, $C_V = \dfrac{5}{2}R$.`,
           t`Doubling the volume at constant pressure doubles the absolute temperature.`,
         ],
+        figure: isobaricFig,
       },
       {
         title: "Isochoric process",
@@ -36,6 +38,7 @@ export const c05: Concept = {
           t`So $Q = \Delta U = nC_V\,\Delta T$.`,
           t`The pressure rises as the gas warms, but with no movement there is no work.`,
         ],
+        figure: isochoricFig,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c05: Concept = {
         t`Check: $Q = nC_P\,\Delta T = \dfrac{5}{2} \times 8.314 \times 20 \approx 415.7\ \mathrm{J}$.`,
       ],
       answer: t`$W \approx 166.3\ \mathrm{J}$, $\Delta U \approx 249.4\ \mathrm{J}$, $Q \approx 415.7\ \mathrm{J}$`,
+      figure: isobaricWorked,
     },
+    figure: processIdea,
     visualSpec: t`Warm two identical gas samples by the same amount, one in a rigid can and one under a free piston, and compare the heat each needs.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stefanIdea, stefanFig, stefanNet, stefanWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c11: Concept = {
           t`So a surface of area $A$ radiates power $P = e\sigma A T^4$.`,
           t`In time $t$, the energy radiated is $Q = e\sigma A T^4 t$.`,
         ],
+        figure: stefanFig,
       },
       {
         title: "Net loss to the surroundings",
@@ -37,6 +39,7 @@ export const c11: Concept = {
           t`Use kelvin throughout; $T^4 - T_0^4$ is not $\left(T - T_0\right)^4$.`,
           t`A star of radius $r$ radiates $\sigma\left(4\pi r^2\right)T^4$: both its size and its temperature count.`,
         ],
+        figure: stefanNet,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c11: Concept = {
         t`$Q \approx 1742\ \mathrm{J}$.`,
       ],
       answer: t`$Q \approx 1742\ \mathrm{J}$`,
+      figure: stefanWorked,
     },
+    figure: stefanIdea,
     visualSpec: t`Raise a blackbody's temperature with a slider and watch the power it radiates climb as $T^4$, while a cooler enclosure around it pours some back.`,
   },
   misconceptions: [

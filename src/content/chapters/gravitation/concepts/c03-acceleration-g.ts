@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gIdea, gSurface, earthDensity, massWeight, jupiterWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`Cancel $m$: $g = \dfrac{GM}{R^2}$, the same for every body at that place.`,
           t`At the Earth's surface $g \approx 9.8\ \mathrm{m/s^2}$.`,
         ],
+        figure: gSurface,
       },
       {
         title: "Mass and density of the Earth",
@@ -37,6 +39,7 @@ export const c03: Concept = {
           t`Put in $M = \dfrac{gR^2}{G}$: $\rho = \dfrac{3g}{4\pi GR}$, about $5.5 \times 10^{3}\ \mathrm{kg/m^3}$.`,
           t`Use SI units throughout: $R$ in metres, never in km.`,
         ],
+        figure: earthDensity,
       },
       {
         title: "Mass and weight",
@@ -47,6 +50,7 @@ export const c03: Concept = {
           t`On a planet of mass $M_p$ and radius $R_p$: $\dfrac{g_p}{g}$ $= \dfrac{M_p}{M}\left(\dfrac{R}{R_p}\right)^2$.`,
           t`The body's weight changes in that same ratio, while its mass does not change.`,
         ],
+        figure: massWeight,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c03: Concept = {
         t`$\rho = \dfrac{74.4}{0.0587}$ $\approx 1.27 \times 10^{3}\ \mathrm{kg/m^3}$, about a quarter of the Earth's.`,
       ],
       answer: t`$1.82 \times 10^{27}\ \mathrm{kg}$; $1.27 \times 10^{3}\ \mathrm{kg/m^3}$`,
+      figure: jupiterWorked,
     },
+    figure: gIdea,
     visualSpec: t`Choose a planet's mass and radius and watch $g$ and a body's weight change while its mass stays fixed.`,
   },
   misconceptions: [

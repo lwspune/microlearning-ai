@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { systemIdea, systemTypes, zerothFig, zerothWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`A **closed system** exchanges energy but not matter: a sealed pressure cooker.`,
           t`An **isolated system** exchanges neither: an ideal thermos flask.`,
         ],
+        figure: systemTypes,
       },
       {
         title: "Equilibrium and the zeroth law",
@@ -37,6 +39,7 @@ export const c01: Concept = {
           t`A system in all three is in **thermodynamic equilibrium**.`,
           t`**Zeroth law**: if two systems are each in thermal equilibrium with a third, they are in thermal equilibrium with each other.`,
         ],
+        figure: zerothFig,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c01: Concept = {
         t`They are at the same temperature, so no heat flows between them.`,
       ],
       answer: t`No: A and B are already in thermal equilibrium.`,
+      figure: zerothWorked,
     },
+    figure: systemIdea,
     visualSpec: t`Drop a hot and a cold block into the same box and watch their temperatures meet; then add a thermometer touching each in turn.`,
   },
   misconceptions: [

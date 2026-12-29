@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { strainEnergyIdea, strainEnergyFig, energyDensity, strainEnergyWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`With $l = \dfrac{FL}{AY}$: $U = \dfrac{F^2L}{2AY}$.`,
           t`For the same load, a thinner or longer wire stretches more and stores more energy.`,
         ],
+        figure: strainEnergyFig,
       },
       {
         title: "Energy per unit volume",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`With stress $= Y \times$ strain: $u = \dfrac{1}{2}Y(\text{strain})^2$ $= \dfrac{(\text{stress})^2}{2Y}$.`,
           t`Total strain energy $U = u \times$ volume.`,
         ],
+        figure: energyDensity,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c05: Concept = {
         t`$u$ $= \dfrac{0.048}{7.5 \times 10^{-7}}$ $= 6.4 \times 10^{4}\ \mathrm{J/m^3}$.`,
       ],
       answer: t`$0.048\ \mathrm{J}$; $6.4 \times 10^{4}\ \mathrm{J/m^3}$`,
+      figure: strainEnergyWorked,
     },
+    figure: strainEnergyIdea,
     visualSpec: t`Stretch a wire step by step and watch the stored energy grow as the area under its load-extension line.`,
   },
   misconceptions: [

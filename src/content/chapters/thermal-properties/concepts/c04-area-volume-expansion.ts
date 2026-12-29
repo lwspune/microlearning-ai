@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { areaVolumeIdea, areaCoefficients, betaAlpha, overflowFig, waterFig, beakerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`Like $\alpha$, both are in $\mathrm{K^{-1}}$ or $/^\circ\mathrm{C}$.`,
           t`After heating: $A_2 = A_1[1 + \beta(T_2 - T_1)]$ and $V_2 = V_1[1 + \gamma(T_2 - T_1)]$.`,
         ],
+        figure: areaCoefficients,
       },
       {
         title: "Why beta is 2 alpha",
@@ -36,6 +38,7 @@ export const c04: Concept = {
           t`A cube's volume becomes $l^3(1 + \alpha\Delta T)^3 \approx l^3(1 + 3\alpha\Delta T)$, so $\gamma = 3\alpha$.`,
           t`So $\alpha : \beta : \gamma$ $= 1 : 2 : 3$.`,
         ],
+        figure: betaAlpha,
       },
       {
         title: "A liquid in a vessel",
@@ -44,6 +47,7 @@ export const c04: Concept = {
           t`Overflow $= V\,\Delta T\,(\gamma_{liquid} - \gamma_{vessel})$.`,
           t`$\gamma_{liquid} - \gamma_{vessel}$ is the liquid's **apparent** expansion coefficient.`,
         ],
+        figure: overflowFig,
       },
       {
         title: "The odd behaviour of water",
@@ -53,6 +57,7 @@ export const c04: Concept = {
           t`Water also expands when it freezes: a full glass bottle of water cracks in a freezer.`,
           t`Ice floats and a lake freezes from the top, keeping the water below at about $4\ ^\circ\mathrm{C}$.`,
         ],
+        figure: waterFig,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c04: Concept = {
         t`Overflow $= 9.45 - 1.485$ $\approx 7.97\ \mathrm{cm^3}$.`,
       ],
       answer: t`About $7.97\ \mathrm{cm^3}$`,
+      figure: beakerWorked,
     },
+    figure: areaVolumeIdea,
     visualSpec: t`Heat a square plate and a cube with a slider and compare how fast a side, the area and the volume grow.`,
   },
   misconceptions: [

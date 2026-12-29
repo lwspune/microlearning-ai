@@ -526,8 +526,13 @@ keyboard as well as by drag; alt text as now.
 ## Backfill ledger: figures in physics, chemistry and maths (logged 2026-12-29)
 Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
 need none). Owner, 2026-12-29: do all of PCM, wave by wave, without a stop per wave. Done: the pilot (Chemical
-Bonding, 8 concepts); waves 1 to 4 (all of chemistry), 5 (electricity and magnetism) and 6 (waves, optics, modern physics), drawn from the lesson text, not checked against textbook
-pages. Left: 7 mechanics and heat; 8 maths' real misses (3D Geometry, Sphere and a few more).
+Bonding, 8 concepts); waves 1 to 4 (all of chemistry), 5 (electricity and magnetism), 6 (waves, optics, modern physics) and 7 (mechanics
+and heat: all of physics now), drawn from the lesson text, not checked against textbook
+pages. Left: 8 maths' real misses (3D Geometry, Sphere and a few more).
+
+**A formula too wide for a phone (found 2026-12-30, needs the owner's OK).** Thermodynamics C05's worked example,
+step 1, is one unbreakable formula (`W = nRΔT = 1 × 8.314 × 20 ≈ 166.3 J`), so the whole page scrolls sideways at 390 px
+(444 px wide). Fix: split it into two `$...$` pieces so it can wrap. Same words, no change of meaning.
 
 **Lesson text to check (found 2026-12-30, needs the owner's OK).** Transition Elements C09 says nobelium is "the only
 actinoid with a +2 state"; Md²⁺ and Am²⁺ are known too. Likely fix: "the only actinoid whose usual state is +2".

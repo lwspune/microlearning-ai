@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { cpIdea, mayerFig, gammaFig, mayerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`So $C_P\,dT = C_V\,dT + R\,dT$, giving $C_P - C_V = R$.`,
           t`With heat in calories and specific heats per kilogram: $S_P - S_V = \dfrac{R}{MJ}$, where $J$ is the mechanical equivalent of heat.`,
         ],
+        figure: mayerFig,
       },
       {
         title: "Using the two specific heats",
@@ -36,6 +38,7 @@ export const c07: Concept = {
           t`Given $C_V$: $\gamma = \dfrac{C_V + R}{C_V} = 1 + \dfrac{R}{C_V}$.`,
           t`Solids and liquids hardly expand, so for them $C_P$ and $C_V$ are almost equal.`,
         ],
+        figure: gammaFig,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c07: Concept = {
         t`$C_P = 1.4 \times 10000$ $= 14000\ \mathrm{J\,kg^{-1}K^{-1}}$.`,
       ],
       answer: t`$C_V = 10000$, $C_P = 14000\ \mathrm{J\,kg^{-1}K^{-1}}$`,
+      figure: mayerWorked,
     },
+    figure: cpIdea,
     visualSpec: t`Heat a gas in a fixed can and in a piston cylinder side by side, and watch the cylinder need extra heat for the work its gas does.`,
   },
   misconceptions: [

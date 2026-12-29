@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gravityIdea, gravityLaw, gravityVector, cavendish, studentsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c02: Concept = {
           t`For uniform spheres, $r$ is the distance between their **centres**, not between their surfaces.`,
           t`By Newton's third law, $m_1$ pulls $m_2$ exactly as hard as $m_2$ pulls $m_1$.`,
         ],
+        figure: gravityLaw,
       },
       {
         title: "Vector form and several masses",
@@ -38,6 +40,7 @@ export const c02: Concept = {
           t`The force on $m_1$ is equal and opposite: $\vec{F}_{12} = -\vec{F}_{21}$.`,
           t`With several masses, find each pull alone, then add them as **vectors**, using their components.`,
         ],
+        figure: gravityVector,
       },
       {
         title: "Measuring G",
@@ -48,6 +51,7 @@ export const c02: Concept = {
           t`The twist gives the force $F$, and then $G = \dfrac{Fr^2}{Mm}$.`,
           t`From $G = \dfrac{Fr^2}{m_1m_2}$, the dimensions of $G$ are $[\mathrm{L^3M^{-1}T^{-2}}]$.`,
         ],
+        figure: cavendish,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c02: Concept = {
         t`The pull between them is about $6 \times 10^{8}$ times smaller than that weight.`,
       ],
       answer: t`$9.6 \times 10^{-7}\ \mathrm{N}$, about $6 \times 10^{8}$ times smaller than one weight`,
+      figure: studentsWorked,
     },
+    figure: gravityIdea,
     visualSpec: t`Drag two masses apart and together and watch the pair of equal and opposite force arrows shrink and grow as $1/r^2$.`,
   },
   misconceptions: [

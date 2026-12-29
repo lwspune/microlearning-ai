@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { transferIdea, slabFig, thermalResistance, convectionFig, radiationFig, ironPlateWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`$k$ is the **thermal conductivity** of the material, in $\mathrm{W/(m\,K)}$.`,
           t`A thicker slab passes heat more slowly; a larger area or temperature difference, faster.`,
         ],
+        figure: slabFig,
       },
       {
         title: "Thermal resistance",
@@ -36,6 +38,7 @@ export const c07: Concept = {
           t`From the conduction law, $R_T = \dfrac{x}{kA}$.`,
           t`Its SI unit is $\mathrm{K\,s/J}$ (that is, $\mathrm{K/W}$); good insulators have a large $R_T$.`,
         ],
+        figure: thermalResistance,
       },
       {
         title: "Convection",
@@ -45,6 +48,7 @@ export const c07: Concept = {
           t`**Natural convection** is driven by gravity alone; in **forced convection** a pump or fan moves the fluid.`,
           t`Sea breezes and the heating of water in a pot are natural convection.`,
         ],
+        figure: convectionFig,
       },
       {
         title: "Radiation",
@@ -54,6 +58,7 @@ export const c07: Concept = {
           t`Bodies also absorb radiation that falls on them; dark rough surfaces absorb and emit best.`,
           t`A shiny surface reflects most radiation, so it absorbs and emits poorly.`,
         ],
+        figure: radiationFig,
       },
     ],
     worked: {
@@ -64,7 +69,9 @@ export const c07: Concept = {
         t`$k = \dfrac{10 \times 0.02}{10}$ $= 0.02\ \mathrm{kcal/(m\,s\,^\circ C)}$.`,
       ],
       answer: t`$0.02\ \mathrm{kcal/(m\,s\,^\circ C)}$`,
+      figure: ironPlateWorked,
     },
+    figure: transferIdea,
     visualSpec: t`Change a slab's thickness, area and temperature difference with sliders and watch the rate of heat flow through it change.`,
   },
   misconceptions: [

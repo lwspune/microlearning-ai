@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { combineIdea, sumErrors, productErrors, sphereErrorWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`If $Z = A + B$ or $Z = A - B$, the greatest error is $\Delta Z = \Delta A + \Delta B$.`,
           t`Even in a difference the errors add: they could lie in opposite directions.`,
         ],
+        figure: sumErrors,
       },
       {
         title: "Products, quotients and powers",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`For $Z = \dfrac{A^pB^q}{C^r}$: $\dfrac{\Delta Z}{Z}$ $= p\dfrac{\Delta A}{A} + q\dfrac{\Delta B}{B} + r\dfrac{\Delta C}{C}$.`,
           t`Every term adds, even for factors in the denominator; constants like $4\pi^2$ add nothing.`,
         ],
+        figure: productErrors,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c06: Concept = {
         t`$3 \times 1.5\% = 4.5\%$.`,
       ],
       answer: t`$4.5\%$`,
+      figure: sphereErrorWorked,
     },
+    figure: combineIdea,
     visualSpec: t`Combine measurements with their error bars and watch the errors add up, with a squared quantity counting double.`,
   },
   misconceptions: [

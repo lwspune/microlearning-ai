@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { relativeIdea, relativeLine, relativePlane, rainFig, riverFig, swimmerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`Moving the same way, the speeds subtract; moving opposite ways, they add.`,
           t`The velocity of B relative to A is $v_{BA} = v_B - v_A = -v_{AB}$.`,
         ],
+        figure: relativeLine,
       },
       {
         title: "Relative velocity in a plane",
@@ -35,6 +37,7 @@ export const c04: Concept = {
           t`The size is $\sqrt{v_x^2 + v_y^2}$ and the angle with the $x$-axis has $\tan\theta = \dfrac{v_y}{v_x}$.`,
           t`Velocities relative to moving bodies chain: $\vec{v}_{AC}$ $= \vec{v}_{AB} + \vec{v}_{BC}$.`,
         ],
+        figure: relativePlane,
       },
       {
         title: "Rain on a moving person",
@@ -44,6 +47,7 @@ export const c04: Concept = {
           t`Its speed relative to the person is $\sqrt{v_r^2 + v_p^2}$.`,
           t`The person tilts the umbrella forward by $\theta$ from the vertical, with $\tan\theta = \dfrac{v_p}{v_r}$.`,
         ],
+        figure: rainFig,
       },
       {
         title: "Crossing a river",
@@ -53,6 +57,7 @@ export const c04: Concept = {
           t`Only $v_b$ carries it across, so the time to cross is $t = \dfrac{d}{v_b}$, whatever the current.`,
           t`Meanwhile the current carries it downstream by a **drift** $ut$.`,
         ],
+        figure: riverFig,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c04: Concept = {
         t`Speed relative to the bank $= \sqrt{2^2 + 1.5^2}$ $= \sqrt{6.25} = 2.5\ \mathrm{m/s}$.`,
       ],
       answer: t`$30\ \mathrm{s}$; $45\ \mathrm{m}$ downstream; $2.5\ \mathrm{m/s}$`,
+      figure: swimmerWorked,
     },
+    figure: relativeIdea,
     visualSpec: t`Drag a boat's heading and the river's speed, and watch the boat's velocity relative to the bank form as the sum of two arrows, with its crossing time shown.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { emitIdea, emitFig, kirchFig, kirchWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`A perfect blackbody's emissive power, $R_B$, is the largest at a given temperature.`,
           t`The **coefficient of emission** (emissivity) $e = \dfrac{R}{R_B}$ lies between 0 and 1; $e = 1$ for a blackbody.`,
         ],
+        figure: emitFig,
       },
       {
         title: "Kirchhoff's law",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`The reason: a body in an enclosure at its own temperature must emit just what it absorbs, $aR_B$, or its temperature would change.`,
           t`That is why a flask's silvered walls, which absorb little, also emit little and keep tea hot.`,
         ],
+        figure: kirchFig,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c09: Concept = {
         t`$R = 600\ \mathrm{W/m^2}$.`,
       ],
       answer: t`$R = 600\ \mathrm{W/m^2}$`,
+      figure: kirchWorked,
     },
+    figure: emitIdea,
     visualSpec: t`Place a black and a shiny body side by side in a hot enclosure and watch each emit exactly as much as it absorbs.`,
   },
   misconceptions: [
