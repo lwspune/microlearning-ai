@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halvesIdea, thirtyFig, fortyFig, openFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c03: Concept = {
           t`For $60^\circ$, the opposite and adjacent sides change places.`,
           t`So $\sin 60^\circ = \frac{\sqrt{3}}{2}$, $\cos 60^\circ = \frac{1}{2}$, $\tan 60^\circ = \sqrt{3}$.`,
         ],
+        figure: thirtyFig,
       },
       {
         title: "Ratios of 45°",
@@ -40,6 +42,7 @@ export const c03: Concept = {
           t`And $\tan 45^\circ = \frac{1}{1} = 1$.`,
           t`The hypotenuse is $\sqrt{2}$ times a side here, not $2$ times.`,
         ],
+        figure: fortyFig,
       },
       {
         title: "Ratios of 0° and 90°",
@@ -51,6 +54,7 @@ export const c03: Concept = {
           t`So $\sin 90^\circ = 1$ and $\cos 90^\circ = 0$.`,
           t`$\tan 90^\circ$ would mean dividing by $0$, so it is **not defined**.`,
         ],
+        figure: openFig,
       },
       {
         title: "The table of values",
@@ -83,6 +87,7 @@ export const c03: Concept = {
       ],
       answer: t`$\frac{\sqrt{3}}{2}$`,
     },
+    figure: halvesIdea,
     visualSpec: t`A right triangle with a fixed hypotenuse whose angle the student drags from 0° to 90°, beside a table of sin, cos and tan that shows exact values at 0°, 30°, 45°, 60° and 90°.`,
   },
   misconceptions: [
