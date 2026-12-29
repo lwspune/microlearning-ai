@@ -56,6 +56,9 @@ describe("the book each course follows (AUTHORING rule 31)", () => {
       "jee-main": "ncert",
       neet: "ncert",
       nda: "ncert",
+      cds: "ncert",
+      afcat: "ncert",
+      capf: "ncert",
     });
   });
 

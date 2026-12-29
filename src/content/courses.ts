@@ -1230,9 +1230,9 @@ export const courses: Course[] = [
       { chapter: "fill-in-the-blanks" },
     ],
   },
-  { slug: "cds", title: "CDS", short: "CDS", group: "graduate", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },
-  { slug: "afcat", title: "AFCAT", short: "AFCAT", group: "graduate", tagline: "Air Force entrance, Numerical Ability", chapters: [] },
-  { slug: "capf", title: "CAPF", short: "CAPF", group: "graduate", tagline: "UPSC CAPF (AC), General Ability", chapters: [] },
+  { slug: "cds", title: "CDS", short: "CDS", group: "graduate", book: "ncert", tagline: "UPSC CDS, Elementary Mathematics", chapters: [] },
+  { slug: "afcat", title: "AFCAT", short: "AFCAT", group: "graduate", book: "ncert", tagline: "Air Force entrance, Numerical Ability", chapters: [] },
+  { slug: "capf", title: "CAPF", short: "CAPF", group: "graduate", book: "ncert", tagline: "UPSC CAPF (AC), General Ability", chapters: [] },
 ];
 
 /** A course's chapters grouped by school year, 9th to 12th, then any without one; course order within each. */
