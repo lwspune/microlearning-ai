@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { centralIdea, centralWidth, centralChanges, centralWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c14: Concept = {
           t`So the central maximum is $2y_1 = \dfrac{2\lambda D}{a}$ wide.`,
           t`Its angular width is $\dfrac{2\lambda}{a}$.`,
         ],
+        figure: centralWidth,
       },
       {
         title: "What changes the width",
@@ -34,6 +36,7 @@ export const c14: Concept = {
           t`Width $\propto D$: a farther screen spreads the pattern out.`,
           t`The factor $1.22$ belongs to a circular hole, not to a slit.`,
         ],
+        figure: centralChanges,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c14: Concept = {
         t`The central maximum is $2y_1 = 6\ \mathrm{mm}$ wide.`,
       ],
       answer: t`$6\ \mathrm{mm}$`,
+      figure: centralWorked,
     },
+    figure: centralIdea,
     visualSpec: t`Slide the slit width and the wavelength, and watch the central band of the diffraction pattern widen and narrow.`,
   },
   misconceptions: [

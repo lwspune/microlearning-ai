@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { opticalIdea, opticalPath, equalPaths, plateDifference, opticalWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`So the **optical path** is $n \times d$: refractive index times geometric path.`,
           t`In vacuum $n = 1$, and in air nearly so: there the optical and geometric paths are equal.`,
         ],
+        figure: opticalPath,
       },
       {
         title: "Equal optical paths",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`The rarer medium needs the longer geometric path.`,
           t`The **equivalent air path** of a slab is $nd$: the air distance crossed in the same time.`,
         ],
+        figure: equalPaths,
       },
       {
         title: "Path difference",
@@ -46,6 +49,7 @@ export const c04: Concept = {
           t`A plate of thickness $t$ and index $n$ in one ray replaces an air path $t$ by an optical path $nt$.`,
           t`So the plate adds $nt - t = (n - 1)t$ to that ray, not $nt$.`,
         ],
+        figure: plateDifference,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c04: Concept = {
         t`Time $= \dfrac{\text{optical path}}{c} = \dfrac{0.092}{3 \times 10^{8}}$ $= 3.07 \times 10^{-10}\ \mathrm{s}$.`,
       ],
       answer: t`Optical path $9.2\ \mathrm{cm}$; time $3.07 \times 10^{-10}\ \mathrm{s}$`,
+      figure: opticalWorked,
     },
+    figure: opticalIdea,
     visualSpec: t`Slide a glass block into one of two light paths and watch its optical length grow to n times its width, while a pulse on it falls behind.`,
   },
   misconceptions: [

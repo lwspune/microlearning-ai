@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dopplerIdea, dopplerShift, dopplerUse, dopplerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`The frequency changes by $\Delta\nu$, with $\dfrac{\Delta\nu}{\nu} = -\dfrac{v_r}{c}$.`,
           t`Receding: $\lambda$ grows, $\nu$ falls (red shift). Approaching: $\lambda$ shrinks, $\nu$ rises (blue shift).`,
         ],
+        figure: dopplerShift,
       },
       {
         title: "Using the formula",
@@ -35,6 +37,7 @@ export const c05: Concept = {
           t`Keep $\lambda$ and $\Delta\lambda$ in the same unit: the ratio has none.`,
           t`Light from almost every distant galaxy is red-shifted: the universe is expanding.`,
         ],
+        figure: dopplerUse,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c05: Concept = {
         t`$v_r = 1.5 \times 10^6\ \mathrm{m/s}$.`,
       ],
       answer: t`Receding at $1.5 \times 10^6\ \mathrm{m/s}$`,
+      figure: dopplerWorked,
     },
+    figure: dopplerIdea,
     visualSpec: t`Move a light source towards and away from an observer and watch the crests bunch up or spread out, the colour sliding blue or red.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polarIdea, halfThrough, malus, manyPolars, malusWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Intensity goes as the square of the field, and the average of $\cos^2\phi$ is $\dfrac{1}{2}$.`,
           t`So the transmitted intensity is $\dfrac{I_0}{2}$, whichever way the polarizer is turned.`,
         ],
+        figure: halfThrough,
       },
       {
         title: "Malus' law",
@@ -34,6 +36,7 @@ export const c06: Concept = {
           t`So the transmitted intensity is $I\cos^2\theta$: this is **Malus' law**.`,
           t`$\theta = 0$ passes everything; $\theta = 90^\circ$, crossed, passes nothing.`,
         ],
+        figure: malus,
       },
       {
         title: "Several polarizers",
@@ -43,6 +46,7 @@ export const c06: Concept = {
           t`$I = \dfrac{I_0}{2}\cos^2\theta_1\cos^2\theta_2$ for three polarizers.`,
           t`A polarizer between two crossed ones lets light through unless it lines up with one of them.`,
         ],
+        figure: manyPolars,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c06: Concept = {
         t`$\cos^2 30^\circ = \dfrac{3}{4}$, so $I = 15\ \mathrm{W/m^2}$.`,
       ],
       answer: t`$15\ \mathrm{W/m^2}$`,
+      figure: malusWorked,
     },
+    figure: polarIdea,
     visualSpec: t`Turn an analyser in front of polarized light and watch the brightness follow cos² of the angle.`,
   },
   misconceptions: [

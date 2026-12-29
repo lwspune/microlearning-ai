@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { biprismIdea, biprismWavelength, biprismGap, biprismAngles, biprismWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c12: Concept = {
           t`So $\lambda = \dfrac{Wd}{D}$, with $D$ the distance from the slit to the eyepiece's focal plane.`,
           t`$W$ is measured by counting fringes: if the $n$th bright band is $x_n$ from the centre, $W = \dfrac{x_n}{n}$.`,
         ],
+        figure: biprismWavelength,
       },
       {
         title: "Finding the source gap",
@@ -34,6 +36,7 @@ export const c12: Concept = {
           t`Moving the lens to the other position gives images $d_2 = d\dfrac{u}{v}$ apart.`,
           t`Multiplying, $d = \sqrt{d_1d_2}$, with no need to know $u$ or $v$.`,
         ],
+        figure: biprismGap,
       },
       {
         title: "From the prism itself",
@@ -42,6 +45,7 @@ export const c12: Concept = {
           t`It deviates light by $\delta = (\mu - 1)\alpha$.`,
           t`A slit $a$ from the biprism then gives virtual sources $d = 2a(\mu - 1)\alpha$ apart, with $\alpha$ in radians.`,
         ],
+        figure: biprismAngles,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c12: Concept = {
         t`$\lambda$ $= 6 \times 10^{-7}\ \mathrm{m}$ $= 600\ \mathrm{nm}$.`,
       ],
       answer: t`$600\ \mathrm{nm}$`,
+      figure: biprismWorked,
     },
+    figure: biprismIdea,
     visualSpec: t`Show the rays from one slit splitting at the biprism and tracing back to two virtual sources whose overlap paints the fringes.`,
   },
   misconceptions: [
