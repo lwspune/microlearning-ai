@@ -526,10 +526,11 @@ keyboard as well as by drag; alt text as now.
 ## Backfill ledger: figures in physics, chemistry and maths (logged 2026-12-29)
 Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
 need none). Owner, 2026-12-29: do all of PCM, wave by wave, without a stop per wave. Done: the pilot (Chemical
-Bonding, 8 concepts); waves 1 to 3 (atomic structure, periodic table, states of matter, solid state, nuclear, and
-all of organic with biomolecules and polymers, all of physical chemistry), drawn from the lesson text, not checked against
-textbook pages. Left: 4 inorganic, analytical, everyday; 5 electricity and magnetism;
-6 waves, optics, modern; 7 mechanics and heat; 8 maths' real misses (3D Geometry, Sphere and a few more).
+Bonding, 8 concepts); waves 1 to 4 (all of chemistry), drawn from the lesson text, not checked against textbook
+pages. Left: 5 electricity and magnetism; 6 waves, optics, modern; 7 mechanics and heat; 8 maths' real misses (3D Geometry, Sphere and a few more).
+
+**Lesson text to check (found 2026-12-30, needs the owner's OK).** Transition Elements C09 says nobelium is "the only
+actinoid with a +2 state"; Md²⁺ and Am²⁺ are known too. Likely fix: "the only actinoid whose usual state is +2".
 
 **Worked examples on phones do not follow the newest step (found 2026-12-30, needs the owner's OK).** `LessonStage.tsx`
 scrolls the newest point and its figure into view on points slides only (`ul[aria-live]`). A worked example's steps are
