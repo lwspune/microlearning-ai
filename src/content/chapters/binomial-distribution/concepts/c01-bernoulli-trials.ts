@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { trialIdea, splitFig, bagFig, cardsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -49,6 +50,7 @@ export const c01: Concept = {
           t`So $p = \frac{2}{6} = \frac{1}{3}$ and $q = \frac{2}{3}$.`,
           t`Grouping like this turns any experiment into a trial with exactly two outcomes.`,
         ],
+        figure: splitFig,
       },
       {
         title: "With or without replacement",
@@ -59,6 +61,7 @@ export const c01: Concept = {
           t`**Without replacement**, the second draw has $P(\text{red}) = \frac{6}{15}$ if the first was red.`,
           t`It is $\frac{7}{15}$ if the first was black: $p$ changes, so these are not Bernoulli trials.`,
         ],
+        figure: bagFig,
       },
       {
         title: "Reading off n and p",
@@ -80,7 +83,9 @@ export const c01: Concept = {
         t`In one draw, $p = \frac{3}{12} = \frac{1}{4}$, and $q = 1 - \frac{1}{4} = \frac{3}{4}$.`,
       ],
       answer: t`Yes: they are Bernoulli trials with $n = 5$, $p = \frac{1}{4}$, $q = \frac{3}{4}$.`,
+      figure: cardsWorked,
     },
+    figure: trialIdea,
     visualSpec: t`Drag a slider to draw balls with or without replacement and watch $P(\text{red})$ stay fixed or change after each draw.`,
   },
   misconceptions: [
