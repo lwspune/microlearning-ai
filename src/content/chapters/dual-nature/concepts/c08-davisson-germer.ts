@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { crystalIdea, germer, agreement, germerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`A movable detector measures how many electrons are scattered at each angle $\phi$.`,
           t`At $V = 54\ \mathrm{V}$ a strong peak appeared at $\phi = 50^\circ$.`,
         ],
+        figure: germer,
       },
       {
         title: "Theory and result agree",
@@ -34,6 +36,7 @@ export const c08: Concept = {
           t`The agreement confirmed that electrons are waves of the de Broglie wavelength: **matter has a dual nature**.`,
           t`A higher voltage gives a shorter $\lambda$, so the peak moves to a smaller angle.`,
         ],
+        figure: agreement,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c08: Concept = {
         t`$\phi \approx 27.8^\circ$, smaller than the $50^\circ$ at $54\ \mathrm{V}$.`,
       ],
       answer: t`$\phi \approx 27.8^\circ$`,
+      figure: germerWorked,
     },
+    figure: crystalIdea,
     visualSpec: t`Fire electrons at a crystal, sweep the detector round, and watch a peak appear at 50° when the voltage is 54 V.`,
   },
   misconceptions: [

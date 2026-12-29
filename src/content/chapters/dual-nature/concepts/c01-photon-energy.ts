@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { photonIdea, photonEnergy, photonCount, photonWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`Convert first: $1\ \mathring{A}$ $= 10^{-10}\ \mathrm{m}$, $1\ \mathrm{nm}$ $= 10^{-9}\ \mathrm{m}$.`,
           t`In electronvolt: $1\ \mathrm{eV}$ $= 1.6 \times 10^{-19}\ \mathrm{J}$, so divide joules by $1.6 \times 10^{-19}$.`,
         ],
+        figure: photonEnergy,
       },
       {
         title: "Counting photons",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`So the number of photons a second is $N = \dfrac{P}{E}$ $= \dfrac{P\lambda}{hc}$.`,
           t`At equal power, longer-wavelength light carries more, smaller photons.`,
         ],
+        figure: photonCount,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c01: Concept = {
         t`$N = \dfrac{P}{E}$ $= \dfrac{10^{-3}}{3.98 \times 10^{-19}}$ $\approx 2.51 \times 10^{15}$ a second.`,
       ],
       answer: t`$2.49\ \mathrm{eV}$; $2.51 \times 10^{15}$ photons a second`,
+      figure: photonWorked,
     },
+    figure: photonIdea,
     visualSpec: t`Change the colour of a beam and watch each photon's energy change; change its brightness and watch only the number of photons change.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { einsteinIdea, einsteinEquation, stoppingPotential, einsteinWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`The **threshold frequency** $\nu_0$ is the least that ejects electrons: $\phi_0 = h\nu_0$ $= \dfrac{hc}{\lambda_0}$.`,
           t`So $K_{max}$ $= h\left(\nu - \nu_0\right)$ $= hc\left(\dfrac{1}{\lambda} - \dfrac{1}{\lambda_0}\right)$.`,
         ],
+        figure: einsteinEquation,
       },
       {
         title: "Stopping potential",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`A $K_{max}$ of $1.5\ \mathrm{eV}$ means $V_0 = 1.5\ \mathrm{V}$.`,
           t`$K_{max}$ grows with $\nu$ but not in proportion: doubling $\nu$ more than doubles it.`,
         ],
+        figure: stoppingPotential,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c04: Concept = {
         t`$eV_0 = K_{max}$, so $V_0 = 1.11\ \mathrm{V}$.`,
       ],
       answer: t`$K_{max} \approx 1.11\ \mathrm{eV}$; $V_0 \approx 1.11\ \mathrm{V}$`,
+      figure: einsteinWorked,
     },
+    figure: einsteinIdea,
     visualSpec: t`Raise the light's frequency past the threshold and watch electrons start to escape, faster as the frequency climbs, whatever the brightness.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { deBroglieIdea, deBroglieRelation, waveShows, deBroglieWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Equal wavelengths mean equal momenta, whatever the masses.`,
           t`A particle at rest has $p = 0$: no matter wave is associated with it.`,
         ],
+        figure: deBroglieRelation,
       },
       {
         title: "When the wave shows",
@@ -34,6 +36,7 @@ export const c06: Concept = {
           t`An electron at a few volts has $\lambda \sim 10^{-10}\ \mathrm{m}$, the spacing of atoms in a crystal.`,
           t`With equal momenta, $K = \dfrac{p^2}{2m}$, so the lighter particle has the larger kinetic energy.`,
         ],
+        figure: waveShows,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c06: Concept = {
         t`About $2\ \mathring{A}$: comparable to the spacing of atoms, so such neutrons diffract from crystals.`,
       ],
       answer: t`$1.99 \times 10^{-10}\ \mathrm{m}$`,
+      figure: deBroglieWorked,
     },
+    figure: deBroglieIdea,
     visualSpec: t`Speed a particle up and watch its matter wave shorten; swap an electron for a ball and watch the wave shrink beyond sight.`,
   },
   misconceptions: [
