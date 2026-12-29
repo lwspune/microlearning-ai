@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { figuresIdea, countFigures, roundResult, magnitude, areaWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`Trailing zeros after a decimal point count: $0.1250$ has $4$.`,
           t`In $a \times 10^b$, only the digits of $a$ count: $6.4 \times 10^6$ has $2$.`,
         ],
+        figure: countFigures,
       },
       {
         title: "Rounding results",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`Exact numbers, like the $\dfrac{4}{3}$ in $\dfrac{4}{3}\pi r^3$ or a count, do not limit the figures.`,
           t`Round only the final answer, not every step.`,
         ],
+        figure: roundResult,
       },
       {
         title: "Order of magnitude",
@@ -41,6 +44,7 @@ export const c07: Concept = {
           t`If $N \le 5$ the order of magnitude is $10^x$; if $N > 5$ it is $10^{x + 1}$.`,
           t`So $2.1 \times 10^6$ is of order $10^6$, and $6.5 \times 10^{-16}$ of order $10^{-15}$.`,
         ],
+        figure: magnitude,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c07: Concept = {
         t`Area $\approx 40\ \mathrm{cm^2}$, better written $4.0 \times 10^1\ \mathrm{cm^2}$.`,
       ],
       answer: t`$4.0 \times 10^1\ \mathrm{cm^2}$`,
+      figure: areaWorked,
     },
+    figure: figuresIdea,
     visualSpec: t`Multiply measurements of different precision and watch the result trimmed to the weakest one's figures.`,
   },
   misconceptions: [

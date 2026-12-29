@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { unitsIdea, baseUnits, derivedUnits, angles, sunWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`Amount of substance: mole ($\mathrm{mol}$); luminous intensity: candela ($\mathrm{cd}$).`,
           t`Multiples of base units, such as the centimetre or the gram, are still units of a base quantity.`,
         ],
+        figure: baseUnits,
       },
       {
         title: "Derived units",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`Force $= ma$, so $1\ \mathrm{N}$ $= 1\ \mathrm{kg\,m\,s^{-2}}$; energy $= Fd$, so $1\ \mathrm{J}$ $= 1\ \mathrm{kg\,m^2\,s^{-2}}$.`,
           t`To convert units, replace each unit by its value: $1\ \mathrm{km/h}$ $= \dfrac{1000\ \mathrm{m}}{3600\ \mathrm{s}}$.`,
         ],
+        figure: derivedUnits,
       },
       {
         title: "Plane and solid angle",
@@ -42,6 +45,7 @@ export const c01: Concept = {
           t`A **solid angle** is area over radius squared, $\Omega = \dfrac{A}{r^2}$, in **steradian** ($\mathrm{sr}$).`,
           t`A far disc of radius $a$ at distance $d$ subtends $\Omega \approx \dfrac{\pi a^2}{d^2}$; a whole sphere subtends $4\pi\ \mathrm{sr}$.`,
         ],
+        figure: angles,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c01: Concept = {
         t`$\Omega \approx 6.74 \times 10^{-5}\ \mathrm{sr}$.`,
       ],
       answer: t`$6.74 \times 10^{-5}\ \mathrm{sr}$`,
+      figure: sunWorked,
     },
+    figure: unitsIdea,
     visualSpec: t`Build a derived unit from base units, then shrink a disc's size against its distance and watch the solid angle it subtends.`,
   },
   misconceptions: [

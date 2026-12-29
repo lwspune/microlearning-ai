@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dimensionIdea, dimensionFormulae, dimensionWorking, dimensionWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`Force $= ma$: $\left[L^1M^1T^{-2}\right]$; work $= Fd$: $\left[L^2M^1T^{-2}\right]$; pressure $= \dfrac{F}{A}$: $\left[L^{-1}M^1T^{-2}\right]$.`,
           t`Pure numbers, and ratios like strain or angle, are **dimensionless**: $\left[L^0M^0T^0\right]$.`,
         ],
+        figure: dimensionFormulae,
       },
       {
         title: "Working with dimensions",
@@ -35,6 +37,7 @@ export const c03: Concept = {
           t`Charge is current times time: $\left[I^1T^1\right]$.`,
           t`All energies, kinetic, potential or heat, share the dimensions $\left[L^2M^1T^{-2}\right]$.`,
         ],
+        figure: dimensionWorking,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c03: Concept = {
         t`Power: $\left[L^2M^1T^{-3}\right]$.`,
       ],
       answer: t`$\left[L^1M^1T^{-1}\right]$; $\left[L^2M^1T^{-3}\right]$`,
+      figure: dimensionWorked,
     },
+    figure: dimensionIdea,
     visualSpec: t`Build a quantity's formula step by step and watch the powers of M, L and T add and subtract.`,
   },
   misconceptions: [
