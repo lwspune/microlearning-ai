@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { integralIdea, integralReverse, standardIntegrals, definiteIntegral, integralPhysics, integralWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`An integral without limits, like this, is an **indefinite integral**.`,
           t`Check any answer by differentiating it: you should get back $f(x)$.`,
         ],
+        figure: integralReverse,
       },
       {
         title: "Standard integrals",
@@ -35,6 +37,7 @@ export const c07: Concept = {
           t`$\displaystyle\int \cos x\,dx$ $= \sin x + C$.`,
           t`A sum integrates term by term: $\displaystyle\int (f_1 + f_2)\,dx$ $= \displaystyle\int f_1\,dx + \int f_2\,dx$.`,
         ],
+        figure: standardIntegrals,
       },
       {
         title: "Definite integrals",
@@ -44,6 +47,7 @@ export const c07: Concept = {
           t`The constant $C$ cancels, so a definite integral is a plain number.`,
           t`It equals the area between the graph of $f$ and the $x$-axis, from $x = a$ to $x = b$.`,
         ],
+        figure: definiteIntegral,
       },
       {
         title: "In physics",
@@ -53,6 +57,7 @@ export const c07: Concept = {
           t`Work by a varying force: $W$ $= \displaystyle\int_{x_1}^{x_2} F\,dx$.`,
           t`Multiplying by the final value alone is right only when the quantity stays constant.`,
         ],
+        figure: integralPhysics,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c07: Concept = {
         t`$s = (3^2 + 3) - (1^2 + 1)$ $= 12 - 2 = 10\ \mathrm{m}$.`,
       ],
       answer: t`$10\ \mathrm{m}$`,
+      figure: integralWorked,
     },
+    figure: integralIdea,
     visualSpec: t`Fill the area under a velocity-time curve with thin strips and watch their total settle on the integral as the strips get thinner.`,
   },
   misconceptions: [

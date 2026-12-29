@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { crossIdea, crossDefinition, crossProperties, crossComponents, crossWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`Its magnitude $AB\sin\theta$ is the area of the parallelogram with sides $\vec{A}$ and $\vec{B}$.`,
           t`Example: torque $\vec{\tau}$ $= \vec{r} \times \vec{F}$; angular momentum $\vec{L} = \vec{r} \times \vec{p}$.`,
         ],
+        figure: crossDefinition,
       },
       {
         title: "Properties",
@@ -38,6 +40,7 @@ export const c05: Concept = {
           t`In cyclic order: $\hat{i} \times \hat{j} = \hat{k}$, $\hat{j} \times \hat{k} = \hat{i}$, $\hat{k} \times \hat{i} = \hat{j}$.`,
           t`Against the order the sign flips: $\hat{j} \times \hat{i} = -\hat{k}$.`,
         ],
+        figure: crossProperties,
       },
       {
         title: "Using components",
@@ -48,6 +51,7 @@ export const c05: Concept = {
           t`$\hat{k}$ term: $A_xB_y - A_yB_x$.`,
           t`For vectors in the $xy$-plane only the $\hat{k}$ term survives.`,
         ],
+        figure: crossComponents,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c05: Concept = {
         t`So $\vec{A} \times \vec{B}$ $= 6\hat{i} - 3\hat{j} - 5\hat{k}$.`,
       ],
       answer: t`$6\hat{i} - 3\hat{j} - 5\hat{k}$`,
+      figure: crossWorked,
     },
+    figure: crossIdea,
     visualSpec: t`Turn $\vec{B}$ round $\vec{A}$ and watch the parallelogram they span, and the arrow $\vec{A} \times \vec{B}$ standing up from it, grow, vanish and flip.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { derivativeIdea, derivativeFormula, standardDerivatives, derivativeRules, derivativeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c06: Concept = {
           t`Acceleration is the rate of change of velocity: $a = \dfrac{dv}{dt}$.`,
           t`The rate at one instant is not the average $\dfrac{x}{t}$ over the whole time.`,
         ],
+        figure: derivativeFormula,
       },
       {
         title: "Standard derivatives",
@@ -37,6 +39,7 @@ export const c06: Concept = {
           t`$\dfrac{d}{dx}(\cos x) = -\sin x$: note the minus sign.`,
           t`A constant factor stays: $\dfrac{d}{dx}\left(cf\right)$ $= c\dfrac{df}{dx}$.`,
         ],
+        figure: standardDerivatives,
       },
       {
         title: "Sum, product and quotient",
@@ -46,6 +49,7 @@ export const c06: Concept = {
           t`Quotient: $\dfrac{d}{dx}\left(\dfrac{f_1}{f_2}\right)$ $= \dfrac{1}{f_2}\dfrac{df_1}{dx} - \dfrac{f_1}{f_2^2}\dfrac{df_2}{dx}$.`,
           t`The derivative of a product is **not** the product of the derivatives.`,
         ],
+        figure: derivativeRules,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c06: Concept = {
         t`At $t = 1$: $a = 6 - 12$ $= -6\ \mathrm{m/s^2}$; at rest, yet accelerating.`,
       ],
       answer: t`$v = 0$, $a = -6\ \mathrm{m/s^2}$`,
+      figure: derivativeWorked,
     },
+    figure: derivativeIdea,
     visualSpec: t`Slide a point along the curve $x(t)$ and watch its tangent line turn; read the slope as the velocity at that instant.`,
   },
   misconceptions: [

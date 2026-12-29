@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vectorIdea, scalarVector, specialVectors, scalarMultiple, sameDirectionWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`Distance travelled is a scalar; **displacement**, the straight line from start to end with its direction, is a vector.`,
           t`Electric current flows along a wire, but it is a scalar: currents add as numbers, not as arrows.`,
         ],
+        figure: scalarVector,
       },
       {
         title: "Special vectors",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`A **unit vector** has magnitude $1$; it only shows a direction. The unit vector along $\vec{A}$ is $\hat{A} = \dfrac{\vec{A}}{A}$.`,
           t`A **zero (null) vector** has magnitude zero and no definite direction.`,
         ],
+        figure: specialVectors,
       },
       {
         title: "Multiplying by a scalar",
@@ -47,6 +50,7 @@ export const c01: Concept = {
           t`Then $\lambda\vec{A}$ $= \lambda A_x\hat{i} + \lambda A_y\hat{j} + \lambda A_z\hat{k}$: every component is multiplied by $\lambda$.`,
           t`So two vectors point the same way when their components are in the same positive ratio.`,
         ],
+        figure: scalarMultiple,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c01: Concept = {
         t`Its magnitude is $2$ times as large: $a = 2b$.`,
       ],
       answer: t`$\vec{a} = 2\vec{b}$: the same direction, twice the magnitude`,
+      figure: sameDirectionWorked,
     },
+    figure: vectorIdea,
     visualSpec: t`Drag a slider for $\lambda$ and watch the arrow $\lambda\vec{A}$ stretch, shrink to nothing at $0$, and turn round as $\lambda$ goes negative.`,
   },
   misconceptions: [
