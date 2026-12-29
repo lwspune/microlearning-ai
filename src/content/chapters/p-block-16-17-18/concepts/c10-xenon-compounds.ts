@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nobleIdea, nobleUses, xenonFluorides, xenonWater, xenonStates, xenonShapes, xenonEight } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c10: Concept = {
           t`Argon: an inert atmosphere for welding, and a filling for electric bulbs.`,
           t`Bartlett saw that xenon's ionisation enthalpy is close to that of $\ce{O2}$, and made the first xenon compound.`,
         ],
+        figure: nobleUses,
       },
       {
         title: "Xenon fluorides",
@@ -38,6 +40,7 @@ export const c10: Concept = {
           t`The more fluorine relative to xenon, the higher the fluoride.`,
           t`All three are colourless solids that sublime easily and are strong fluorinating agents.`,
         ],
+        figure: xenonFluorides,
       },
       {
         title: "Hydrolysis: oxide and oxyfluorides",
@@ -47,6 +50,7 @@ export const c10: Concept = {
           t`Partial hydrolysis, with one water molecule: $\ce{XeF6 + H2O}$ $\ce{-> XeOF4 + 2HF}$.`,
           t`$\ce{XeF4}$ also gives $\ce{XeO3}$, but part of its xenon is set free as the element.`,
         ],
+        figure: xenonWater,
       },
       {
         title: "Oxidation state of xenon",
@@ -56,6 +60,7 @@ export const c10: Concept = {
           t`$\ce{XeO3}$: $x - 6 = 0$, so xenon is $+6$.`,
           t`$\ce{XeOF4}$: $x - 2 - 4 = 0$, so xenon is $+6$ again.`,
         ],
+        figure: xenonStates,
       },
       {
         title: "Shapes by VSEPR",
@@ -67,6 +72,7 @@ export const c10: Concept = {
           t`$\ce{XeO3}$: $3$ bond pairs and $1$ lone pair: trigonal pyramidal.`,
           t`$\ce{XeOF4}$: $5$ bond pairs and $1$ lone pair: square pyramidal, with O at the apex.`,
         ],
+        figure: xenonShapes,
       },
     ],
     worked: {
@@ -77,7 +83,9 @@ export const c10: Concept = {
         t`Five bond pairs and no lone pair point to the corners of a trigonal bipyramid.`,
       ],
       answer: t`Xenon is $+8$; the molecule is trigonal bipyramidal.`,
+      figure: xenonEight,
     },
+    figure: nobleIdea,
     visualSpec: t`Add F and O atoms to a xenon atom one at a time and watch its oxidation state, lone pairs and shape change together.`,
   },
   misconceptions: [

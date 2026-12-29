@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { trendIdea, outerShells, atomSizes, ionBars, halfFilled, pullOnPair, gainBars, halogenStates, halogenOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`Group 18, the **noble gases** (He to Rn), has a full $ns^2np^6$; helium has $1s^2$.`,
           t`Sulfur is $\mathrm{[Ne]3s^23p^4}$ and chlorine is $\mathrm{[Ne]3s^23p^5}$.`,
         ],
+        figure: outerShells,
       },
       {
         title: "Atomic radius",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`Across a period it falls: the nuclear charge rises but the new electron enters the same shell.`,
           t`So S (104 pm) is larger than Cl (99 pm).`,
         ],
+        figure: atomSizes,
       },
       {
         title: "Ionisation enthalpy",
@@ -46,6 +49,7 @@ export const c01: Concept = {
           t`It rises across a period: S 1000 < Cl 1256 < Ar 1520 $\mathrm{kJ\,mol^{-1}}$.`,
           t`Group 18 has the highest values: its full $ns^2np^6$ shell is extra stable.`,
         ],
+        figure: ionBars,
       },
       {
         title: "Group 16 against group 15",
@@ -55,6 +59,7 @@ export const c01: Concept = {
           t`In group 16 ($ns^2np^4$) the fourth p electron is paired and repelled by its partner.`,
           t`So group 16 has the lower IE: O 1314 < N 1402, S 1000 < P 1012 $\mathrm{kJ\,mol^{-1}}$.`,
         ],
+        figure: halfFilled,
       },
       {
         title: "Electronegativity",
@@ -64,6 +69,7 @@ export const c01: Concept = {
           t`Fluorine is the most electronegative element; oxygen (3.50) comes next.`,
           t`Across a period EN rises, so O 3.50 is below F 4.0.`,
         ],
+        figure: pullOnPair,
       },
       {
         title: "Electron gain enthalpy",
@@ -75,6 +81,7 @@ export const c01: Concept = {
           t`Fluorine's small 2p orbitals are crowded, so electron repulsion makes its EGE less negative.`,
           t`Likewise O ($-141$) is less negative than S ($-200\ \mathrm{kJ\,mol^{-1}}$).`,
         ],
+        figure: gainBars,
       },
       {
         title: "Melting and boiling points",
@@ -84,6 +91,7 @@ export const c01: Concept = {
           t`$\ce{F2}$ and $\ce{Cl2}$ are gases, $\ce{Br2}$ is a liquid and $\ce{I2}$ is a solid.`,
           t`Noble gases are single atoms with very weak forces, so they boil very low.`,
         ],
+        figure: halogenStates,
       },
     ],
     worked: {
@@ -94,7 +102,9 @@ export const c01: Concept = {
         t`Radius rises down the group: F 64, Cl 99, Br 114, I 133 pm.`,
       ],
       answer: t`F < Cl < Br < I`,
+      figure: halogenOrder,
     },
+    figure: trendIdea,
     visualSpec: t`Slide an element down a group and watch its radius grow while IE and EN fall on two bars.`,
   },
   misconceptions: [

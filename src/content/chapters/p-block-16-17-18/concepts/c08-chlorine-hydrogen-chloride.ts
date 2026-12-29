@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chlorineIdea, makeChlorine, chlorineAmmonia, chlorineAlkali, bleaching, makeHcl, ironTwoWays } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c08: Concept = {
           t`In **Deacon's process**, air oxidises HCl over a $\ce{CuCl2}$ catalyst at $723$ K.`,
           t`$\ce{4HCl + O2}$ $\ce{-> 2Cl2 + 2H2O}$`,
         ],
+        figure: makeChlorine,
       },
       {
         title: "Chlorine with metals and ammonia",
@@ -38,6 +40,7 @@ export const c08: Concept = {
           t`Ammonia is oxidised to $\ce{N2}$, and the HCl formed combines with the excess ammonia.`,
           t`With excess chlorine: $\ce{NH3 + 3Cl2}$ $\ce{-> NCl3 + 3HCl}$, the explosive nitrogen trichloride.`,
         ],
+        figure: chlorineAmmonia,
       },
       {
         title: "Chlorine with alkalis",
@@ -49,6 +52,7 @@ export const c08: Concept = {
           t`Dry slaked lime gives **bleaching powder**: $\ce{2Ca(OH)2 + 2Cl2}$ $\ce{-> Ca(OCl)2 + CaCl2 + 2H2O}$.`,
           t`Each time, part of the chlorine becomes chloride and the rest an oxoanion.`,
         ],
+        figure: chlorineAlkali,
       },
       {
         title: "Bleaching and uses",
@@ -60,6 +64,7 @@ export const c08: Concept = {
           t`Dry chlorine does not bleach: water is needed.`,
           t`Uses: sterilising drinking water, bleaching wood pulp and cotton, and making $\ce{CCl4}$, $\ce{CHCl3}$ and DDT.`,
         ],
+        figure: bleaching,
       },
       {
         title: "Hydrogen chloride",
@@ -71,6 +76,7 @@ export const c08: Concept = {
           t`**Aqua regia**, $3$ parts concentrated HCl to $1$ part concentrated $\ce{HNO3}$, dissolves gold and platinum.`,
           t`HCl is a strong acid ($K_a = 10^7$) but a weak oxidant: it never oxidises ammonia.`,
         ],
+        figure: makeHcl,
       },
     ],
     worked: {
@@ -82,7 +88,9 @@ export const c08: Concept = {
         t`$\ce{Fe + 2HCl -> FeCl2 + H2}$`,
       ],
       answer: t`$\ce{FeCl3}$ with chlorine; $\ce{FeCl2}$ and $\ce{H2}$ with dilute HCl.`,
+      figure: ironTwoWays,
     },
+    figure: chlorineIdea,
     visualSpec: t`Pass chlorine into ammonia, iron, cold alkali and hot alkali, and tag each chlorine atom with its new oxidation state.`,
   },
   misconceptions: [

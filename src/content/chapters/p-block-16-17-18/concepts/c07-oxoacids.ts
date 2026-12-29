@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxoIdea, sulfurAcids, peroxideCount, chlorineAcids, acidRise, chlorousState } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`Peroxydisulfuric acid (Marshall's acid), $\ce{H2S2O8}$, is two such units joined by $\ce{-O-O-}$.`,
           t`Dithionous acid, $\ce{H2S2O4}$, and dithionic acid, $\ce{H2S2O6}$, have a direct S–S bond.`,
         ],
+        figure: sulfurAcids,
       },
       {
         title: "Finding the oxidation state",
@@ -39,6 +41,7 @@ export const c07: Concept = {
           t`With two sulfur atoms, divide the total by two to get the state of each.`,
           t`Sulfur cannot exceed $+6$: a result of $+7$ or $+8$ means a peroxide oxygen was counted as $-2$.`,
         ],
+        figure: peroxideCount,
       },
       {
         title: "Oxoacids of chlorine",
@@ -50,6 +53,7 @@ export const c07: Concept = {
           t`In each, the ionisable H is on an oxygen; the other oxygens are joined to Cl by double bonds.`,
           t`Only $\ce{HClO4}$ is isolated pure; the others exist only in solution or as salts.`,
         ],
+        figure: chlorineAcids,
       },
       {
         title: "Acid strength and oxidation state",
@@ -61,6 +65,7 @@ export const c07: Concept = {
           t`The **acid dissociation constant**, $K_a$, measures strength: $\ce{HOCl}$ has $3.5 \times 10^{-8}$, $\ce{HClO4}$ far above $1$.`,
           t`In the same way, $\ce{H2SO4}$ $(+6)$ is a stronger acid than $\ce{H2SO3}$ $(+4)$.`,
         ],
+        figure: acidRise,
       },
     ],
     worked: {
@@ -72,7 +77,9 @@ export const c07: Concept = {
         t`The higher oxidation state pulls more electron density from the O–H bond, so $\ce{HClO2}$ gives up its proton more easily.`,
       ],
       answer: t`Chlorine is $+3$; $\ce{HClO2}$ is the stronger acid.`,
+      figure: chlorousState,
     },
+    figure: oxoIdea,
     visualSpec: t`Add oxygens one at a time to chlorine's oxoacid and watch the oxidation state, the O–H bond's pull and the acid strength rise together.`,
   },
   misconceptions: [

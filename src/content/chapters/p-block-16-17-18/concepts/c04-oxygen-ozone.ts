@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxygenIdea, chlorateHeat, oxygenOrbitals, ozoneShape, ozoneOxidant, ozoneExplodes, ozoneLayer, sulfideOzone } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c04: Concept = {
           t`Some metal oxides also give dioxygen on heating: $\ce{2PbO2 -> 2PbO + O2}$.`,
           t`Uses: breathing support in hospitals, and oxy-acetylene flames for welding and cutting metals.`,
         ],
+        figure: chlorateHeat,
       },
       {
         title: "Why dioxygen is paramagnetic",
@@ -39,6 +41,7 @@ export const c04: Concept = {
           t`The two $\pi^*$ orbitals have equal energy, so by **Hund's rule** the last two electrons go in singly.`,
           t`Two unpaired electrons make $\ce{O2}$ paramagnetic: an even count does not mean all paired.`,
         ],
+        figure: oxygenOrbitals,
       },
       {
         title: "Structure of ozone",
@@ -49,6 +52,7 @@ export const c04: Concept = {
           t`So both O-O bonds are identical, $128$ pm, between a single and a double bond.`,
           t`All its electrons are paired, so ozone is **diamagnetic**.`,
         ],
+        figure: ozoneShape,
       },
       {
         title: "Ozone, a powerful oxidant",
@@ -60,6 +64,7 @@ export const c04: Concept = {
           t`Towards peroxides it acts as a reducing agent: $\ce{H2O2 + O3 -> H2O + 2O2}$.`,
           t`Uses: purifying air in crowded places, sterilising drinking water, bleaching oils and starch.`,
         ],
+        figure: ozoneOxidant,
       },
       {
         title: "Why ozone can explode",
@@ -69,6 +74,7 @@ export const c04: Concept = {
           t`Three molecules form from two, so entropy rises and $\Delta S$ is positive.`,
           t`Both make $\Delta G$ large and negative, so concentrated ozone can explode.`,
         ],
+        figure: ozoneExplodes,
       },
       {
         title: "The ozone layer",
@@ -77,6 +83,7 @@ export const c04: Concept = {
           t`Nitric oxide from car and supersonic jet exhausts destroys it: $\ce{NO + O3 -> NO2 + O2}$.`,
           t`**Chlorofluorocarbons** (CFCs, freons) from aerosols and refrigerators also thin it.`,
         ],
+        figure: ozoneLayer,
       },
     ],
     worked: {
@@ -88,7 +95,9 @@ export const c04: Concept = {
         t`$\ce{PbS + 4O3 -> PbSO4 + 4O2}$`,
       ],
       answer: t`$\ce{PbS + 4O3 -> PbSO4 + 4O2}$`,
+      figure: sulfideOzone,
     },
+    figure: oxygenIdea,
     visualSpec: t`Drop the sixteen electrons of $\ce{O2}$ into its molecular orbitals one by one and watch a magnet start to pull when the two $\pi^*$ orbitals each get one.`,
   },
   misconceptions: [

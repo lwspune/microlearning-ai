@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { acidIdea, makeSo2, so2Facts, contactProcess, charring, acidOxidant, sulfurAcid } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c06: Concept = {
           t`Burning sulfur in air also gives it: $\ce{S + O2 -> SO2}$.`,
           t`So does roasting iron pyrites: $\ce{4FeS2 + 11O2}$ $\ce{-> 2Fe2O3 + 8SO2}$.`,
         ],
+        figure: makeSo2,
       },
       {
         title: "Properties of sulfur dioxide",
@@ -38,6 +40,7 @@ export const c06: Concept = {
           t`The molecule is bent: the lone pair on sulfur squeezes the $\ce{O-S-O}$ angle to $119.5^\circ$.`,
           t`With sulfur at $+4$, $\ce{SO2}$ can still be oxidised to the $+6$ state.`,
         ],
+        figure: so2Facts,
       },
       {
         title: "The contact process",
@@ -49,6 +52,7 @@ export const c06: Concept = {
           t`Step 3: absorb $\ce{SO3}$ in concentrated $\ce{H2SO4}$, giving **oleum**: $\ce{SO3 + H2SO4 -> H2S2O7}$.`,
           t`Dilute the oleum to the strength needed: $\ce{H2S2O7 + H2O -> 2H2SO4}$.`,
         ],
+        figure: contactProcess,
       },
       {
         title: "A dehydrating agent",
@@ -58,6 +62,7 @@ export const c06: Concept = {
           t`Concentrated $\ce{H2SO4}$ chars sugar: $\ce{C12H22O11 -> 12C + 11H2O}$.`,
           t`The black carbon left is **sugar charcoal**, and the process is called **charring**.`,
         ],
+        figure: charring,
       },
       {
         title: "An oxidising agent",
@@ -69,6 +74,7 @@ export const c06: Concept = {
           t`Reducing power of the halogen acids rises down the group: $\ce{HCl} < \ce{HBr} < \ce{HI}$.`,
           t`So the acid oxidises HBr to $\ce{Br2}$ and HI to $\ce{I2}$, but leaves HCl alone.`,
         ],
+        figure: acidOxidant,
       },
     ],
     worked: {
@@ -80,7 +86,9 @@ export const c06: Concept = {
         t`$\ce{S + 2H2SO4 -> 3SO2 + 2H2O}$`,
       ],
       answer: t`$\ce{SO2}$: $\ce{S + 2H2SO4 -> 3SO2 + 2H2O}$`,
+      figure: sulfurAcid,
     },
+    figure: acidIdea,
     visualSpec: t`Drop a reagent into dilute and into hot concentrated sulfuric acid and watch which gives hydrogen, which gives sulfur dioxide and which chars.`,
   },
   misconceptions: [

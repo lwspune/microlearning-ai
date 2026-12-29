@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sulfurIdea, rhombic, monoclinic, transitionLine, ringPacking, sulfurVapour, otherForms, makeMonoclinic } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c05: Concept = {
           t`It crystallises when a solution of sulfur in $\ce{CS2}$ is evaporated.`,
           t`It is the stable form at room temperature.`,
         ],
+        figure: rhombic,
       },
       {
         title: "Monoclinic sulfur",
@@ -37,6 +39,7 @@ export const c05: Concept = {
           t`It too dissolves in $\ce{CS2}$.`,
           t`It is the stable form only above $369$ K.`,
         ],
+        figure: monoclinic,
       },
       {
         title: "The transition temperature",
@@ -47,6 +50,7 @@ export const c05: Concept = {
           t`Kept below $369$ K, monoclinic sulfur slowly changes back into rhombic sulfur.`,
           t`Monoclinic melts higher, yet is unstable at room temperature: melting point does not decide stability.`,
         ],
+        figure: transitionLine,
       },
       {
         title: "Same rings, different packing",
@@ -56,6 +60,7 @@ export const c05: Concept = {
           t`The rings stack in a different pattern in each, giving a denser rhombic crystal.`,
           t`Other ring forms, such as $\ce{S6}$, are known, but they are less common.`,
         ],
+        figure: ringPacking,
       },
       {
         title: "Paramagnetic sulfur vapour",
@@ -65,6 +70,7 @@ export const c05: Concept = {
           t`So sulfur vapour is **paramagnetic**: a magnet attracts it.`,
           t`In the $\ce{S8}$ ring every electron is paired, so solid sulfur is diamagnetic.`,
         ],
+        figure: sulfurVapour,
       },
       {
         title: "Other group 16 allotropes",
@@ -73,6 +79,7 @@ export const c05: Concept = {
           t`Selenium has a non-metallic **red** form and a metallic **grey** form.`,
           t`Grey selenium is a **photoconductor**: it conducts when light falls on it, so it is used in photocells and photocopiers.`,
         ],
+        figure: otherForms,
       },
     ],
     worked: {
@@ -84,7 +91,9 @@ export const c05: Concept = {
         t`Needle-shaped crystals of monoclinic sulfur are left lining the dish.`,
       ],
       answer: t`Melt it, cool until a crust forms, pierce the crust and pour off the liquid: needles of monoclinic sulfur remain.`,
+      figure: makeMonoclinic,
     },
+    figure: sulfurIdea,
     visualSpec: t`Slide a temperature bar past $369$ K and watch the $\ce{S8}$ rings repack between the rhombic and the monoclinic crystal, then heat on to see $\ce{S2}$ appear in the vapour.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stateIdea, sulfurLadder, chlorineLadder, stateSum, hydrideAcids, heatStable, seleniumState } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`$+4$ and $+6$ appear with oxygen or fluorine: $\ce{SO2}$, $\ce{SF6}$, $\ce{TeO3}$.`,
           t`Oxygen shows only $-2$, $-1$ and $+2$: it has no $d$ orbitals.`,
         ],
+        figure: sulfurLadder,
       },
       {
         title: "Halogen oxidation states",
@@ -35,6 +37,7 @@ export const c03: Concept = {
           t`Examples: $\ce{HOCl}$ ($+1$), $\ce{HClO3}$ ($+5$), $\ce{HClO4}$ ($+7$).`,
           t`Fluorine, the most electronegative element, shows only $-1$.`,
         ],
+        figure: chlorineLadder,
       },
       {
         title: "Finding an oxidation state",
@@ -44,6 +47,7 @@ export const c03: Concept = {
           t`The total equals the overall charge: zero for a molecule, the charge for an ion.`,
           t`In $\ce{ClO-}$: $x + (-2) = -1$, so Cl is $+1$.`,
         ],
+        figure: stateSum,
       },
       {
         title: "Acid strength of hydrides",
@@ -55,6 +59,7 @@ export const c03: Concept = {
           t`Bond strength, not bond polarity, decides the order down a group.`,
           t`$\mathrm{p}K_a = -\log K_a$: the lower the $\mathrm{p}K_a$, the stronger the acid.`,
         ],
+        figure: hydrideAcids,
       },
       {
         title: "Thermal stability of hydrides",
@@ -65,6 +70,7 @@ export const c03: Concept = {
           t`$\ce{HF}$ (574) > $\ce{HCl}$ (432) > $\ce{HBr}$ (363) > $\ce{HI}$ (295 $\mathrm{kJ\,mol^{-1}}$).`,
           t`So thermal stability and acid strength run in opposite directions.`,
         ],
+        figure: heatStable,
       },
     ],
     worked: {
@@ -75,7 +81,9 @@ export const c03: Concept = {
         t`$2 + x - 6 = 0$, so $x = +4$.`,
       ],
       answer: t`$+4$`,
+      figure: seleniumState,
     },
+    figure: stateIdea,
     visualSpec: t`Stretch an H-E bond down the group and watch the acid strength bar rise as the stability bar falls.`,
   },
   misconceptions: [

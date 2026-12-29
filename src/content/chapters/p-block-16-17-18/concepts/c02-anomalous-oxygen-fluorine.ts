@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { firstMembers, anomalyCauses, atomicityPair, oxygenStates, weakFluorine, fluorineStates, hydrogenBonds, hydrideBoiling } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`High electronegativity: F is the most electronegative element and O the next.`,
           t`No $d$ orbitals: they cannot hold more than eight electrons in the outer shell.`,
         ],
+        figure: anomalyCauses,
       },
       {
         title: "Oxygen: atomicity and state",
@@ -35,6 +37,7 @@ export const c02: Concept = {
           t`Small $\ce{O2}$ molecules attract each other weakly, so oxygen is a gas.`,
           t`Big $\ce{S8}$ molecules have strong van der Waals forces, so sulfur is a solid.`,
         ],
+        figure: atomicityPair,
       },
       {
         title: "Oxygen: oxidation states",
@@ -44,6 +47,7 @@ export const c02: Concept = {
           t`S, Se and Te also show $+4$ and $+6$, using their $d$ orbitals.`,
           t`Oxygen has no $d$ orbitals, so it cannot reach $+4$ or $+6$.`,
         ],
+        figure: oxygenStates,
       },
       {
         title: "Fluorine: a weak F-F bond",
@@ -54,6 +58,7 @@ export const c02: Concept = {
           t`This repulsion weakens the F-F bond, so fluorine is very reactive.`,
           t`Bond enthalpy is a different thing from boiling point, which depends on forces between molecules.`,
         ],
+        figure: weakFluorine,
       },
       {
         title: "Fluorine: oxidation state",
@@ -63,6 +68,7 @@ export const c02: Concept = {
           t`With no $d$ orbitals, F cannot unpair its electrons to form more bonds.`,
           t`So F forms no **polyhalide ions** (ions of three or more halogen atoms) like $\ce{I3-}$.`,
         ],
+        figure: fluorineStates,
       },
       {
         title: "Hydrogen bonding in hydrides",
@@ -73,6 +79,7 @@ export const c02: Concept = {
           t`$\ce{HCl}$ and $\ce{H2S}$ cannot hydrogen bond strongly, so they are gases.`,
           t`Water boils above $\ce{HF}$: each $\ce{H2O}$ has two H atoms and two lone pairs, so it forms more hydrogen bonds.`,
         ],
+        figure: hydrogenBonds,
       },
     ],
     worked: {
@@ -83,7 +90,9 @@ export const c02: Concept = {
         t`$\ce{HF}$ molecules are joined by hydrogen bonds, so $\ce{HF}$ boils highest (293 K).`,
       ],
       answer: t`$\ce{HCl}$ < $\ce{HBr}$ < $\ce{HI}$ < $\ce{HF}$`,
+      figure: hydrideBoiling,
     },
+    figure: firstMembers,
     visualSpec: t`Toggle hydrogen bonds on and off and watch the boiling points of HF and water drop into line.`,
   },
   misconceptions: [

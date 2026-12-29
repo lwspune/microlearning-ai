@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { interIdea, interTypes, interSplit, pairCount, interShapes, iodineFive } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c09: Concept = {
           t`With the smaller halogen in excess, more of its atoms surround X: $\ce{Cl2 + 3F2 -> 2ClF3}$.`,
           t`So the proportions decide the type, and a larger X has room for more atoms.`,
         ],
+        figure: interTypes,
       },
       {
         title: "Properties and hydrolysis",
@@ -38,6 +40,7 @@ export const c09: Concept = {
           t`$\ce{BrCl + H2O -> HOBr + HCl}$`,
           t`ICl adds across a C=C double bond: $\ce{CH2=CH2 + ICl}$ $\ce{-> ICH2-CH2Cl}$.`,
         ],
+        figure: interSplit,
       },
       {
         title: "Counting pairs on X",
@@ -48,6 +51,7 @@ export const c09: Concept = {
           t`The pairs spread out as far apart as possible: $5$ pairs make a trigonal bipyramid, $6$ an octahedron.`,
           t`The **shape** names where the atoms are; the lone pairs bend it but are not part of it.`,
         ],
+        figure: pairCount,
       },
       {
         title: "Where the lone pairs go",
@@ -58,6 +62,7 @@ export const c09: Concept = {
           t`$\ce{XX'5}$: $5$ bond pairs and $1$ lone pair, square pyramidal.`,
           t`$\ce{IF7}$: $7$ bond pairs and no lone pair, pentagonal bipyramidal.`,
         ],
+        figure: interShapes,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c09: Concept = {
         t`The five fluorines sit at the other corners: a square pyramid.`,
       ],
       answer: t`$1$ lone pair; square pyramidal.`,
+      figure: iodineFive,
     },
+    figure: interIdea,
     visualSpec: t`Drop bond pairs and lone pairs onto a central halogen and watch the lone pairs take their places, leaving the molecule's shape.`,
   },
   misconceptions: [
