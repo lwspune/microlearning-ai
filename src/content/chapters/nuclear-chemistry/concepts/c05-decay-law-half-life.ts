@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halfLifeIdea, decayCurve, activityUnits, threeHalfLives } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`$t_{1/2} = \dfrac{0.693}{\lambda}$.`,
           t`$t = \dfrac{2.303}{\lambda}\log_{10}\dfrac{N_0}{N}$.`,
         ],
+        figure: decayCurve,
       },
       {
         title: "Units",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`1 Bq = 1 disintegration per second.`,
           t`1 Ci = $3.7 \times 10^{10}$ Bq.`,
         ],
+        figure: activityUnits,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`$(\tfrac12)^3 = \tfrac18$.`,
       ],
       answer: t`$\tfrac18$`,
+      figure: threeHalfLives,
     },
+    figure: halfLifeIdea,
     visualSpec: t`Halve a pile of atoms again and again and plot what is left.`,
   },
   misconceptions: [

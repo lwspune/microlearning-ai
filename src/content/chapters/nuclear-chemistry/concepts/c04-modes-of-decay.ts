@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { decayIdea, decayEquations, chainCount, uraniumLead } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`$\beta^-$: $^{A}_{Z}\mathrm{X} \to {}^{A}_{Z+1}\mathrm{Y} + \beta^-$.`,
           t`Mass and charge numbers balance on both sides.`,
         ],
+        figure: decayEquations,
       },
       {
         title: "Counting a chain",
@@ -32,6 +34,7 @@ export const c04: Concept = {
           t`Number of $\beta^-$ = 2 × (number of α) − (fall in Z).`,
           t`An α particle is $\ce{He^{2+}}$, a helium nucleus without electrons.`,
         ],
+        figure: chainCount,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c04: Concept = {
         t`$\beta^-$ = 2 × 8 − (92 − 82) = 6.`,
       ],
       answer: t`8 α and 6 $\beta^-$`,
+      figure: uraniumLead,
     },
+    figure: decayIdea,
     visualSpec: t`Step a nucleus down an A–Z chart, one α or β at a time.`,
   },
   misconceptions: [

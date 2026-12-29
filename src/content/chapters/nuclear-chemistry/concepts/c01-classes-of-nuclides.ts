@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nuclideIdea, nuclideClasses, potassiumCalcium } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`Isotones: $^{27}\mathrm{Al}$, $^{28}\mathrm{Si}$ (14 neutrons each).`,
           t`Mirror nuclei: $^{3}\mathrm{H}$ (1p, 2n) and $^{3}\mathrm{He}$ (2p, 1n).`,
         ],
+        figure: nuclideClasses,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c01: Concept = {
         t`Same neutron number.`,
       ],
       answer: t`Isotones`,
+      figure: potassiumCalcium,
     },
+    figure: nuclideIdea,
     visualSpec: t`Place nuclides on a grid of protons against neutrons and trace rows, columns and diagonals.`,
   },
   misconceptions: [

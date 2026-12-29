@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { isotopeUses, carbonDating, medicalUses, oldWood } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c07: Concept = {
           t`Living things keep their $^{14}\mathrm{C}$ level constant; after death it decays.`,
           t`$t = \dfrac{t_{1/2}}{0.693}\ln\dfrac{A_0}{A}$, with $t_{1/2}$ = 5730 y.`,
         ],
+        figure: carbonDating,
       },
       {
         title: "Other uses",
@@ -30,6 +32,7 @@ export const c07: Concept = {
           t`$^{32}\mathrm{P}$: leukaemia; $^{60}\mathrm{Co}$: cancer radiotherapy; $^{131}\mathrm{I}$: thyroid.`,
           t`Tracers follow an element through a process (e.g. $^{32}\mathrm{P}$ in plants).`,
         ],
+        figure: medicalUses,
       },
     ],
     worked: {
@@ -39,7 +42,9 @@ export const c07: Concept = {
         t`5730 years.`,
       ],
       answer: t`5730 y`,
+      figure: oldWood,
     },
+    figure: isotopeUses,
     visualSpec: t`Track a sample's carbon-14 activity falling after death and read off its age.`,
   },
   misconceptions: [

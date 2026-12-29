@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { reactionsIdea, reactionKinds, massEnergy, nitrogenAlpha } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`Fission: $^{235}\mathrm{U}$ + n splits into two middle-sized nuclei and neutrons.`,
           t`Fusion: $^{2}\mathrm{H} + {}^{3}\mathrm{H} \to {}^{4}\mathrm{He} + \mathrm{n}$; it powers the Sun.`,
         ],
+        figure: reactionKinds,
       },
       {
         title: "Energy",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`$E = mc^2$, with $c = 3 \times 10^8$ m/s.`,
           t`Fusion needs millions of kelvin to overcome repulsion between nuclei.`,
         ],
+        figure: massEnergy,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`The particle is $^{1}_{1}\mathrm{H}$, a proton.`,
       ],
       answer: t`A proton`,
+      figure: nitrogenAlpha,
     },
+    figure: reactionsIdea,
     visualSpec: t`Fire particles at nuclei and balance the mass and charge numbers of what comes out.`,
   },
   misconceptions: [

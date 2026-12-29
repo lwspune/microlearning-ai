@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stabilityIdea, stabilityBelt, evenOdd, carbonBeta } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Above the belt (too many n): $\beta^-$ decay turns n into p.`,
           t`Below it (too few n): $\beta^+$ decay or electron capture turns p into n.`,
         ],
+        figure: stabilityBelt,
       },
       {
         title: "Even and odd",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`Even Z, even N: most stable (paired nucleons).`,
           t`Odd Z, odd N: least stable (one unpaired proton and one unpaired neutron).`,
         ],
+        figure: evenOdd,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`$\beta^-$ decay: n → p, giving $^{14}_{7}\mathrm{N}$.`,
       ],
       answer: t`$\beta^-$ decay`,
+      figure: carbonBeta,
     },
+    figure: stabilityIdea,
     visualSpec: t`Plot nuclides on an N against Z chart and watch unstable ones slide toward the belt.`,
   },
   misconceptions: [
