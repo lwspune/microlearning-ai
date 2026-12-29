@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { freezeIdea, freezeDrop, cryoscopic, freezeMolar, benzeneMolar } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`The **depression in freezing point** is $\Delta T_f = T_f^0 - T_f$, a positive number.`,
           t`For a dilute solution $\Delta T_f \propto m$, the molality: $\Delta T_f = K_f m$.`,
         ],
+        figure: freezeDrop,
       },
       {
         title: "The cryoscopic constant",
@@ -35,6 +37,7 @@ export const c06: Concept = {
           t`It depends only on the solvent: $1.86$ for water, $5.12\ \mathrm{K\,kg\,mol^{-1}}$ for benzene.`,
           t`Equal masses of two solutes give different $\Delta T_f$: the lighter one has more moles.`,
         ],
+        figure: cryoscopic,
       },
       {
         title: "Molar mass from the depression",
@@ -45,6 +48,7 @@ export const c06: Concept = {
           t`If $K_f$ is unknown, find it first from a solute of known molar mass in the same solvent.`,
           t`Finding a molar mass this way is called **cryoscopy**.`,
         ],
+        figure: freezeMolar,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c06: Concept = {
         t`$M_2 = \dfrac{13107.2}{51.2}$ $= 256\ \mathrm{g\,mol^{-1}}$.`,
       ],
       answer: t`$M_2 = 256\ \mathrm{g\,mol^{-1}}$`,
+      figure: benzeneMolar,
     },
+    figure: freezeIdea,
     visualSpec: t`Drag the molality and watch the solution's vapour pressure curve drop, meeting the solid's curve at a lower temperature.`,
   },
   misconceptions: [

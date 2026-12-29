@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { osmosisIdea, osmoticPressure, tonic, osmoticMolar, polymerMolar } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`Use $T$ in kelvin and $R = 0.0821\ \mathrm{L\,atm\,K^{-1}\,mol^{-1}}$ to get $\pi$ in atm.`,
           t`Molarity, not molality, appears because $\pi$ depends on solute particles per volume of solution.`,
         ],
+        figure: osmoticPressure,
       },
       {
         title: "Isotonic, hypertonic, hypotonic",
@@ -38,6 +40,7 @@ export const c07: Concept = {
           t`Solvent flows from the hypotonic solution into the hypertonic one.`,
           t`In **reverse osmosis** a pressure above $\pi$ on the solution pushes pure solvent out, as in desalination.`,
         ],
+        figure: tonic,
       },
       {
         title: "Molar mass from osmotic pressure",
@@ -47,6 +50,7 @@ export const c07: Concept = {
           t`$\pi$ is large even for dilute solutions and is measured at room temperature.`,
           t`So this is the method most used for polymers and proteins, which decompose on heating.`,
         ],
+        figure: osmoticMolar,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c07: Concept = {
         t`$M_2 = \dfrac{49.26}{0.0123}$ $\approx 4.0 \times 10^3\ \mathrm{g\,mol^{-1}}$.`,
       ],
       answer: t`$M_2 \approx 4.0 \times 10^3\ \mathrm{g\,mol^{-1}}$`,
+      figure: polymerMolar,
     },
+    figure: osmosisIdea,
     visualSpec: t`Raise the solute concentration on one side of a membrane and watch the solution column rise until its extra pressure equals $\pi = MRT$.`,
   },
   misconceptions: [

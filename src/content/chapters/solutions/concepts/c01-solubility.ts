@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { solubilityIdea, saturated, solidHeat, gasHeat, coolCrystals, ammoniumCrystals } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c01: Concept = {
           t`For example, $36$ g of $\ce{NaCl}$ saturates $100$ g of water at $20^\circ\mathrm{C}$.`,
           t`It depends on the solute, the solvent, the temperature and, for a gas, the pressure.`,
         ],
+        figure: saturated,
       },
       {
         title: "Temperature and solids",
@@ -39,6 +41,7 @@ export const c01: Concept = {
           t`Some solids, like $\ce{NaCl}$, change only a little with temperature.`,
           t`This is a guide, not a law: $\ce{CaCl2}$ releases heat as it dissolves, yet dissolves more when hot.`,
         ],
+        figure: solidHeat,
       },
       {
         title: "Temperature and gases",
@@ -48,6 +51,7 @@ export const c01: Concept = {
           t`Warm water holds less oxygen, and a warm soft drink loses its $\ce{CO2}$ sooner.`,
           t`Pressure hardly changes a solid's solubility, but raises a gas's (Henry's law).`,
         ],
+        figure: gasHeat,
       },
       {
         title: "Cooling a saturated solution",
@@ -57,6 +61,7 @@ export const c01: Concept = {
           t`Crystals $=$ solute dissolved $-$ what the cold water can hold.`,
           t`Scale the per-$100$ g solubilities to the actual mass of water first.`,
         ],
+        figure: coolCrystals,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c01: Concept = {
         t`The rest crystallises: $110 - 74 = 36$ g.`,
       ],
       answer: t`$36$ g of $\ce{NH4Cl}$`,
+      figure: ammoniumCrystals,
     },
+    figure: solubilityIdea,
     visualSpec: t`Slide the temperature and watch the solubility of a solid that absorbs heat rise while a gas's falls.`,
   },
   misconceptions: [

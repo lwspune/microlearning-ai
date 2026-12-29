@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { henryIdea, henryLaw, henryUse, henryLimits, oxygenWater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`$K_H$, the **Henry's law constant**, depends on the gas, the solvent and the temperature.`,
           t`Its unit is $\mathrm{mol\,L^{-1}\,bar^{-1}}$: it is the solubility at a partial pressure of $1$ bar.`,
         ],
+        figure: henryLaw,
       },
       {
         title: "Using the law",
@@ -36,6 +38,7 @@ export const c02: Concept = {
           t`For one gas at two pressures: $\dfrac{S_1}{S_2} = \dfrac{P_1}{P_2}$.`,
           t`A solubility in grams per litre becomes $\mathrm{mol\,L^{-1}}$ on dividing by the molar mass.`,
         ],
+        figure: henryUse,
       },
       {
         title: "Where it holds",
@@ -45,6 +48,7 @@ export const c02: Concept = {
           t`Soft drinks are bottled under a high $\ce{CO2}$ pressure to dissolve more gas.`,
           t`Raising the temperature lowers a gas's solubility, so $K_H$ falls as the liquid warms.`,
         ],
+        figure: henryLimits,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c02: Concept = {
         t`That is $8.74$ mg of $\ce{O2}$ per litre.`,
       ],
       answer: t`$2.73 \times 10^{-4}$ mol, or $8.74$ mg, per litre`,
+      figure: oxygenWater,
     },
+    figure: henryIdea,
     visualSpec: t`Push a piston down on a gas above water and watch more molecules cross into the liquid, the solubility rising in step with the pressure.`,
   },
   misconceptions: [

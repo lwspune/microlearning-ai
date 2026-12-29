@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { partIdea, alphaFromI, dimers, mgcl2Alpha } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c09: Concept = {
           t`Rearranged, $\alpha = \dfrac{i - 1}{n - 1}$.`,
           t`For a binary electrolyte such as $\ce{HCOOH}$, $n = 2$ and $\alpha = i - 1$.`,
         ],
+        figure: alphaFromI,
       },
       {
         title: "Association gives i below 1",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`So $i = 1 - \dfrac{\alpha}{2}$, less than $1$, and $\alpha = 2(1 - i)$.`,
           t`The observed molar mass is then larger than the true one.`,
         ],
+        figure: dimers,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c09: Concept = {
         t`$\alpha = \dfrac{i - 1}{n - 1} = \dfrac{1.69}{2}$ $\approx 0.84$.`,
       ],
       answer: t`$\alpha \approx 0.84$, that is about $84\%$ dissociated`,
+      figure: mgcl2Alpha,
     },
+    figure: partIdea,
     visualSpec: t`Slide the degree of dissociation from 0 to 1 and watch the particle count, and i, climb from 1 to n.`,
   },
   misconceptions: [

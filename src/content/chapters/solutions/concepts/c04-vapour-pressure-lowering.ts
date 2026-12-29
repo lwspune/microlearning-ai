@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { loweringIdea, raoultLower, relativeLower, lowerMolar, fourColligative, glucosePressure } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Since $x_1 < 1$, $P_1 < P_1^0$: the vapour pressure is lowered.`,
           t`The **lowering of vapour pressure** is $\Delta P = P_1^0 - P_1$.`,
         ],
+        figure: raoultLower,
       },
       {
         title: "Relative lowering",
@@ -34,6 +36,7 @@ export const c04: Concept = {
           t`The **relative lowering of vapour pressure** is $\dfrac{\Delta P}{P_1^0} = x_2$, the solute's mole fraction.`,
           t`It depends only on $x_2$, not on which solute it is.`,
         ],
+        figure: relativeLower,
       },
       {
         title: "Molar mass of the solute",
@@ -43,6 +46,7 @@ export const c04: Concept = {
           t`$W_1$, $M_1$ are the solvent's mass and molar mass; $W_2$, $M_2$ the solute's.`,
           t`So $M_2 = \dfrac{W_2 M_1 P_1^0}{\Delta P\ W_1}$.`,
         ],
+        figure: lowerMolar,
       },
       {
         title: "Colligative properties",
@@ -52,6 +56,7 @@ export const c04: Concept = {
           t`Equal moles of urea and of glucose in equal masses of water lower its vapour pressure equally.`,
           t`The vapour pressure itself is not colligative; its lowering is.`,
         ],
+        figure: fourColligative,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c04: Concept = {
         t`$P_1 = 17.5 - 0.175$ $= 17.325 \approx 17.3$ mm Hg`,
       ],
       answer: t`$17.3$ mm Hg`,
+      figure: glucosePressure,
     },
+    figure: loweringIdea,
     visualSpec: t`Drop solute particles onto a liquid's surface and watch fewer solvent molecules escape, the vapour pressure falling in step with the solute's mole fraction.`,
   },
   misconceptions: [

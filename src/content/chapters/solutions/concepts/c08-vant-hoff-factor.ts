@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vantIdea, vantFactor, iFormulas, saltCompare } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`Dissociation gives $i > 1$, association gives $i < 1$, and a nonelectrolyte has $i = 1$.`,
           t`The molar mass found from a colligative property is then the calculated one divided by $i$.`,
         ],
+        figure: vantFactor,
       },
       {
         title: "Colligative formulas with i",
@@ -36,6 +38,7 @@ export const c08: Concept = {
           t`$\ce{K2SO4 -> 2K+ + SO4^2-}$ gives $3$; $\ce{Al2(SO4)3}$ gives $2 + 3 = 5$.`,
           t`Measured $i$ is often a little below this, because some ions stay paired.`,
         ],
+        figure: iFormulas,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c08: Concept = {
         t`$\Delta T_f = iK_f m$ is larger for the larger $im$: $0.25 > 0.2$.`,
       ],
       answer: t`$0.05\ \mathrm{m}$ $\ce{Al2(SO4)3}$, though its molality is half`,
+      figure: saltCompare,
     },
+    figure: vantIdea,
     visualSpec: t`Dissolve formula units one at a time and watch each split into ions, the particle counter and the freezing point drop rising i times as fast.`,
   },
   misconceptions: [
