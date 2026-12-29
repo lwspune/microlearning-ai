@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nanoIdea, nanoTerms, nanoShapes, surfaceRatio, nmInMm } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`**Nanotechnology**: designing and making devices by controlling size and shape at the nanoscale.`,
           t`**Nanomaterial**: a material with at least one dimension in the nanoscale.`,
         ],
+        figure: nanoTerms,
       },
       {
         title: "Dimensions",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`One-dimensional: two dimensions nanoscale, e.g. nanorods, nanowires.`,
           t`Two-dimensional: one dimension nanoscale, e.g. thin films.`,
         ],
+        figure: nanoShapes,
       },
       {
         title: "Surface-to-volume ratio",
@@ -40,6 +43,7 @@ export const c04: Concept = {
           t`For a cube of side $a$: surface ÷ volume $= 6a^2 / a^3 = 6/a$.`,
           t`Shrinking $a$ by a factor of $10^6$ raises the ratio by $10^6$.`,
         ],
+        figure: surfaceRatio,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c04: Concept = {
         t`$10^{-3} / 10^{-9} = 10^6$.`,
       ],
       answer: t`$10^{6}$ nm`,
+      figure: nmInMm,
     },
+    figure: nanoIdea,
     visualSpec: t`Cut a cube into smaller and smaller cubes and watch the total surface grow.`,
   },
   misconceptions: [

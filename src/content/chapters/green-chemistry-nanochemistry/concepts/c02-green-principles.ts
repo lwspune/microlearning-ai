@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rulesIdea, lessWaste, saferMaterials, waterSolvent } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`**Catalysis**: catalysts are not used up and cut waste, energy and time.`,
           t`**Fewer steps**: avoid unnecessary protecting groups, which add reagents and waste.`,
         ],
+        figure: lessWaste,
       },
       {
         title: "Safer materials",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`**Renewable feedstocks**: plant materials rather than petroleum.`,
           t`**Design safer chemicals**: persistent insecticides such as DDT and lindane show why.`,
         ],
+        figure: saferMaterials,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c02: Concept = {
         t`Water is safe.`,
       ],
       answer: t`Use safer solvents and auxiliaries`,
+      figure: waterSolvent,
     },
+    figure: rulesIdea,
     visualSpec: t`Score a synthesis against the principles and swap in greener choices one at a time.`,
   },
   misconceptions: [

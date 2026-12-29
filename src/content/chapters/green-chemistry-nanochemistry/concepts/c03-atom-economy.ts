@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { economyIdea, economyFormula, bromoethane, etheneAddition } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`Use molar masses from the balanced equation.`,
           t`Atom economy differs from percentage yield, which compares actual and expected product.`,
         ],
+        figure: economyFormula,
       },
       {
         title: "Example",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Reactants: 46 + 81 = 127 g; product: 109 g.`,
           t`Atom economy $= 109/127 \times 100 = 85.8\%$.`,
         ],
+        figure: bromoethane,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`30/30 × 100.`,
       ],
       answer: t`100 %`,
+      figure: etheneAddition,
     },
+    figure: economyIdea,
     visualSpec: t`Weigh the reactant atoms on one side and see what share lands in the desired product.`,
   },
   misconceptions: [

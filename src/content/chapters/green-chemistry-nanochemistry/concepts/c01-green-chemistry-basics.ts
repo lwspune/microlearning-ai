@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { greenIdea, greenAim, greenRole, paintSwitch } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`The term was coined by Paul T. Anastas, who also set out its twelve principles.`,
           t`It aims at the highest efficiency with the least harm to health and the environment.`,
         ],
+        figure: greenAim,
       },
       {
         title: "Its role",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`It promotes cleaner technology that avoids hazardous substances.`,
           t`It reduces costs: less waste to treat, less energy, fewer raw materials.`,
         ],
+        figure: greenRole,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`The hazard is removed at the source.`,
       ],
       answer: t`Yes`,
+      figure: paintSwitch,
     },
+    figure: greenIdea,
     visualSpec: t`Compare two routes to the same product: one ending in a waste pond, one designed to leave none.`,
   },
   misconceptions: [

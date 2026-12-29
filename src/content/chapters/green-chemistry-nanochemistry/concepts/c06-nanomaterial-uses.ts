@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { usesIdea, nanoUses, nanoRisks, silverSurface } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`Pd and Pt nanoparticles catalyse hydrogenation.`,
           t`Lotus-leaf-like surfaces clean themselves.`,
         ],
+        figure: nanoUses,
       },
       {
         title: "Risks",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`Nanoparticles can enter the body through skin and lungs.`,
           t`Some may be toxic, and their long-term effects are not fully known.`,
         ],
+        figure: nanoRisks,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c06: Concept = {
         t`More silver contacts the bacteria.`,
       ],
       answer: t`Their large surface area`,
+      figure: silverSurface,
     },
+    figure: usesIdea,
     visualSpec: t`Match each nanomaterial to the product it improves.`,
   },
   misconceptions: [

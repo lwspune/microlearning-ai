@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { makeIdea, solGel, instruments, ballMill } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`Steps: hydrolysis, polycondensation, drying, thermal decomposition.`,
           t`Hydrolysis: $\ce{M-OR + H2O -> M-OH + ROH}$.`,
         ],
+        figure: solGel,
       },
       {
         title: "Characterisation",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`FTIR: absorption by functional groups.`,
           t`SEM: structure of the surface; TEM: size and shape.`,
         ],
+        figure: instruments,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c05: Concept = {
         t`It breaks it down.`,
       ],
       answer: t`Top-down`,
+      figure: ballMill,
     },
+    figure: makeIdea,
     visualSpec: t`Follow a metal alkoxide solution as it turns into a sol, then a gel, then a fine oxide powder.`,
   },
   misconceptions: [
