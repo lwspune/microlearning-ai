@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { returnIdea, betterFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -49,6 +50,7 @@ export const c06: Concept = {
           t`Its rate of return is $\frac{9}{90} \times 100 = 10\%$.`,
           t`So Q is more profitable, though P declares the higher dividend.`,
         ],
+        figure: betterFig,
       },
     ],
     worked: {
@@ -62,6 +64,7 @@ export const c06: Concept = {
       ],
       answer: t`Total dividend = ₹ 120; rate of return $= 6\%$.`,
     },
+    figure: returnIdea,
     visualSpec: t`Drag the MV of a share with a fixed FV and dividend rate, and watch the dividend stay the same while the rate of return falls as the MV rises.`,
   },
   misconceptions: [
