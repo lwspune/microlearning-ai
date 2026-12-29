@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sphereIdea, centreRadius, expandFig, readBack, isSphere, diameterFig, diameterForm, insideFig, insideWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c01: Concept = {
           t`Example: centre $(1, -2, 0)$ and radius $3$ give $(x - 1)^2 + (y + 2)^2 + z^2 = 9$.`,
           t`Watch the signs: the centre's $y = -2$ shows up as $y + 2$.`,
         ],
+        figure: centreRadius,
       },
       {
         title: "Expanding to the general form",
@@ -39,6 +41,7 @@ export const c01: Concept = {
           t`This gives the **general form** $x^2 + y^2 + z^2 + 2ux$ $+ 2vy + 2wz + d = 0$.`,
           t`Example: $(x - 1)^2 + (y + 2)^2 + z^2 = 9$ becomes $x^2 + y^2 + z^2 - 2x + 4y - 4 = 0$.`,
         ],
+        figure: expandFig,
       },
       {
         title: "Reading the centre and radius",
@@ -50,6 +53,7 @@ export const c01: Concept = {
           t`Example: $x^2 + y^2 + z^2 - 4x + 2z - 4 = 0$ has $u = -2$, $v = 0$, $w = 1$, $d = -4$.`,
           t`Its centre is $(2, 0, -1)$ and $r = \sqrt{4 + 0 + 1 + 4} = 3$.`,
         ],
+        figure: readBack,
       },
       {
         title: "When the equation is a sphere",
@@ -61,6 +65,7 @@ export const c01: Concept = {
           t`A **real sphere** needs $u^2 + v^2 + w^2 - d > 0$.`,
           t`If it is $0$, only the centre fits; if it is negative, no point fits at all.`,
         ],
+        figure: isSphere,
       },
       {
         title: "The ends of a diameter",
@@ -70,6 +75,7 @@ export const c01: Concept = {
           t`The radius is half its length: $r = \frac{AB}{2}$, not $AB$.`,
           t`For any other point $P$ on the sphere, the angle $APB$ is $90^\circ$: the angle in a semicircle.`,
         ],
+        figure: diameterFig,
       },
       {
         title: "The diameter form",
@@ -81,6 +87,7 @@ export const c01: Concept = {
           t`It holds at $A$ and $B$ too, so it is the whole sphere.`,
           t`Example: ends $(0, 0, 0)$ and $(2, 4, 0)$ give $x(x - 2) + y(y - 4) + z^2 = 0$.`,
         ],
+        figure: diameterForm,
       },
       {
         title: "Inside, on or outside",
@@ -92,6 +99,7 @@ export const c01: Concept = {
           t`$S = 0$ means the point is **on** the sphere; $S > 0$ means it is **outside**.`,
           t`Example: for $x^2 + y^2 + z^2 - 4x + 2z - 4 = 0$, the origin gives $S = -4 < 0$: inside.`,
         ],
+        figure: insideFig,
       },
     ],
     worked: {
@@ -104,7 +112,9 @@ export const c01: Concept = {
         t`$-3 < 0$, so the point is inside. Check: $CP^2 = 1 + 4 + 1 = 6 < 9$.`,
       ],
       answer: t`The centre is $(2, -1, 3)$ and the radius is $3$; the point $(1, 1, 2)$ lies inside.`,
+      figure: insideWorked,
     },
+    figure: sphereIdea,
     visualSpec: t`Drag the centre and stretch the radius of a sphere in 3D while its centre-radius and general equations update term by term.`,
   },
   misconceptions: [
