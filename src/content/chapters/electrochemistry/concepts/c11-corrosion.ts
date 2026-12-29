@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rustIdea, rusting, rustStops, zincBlock } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`$\ce{H+}$ comes from $\ce{CO2}$ dissolved in water.`,
           t`$\ce{Fe^2+}$ is oxidised further by air to rust, $\ce{Fe2O3.xH2O}$.`,
         ],
+        figure: rusting,
       },
       {
         title: "Preventing corrosion",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`**Sacrificial protection**: a more reactive metal (Mg, Zn) is joined to the iron.`,
           t`Its lower $E^0$ makes it the anode, so it is oxidised instead of the iron.`,
         ],
+        figure: rustStops,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c11: Concept = {
         t`The iron is protected until the zinc is used up.`,
       ],
       answer: t`As a sacrificial anode: zinc corrodes instead of the iron`,
+      figure: zincBlock,
     },
+    figure: rustIdea,
     visualSpec: t`A water drop on iron with the anode at its centre and the cathode at its oxygen-rich edge, and electrons flowing between.`,
   },
   misconceptions: [

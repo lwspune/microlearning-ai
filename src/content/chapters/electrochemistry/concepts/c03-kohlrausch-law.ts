@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kohlrauschIdea, kohlrauschLaw, weakLambda, alphaLambda, ammoniaLambda } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c03: Concept = {
           t`Example: $\Lambda_0(\ce{Na2SO4})$ $= 2\lambda^0_{\ce{Na+}} + \lambda^0_{\ce{SO4^2-}}$.`,
           t`The counts come from the formula's subscripts, not from the ions' charges.`,
         ],
+        figure: kohlrauschLaw,
       },
       {
         title: "Λ₀ of a weak electrolyte",
@@ -39,6 +41,7 @@ export const c03: Concept = {
           t`So $\Lambda_0(\ce{AB}) = \Lambda_0(\ce{AY})$ $+ \Lambda_0(\ce{XB}) - \Lambda_0(\ce{XY})$.`,
           t`Example: $\Lambda_0(\ce{NH4OH})$ $= \Lambda_0(\ce{NH4Cl}) + \Lambda_0(\ce{NaOH})$ $- \Lambda_0(\ce{NaCl})$.`,
         ],
+        figure: weakLambda,
       },
       {
         title: "Degree of dissociation",
@@ -48,6 +51,7 @@ export const c03: Concept = {
           t`So the **degree of dissociation** is $\alpha = \dfrac{\Lambda}{\Lambda_0}$.`,
           t`Ostwald's law then gives the dissociation constant: $K_a = \dfrac{\alpha^2 c}{1 - \alpha}$.`,
         ],
+        figure: alphaLambda,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c03: Concept = {
         t`So only about $4\%$ of the $\ce{NH4OH}$ is ionised.`,
       ],
       answer: t`$\Lambda_0 = 271.4\ \Omega^{-1}\,\mathrm{cm^2\,mol^{-1}}$; $\alpha = 0.0416$`,
+      figure: ammoniaLambda,
     },
+    figure: kohlrauschIdea,
     visualSpec: t`Drag ion cards into a sum: add two strong electrolytes, subtract a third, and watch the spectator ions cancel to leave the weak electrolyte's pair.`,
   },
   misconceptions: [

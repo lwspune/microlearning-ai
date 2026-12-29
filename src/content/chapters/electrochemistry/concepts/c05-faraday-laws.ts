@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chargeIdea, firstFaraday, massFromCharge, secondFaraday, silverMass } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Moles of electrons $= \dfrac{Q}{F} = \dfrac{It}{96500}$.`,
           t`Time must be in seconds: $1\ \mathrm{h} = 3600\ \mathrm{s}$.`,
         ],
+        figure: firstFaraday,
       },
       {
         title: "Mass from the electrode reaction",
@@ -36,6 +38,7 @@ export const c05: Concept = {
           t`$\ce{Ag+}$ needs 1 electron, $\ce{Cu^2+}$ needs 2, and $\ce{Al^3+}$ needs 3.`,
           t`So one faraday gives 1 mol of Ag, $\tfrac{1}{2}$ mol of Cu or $\tfrac{1}{3}$ mol of Al.`,
         ],
+        figure: massFromCharge,
       },
       {
         title: "Faraday's second law",
@@ -45,6 +48,7 @@ export const c05: Concept = {
           t`$M/n$ is the mass deposited by one faraday.`,
           t`Equal charge means equal moles of electrons, not equal masses.`,
         ],
+        figure: secondFaraday,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c05: Concept = {
         t`Mass $= 0.0311 \times 108$ $= 3.36\ \mathrm{g}$.`,
       ],
       answer: t`$3.36\ \mathrm{g}$ of silver`,
+      figure: silverMass,
     },
+    figure: chargeIdea,
     visualSpec: t`Turn up the current or run the clock and watch electrons stream in while metal atoms pile up, one Ag per electron but one Cu per two.`,
   },
   misconceptions: [

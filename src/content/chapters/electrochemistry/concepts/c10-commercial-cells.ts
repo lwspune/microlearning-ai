@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { batteryIdea, dryCell, leadBattery, leadRecharge, nicad, fuelCell, dryCellSum } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c10: Concept = {
           t`Cathode: $\ce{2MnO2 + 2NH4+ + 2e-}$ $\ce{-> Mn2O3 + 2NH3 + H2O}$.`,
           t`It gives about $1.5$ V and is a primary cell: it cannot be recharged.`,
         ],
+        figure: dryCell,
       },
       {
         title: "Lead storage battery",
@@ -38,6 +40,7 @@ export const c10: Concept = {
           t`$\ce{H2SO4}$ is used up as the cell discharges, so its density and the cell potential fall.`,
           t`Each cell gives about $2$ V; six in series make a $12$ V battery.`,
         ],
+        figure: leadBattery,
       },
       {
         title: "Recharging the lead battery",
@@ -48,6 +51,7 @@ export const c10: Concept = {
           t`The $\ce{PbO2}$ plate becomes the anode: $\ce{PbSO4 + 2H2O}$ $\ce{-> PbO2 + 4H+ + SO4^2- + 2e-}$.`,
           t`$\ce{H2SO4}$ is made again, so the cell potential rises.`,
         ],
+        figure: leadRecharge,
       },
       {
         title: "The NICAD cell",
@@ -58,6 +62,7 @@ export const c10: Concept = {
           t`Overall: $\ce{Cd + NiO2 + 2H2O}$ $\ce{-> Cd(OH)2 + Ni(OH)2}$.`,
           t`The products are solids that stay on the electrodes, so the cell can be recharged; it gives about $1.4$ V.`,
         ],
+        figure: nicad,
       },
       {
         title: "Hydrogen–oxygen fuel cell",
@@ -68,6 +73,7 @@ export const c10: Concept = {
           t`Cathode: $\ce{O2 + 2H2O + 4e- -> 4OH-}$.`,
           t`Overall: $\ce{2H2 + O2 -> 2H2O}$, about $1.23$ V; fuel cells powered the Apollo spacecraft.`,
         ],
+        figure: fuelCell,
       },
     ],
     worked: {
@@ -79,7 +85,9 @@ export const c10: Concept = {
         t`Overall: $\ce{Zn + 2MnO2 + 2NH4+}$ $\ce{-> Zn^2+ + Mn2O3}$ $\ce{+ 2NH3 + H2O}$.`,
       ],
       answer: t`$\ce{Zn + 2MnO2 + 2NH4+}$ $\ce{-> Zn^2+ + Mn2O3}$ $\ce{+ 2NH3 + H2O}$`,
+      figure: dryCellSum,
     },
+    figure: batteryIdea,
     visualSpec: t`Switch a lead battery between discharging and recharging and watch the plates swap roles, PbSO₄ form or vanish, and the acid's density meter fall or rise.`,
   },
   misconceptions: [

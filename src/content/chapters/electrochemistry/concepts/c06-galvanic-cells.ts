@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { galvanicIdea, daniell, saltBridge, cellFormula, sheReference, zincSilver } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c06: Concept = {
           t`Cell reaction: $\ce{Zn(s) + Cu^2+(aq)}$ $\ce{-> Zn^2+(aq) + Cu(s)}$.`,
           t`Electrons flow from zinc to copper through the external wire, never through the solutions.`,
         ],
+        figure: daniell,
       },
       {
         title: "The salt bridge",
@@ -38,6 +40,7 @@ export const c06: Concept = {
           t`So the bridge keeps both solutions neutral and completes the circuit by the movement of ions.`,
           t`It also stops the two solutions from mixing.`,
         ],
+        figure: saltBridge,
       },
       {
         title: "Writing the cell formula",
@@ -48,6 +51,7 @@ export const c06: Concept = {
           t`A single vertical line is a **phase boundary**, between an electrode and its solution.`,
           t`A double vertical line stands for the salt bridge: $\ce{Zn | Zn^2+ || Cu^2+ | Cu}$.`,
         ],
+        figure: cellFormula,
       },
       {
         title: "Reference electrodes",
@@ -58,6 +62,7 @@ export const c06: Concept = {
           t`It is platinum in $1\ \mathrm{M}$ $\ce{H+}$, with $\ce{H2}$ gas at $1$ atm bubbled over it.`,
           t`The **calomel electrode**, mercury and $\ce{Hg2Cl2}$ in $\ce{KCl}$ solution, is a handier secondary reference.`,
         ],
+        figure: sheReference,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c06: Concept = {
         t`Anode on the left, metal first; cathode on the right, ion first: $\ce{Zn | Zn^2+ || Ag+ | Ag}$.`,
       ],
       answer: t`Anode zinc (−), cathode silver (+); $\ce{Zn | Zn^2+ || Ag+ | Ag}$`,
+      figure: zincSilver,
     },
+    figure: galvanicIdea,
     visualSpec: t`Send electrons along the wire from zinc to copper and watch ions stream through the salt bridge to keep both beakers neutral.`,
   },
   misconceptions: [

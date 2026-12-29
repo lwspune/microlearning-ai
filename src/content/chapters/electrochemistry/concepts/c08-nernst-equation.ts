@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nernstIdea, nernstLaw, nernstCell, nernstElectrode, daniellEmf } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c08: Concept = {
           t`For $aA + bB \rightarrow cC + dD$, $Q = \dfrac{[C]^c[D]^d}{[A]^a[B]^b}$.`,
           t`Pure solids and liquids are left out of $Q$; a gas enters as its pressure in atm.`,
         ],
+        figure: nernstLaw,
       },
       {
         title: "Using it for a cell",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`So $E_{cell} = 1.10$ $- \dfrac{0.0592}{2}\log_{10}\dfrac{[\ce{Zn^2+}]}{[\ce{Cu^2+}]}$.`,
           t`Raising $[\ce{Zn^2+}]$, a product, lowers $E_{cell}$; raising $[\ce{Cu^2+}]$, a reactant, raises it.`,
         ],
+        figure: nernstCell,
       },
       {
         title: "A single electrode",
@@ -46,6 +49,7 @@ export const c08: Concept = {
           t`Then $E = E^0$ $- \dfrac{0.0592}{n}\log_{10} Q$.`,
           t`A more dilute solution of the ion gives a lower electrode potential.`,
         ],
+        figure: nernstElectrode,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c08: Concept = {
         t`$E_{cell} = 1.10 - 0.0296 \times 2$ $= 1.04$ V.`,
       ],
       answer: t`$E_{cell} = 1.04$ V, below $E^0_{cell}$ because $Q > 1$`,
+      figure: daniellEmf,
     },
+    figure: nernstIdea,
     visualSpec: t`Drag the two ion concentrations of a Daniell cell and watch Q, the log term and the voltmeter reading change together.`,
   },
   misconceptions: [

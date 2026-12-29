@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { potentialIdea, standardPotentials, cellPotential, seriesLadder, zincSilverGap } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`A positive $E^0$ (copper, $0.34$ V) means its ion is reduced more readily than $\ce{H+}$.`,
           t`A negative $E^0$ (zinc, $-0.76$ V) means its metal is oxidised more readily than $\ce{H2}$.`,
         ],
+        figure: standardPotentials,
       },
       {
         title: "Standard cell potential",
@@ -37,6 +39,7 @@ export const c07: Concept = {
           t`So $E^0$ is never multiplied by the coefficients of the balanced equation.`,
           t`A positive $E^0_{cell}$ means the reaction is spontaneous as written; a negative one, that the reverse is.`,
         ],
+        figure: cellPotential,
       },
       {
         title: "The electrochemical series",
@@ -48,6 +51,7 @@ export const c07: Concept = {
           t`A metal with a negative $E^0$ displaces hydrogen from dilute acids.`,
           t`A metal displaces from solution the ions of any metal with a higher $E^0$.`,
         ],
+        figure: seriesLadder,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c07: Concept = {
         t`$E^0_{cell}$ is positive, so the reaction is spontaneous: zinc displaces silver.`,
       ],
       answer: t`Silver is the cathode; $E^0_{cell} = 1.56$ V; yes, zinc displaces silver`,
+      figure: zincSilverGap,
     },
+    figure: potentialIdea,
     visualSpec: t`Slide two electrodes along the electrochemical series and watch the cathode, the anode and the gap between them, E°cell, update.`,
   },
   misconceptions: [

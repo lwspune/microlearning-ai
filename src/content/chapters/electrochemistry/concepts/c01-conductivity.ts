@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { conductanceIdea, conductivityFormula, cellConstant, bridgeSteps, testSolution } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`So $\kappa = \dfrac{1}{R} \times \dfrac{l}{a}$ $= G \times \dfrac{l}{a}$.`,
           t`Unit of $\kappa$: $\Omega^{-1}\,\mathrm{cm^{-1}}$, or $\mathrm{S\,m^{-1}}$ in SI.`,
         ],
+        figure: conductivityFormula,
       },
       {
         title: "The cell constant",
@@ -37,6 +39,7 @@ export const c01: Concept = {
           t`Fill the cell with a standard $\ce{KCl}$ solution, whose $\kappa$ is known, and measure $R$.`,
           t`Then cell constant $= \kappa_{\ce{KCl}} \times R_{\ce{KCl}}$.`,
         ],
+        figure: cellConstant,
       },
       {
         title: "Measuring a solution's conductivity",
@@ -47,6 +50,7 @@ export const c01: Concept = {
           t`Step 3: $\kappa = \dfrac{\text{cell constant}}{R}$.`,
           t`A larger resistance in the same cell means a smaller conductivity.`,
         ],
+        figure: bridgeSteps,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c01: Concept = {
         t`$\kappa = 2.00 \times 10^{-3}\ \Omega^{-1}\,\mathrm{cm^{-1}}$.`,
       ],
       answer: t`$\kappa = 2.00 \times 10^{-3}\ \Omega^{-1}\,\mathrm{cm^{-1}}$`,
+      figure: testSolution,
     },
+    figure: conductanceIdea,
     visualSpec: t`Slide the electrodes apart and shrink their area: the resistance and cell constant change together while the conductivity stays fixed.`,
   },
   misconceptions: [

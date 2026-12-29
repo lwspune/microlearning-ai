@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { electrolyticIdea, moltenNaCl, waterCathode, waterAnode, moltenCaCl2 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c04: Concept = {
           t`Molten sodium forms at the cathode, and pale green chlorine gas at the anode.`,
           t`The battery's energy forces this nonspontaneous decomposition.`,
         ],
+        figure: moltenNaCl,
       },
       {
         title: "Aqueous NaCl: the cathode",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`$\ce{2H2O + 2e-}$ $\ce{-> H2 + 2OH-}$ has $E^0 = -0.83\ \mathrm{V}$.`,
           t`Water has the higher reduction potential, so it is reduced: $\ce{H2}$ forms, not sodium.`,
         ],
+        figure: waterCathode,
       },
       {
         title: "Aqueous NaCl: the anode",
@@ -47,6 +50,7 @@ export const c04: Concept = {
           t`Anode: $\ce{2Cl- -> Cl2 + 2e-}$.`,
           t`Net: $\ce{2Cl- + 2H2O}$ $\ce{-> Cl2 + H2 + 2OH-}$, so $\ce{NaOH}$ is left in solution.`,
         ],
+        figure: waterAnode,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c04: Concept = {
         t`Net: $\ce{Ca^2+ + 2Cl- -> Ca + Cl2}$.`,
       ],
       answer: t`Calcium metal at the cathode and $\ce{Cl2}$ gas at the anode`,
+      figure: moltenCaCl2,
     },
+    figure: electrolyticIdea,
     visualSpec: t`Switch the cell between molten and aqueous NaCl and watch which ions reach each electrode and what bubbles or collects there.`,
   },
   misconceptions: [

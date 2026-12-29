@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { workIdea, gibbsCell, intensiveCell, cellK, daniellK } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c09: Concept = {
           t`With $E$ in volts and $F$ in $\mathrm{C\,mol^{-1}}$, $\Delta G$ comes out in joules; divide by $1000$ for kJ.`,
           t`$E^0_{cell} > 0$ means $\Delta G^0 < 0$: the cell reaction is spontaneous.`,
         ],
+        figure: gibbsCell,
       },
       {
         title: "Intensive and extensive",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`But $E^0_{cell} = -\dfrac{\Delta G^0}{nF}$ does not change: cell potential is **intensive**.`,
           t`That is why $E^0$ is never multiplied when a half reaction is multiplied.`,
         ],
+        figure: intensiveCell,
       },
       {
         title: "Cell potential and K",
@@ -46,6 +49,7 @@ export const c09: Concept = {
           t`So $\log_{10} K = \dfrac{nE^0_{cell}}{0.0592}$; its antilog is $K$.`,
           t`A positive $E^0_{cell}$ gives $K > 1$; even a few tenths of a volt make $K$ huge.`,
         ],
+        figure: cellK,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c09: Concept = {
         t`$K = 10^{37.16}$ $= 1.45 \times 10^{37}$.`,
       ],
       answer: t`$\Delta G^0 = -212$ kJ and $K = 1.45 \times 10^{37}$`,
+      figure: daniellK,
     },
+    figure: workIdea,
     visualSpec: t`Slide E°cell from negative to positive and watch ΔG° fall through zero while log K climbs past zero.`,
   },
   misconceptions: [
