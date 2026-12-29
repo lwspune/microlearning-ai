@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { potentialIdea, potentialEnergy, potentialFig, mghFig, liftWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`$U$ rises, becoming less negative, as $r$ grows.`,
           t`Raising it from $r_1$ to $r_2$: $\Delta U$ $= GMm\left(\dfrac{1}{r_1} - \dfrac{1}{r_2}\right)$, with each $r$ from the centre.`,
         ],
+        figure: potentialEnergy,
       },
       {
         title: "Gravitational potential",
@@ -37,6 +39,7 @@ export const c05: Concept = {
           t`It is zero at infinity and negative everywhere else.`,
           t`Inside a uniform Earth, $V$ keeps falling towards the centre, where it is least: $-\dfrac{3GM}{2R}$.`,
         ],
+        figure: potentialFig,
       },
       {
         title: "Near the surface: mgh",
@@ -47,6 +50,7 @@ export const c05: Concept = {
           t`For a height comparable with $R$, $g$ changes on the way up, so use the full formula.`,
           t`Taking a body at rest on the surface to infinity needs energy $\dfrac{GMm}{R} = mgR$.`,
         ],
+        figure: mghFig,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c05: Concept = {
         t`$mgh$ overestimates by half, because $g$ falls on the way up.`,
       ],
       answer: t`$4.18 \times 10^{9}\ \mathrm{J}$, against $6.27 \times 10^{9}\ \mathrm{J}$ from $mgh$`,
+      figure: liftWorked,
     },
+    figure: potentialIdea,
     visualSpec: t`Drag a body away from the Earth and watch its $U = -\dfrac{GMm}{r}$ climb towards zero, with the $mgh$ line peeling away from the curve.`,
   },
   misconceptions: [

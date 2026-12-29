@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { escapeIdea, escapeFormula, satelliteEnergy, weightlessFig, satelliteWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`The body's mass $m$ cancels: $v_e$ depends only on the planet's mass and radius.`,
           t`$v_e = \sqrt{2}\,v_c$, where $v_c = \sqrt{gR}$ is the speed of a satellite circling close to the surface.`,
         ],
+        figure: escapeFormula,
       },
       {
         title: "Energy of a satellite",
@@ -39,6 +41,7 @@ export const c07: Concept = {
           t`For a satellite it is $\dfrac{GMm}{2r}$, equal to its kinetic energy.`,
           t`For a body at rest on the surface, with no kinetic energy, it is $\dfrac{GMm}{R}$.`,
         ],
+        figure: satelliteEnergy,
       },
       {
         title: "Weightlessness",
@@ -49,6 +52,7 @@ export const c07: Concept = {
           t`So the satellite's floor does not push on the astronaut, and the astronaut floats.`,
           t`Gravity still acts in orbit: it is what holds the satellite and the astronaut in their orbits.`,
         ],
+        figure: weightlessFig,
       },
     ],
     worked: {
@@ -60,7 +64,9 @@ export const c07: Concept = {
         t`$E = KE + PE$ $\approx -7.84 \times 10^{9}\ \mathrm{J}$, so the binding energy is $7.84 \times 10^{9}\ \mathrm{J}$.`,
       ],
       answer: t`$KE$ $= 7.84 \times 10^{9}\ \mathrm{J}$, $PE$ $= -1.57 \times 10^{10}\ \mathrm{J}$, $E$ $= -7.84 \times 10^{9}\ \mathrm{J}$, binding energy $7.84 \times 10^{9}\ \mathrm{J}$`,
+      figure: satelliteWorked,
     },
+    figure: escapeIdea,
     visualSpec: t`Launch a body upwards at a speed you choose and watch its kinetic and potential energy bars: below $v_e$ it turns back, at $v_e$ it just reaches infinity.`,
   },
   misconceptions: [
