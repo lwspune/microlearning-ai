@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { tankIdea, parallelResonance, seriesParallelAc, tankWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`At $f_0$, $\dfrac{1}{Z}$ is least: the impedance is greatest and the line current least.`,
           t`For ideal $L$ and $C$ alone, the line current is zero, while equal currents circulate in the two branches.`,
         ],
+        figure: parallelResonance,
       },
       {
         title: "Series and parallel compared",
@@ -34,6 +36,7 @@ export const c08: Concept = {
           t`Series: impedance least, current greatest: an **acceptor** circuit, used in tuning.`,
           t`Parallel: impedance greatest, line current least: a **rejector** circuit, used to block one frequency.`,
         ],
+        figure: seriesParallelAc,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c08: Concept = {
         t`$X_L = \omega_0L$ $= \dfrac{L}{\sqrt{LC}}$ $= \dfrac{2}{2 \times 10^{-3}}$ $= 1000\ \Omega$, and $X_C$ is the same.`,
       ],
       answer: t`$f_0 \approx 79.6\ \mathrm{Hz}$; $X_L = X_C = 1000\ \Omega$`,
+      figure: tankWorked,
     },
+    figure: tankIdea,
     visualSpec: t`Sweep the frequency across L and C in parallel and watch the branch currents grow equal and the line current fall to a minimum at f₀.`,
   },
   misconceptions: [

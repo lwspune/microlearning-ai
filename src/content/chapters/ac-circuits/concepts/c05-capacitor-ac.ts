@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { capacitorAcIdea, capacitorCurrent, capacitiveReactance, capacitorAcWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`$i = \dfrac{dq}{dt}$ $= \omega Ce_0\cos\omega t$ $= i_0\sin\left(\omega t + \dfrac{\pi}{2}\right)$, with $i_0 = \omega Ce_0$.`,
           t`The current leads the voltage by $\dfrac{\pi}{2}$: the voltage lags the current.`,
         ],
+        figure: capacitorCurrent,
       },
       {
         title: "Capacitive reactance",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`For DC, $f = 0$ and $X_C$ is infinite: no steady current.`,
           t`At very high frequency $X_C \to 0$, and the capacitor behaves like a plain wire.`,
         ],
+        figure: capacitiveReactance,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c05: Concept = {
         t`The current leads the voltage by $\dfrac{\pi}{2}$.`,
       ],
       answer: t`$X_C \approx 318\ \Omega$; $i_{rms} \approx 0.691\ \mathrm{A}$`,
+      figure: capacitorAcWorked,
     },
+    figure: capacitorAcIdea,
     visualSpec: t`Turn up the frequency across a capacitor and watch the current grow, its peak always a quarter cycle ahead of the voltage's.`,
   },
   misconceptions: [

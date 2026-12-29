@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { resonanceIdea, resonantF, qFactor, resonanceWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`So $\omega_0 = \dfrac{1}{\sqrt{LC}}$ and $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$: it depends on $L$ and $C$ only.`,
           t`At $f_0$, $Z = R$, the current $\dfrac{e_{rms}}{R}$ is greatest, and it is in phase with the voltage.`,
         ],
+        figure: resonantF,
       },
       {
         title: "The Q factor",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`A larger $Q$ means a narrower, sharper peak: the circuit picks out its own frequency better.`,
           t`$Q$ is also the voltage across $L$ (or $C$) at resonance divided by the supply voltage.`,
         ],
+        figure: qFactor,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c07: Concept = {
         t`At resonance $Z = R$, so $i_{rms} = \dfrac{100}{20}$ $= 5\ \mathrm{A}$.`,
       ],
       answer: t`$f_0 \approx 79.6\ \mathrm{Hz}$; $5\ \mathrm{A}$`,
+      figure: resonanceWorked,
     },
+    figure: resonanceIdea,
     visualSpec: t`Sweep the frequency through an LCR circuit and watch the current peak at f₀, sharper as R is made smaller.`,
   },
   misconceptions: [

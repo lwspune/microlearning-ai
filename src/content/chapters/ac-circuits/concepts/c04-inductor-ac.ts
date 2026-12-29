@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inductorIdea, inductorCurrent, inductiveReactance, inductorWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`The peak current is $i_0 = \dfrac{e_0}{\omega L}$.`,
           t`The current lags the emf by $\dfrac{\pi}{2}$: when one is at its peak, the other is zero.`,
         ],
+        figure: inductorCurrent,
       },
       {
         title: "Inductive reactance",
@@ -34,6 +36,7 @@ export const c04: Concept = {
           t`$X_L$ is proportional to $f$: doubling $f$ halves the current.`,
           t`For DC, $f = 0$ and $X_L = 0$: a pure inductor does not oppose a steady current.`,
         ],
+        figure: inductiveReactance,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c04: Concept = {
         t`$i_{rms} \approx 1.40\ \mathrm{A}$, lagging the voltage by $\dfrac{\pi}{2}$.`,
       ],
       answer: t`$X_L \approx 157\ \Omega$; $i_{rms} \approx 1.40\ \mathrm{A}$`,
+      figure: inductorWorked,
     },
+    figure: inductorIdea,
     visualSpec: t`Raise the frequency across a coil and watch the current shrink, its peak always a quarter cycle behind the voltage's.`,
   },
   misconceptions: [
