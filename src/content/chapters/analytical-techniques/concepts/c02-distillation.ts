@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { distilIdea, distilKinds, condenser, dyeWater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`**Fractional**: liquids with close boiling points, using a fractionating column.`,
           t`**Under reduced pressure**: liquids that decompose at their normal boiling point (glycerol).`,
         ],
+        figure: distilKinds,
       },
       {
         title: "The condenser",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`Cold water flows through the outer jacket and cools the vapour.`,
           t`Water enters at the lower outlet and leaves at the upper one, so the jacket stays full.`,
         ],
+        figure: condenser,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`Very different boiling behaviour.`,
       ],
       answer: t`Simple distillation`,
+      figure: dyeWater,
     },
+    figure: distilIdea,
     visualSpec: t`Heat a mixture and watch each liquid boil off, rise and condense in turn.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { extractIdea, separating, pickSolvent, etherLayer } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`Shake, releasing pressure; let the layers settle.`,
           t`The denser liquid forms the lower layer; run it off through the tap.`,
         ],
+        figure: separating,
       },
       {
         title: "Choosing the solvent",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Dissolves the solute much better.`,
           t`Does not react with the solute and is easy to remove later.`,
         ],
+        figure: pickSolvent,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`Ether is on top.`,
       ],
       answer: t`The upper layer`,
+      figure: etherLayer,
     },
+    figure: extractIdea,
     visualSpec: t`Shake a separating funnel and watch the coloured solute move from one layer to the other.`,
   },
   misconceptions: [

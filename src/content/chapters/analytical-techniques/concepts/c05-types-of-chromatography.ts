@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { threeKinds, stationary, viewing, hiddenSpots } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Paper: water trapped in the paper's fibres (partition chromatography).`,
           t`The mobile phase is a solvent in every case.`,
         ],
+        figure: stationary,
       },
       {
         title: "Running and viewing",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`In a column, components move down at different rates and form bands.`,
           t`Colourless spots: UV light, an iodine chamber, or a spraying reagent.`,
         ],
+        figure: viewing,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`Or place it in an iodine chamber.`,
       ],
       answer: t`UV light or iodine vapour`,
+      figure: hiddenSpots,
     },
+    figure: threeKinds,
     visualSpec: t`Compare a column, a TLC plate and a paper strip running the same mixture.`,
   },
   misconceptions: [

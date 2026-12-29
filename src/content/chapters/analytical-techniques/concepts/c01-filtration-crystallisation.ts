@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { filterIdea, filtration, crystallise, sandSalt } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`Simple filtration: a folded filter paper cone in a funnel, moistened to stick without air gaps.`,
           t`Suction filtration with a Büchner funnel is faster.`,
         ],
+        figure: filtration,
       },
       {
         title: "Crystallisation",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`Dissolve hot, filter while hot, cool slowly, filter off the crystals.`,
           t`**Fractional crystallisation** separates two solids of different solubility.`,
         ],
+        figure: crystallise,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`Filter: sand is the residue; evaporate the filtrate for salt.`,
       ],
       answer: t`Dissolve, filter, evaporate`,
+      figure: sandSalt,
     },
+    figure: filterIdea,
     visualSpec: t`Follow a dirty solid as it is dissolved, filtered hot and cooled into clean crystals.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chromaIdea, retention, halfRf } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`A larger $R_f$ means the substance moves further with the solvent.`,
           t`Under the same conditions a substance has a fixed $R_f$, which helps identify it.`,
         ],
+        figure: retention,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c04: Concept = {
         t`= 0.5.`,
       ],
       answer: t`0.5`,
+      figure: halfRf,
     },
+    figure: chromaIdea,
     visualSpec: t`Run a mixture up a strip and measure each spot's distance against the solvent front.`,
   },
   misconceptions: [
