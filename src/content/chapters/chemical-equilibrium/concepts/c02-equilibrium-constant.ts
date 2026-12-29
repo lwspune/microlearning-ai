@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kcIdea, kcFormula, kcTurn, kcNo2 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`$K_c = \dfrac{[\ce{C}]^c[\ce{D}]^d}{[\ce{A}]^a[\ce{B}]^b}$.`,
           t`$K_c = k_f / k_r$.`,
         ],
+        figure: kcFormula,
       },
       {
         title: "Manipulating K",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`Reversing the equation: $K' = 1/K$.`,
           t`Multiplying the equation by $n$: $K' = K^n$.`,
         ],
+        figure: kcTurn,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`Raise $[\ce{NO2}]$ to the power 2.`,
       ],
       answer: t`$K_c = \dfrac{[\ce{NO2}]^2}{[\ce{N2O4}]}$`,
+      figure: kcNo2,
     },
+    figure: kcIdea,
     visualSpec: t`Mix different starting amounts and watch each run settle to the same value of $K_c$.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kSize, kScale, quotient, q20 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`In between: appreciable amounts of both.`,
           t`$K = k_f / k_r$.`,
         ],
+        figure: kScale,
       },
       {
         title: "Reaction quotient",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`$Q$: K's expression with current concentrations.`,
           t`$Q < K$: goes forward; $Q > K$: goes backward; $Q = K$: at equilibrium.`,
         ],
+        figure: quotient,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`More products must form: forward.`,
       ],
       answer: t`Forward`,
+      figure: q20,
     },
+    figure: kSize,
     visualSpec: t`Place $Q$ on a number line beside K and see which way the mixture must move.`,
   },
   misconceptions: [

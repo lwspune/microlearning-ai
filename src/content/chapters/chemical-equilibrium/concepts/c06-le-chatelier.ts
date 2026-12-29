@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { leChatelier, fourChanges, heatN2o4 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Temperature: heating favours the endothermic direction and changes K.`,
           t`Catalyst: no shift; equilibrium is reached faster.`,
         ],
+        figure: fourChanges,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c06: Concept = {
         t`More $\ce{NO2}$: the gas darkens.`,
       ],
       answer: t`Shifts right`,
+      figure: heatN2o4,
     },
+    figure: leChatelier,
     visualSpec: t`Push on an equilibrium in different ways and watch it lean back.`,
   },
   misconceptions: [

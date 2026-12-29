@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { balanceRates, constantNotEqual, equilibriumKinds, n2o4Flask } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Concentrations stay constant, but are not usually equal.`,
           t`It is reached only in a closed system, from either direction.`,
         ],
+        figure: constantNotEqual,
       },
       {
         title: "Examples",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`Physical: $\ce{H2O(l) <=> H2O(g)}$ in a sealed flask.`,
           t`Chemical: $\ce{H2 + I2 <=> 2HI}$; ionic: $\ce{H2O <=> H+ + OH-}$.`,
         ],
+        figure: equilibriumKinds,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`Their rates are equal, so amounts stay constant.`,
       ],
       answer: t`No: they continue at equal rates`,
+      figure: n2o4Flask,
     },
+    figure: balanceRates,
     visualSpec: t`Plot forward and backward rates against time and watch them meet.`,
   },
   misconceptions: [

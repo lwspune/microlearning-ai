@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kpIdea, deltaN, pcl5Moles } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`$\Delta n = 0$: $K_p = K_c$ ($\ce{H2 + I2 <=> 2HI}$).`,
           t`$\ce{N2 + 3H2 <=> 2NH3}$: $\Delta n = -2$, $K_p = K_c(RT)^{-2}$.`,
         ],
+        figure: deltaN,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c03: Concept = {
         t`$K_p = K_c(RT)$.`,
       ],
       answer: t`$K_p = K_cRT$`,
+      figure: pcl5Moles,
     },
+    figure: kpIdea,
     visualSpec: t`Count gas molecules on each side of an equation to find the power of $RT$.`,
   },
   misconceptions: [

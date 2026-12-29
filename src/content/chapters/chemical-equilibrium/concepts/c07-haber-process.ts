@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { haberIdea, haberPlant, haberK, squeezeHaber } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`Catalyst: iron, with $\ce{K2O}$ and Mo as promoters.`,
           t`Ammonia is liquefied and removed, shifting the equilibrium right.`,
         ],
+        figure: haberPlant,
       },
       {
         title: "K and temperature",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`For an exothermic reaction, raising temperature lowers K.`,
           t`Unreacted $\ce{N2}$ and $\ce{H2}$ are recycled.`,
         ],
+        figure: haberK,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`Higher pressure favours fewer moles: right.`,
       ],
       answer: t`It shifts the equilibrium toward ammonia`,
+      figure: squeezeHaber,
     },
+    figure: haberIdea,
     visualSpec: t`Adjust pressure and temperature on a Haber plant and compare yield with rate.`,
   },
   misconceptions: [

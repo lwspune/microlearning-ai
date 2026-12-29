@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phaseIdea, limeK, silverShift, waterGas } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`$\ce{2NaHCO3(s)}$ $\ce{<=> Na2CO3(s) + CO2(g) + H2O(g)}$: $K_c = [\ce{CO2}][\ce{H2O}]$.`,
           t`Its unit is $\mathrm{mol^2\,dm^{-6}}$.`,
         ],
+        figure: limeK,
       },
       {
         title: "Shifting",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`Adding an ion common to a solid's equilibrium shifts it back to the solid.`,
           t`$\ce{AgCl(s) <=> Ag+ + Cl-}$: adding $\ce{Cl-}$ precipitates more AgCl.`,
         ],
+        figure: silverShift,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`Products over the remaining reactant.`,
       ],
       answer: t`$K_c = \dfrac{[\ce{CO}][\ce{H2}]}{[\ce{H2O}]}$`,
+      figure: waterGas,
     },
+    figure: phaseIdea,
     visualSpec: t`Add more solid to a heterogeneous equilibrium and see the gas pressure stay put.`,
   },
   misconceptions: [
