@@ -185,6 +185,10 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
       `chapters/chemical-bonding/figures.ts`. On a phone the worked example
       shows its answer above the figure: keep that figure about 5 units tall
       (6 at most, under a short question) so it is not cut off.
+    - **Everyday pieces** ([figures/draw.ts](../figures/draw.ts)): `fig`, boxes in a `flow`, `bars`, `table`, `plot`.
+      Organic molecules and reactions ([figures/organic.ts](../figures/organic.ts)): `mol("CH₃-CO-OH")`, `rxn`, `benzene`,
+      `tetra`. Every carbon drawn with its bonds shows four; resonance takes one two-headed arrow, equilibrium two arrows;
+      a hydrogen bond ends on the atom with the lone pair.
     (Added 2026-10-21: equal scales had flattened Std X charts and hidden their
     numbers.)
 

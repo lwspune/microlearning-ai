@@ -525,9 +525,16 @@ keyboard as well as by drag; alt text as now.
 
 ## Backfill ledger: figures in physics, chemistry and maths (logged 2026-12-29)
 Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
-need none). Pilot: Chemical Bonding (8 concepts, 31 figures, branch `chemical-bonding-figures`), approved
-and merged 2026-12-29. Next, each wave on the owner's go-ahead: chemistry structure, organic, physical, inorganic; physics; maths' real misses (3D
-Geometry, Sphere).
+need none). Owner, 2026-12-29: do all of PCM, wave by wave, without a stop per wave. Done: the pilot (Chemical
+Bonding, 8 concepts); waves 1 and 2 (atomic structure, periodic table, states of matter, solid state, nuclear, and
+all of organic with biomolecules and polymers: 103 concepts), drawn from the lesson text, not checked against
+textbook pages. Left: 3 physical chemistry; 4 inorganic, analytical, everyday; 5 electricity and magnetism;
+6 waves, optics, modern; 7 mechanics and heat; 8 maths' real misses (3D Geometry, Sphere and a few more).
+
+**Worked examples on phones do not follow the newest step (found 2026-12-30, needs the owner's OK).** `LessonStage.tsx`
+scrolls the newest point and its figure into view on points slides only (`ul[aria-live]`). A worked example's steps are
+an `ol`, so on a phone a long one leaves the newest step or the figure below the fold until the learner scrolls (up to
+about 300 px, every subject with worked figures). Fix: let the same effect follow the last step of a worked slide.
 
 **A single star is eaten as italics (found 2026-12-29).** Chemical Bonding C08's five bare `π*` are fixed (`$\pi^*$`)
 and `validate.ts` now refuses a star with no partner. Left for the owner's OK, listed in `LONE_STAR_KNOWN`: HTML C02's
