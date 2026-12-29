@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { decayIdea, alphaDecay, betaDecay, neutrino, gammaDecay, qValue, decayWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c08: Concept = {
           t`It happens in heavy nuclei, where the repulsion of many protons is too strong for the nuclear force.`,
           t`Example: $^{228}_{90}\mathrm{Th} \rightarrow {}^{224}_{88}\mathrm{Ra} + \alpha$.`,
         ],
+        figure: alphaDecay,
       },
       {
         title: "Beta minus and beta plus",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`So $^A_Z\mathrm{X} \rightarrow {}^A_{Z-1}\mathrm{Y} + e^+ + \nu$: $A$ stays the same, $Z$ falls by 1.`,
           t`The electron or positron is made in the nucleus at the moment of decay; it is not an orbital electron.`,
         ],
+        figure: betaDecay,
       },
       {
         title: "Why the neutrino is needed",
@@ -46,6 +49,7 @@ export const c08: Concept = {
           t`So a third particle must share the energy: the neutrino (or antineutrino), with no charge and almost no mass.`,
           t`The beta particle has its largest energy, $Q$, when the neutrino gets almost none.`,
         ],
+        figure: neutrino,
       },
       {
         title: "Gamma decay",
@@ -55,6 +59,7 @@ export const c08: Concept = {
           t`Neither $A$ nor $Z$ changes; only the energy of the nucleus falls.`,
           t`The gamma photon's energy $h\nu$ is the difference between the two nuclear energy levels.`,
         ],
+        figure: gammaDecay,
       },
       {
         title: "Energy released, Q",
@@ -66,6 +71,7 @@ export const c08: Concept = {
           t`$\beta^+$: $Q$ $= \left[m_X - m_Y - 2m_e\right]c^2$; the parent has one electron more, and a positron is made.`,
           t`A decay can happen on its own only when $Q$ is positive.`,
         ],
+        figure: qValue,
       },
     ],
     worked: {
@@ -77,7 +83,9 @@ export const c08: Concept = {
         t`$Q$ $= 0.00103 \times 931.5 \approx 0.96\ \mathrm{MeV}$.`,
       ],
       answer: t`$0.96\ \mathrm{MeV}$`,
+      figure: decayWorked,
     },
+    figure: decayIdea,
     visualSpec: t`Place a nucleus on a chart of neutron number against proton number and watch each decay move it: alpha two steps down each way, beta one step across.`,
   },
   misconceptions: [

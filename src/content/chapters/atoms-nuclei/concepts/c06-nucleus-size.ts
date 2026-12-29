@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nucleusIdea, constituents, nuclearSize, nucleusWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Masses are measured in **atomic mass units**: $1\ \mathrm{u}$ $= 1.66 \times 10^{-27}\ \mathrm{kg}$, one-twelfth of a $^{12}\mathrm{C}$ atom.`,
           t`An element's atomic mass is the abundance-weighted mean of its isotopes' masses.`,
         ],
+        figure: constituents,
       },
       {
         title: "Size and density",
@@ -34,6 +36,7 @@ export const c06: Concept = {
           t`Density $\rho$ $= \dfrac{m}{\frac{4}{3}\pi R^3}$: the $A$ cancels, so all nuclei have about the same density.`,
           t`Nucleons are held together by the **nuclear force**: strong, short-ranged, and the same between any two nucleons.`,
         ],
+        figure: nuclearSize,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c06: Concept = {
         t`$R = 6\ \mathrm{fm}$.`,
       ],
       answer: t`$73$ neutrons; $6\ \mathrm{fm}$`,
+      figure: nucleusWorked,
     },
+    figure: nucleusIdea,
     visualSpec: t`Add nucleons one at a time and watch the nucleus grow in volume, its radius creeping up only as the cube root.`,
   },
   misconceptions: [

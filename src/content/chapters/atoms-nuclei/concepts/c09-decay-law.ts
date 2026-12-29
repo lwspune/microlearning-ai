@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { decayLawIdea, decayRate, decayCurve, activity, sampleNuclei, twoActivities, decayLawWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c09: Concept = {
           t`So $-\dfrac{dN}{dt} = \lambda N$; the minus sign shows that $N$ falls.`,
           t`The rate does not depend on temperature, pressure or the chemical state of the element.`,
         ],
+        figure: decayRate,
       },
       {
         title: "Integrating the law",
@@ -35,6 +37,7 @@ export const c09: Concept = {
           t`The graph of $N$ against $t$ starts at $N_0$ and falls ever more slowly towards zero.`,
           t`$e^{-\lambda t}$ is the fraction left; $1 - e^{-\lambda t}$ is the fraction that has decayed.`,
         ],
+        figure: decayCurve,
       },
       {
         title: "Activity and its units",
@@ -44,6 +47,7 @@ export const c09: Concept = {
           t`Its SI unit is the **becquerel**: $1\ \mathrm{Bq}$ is one decay per second.`,
           t`The older unit is the **curie**: $1\ \mathrm{Ci}$ $= 3.7 \times 10^{10}\ \mathrm{Bq}$, about the activity of $1\ \mathrm{g}$ of radium.`,
         ],
+        figure: activity,
       },
       {
         title: "Nuclei in a sample",
@@ -52,6 +56,7 @@ export const c09: Concept = {
           t`Take $m$ in g with $M$ in g/mol, and $N_A$ $= 6.02 \times 10^{23}\ \mathrm{mol^{-1}}$.`,
           t`Then $A = \lambda N$; with $\lambda$ in $\mathrm{s^{-1}}$, $A$ comes out in Bq.`,
         ],
+        figure: sampleNuclei,
       },
       {
         title: "Decay constant from two activities",
@@ -60,6 +65,7 @@ export const c09: Concept = {
           t`$\dfrac{A_1}{A_2}$ $= e^{\lambda\left(t_2 - t_1\right)}$, so $\lambda$ $= \dfrac{\ln\left(A_1/A_2\right)}{t_2 - t_1}$.`,
           t`$\lambda$ comes out per unit of the time used: per hour if $t$ is in hours.`,
         ],
+        figure: twoActivities,
       },
     ],
     worked: {
@@ -71,7 +77,9 @@ export const c09: Concept = {
         t`$N_0 = \dfrac{A_0}{\lambda}$ $= \dfrac{2.52 \times 10^{10}}{0.0462}$ $\approx 5.45 \times 10^{11}$.`,
       ],
       answer: t`$\lambda \approx 0.0462$ per hour; $N_0 \approx 5.45 \times 10^{11}$`,
+      figure: decayLawWorked,
     },
+    figure: decayLawIdea,
     visualSpec: t`Watch a grid of nuclei where each one flips with the same chance every tick, while a graph of the number left traces out $N_0e^{-\lambda t}$.`,
   },
   misconceptions: [
