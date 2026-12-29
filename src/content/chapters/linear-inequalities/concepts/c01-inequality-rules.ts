@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { turnIdea, simpleFig, kindsFig, emptyWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -59,6 +60,7 @@ export const c01: Concept = {
           t`Check a value: $x = 0$ gives $-5 < 7$, which is true.`,
           t`Check the end: $x = 4$ gives $23 < 23$, which is false, so $4$ is left out.`,
         ],
+        figure: simpleFig,
       },
       {
         title: "The answer depends on x",
@@ -70,6 +72,7 @@ export const c01: Concept = {
           t`Don't round $\frac{13}{3}$ to $4$ and stop: $x = 4$ works, since $12 < 13$.`,
           t`For real $x$, a strict sign gives a round bracket and a slack one a square bracket: $x \le 4$ is $(-\infty, 4]$.`,
         ],
+        figure: kindsFig,
       },
     ],
     worked: {
@@ -81,7 +84,9 @@ export const c01: Concept = {
         t`Check one: $x = 1$ gives $-12 > 30$, which is false.`,
       ],
       answer: t`No natural number works: the solution set is the empty set $\emptyset$.`,
+      figure: emptyWorked,
     },
+    figure: turnIdea,
     visualSpec: t`Drag a multiplier from positive to negative and watch the points $2$ and $5$ swap order on a number line.`,
   },
   misconceptions: [

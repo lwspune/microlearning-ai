@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { trapIdea, partsFig, bothFig, sixWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c04: Concept = {
           t`An **interval** writes this range: a square bracket for an end that is included, a round one for an end that is not.`,
           t`So $-1 \le x < 2$ is $x \in [-1, 2)$: $-1$ is in, $2$ is not.`,
         ],
+        figure: partsFig,
       },
       {
         title: "Dividing by a negative number",
@@ -38,6 +40,7 @@ export const c04: Concept = {
           t`Each sign stays with its own number: the strict sign was at $6$, so it is at $-3$ now.`,
           t`So $x \in (-3, 2]$; check: $x = 2$ gives $-2x = -4$, which is allowed.`,
         ],
+        figure: bothFig,
       },
       {
         title: "Fractions in the middle",
@@ -59,7 +62,9 @@ export const c04: Concept = {
         t`Smaller number on the left, each sign kept with its number: $-2 \le x < 6$.`,
       ],
       answer: t`$x \in [-2, 6)$`,
+      figure: sixWorked,
     },
+    figure: trapIdea,
     visualSpec: t`Drag a number across the middle of $a \le px + q < b$ and watch the interval for $x$ flip when $p$ goes negative.`,
   },
   misconceptions: [
