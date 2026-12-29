@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halfIdea, gapFig, zoomFig, thirdWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c03: Concept = {
           t`$\frac{1}{5} + \frac{3}{20}$ $= \frac{4}{20} + \frac{3}{20}$ $= \frac{7}{20}$, the same as the average.`,
           t`So halfway is $\frac{7}{20}$, not $\frac{3}{20}$.`,
         ],
+        figure: gapFig,
       },
       {
         title: "More decimal places",
@@ -50,6 +52,7 @@ export const c03: Concept = {
           t`Each new place gives more, like $1.615$ between $1.61$ and $1.62$.`,
           t`The places never run out, so **infinitely many** rational numbers lie between $1.6$ and $1.7$.`,
         ],
+        figure: zoomFig,
       },
       {
         title: "Negative numbers",
@@ -71,7 +74,9 @@ export const c03: Concept = {
         t`So $\frac{9}{24}$, $\frac{10}{24}$ and $\frac{11}{24}$ lie between them, and $\frac{10}{24} = \frac{5}{12}$ is the average.`,
       ],
       answer: t`$\frac{3}{8}$, $\frac{5}{12}$ and $\frac{11}{24}$ (and infinitely many more).`,
+      figure: thirdWorked,
     },
+    figure: halfIdea,
     visualSpec: t`Drag two points on a number line; each tap drops their average between them, again and again, and zooming in always shows room for more.`,
   },
   misconceptions: [
