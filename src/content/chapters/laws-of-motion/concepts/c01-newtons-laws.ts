@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { newtonIdea, firstLaw, secondLaw, thirdLaw, atwoodFig, inertialFig, atwoodWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c01: Concept = {
           t`Moving bodies stop in daily life because friction and air resistance oppose them (Galileo, correcting **Aristotle's fallacy**).`,
           t`So the law defines force: whatever changes a body's state of motion.`,
         ],
+        figure: firstLaw,
       },
       {
         title: "Second law: force and momentum",
@@ -38,6 +40,7 @@ export const c01: Concept = {
           t`A jet throws out mass at a rate $\dfrac{dm}{dt}$ with speed $v$, so the force on it is $F = \dfrac{dm}{dt}v$.`,
           t`For water from a bore of area $A$, $\dfrac{dm}{dt} = \rho Av$, so $F = \rho Av^2$.`,
         ],
+        figure: secondLaw,
       },
       {
         title: "Third law: action and reaction",
@@ -48,6 +51,7 @@ export const c01: Concept = {
           t`The Earth pulls a book down; the reaction is the book pulling the Earth up.`,
           t`The table's push on the book is a different force; it balances the weight only because the book is at rest.`,
         ],
+        figure: thirdLaw,
       },
       {
         title: "Strings and connected bodies",
@@ -59,6 +63,7 @@ export const c01: Concept = {
           t`So $a$ $= \dfrac{(m_2 - m_1)g}{m_1 + m_2}$ and $T = \dfrac{2m_1m_2g}{m_1 + m_2}$.`,
           t`$T$ lies between the two weights: it is not the weight of either mass.`,
         ],
+        figure: atwoodFig,
       },
       {
         title: "Inertial frames",
@@ -70,6 +75,7 @@ export const c01: Concept = {
           t`Lift accelerating up: $N = m(g + a)$; accelerating down: $N = m(g - a)$.`,
           t`The direction of the acceleration counts, not the direction of motion.`,
         ],
+        figure: inertialFig,
       },
     ],
     worked: {
@@ -81,7 +87,9 @@ export const c01: Concept = {
         t`For the $4\ \mathrm{kg}$ mass: $T - 4g = 4a$, so $T = 4(9.8 + 1.96)$ $\approx 47.0\ \mathrm{N}$.`,
       ],
       answer: t`$a = 1.96\ \mathrm{m/s^2}$; $T \approx 47.0\ \mathrm{N}$`,
+      figure: atwoodWorked,
     },
+    figure: newtonIdea,
     visualSpec: t`Set two masses on an Atwood machine and watch the acceleration and the tension change; set the lift's acceleration and watch the scale reading.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { workIdea, constantWork, variableWork, energyTheorem, energyPower, frictionWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c03: Concept = {
           t`$\theta < 90^\circ$: positive work; $\theta = 90^\circ$: zero work; $\theta > 90^\circ$: negative work.`,
           t`This formula needs a force that stays constant over the whole displacement.`,
         ],
+        figure: constantWork,
       },
       {
         title: "Work by a variable force",
@@ -38,6 +40,7 @@ export const c03: Concept = {
           t`A force that changes linearly gives a trapezium: $W$ $= \dfrac{F_1 + F_2}{2}(x_2 - x_1)$.`,
           t`Positions in cm must be changed to m before they go into a formula in SI units.`,
         ],
+        figure: variableWork,
       },
       {
         title: "The work-energy theorem",
@@ -48,6 +51,7 @@ export const c03: Concept = {
           t`From $v^2 = u^2 + 2as$ and $F = ma$: $Fs$ $= \dfrac{1}{2}mv^2 - \dfrac{1}{2}mu^2$.`,
           t`Friction does negative work, so it takes kinetic energy away as heat.`,
         ],
+        figure: energyTheorem,
       },
       {
         title: "Energy and power",
@@ -58,6 +62,7 @@ export const c03: Concept = {
           t`Instantaneous power is $P = \dfrac{dW}{dt}$ $= \vec{F} \cdot \vec{v}$.`,
           t`A constant force $F$ on a mass $m$ from rest gives $v = \dfrac{Ft}{m}$, so $P = \dfrac{F^2t}{m}$ grows with $t$.`,
         ],
+        figure: energyPower,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c03: Concept = {
         t`$f = \dfrac{72}{9}$ $= 8\ \mathrm{N}$.`,
       ],
       answer: t`$W = -72\ \mathrm{J}$; $f = 8\ \mathrm{N}$`,
+      figure: frictionWorked,
     },
+    figure: workIdea,
     visualSpec: t`Drag the end of a force-displacement graph and watch the shaded area, the work, fill in as the body moves.`,
   },
   misconceptions: [

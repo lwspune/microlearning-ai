@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { forceIdea, fourForces, gravityWeight, normalTension, frictionFig, pseudoFig, panWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c02: Concept = {
           t`**Weak nuclear force:** acts in radioactive decay, range about $10^{-16}\ \mathrm{m}$.`,
           t`Daily life is ruled by the EM force: tension, normal force, friction, air resistance and upthrust are all EM.`,
         ],
+        figure: fourForces,
       },
       {
         title: "Gravitation and weight",
@@ -38,6 +40,7 @@ export const c02: Concept = {
           t`Halving $r$ makes the pull four times larger, since $F \propto \dfrac{1}{r^2}$.`,
           t`Between two masses there is a **neutral point** where their pulls on a third body cancel.`,
         ],
+        figure: gravityWeight,
       },
       {
         title: "Normal force and tension",
@@ -49,6 +52,7 @@ export const c02: Concept = {
           t`**Tension** $T$ is the pull of a taut string, along the string, away from the body.`,
           t`A spring stretched or squeezed by $x$ pushes back with $F = -kx$, where $k$ is its **force constant**.`,
         ],
+        figure: normalTension,
       },
       {
         title: "Friction",
@@ -59,6 +63,7 @@ export const c02: Concept = {
           t`Once the body slides, **kinetic friction** $f_k = \mu_kN$ acts, with $\mu_k < \mu_s$.`,
           t`Friction is a **non-conservative** force: the work done against it is lost as heat.`,
         ],
+        figure: frictionFig,
       },
       {
         title: "Pseudo forces",
@@ -69,6 +74,7 @@ export const c02: Concept = {
           t`A bob in a car speeding up swings back until $\tan\theta = \dfrac{a}{g}$.`,
           t`A pseudo force has no reaction, but its effects are measurable, for example on a scale.`,
         ],
+        figure: pseudoFig,
       },
     ],
     worked: {
@@ -81,7 +87,9 @@ export const c02: Concept = {
         t`So at least $15$ and at most $21$ weights. Between these, friction self-adjusts to the difference.`,
       ],
       answer: t`At least $15$, at most $21$`,
+      figure: panWorked,
     },
+    figure: forceIdea,
     visualSpec: t`Push a block with a slider and watch static friction grow to match the push until it reaches its maximum and the block slides.`,
   },
   misconceptions: [

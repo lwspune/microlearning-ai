@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { torqueIdea, momentFig, coupleFig, equilibriumFig, gravityCentre, plankWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`$r\sin\theta$ is the perpendicular distance of the force's line of action from O, so $\tau = F \times$ (perpendicular distance).`,
           t`Its unit is $\mathrm{N\,m}$; a force whose line passes through O has no moment about O.`,
         ],
+        figure: momentFig,
       },
       {
         title: "Couples",
@@ -37,6 +39,7 @@ export const c07: Concept = {
           t`This is the same about every point: any distance to the axis cancels between the two forces.`,
           t`Turning a tap or a steering wheel applies a couple.`,
         ],
+        figure: coupleFig,
       },
       {
         title: "Mechanical equilibrium",
@@ -47,6 +50,7 @@ export const c07: Concept = {
           t`Take moments about a point that unknown forces pass through: their moments vanish.`,
           t`A uniform body's weight acts at its middle; never leave it out.`,
         ],
+        figure: equilibriumFig,
       },
       {
         title: "Centre of gravity",
@@ -57,6 +61,7 @@ export const c07: Concept = {
           t`A body balances on a pivot when its centre of gravity is directly above or below the pivot.`,
           t`A supported body topples when its weight's moment about the edge support can no longer be balanced.`,
         ],
+        figure: gravityCentre,
       },
     ],
     worked: {
@@ -68,7 +73,9 @@ export const c07: Concept = {
         t`Cable 2 holds while $500 + 200x \le 600$, that is $x \le 0.5\ \mathrm{m}$.`,
       ],
       answer: t`$0.5\ \mathrm{m}$ either way from the centre`,
+      figure: plankWorked,
     },
+    figure: torqueIdea,
     visualSpec: t`Drag a person along a plank resting on two supports and watch the support forces change until one reaches zero and the plank tips.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { centreIdea, cmParticles, cmExtended, cmHole, cmMotion, cmWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c06: Concept = {
           t`For two masses it lies on the line joining them, nearer the heavier one.`,
           t`Its position in the body does not depend on where we put the origin.`,
         ],
+        figure: cmParticles,
       },
       {
         title: "Extended bodies",
@@ -37,6 +39,7 @@ export const c06: Concept = {
           t`For uniform sheets, mass is proportional to area; for uniform solids, to volume.`,
           t`So a disc's mass goes as $r^2$, a solid sphere's or cube's as (size)$^3$.`,
         ],
+        figure: cmExtended,
       },
       {
         title: "Bodies with a hole",
@@ -46,6 +49,7 @@ export const c06: Concept = {
           t`Full body $M$ with centre at O, removed mass $m$ at distance $d$: $x_{cm} = \dfrac{-md}{M - m}$.`,
           t`The minus sign puts the centre of mass on the side away from the hole.`,
         ],
+        figure: cmHole,
       },
       {
         title: "Motion of the centre of mass",
@@ -55,6 +59,7 @@ export const c06: Concept = {
           t`With no external force, the centre of mass moves with constant velocity.`,
           t`A shell that bursts in flight: its pieces' centre of mass follows the original parabola.`,
         ],
+        figure: cmMotion,
       },
     ],
     worked: {
@@ -65,7 +70,9 @@ export const c06: Concept = {
         t`$y_{cm}$ $= \dfrac{1(0) + 2(0) + 3(3)}{6}$ $= \dfrac{9}{6} = 1.5\ \mathrm{m}$.`,
       ],
       answer: t`$(1.33\ \mathrm{m}, 1.5\ \mathrm{m})$`,
+      figure: cmWorked,
     },
+    figure: centreIdea,
     visualSpec: t`Drag masses along a rod and watch the centre of mass slide towards the heavier ones.`,
   },
   misconceptions: [
