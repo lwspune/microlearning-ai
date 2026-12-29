@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { insideIdea, partFig, chooseFig, mapWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -38,6 +39,7 @@ export const c03: Concept = {
           t`One missing element is enough to break it: $\{2, 5\} \not\subseteq \{1, 2, 3, 4\}$, as $5$ is not there.`,
           t`The direction matters: $\{1, 2, 3, 4\} \not\subseteq \{2, 4\}$, as $1$ is not in $\{2, 4\}$.`,
         ],
+        figure: partFig,
       },
       {
         title: "Two subsets of every set",
@@ -59,6 +61,7 @@ export const c03: Concept = {
           t`So the subsets of $\{p, q\}$ are $\varnothing$, $\{p\}$, $\{q\}$ and $\{p, q\}$.`,
           t`A subset is a set, so write $\{p\}$ in braces, not just $p$.`,
         ],
+        figure: chooseFig,
       },
     ],
     worked: {
@@ -70,7 +73,9 @@ export const c03: Concept = {
         t`The direction matters: $H \not\subseteq P$, as many residents of Maharashtra live outside Pune.`,
       ],
       answer: t`$P \subseteq H$, $P \subseteq B$, $H \subseteq B$, $I \subseteq M$, $I \subseteq B$ and $M \subseteq B$.`,
+      figure: mapWorked,
     },
+    figure: insideIdea,
     visualSpec: t`Elements can be dragged in and out of two sets $A$ and $B$; the screen says whether $A \subseteq B$, $B \subseteq A$ and $A = B$, and lights up any element of $A$ missing from $B$.`,
   },
   misconceptions: [
