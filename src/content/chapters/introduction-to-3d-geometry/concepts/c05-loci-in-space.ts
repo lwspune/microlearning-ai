@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { locusIdea, equidistFig, equalExample, sumSquares, sumDistances, locusWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c05: Concept = {
           t`The $x^2$, $y^2$ and $z^2$ terms appear on both sides and cancel.`,
           t`What is left has only first powers of $x$, $y$, $z$: the set is a plane.`,
         ],
+        figure: equidistFig,
       },
       {
         title: "Example: equal distances",
@@ -39,6 +41,7 @@ export const c05: Concept = {
           t`Left: $-2x + 1 - 6z + 9$ $= -6x + 9 + 2z + 1$.`,
           t`So $4x - 8z = 0$, that is, $x - 2z = 0$.`,
         ],
+        figure: equalExample,
       },
       {
         title: "A sum of squared distances",
@@ -50,6 +53,7 @@ export const c05: Concept = {
           t`$PA^2 = x^2 - 2x + 1 + y^2 + z^2$ and $PB^2 = x^2 + 2x + 1 + y^2 + z^2$.`,
           t`Adding: $2(x^2 + y^2 + z^2) + 2 = 10$, so $x^2 + y^2 + z^2 = 4$.`,
         ],
+        figure: sumSquares,
       },
       {
         title: "A sum of two distances",
@@ -61,6 +65,7 @@ export const c05: Concept = {
           t`Isolate $PB$ again and square both sides a second time.`,
           t`Only after the second squaring is the equation free of roots.`,
         ],
+        figure: sumDistances,
       },
     ],
     worked: {
@@ -73,7 +78,9 @@ export const c05: Concept = {
         t`The $150y$ terms cancel, and $25y^2 - 9y^2 = 16y^2$: $25x^2 + 16y^2 + 25z^2 = 400$.`,
       ],
       answer: t`$25x^2 + 16y^2 + 25z^2 = 400$.`,
+      figure: locusWorked,
     },
+    figure: locusIdea,
     visualSpec: t`Drag two points $A$ and $B$ and a slider for $PA + PB$, and watch the set of points $P$ redraw as the equation changes.`,
   },
   misconceptions: [

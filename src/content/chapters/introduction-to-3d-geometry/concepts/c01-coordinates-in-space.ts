@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { axesIdea, planesFig, coordsFig, onAxesFig, feetFig, octantsFig, feetWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c01: Concept = {
           t`In the same way, the YZ-plane is $x = 0$ and the ZX-plane is $y = 0$.`,
           t`So a plane is named by the two axes in it, and its missing letter is the coordinate that is $0$.`,
         ],
+        figure: planesFig,
       },
       {
         title: "Coordinates of a point",
@@ -40,6 +42,7 @@ export const c01: Concept = {
           t`A distance is never negative: $(-5, 1, 2)$ is $5$ units from the YZ-plane, on the side of $OX'$.`,
           t`So the distances from the three planes and their sides fix the point.`,
         ],
+        figure: coordsFig,
       },
       {
         title: "Points on the axes and planes",
@@ -51,6 +54,7 @@ export const c01: Concept = {
           t`So a point on a coordinate plane has one zero coordinate.`,
           t`In space, $y = 0$ alone gives the whole ZX-plane; the $x$-axis needs $y = 0$ and $z = 0$.`,
         ],
+        figure: onAxesFig,
       },
       {
         title: "Feet of perpendiculars",
@@ -62,6 +66,7 @@ export const c01: Concept = {
           t`The foot on the $x$-axis keeps only $x$: it is $(x, 0, 0)$, and so on for the other axes.`,
           t`A foot sets coordinates to $0$; it never changes a sign.`,
         ],
+        figure: feetFig,
       },
       {
         title: "The eight octants",
@@ -73,6 +78,7 @@ export const c01: Concept = {
           t`I to IV follow the quadrants of the XY-plane anticlockwise; V to VIII lie directly below I to IV.`,
           t`Example: $(-1, -6, -2)$ has signs $(-,-,-)$, so it lies in octant VII.`,
         ],
+        figure: octantsFig,
       },
     ],
     worked: {
@@ -84,7 +90,9 @@ export const c01: Concept = {
         t`The signs of $P$ are $(-, +, -)$, so $P$ lies in octant VI.`,
       ],
       answer: t`The feet are $(-6, 0, -3)$ and $(-6, 0, 0)$; $P$ is $3$ units from the XY-plane, in octant VI.`,
+      figure: feetWorked,
     },
+    figure: axesIdea,
     visualSpec: t`Drag a point inside a 3D frame of axes and watch its feet on the three planes and its octant's signs update.`,
   },
   misconceptions: [
