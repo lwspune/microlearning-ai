@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { separateIdea, constantFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -49,6 +50,7 @@ export const c04: Concept = {
           t`Safest route: find $c$ from the condition **before** you solve for $y$.`,
           t`Then put in the new value of $x$ and solve for $y$.`,
         ],
+        figure: constantFig,
       },
     ],
     worked: {
@@ -61,6 +63,7 @@ export const c04: Concept = {
       ],
       answer: t`$y = \frac{\pi}{3}$ when $x = \frac{\pi}{6}$.`,
     },
+    figure: separateIdea,
     visualSpec: t`Drag the condition point and watch which curve of the family $y = Ae^{\frac{x^2}{2}}$ passes through it.`,
   },
   misconceptions: [
