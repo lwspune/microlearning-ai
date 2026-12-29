@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fridgeIdea, fridgeCycle, copFig, fridgeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c12: Concept = {
           t`In the condenser, the coils outside, it rejects heat $Q_H = Q_C + W$ and liquefies.`,
           t`The expansion valve then lowers its pressure and temperature, ready to start again.`,
         ],
+        figure: fridgeCycle,
       },
       {
         title: "Coefficient of performance",
@@ -37,6 +39,7 @@ export const c12: Concept = {
           t`The COP can exceed 1: moving heat takes less work than making it.`,
           t`The smaller the temperature gap, the higher the COP.`,
         ],
+        figure: copFig,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c12: Concept = {
         t`$Q_H = 1000\ \mathrm{J}$ dumped into the kitchen.`,
       ],
       answer: t`$Q_C = 900\ \mathrm{J}$, $Q_H = 1000\ \mathrm{J}$`,
+      figure: fridgeWorked,
     },
+    figure: fridgeIdea,
     visualSpec: t`Follow the refrigerant round the loop, watching heat go in at the evaporator inside and out at the condenser behind, with the compressor's work added.`,
   },
   misconceptions: [

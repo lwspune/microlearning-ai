@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { internalIdea, internalFig, heatWork, oxygenWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`Each degree of freedom carries $\dfrac{1}{2}kT$: a monatomic molecule has 3, so $U = \dfrac{3}{2}kT$.`,
           t`A diatomic molecule also rotates, giving 5: $U = \dfrac{5}{2}kT$. For $n$ moles, replace $k$ by $nR$.`,
         ],
+        figure: internalFig,
       },
       {
         title: "Heat and work",
@@ -37,6 +39,7 @@ export const c02: Concept = {
           t`Heat taken in can raise $U$ without changing $T$: melting ice stays at $0^\circ\mathrm{C}$.`,
           t`There, the energy frees the molecules from the solid, raising their potential energy.`,
         ],
+        figure: heatWork,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c02: Concept = {
         t`$U \approx 12\,470\ \mathrm{J}$.`,
       ],
       answer: t`$U \approx 12\,470\ \mathrm{J}$`,
+      figure: oxygenWorked,
     },
+    figure: internalIdea,
     visualSpec: t`Heat a gas in a cylinder with the piston locked and watch its molecules speed up; then push the piston in instead and watch the same speed-up.`,
   },
   misconceptions: [

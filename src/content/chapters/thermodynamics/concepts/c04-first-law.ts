@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { firstIdea, firstLawT, signsFig, signsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`$W$ is the work done **by** the system; work done on it counts as negative.`,
           t`$\Delta U$ depends only on the first and last states, though $Q$ and $W$ depend on the path.`,
         ],
+        figure: firstLawT,
       },
       {
         title: "Using the signs",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`With no heat exchanged, $Q = 0$, so $\Delta U = -W$.`,
           t`Write each quantity with its sign first, then substitute.`,
         ],
+        figure: signsFig,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c04: Concept = {
         t`$\Delta U = -21\ \mathrm{kJ}$: the internal energy falls by $21\ \mathrm{kJ}$.`,
       ],
       answer: t`$\Delta U = -21\ \mathrm{kJ}$`,
+      figure: signsWorked,
     },
+    figure: firstIdea,
     visualSpec: t`Feed heat into a gas under a free piston and split it into two bars as it goes: one for the rise in internal energy, one for the work lifting the piston.`,
   },
   misconceptions: [
