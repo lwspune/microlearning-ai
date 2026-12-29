@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { normalIdea, paraNormal, ellipseNormal, normalWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c15: Concept = {
           t`It meets the parabola at $(am^2, -2am)$.`,
           t`This is a cubic in $m$, so at most three normals pass through a point.`,
         ],
+        figure: paraNormal,
       },
       {
         title: "Ellipse",
@@ -34,6 +36,7 @@ export const c15: Concept = {
           t`$\frac{a^2x}{x_1} - \frac{b^2y}{y_1} = a^2 - b^2$.`,
           t`It meets the x-axis at $x = \frac{(a^2 - b^2)x_1}{a^2}$.`,
         ],
+        figure: ellipseNormal,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c15: Concept = {
         t`$x + y = 3$`,
       ],
       answer: t`$x + y = 3$`,
+      figure: normalWorked,
     },
+    figure: normalIdea,
     visualSpec: t`Slide a point along a parabola and watch its tangent and normal turn together at right angles.`,
   },
   misconceptions: [
