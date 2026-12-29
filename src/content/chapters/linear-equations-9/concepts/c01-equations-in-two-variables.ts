@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { pairsIdea, meetFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -72,6 +73,7 @@ export const c01: Concept = {
           t`$(5, 3)$ satisfies both: $5 + 3 = 8$ and $5 - 3 = 2$.`,
           t`A pair that satisfies both equations is the **solution** of the simultaneous equations.`,
         ],
+        figure: meetFig,
       },
     ],
     worked: {
@@ -84,6 +86,7 @@ export const c01: Concept = {
       ],
       answer: t`$x + 3y = 15$; the solution is $(9, 2)$`,
     },
+    figure: pairsIdea,
     visualSpec: t`Drag a slider for x along a number line; the matching y for x + y = 10 appears beside it, and each (x, y) pair is listed as a solution.`,
   },
   misconceptions: [

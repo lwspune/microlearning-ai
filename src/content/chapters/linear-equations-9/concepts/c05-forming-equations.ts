@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { agesWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -78,6 +79,7 @@ export const c05: Concept = {
         t`Check: five years ago they were $35$ and $5$, and $35 = 7 \times 5$. True.`,
       ],
       answer: t`The son is $10$ years old (the father is $40$).`,
+      figure: agesWorked,
     },
     visualSpec: t`Drag sliders for x and y; each sentence of the story lights up when its equation holds, and both light up together only at the answer.`,
   },
