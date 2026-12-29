@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { torqueIdeaR, angularMomentumFig, torqueAlpha, torqueWork, wheelTorqueWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`Summing over the body: $L = \left(\sum mr^2\right)\omega = I\omega$.`,
           t`SI unit: kg m²/s; $\vec{L}$ points along the axis, like $\vec{\omega}$.`,
         ],
+        figure: angularMomentumFig,
       },
       {
         title: "Torque and angular acceleration",
@@ -37,6 +39,7 @@ export const c10: Concept = {
           t`If $\alpha = 0$, the net torque is zero, though the body may still be turning.`,
           t`Torque has the dimensions of energy, $[M^1L^2T^{-2}]$, but it is not an energy.`,
         ],
+        figure: torqueAlpha,
       },
       {
         title: "Work and power",
@@ -46,6 +49,7 @@ export const c10: Concept = {
           t`Use $\theta$ in radians: $N$ revolutions are $2\pi N$ rad.`,
           t`From rest, the work done becomes rotational K.E.: $\tau\theta = \dfrac{1}{2}I\omega^2$.`,
         ],
+        figure: torqueWork,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c10: Concept = {
         t`$\tau = 0.4\pi \approx 1.26\ \mathrm{N\,m}$.`,
       ],
       answer: t`$\tau \approx 1.26\ \mathrm{N\,m}$`,
+      figure: wheelTorqueWorked,
     },
+    figure: torqueIdeaR,
     visualSpec: t`Push on a door at different distances from its hinges and watch the torque, and how fast the door picks up angular momentum, change.`,
   },
   misconceptions: [

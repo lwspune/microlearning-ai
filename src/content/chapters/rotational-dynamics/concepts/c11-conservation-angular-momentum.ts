@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { conserveIdea, conservePrinciple, conserveUse, clayWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`$\vec{L}$ keeps its direction too: a spinning top or gyroscope holds its axis steady.`,
           t`For a system of bodies, the total angular momentum stays the same.`,
         ],
+        figure: conservePrinciple,
       },
       {
         title: "Using it",
@@ -36,6 +38,7 @@ export const c11: Concept = {
           t`A planet feels only the Sun's pull, along the line to the Sun, so no torque: its $L$ is conserved in any orbit.`,
           t`A diver tucks in to somersault faster, then stretches out to slow down before entering the water.`,
         ],
+        figure: conserveUse,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c11: Concept = {
         t`$n_2 \approx 41.5\ \mathrm{rpm}$.`,
       ],
       answer: t`$n_2 \approx 41.5\ \mathrm{rpm}$`,
+      figure: clayWorked,
     },
+    figure: conserveIdea,
     visualSpec: t`Pull a skater's arms in and out with a slider and watch $I$ and $\omega$ change while a bar for $I\omega$ stays the same height.`,
   },
   misconceptions: [

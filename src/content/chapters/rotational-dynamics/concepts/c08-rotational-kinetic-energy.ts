@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { spinEnergyIdea, spinEnergyFormula, spinEnergyUse, flywheelWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c08: Concept = {
           t`With $I = MK^2$, this is also $\dfrac{1}{2}MK^2\omega^2$.`,
           t`Like every energy, it is measured in joules.`,
         ],
+        figure: spinEnergyFormula,
       },
       {
         title: "Using it",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`$\omega_2^2 - \omega_1^2$ is not the same as $(\omega_2 - \omega_1)^2$.`,
           t`Translation and rotation match: $m$ with $I$, $v$ with $\omega$, $\dfrac{1}{2}mv^2$ with $\dfrac{1}{2}I\omega^2$.`,
         ],
+        figure: spinEnergyUse,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c08: Concept = {
         t`K.E. $\approx 1580\ \mathrm{J}$.`,
       ],
       answer: t`K.E. $\approx 1580\ \mathrm{J}$`,
+      figure: flywheelWorked,
     },
+    figure: spinEnergyIdea,
     visualSpec: t`Spin a flywheel with a slider and watch a bar for $\dfrac{1}{2}I\omega^2$ grow four times as fast as $\omega$ doubles.`,
   },
   misconceptions: [
