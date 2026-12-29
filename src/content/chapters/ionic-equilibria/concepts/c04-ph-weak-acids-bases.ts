@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { weakPhIdea, kaToPh, kbToPh, phToKa, ammoniaPh } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`If $\alpha$ or the percent dissociation is given, use $[\ce{H3O+}] = \alpha c$ directly.`,
           t`This holds while $\alpha$ is small, so that $1 - \alpha \approx 1$.`,
         ],
+        figure: kaToPh,
       },
       {
         title: "Weak bases",
@@ -34,6 +36,7 @@ export const c04: Concept = {
           t`Find the pOH from $[\ce{OH-}]$ first.`,
           t`Then $\mathrm{pH} = 14 - \mathrm{pOH}$.`,
         ],
+        figure: kbToPh,
       },
       {
         title: "Working back from pH",
@@ -43,6 +46,7 @@ export const c04: Concept = {
           t`And $K_a = \alpha^2 c$ $= \dfrac{[\ce{H3O+}]^2}{c}$.`,
           t`For a base, use $\mathrm{pOH} = 14 - \mathrm{pH}$ and $[\ce{OH-}]$ the same way.`,
         ],
+        figure: phToKa,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c04: Concept = {
         t`$\mathrm{pH} = 14 - 2.72 = 11.28$.`,
       ],
       answer: t`$\mathrm{pH} = 11.28$`,
+      figure: ammoniaPh,
     },
+    figure: weakPhIdea,
     visualSpec: t`Slide K_a and the concentration and watch the hydronium level and the pH meter follow.`,
   },
   misconceptions: [

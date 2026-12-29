@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hydrolysisIdea, acidicSalt, basicSalt, equalParents, formateSalt } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`$\ce{NH4+}$ does: $\ce{NH4+ + H2O}$ $\ce{<=> NH4OH + H+}$.`,
           t`The extra $\ce{H+}$ makes the solution acidic: its pH is below 7.`,
         ],
+        figure: acidicSalt,
       },
       {
         title: "Weak acid, strong base: basic",
@@ -35,6 +37,7 @@ export const c05: Concept = {
           t`$\ce{CH3COO-}$ does: $\ce{CH3COO- + H2O}$ $\ce{<=> CH3COOH + OH-}$.`,
           t`The extra $\ce{OH-}$ makes the solution basic: its pH is above 7.`,
         ],
+        figure: basicSalt,
       },
       {
         title: "Two strong or two weak",
@@ -44,6 +47,7 @@ export const c05: Concept = {
           t`If $K_a > K_b$ the solution is acidic; if $K_b > K_a$ it is basic.`,
           t`If $K_a = K_b$ the two effects cancel and the solution is neutral.`,
         ],
+        figure: equalParents,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c05: Concept = {
         t`The acid is the stronger parent, so the solution is slightly acidic.`,
       ],
       answer: t`Slightly acidic`,
+      figure: formateSalt,
     },
+    figure: hydrolysisIdea,
     visualSpec: t`Drop a salt into water, pick which ions react, and watch the litmus and pH meter respond.`,
   },
   misconceptions: [

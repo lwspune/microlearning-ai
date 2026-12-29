@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phIdea, phDefine, waterProduct, strongPh, bariumPh } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`For an antilog, make the decimal part positive: $-3.12 = -4 + 0.88$.`,
           t`So $10^{-3.12} = 10^{0.88} \times 10^{-4}$ $= 7.59 \times 10^{-4}$.`,
         ],
+        figure: phDefine,
       },
       {
         title: "Water's ionic product",
@@ -37,6 +39,7 @@ export const c03: Concept = {
           t`Taking $-\log_{10}$ of $K_w$ gives $\mathrm{pH} + \mathrm{pOH} = 14$.`,
           t`Acidic: pH below 7, $[\ce{H3O+}] > 10^{-7}$. Basic: pH above 7, $[\ce{H3O+}] < 10^{-7}$.`,
         ],
+        figure: waterProduct,
       },
       {
         title: "Strong acids and bases",
@@ -47,6 +50,7 @@ export const c03: Concept = {
           t`For a strong base find $[\ce{OH-}]$ and pOH first: $0.05\ \mathrm{M}$ KOH has pOH $1.30$, pH $12.70$.`,
           t`However dilute, an acid never gives a pH above 7: water's own $10^{-7}\ \mathrm{M}$ $\ce{H3O+}$ stays.`,
         ],
+        figure: strongPh,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c03: Concept = {
         t`$\mathrm{pH} = 14 - 2 = 12$.`,
       ],
       answer: t`$\mathrm{pH} = 12$`,
+      figure: bariumPh,
     },
+    figure: phIdea,
     visualSpec: t`Slide the hydronium concentration through powers of ten and watch the pH scale and litmus colour move.`,
   },
   misconceptions: [

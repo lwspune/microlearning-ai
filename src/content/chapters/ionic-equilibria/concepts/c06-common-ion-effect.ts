@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { commonIdea, commonPairs, commonMath, formateCommon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c06: Concept = {
           t`The strong electrolyte stays fully dissociated; only the weak one is pushed back.`,
           t`$K_a$ (or $K_b$) does not change: it depends only on temperature.`,
         ],
+        figure: commonPairs,
       },
       {
         title: "How much it ionises now",
@@ -39,6 +41,7 @@ export const c06: Concept = {
           t`Without the salt, $\alpha = \sqrt{K_a / c}$ is far larger.`,
           t`For a weak base with its salt: $[\ce{OH-}] = \dfrac{K_b c}{s}$.`,
         ],
+        figure: commonMath,
       },
     ],
     worked: {
@@ -50,7 +53,9 @@ export const c06: Concept = {
         t`Alone, $\alpha = \sqrt{K_a / c} = 0.03$: the salt cut it about 67-fold.`,
       ],
       answer: t`$\alpha = 4.5 \times 10^{-4}$, $[\ce{H+}] = 9 \times 10^{-5}\ \mathrm{M}$`,
+      figure: formateCommon,
     },
+    figure: commonIdea,
     visualSpec: t`Add a common ion to a weak acid and watch the ionised fraction shrink while K_a stays fixed.`,
   },
   misconceptions: [

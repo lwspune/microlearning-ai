@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alphaIdea, weakTable, ostwald, dilutionAlpha, formicDilution } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`At equilibrium $[\ce{H3O+}] = [\ce{A-}] = \alpha c$, and $[\ce{HA}] = (1 - \alpha)c$.`,
           t`The **dissociation constant** is $K_a = \dfrac{[\ce{H3O+}][\ce{A-}]}{[\ce{HA}]}$.`,
         ],
+        figure: weakTable,
       },
       {
         title: "Ostwald's dilution law",
@@ -36,6 +38,7 @@ export const c02: Concept = {
           t`For a weak base BOH the same steps give $\alpha = \sqrt{\dfrac{K_b}{c}}$.`,
           t`When $\alpha$ is not small, keep the exact form $K_a = \dfrac{\alpha^2 c}{1 - \alpha}$.`,
         ],
+        figure: ostwald,
       },
       {
         title: "Dilution raises alpha",
@@ -45,6 +48,7 @@ export const c02: Concept = {
           t`For two concentrations of one acid: $\dfrac{\alpha_2}{\alpha_1} = \sqrt{\dfrac{c_1}{c_2}}$.`,
           t`Yet $[\ce{H3O+}] = \alpha c = \sqrt{K_a c}$ still falls on dilution.`,
         ],
+        figure: dilutionAlpha,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c02: Concept = {
         t`Check: $\sqrt{\dfrac{1.8 \times 10^{-4}}{0.05}}$ $= \sqrt{3.6 \times 10^{-3}}$ $= 0.06$, or $6\%$.`,
       ],
       answer: t`$3\%$ in $0.2\ \mathrm{M}$; $6\%$ in $0.05\ \mathrm{M}$`,
+      figure: formicDilution,
     },
+    figure: alphaIdea,
     visualSpec: t`Slide the concentration down and watch the fraction of ionised molecules rise while the hydronium count per litre falls.`,
   },
   misconceptions: [

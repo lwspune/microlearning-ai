@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ipIdea, mixHalves, silverCommon, groupAnalysis, oxalate } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`Write $IP$ with the same powers as $K_{sp}$: for $\ce{BaF2}$, $IP = [\ce{Ba^2+}][\ce{F-}]^2$.`,
           t`Compare: $IP > K_{sp}$ means the salt precipitates.`,
         ],
+        figure: mixHalves,
       },
       {
         title: "Common ion lowers solubility",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`$K_{sp}$ itself does not change; only the solubility falls.`,
           t`For $\ce{CaF2}$ in $c\ \mathrm{M}$ $\ce{NaF}$: $[\ce{F-}] \approx c$, so $S = K_{sp} / c^2$.`,
         ],
+        figure: silverCommon,
       },
       {
         title: "Use in group analysis",
@@ -45,6 +48,7 @@ export const c09: Concept = {
           t`Only sulfides with very low $K_{sp}$ (group II) precipitate then.`,
           t`In ammonia, $\ce{H+}$ is removed, $[\ce{S^2-}]$ rises, and group IIIB sulfides precipitate.`,
         ],
+        figure: groupAnalysis,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c09: Concept = {
         t`$7.5 \times 10^{-3} > 8.56 \times 10^{-5}$, so $IP > K_{sp}$.`,
       ],
       answer: t`Yes, $\ce{MgC2O4}$ precipitates.`,
+      figure: oxalate,
     },
+    figure: ipIdea,
     visualSpec: t`Mix two salt solutions with sliders and watch IP rise past the K_sp line as the precipitate appears.`,
   },
   misconceptions: [

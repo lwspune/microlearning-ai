@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kspIdea, kspPowers, molarSolubility, gramsMoles, leadIodide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c08: Concept = {
           t`$K_{sp} = [\ce{A^{y+}}]^x [\ce{B^{x-}}]^y$.`,
           t`$K_{sp}$ is constant at a given temperature.`,
         ],
+        figure: kspPowers,
       },
       {
         title: "Molar solubility and Ksp",
@@ -39,6 +41,7 @@ export const c08: Concept = {
           t`$\ce{AX2}$ type ($\ce{PbI2}$): $K_{sp} = S \times (2S)^2 = 4S^3$.`,
           t`$\ce{A2X}$ type ($\ce{Ag2CrO4}$): $K_{sp} = (2S)^2 \times S = 4S^3$.`,
         ],
+        figure: molarSolubility,
       },
       {
         title: "Moles and grams",
@@ -47,6 +50,7 @@ export const c08: Concept = {
           t`Solubility in $\mathrm{g\,L^{-1}}$ $= S \times$ molar mass.`,
           t`So divide a solubility in $\mathrm{g\,L^{-1}}$ by the molar mass before using it in $K_{sp}$.`,
         ],
+        figure: gramsMoles,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c08: Concept = {
         t`$K_{sp} = 1.35 \times 10^{-8}$.`,
       ],
       answer: t`$K_{sp} = 1.35 \times 10^{-8}$`,
+      figure: leadIodide,
     },
+    figure: kspIdea,
     visualSpec: t`Pick a salt type and drag S; watch each ion's bar grow as xS and yS and their product build up K_sp.`,
   },
   misconceptions: [

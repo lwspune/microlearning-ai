@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { theoriesIdea, arrheniusIons, protonPass, conjugates, lewisPair, hso4Pairs } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`$\ce{H+}$ never stays bare: it joins a water molecule as the **hydronium ion**, $\ce{H3O+}$.`,
           t`The theory works only in water, and cannot explain bases like $\ce{NH3}$ that hold no $\ce{OH-}$.`,
         ],
+        figure: arrheniusIons,
       },
       {
         title: "Brønsted-Lowry acids and bases",
@@ -35,6 +37,7 @@ export const c01: Concept = {
           t`In $\ce{NH3 + H2O}$ $\ce{<=> NH4+ + OH-}$, water is the acid and $\ce{NH3}$ the base.`,
           t`So water can act as an acid or as a base: it is **amphoteric**.`,
         ],
+        figure: protonPass,
       },
       {
         title: "Conjugate acid-base pairs",
@@ -46,6 +49,7 @@ export const c01: Concept = {
           t`In an equation, the two members of a pair sit on opposite sides.`,
           t`The stronger an acid, the weaker its conjugate base.`,
         ],
+        figure: conjugates,
       },
       {
         title: "Lewis acids and bases",
@@ -56,6 +60,7 @@ export const c01: Concept = {
           t`Cations such as $\ce{Fe^3+}$ are Lewis acids: they are electron deficient and accept pairs.`,
           t`Every Brønsted base is also a Lewis base: it holds the proton with a lone pair.`,
         ],
+        figure: lewisPair,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c01: Concept = {
         t`Each pair has one member on each side of the equation.`,
       ],
       answer: t`$\ce{HSO4-}$ and $\ce{SO4^2-}$; $\ce{H3O+}$ and $\ce{H2O}$`,
+      figure: hso4Pairs,
     },
+    figure: theoriesIdea,
     visualSpec: t`Drag a proton from an acid to a base and watch both conjugate partners appear.`,
   },
   misconceptions: [

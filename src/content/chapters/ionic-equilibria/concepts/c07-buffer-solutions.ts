@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bufferIdea, bufferSteady, henderson, basicBuffer, acetateBuffer } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`Its pH does not change when it is kept for a long time.`,
           t`A strong acid with its salt, such as $\ce{HCl + NaCl}$, is not a buffer.`,
         ],
+        figure: bufferSteady,
       },
       {
         title: "Henderson-Hasselbalch equation",
@@ -38,6 +40,7 @@ export const c07: Concept = {
           t`Here $\mathrm{p}K_a = -\log_{10} K_a$.`,
           t`Equal salt and acid make $\mathrm{pH} = \mathrm{p}K_a$.`,
         ],
+        figure: henderson,
       },
       {
         title: "Basic buffers",
@@ -46,6 +49,7 @@ export const c07: Concept = {
           t`Here $\mathrm{p}K_b = -\log_{10} K_b$.`,
           t`Then $\mathrm{pH} = 14 - \mathrm{pOH}$.`,
         ],
+        figure: basicBuffer,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c07: Concept = {
         t`$\mathrm{pH} = 4.74 + 0.40 = 5.14$.`,
       ],
       answer: t`$\mathrm{pH} = 5.14$`,
+      figure: acetateBuffer,
     },
+    figure: bufferIdea,
     visualSpec: t`Add drops of acid or base to water and to a buffer side by side and compare how far each pH meter moves.`,
   },
   misconceptions: [
