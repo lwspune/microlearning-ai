@@ -37,7 +37,7 @@ function makeVisual(ch: Chapter) {
   const c = ch.concepts[0];
   c.explanation.figure = figure();
   c.explanation.worked.steps = ["one", "two"];
-  c.explanation.worked.figure = figure({ elements: [{ kind: "point", at: [1, 1], step: 2 }] });
+  c.explanation.worked.figure = figure({ elements: [{ kind: "point", at: [0, 0] }, { kind: "point", at: [1, 1], step: 2 }] });
   c.explanation.formal = [{ title: "Rule", points: ["One."], figure: figure() }];
 }
 
@@ -572,8 +572,8 @@ describe("validateChapter", () => {
       const errors = errorsAfter((ch) => {
         makeVisual(ch);
         c3(ch).explanation.intuition = points(3);
-        c3(ch).explanation.figure = figure({ elements: [{ kind: "point", at: [1, 1], step: 3 }] });
-        c3(ch).explanation.formal = [{ title: "A rule", points: points(2), figure: figure({ elements: [{ kind: "point", at: [0, 0], step: 2 }] }) }];
+        c3(ch).explanation.figure = figure({ elements: [{ kind: "point", at: [2, 0] }, { kind: "point", at: [1, 1], step: 3 }] });
+        c3(ch).explanation.formal = [{ title: "A rule", points: points(2), figure: figure({ elements: [{ kind: "point", at: [2, 0] }, { kind: "point", at: [0, 0], step: 2 }] }) }];
       });
       expect(errors).toEqual([]);
     });
@@ -624,6 +624,14 @@ describe("validateChapter", () => {
         c3(ch).explanation.figure = figure({ elements: [{ kind: "point", at: [1, 1], step: 3 }] });
       });
       expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 1.*step 3 is outside 1 to 2/));
+    });
+
+    it("shows something in a stepped figure from the first step", () => {
+      const errors = errorsAfter((ch) => {
+        c3(ch).explanation.intuition = points(2);
+        c3(ch).explanation.figure = figure({ elements: [{ kind: "point", at: [1, 1], step: 2 }] });
+      });
+      expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure: nothing is drawn at step 1/));
     });
   });
 

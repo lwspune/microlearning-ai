@@ -526,9 +526,9 @@ keyboard as well as by drag; alt text as now.
 ## Backfill ledger: figures in physics, chemistry and maths (logged 2026-12-29)
 Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
 need none). Owner, 2026-12-29: do all of PCM, wave by wave, without a stop per wave. Done: the pilot (Chemical
-Bonding, 8 concepts); waves 1 and 2 (atomic structure, periodic table, states of matter, solid state, nuclear, and
-all of organic with biomolecules and polymers: 103 concepts), drawn from the lesson text, not checked against
-textbook pages. Left: 3 physical chemistry; 4 inorganic, analytical, everyday; 5 electricity and magnetism;
+Bonding, 8 concepts); waves 1 to 3 (atomic structure, periodic table, states of matter, solid state, nuclear, and
+all of organic with biomolecules and polymers, all of physical chemistry), drawn from the lesson text, not checked against
+textbook pages. Left: 4 inorganic, analytical, everyday; 5 electricity and magnetism;
 6 waves, optics, modern; 7 mechanics and heat; 8 maths' real misses (3D Geometry, Sphere and a few more).
 
 **Worked examples on phones do not follow the newest step (found 2026-12-30, needs the owner's OK).** `LessonStage.tsx`
@@ -540,6 +540,12 @@ about 300 px, every subject with worked figures). Fix: let the same effect follo
 and `validate.ts` now refuses a star with no partner. Left for the owner's OK, listed in `LONE_STAR_KNOWN`: HTML C02's
 worked example, "Yuvraj 183*" (prompt and step 2, students see it), and two teacher-only misconception labels (C++ C02
 "Thinks * has higher precedence", Groups 16-18 C04 "the two pi* electrons of O2").
+
+## Backfill: 53 chapters have a figure that opens empty (logged 2026-12-30)
+On a points or worked slide these figures draw nothing at step 1, so the learner first sees an empty frame. New content
+can't do it: `validate.ts` rejects it (`EMPTY_OPEN`). The chapters live before the rule are listed in
+`EMPTY_OPEN_KNOWN` there. Fix: give each such figure something at step 1, then take its chapter off the list. Figures
+only, no lesson text. Needs the owner's OK.
 
 ## Figure toolkit: `box` height in charts (logged 2026-12-24)
 `FigureView.tsx` draws a `box` with one scale for both sides (`[el.w * f.scale, el.h * f.scale]`). With `axes` set and

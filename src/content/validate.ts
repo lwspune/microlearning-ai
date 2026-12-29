@@ -19,8 +19,24 @@ export const OPTIONS = 4;
  * Structural checks on a chapter (AUTHORING.md). Answer correctness is checked
  * separately by the sympy verifier. Returns one message per problem; [] = valid.
  */
+const EMPTY_OPEN = "nothing is drawn at step 1 (it would open as an empty frame)";
+/** Chapters that shipped with a figure that opens empty, before this rule (SUGGESTIONS.md backfill ledger). Don't add to it. */
+const EMPTY_OPEN_KNOWN = new Set([
+  "8085-instruction-set-and-programming", "application-of-derivatives", "basic-geometry-9", "binomial-distribution",
+  "binomial-theorem", "c-programming", "circle", "climatology", "complex-numbers", "conic-sections", "continuity",
+  "control-coordination", "data-structures", "definite-integration", "differential-equations", "differentiation",
+  "differentiation-12", "earth-structure-landforms", "electric-current", "fill-in-the-blanks", "functions",
+  "grammar", "html", "indefinite-integration", "india-economic", "india-physical", "intel-microprocessors",
+  "kinetic-theory", "limits", "linear-equations-10", "linear-programming", "logarithms", "mathematical-logic",
+  "pair-of-straight-lines", "permutations-and-combinations", "probability", "probability-distributions",
+  "quadratic-equations", "reading-comprehension", "real-numbers-9", "reproduction-in-plants", "rotational-dynamics",
+  "sequences-and-series", "sets-and-relations", "spotting-errors", "statistics", "statistics-10", "straight-line",
+  "thermal-properties", "thermodynamics", "trigonometric-functions-12", "units-measurements",
+  "world-human-geography",
+]);
+
 export function validateChapter(chapter: Chapter): string[] {
-  return [
+  const errors = [
     ...validateGraph(chapter.graph),
     ...validateConcepts(chapter),
     ...validateTeaching(chapter),
@@ -29,6 +45,7 @@ export function validateChapter(chapter: Chapter): string[] {
     ...translatedText(chapter),
     ...physicsLabels(chapter),
   ];
+  return EMPTY_OPEN_KNOWN.has(chapter.slug) ? errors.filter((e) => !e.endsWith(EMPTY_OPEN)) : errors;
 }
 
 /**
@@ -410,6 +427,7 @@ export function validateFigure(fig: Figure, where: string, maxStep?: number): st
   const pictured = fig.elements.some((el) => el.kind === "image");
   if (pictured && !fig.credit) errors.push(`${where}: a figure with a picture needs a credit (its book and figure number)`);
   if (fig.credit && fig.credit.text.trim() === "") errors.push(`${where}: the credit must name the picture's source`);
+  if (maxStep !== undefined && fig.elements.length > 0 && !fig.elements.some((el) => (el.step ?? 1) === 1)) errors.push(`${where}: ${EMPTY_OPEN}`);
   const scale = WIDTH / (x[1] - x[0]);
   fig.elements.forEach((el, i) => {
     const at = `${where} element ${i + 1} (${el.kind})`;
