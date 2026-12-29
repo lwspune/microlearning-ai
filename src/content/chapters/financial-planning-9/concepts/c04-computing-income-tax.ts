@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { slabIdea, fixedFig, patilWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c04: Concept = {
           t`So only the part above a slab's start is taxed at that slab's rate.`,
           t`Never use one rate for the whole taxable income.`,
         ],
+        figure: fixedFig,
       },
       {
         title: "Table II: senior citizens",
@@ -74,7 +76,9 @@ export const c04: Concept = {
         t`Tax payable $= 76500 + 1530 + 765$ $= 78795$.`,
       ],
       answer: t`Mrs. Patil's income tax payable is ₹ 78,795.`,
+      figure: patilWorked,
     },
+    figure: slabIdea,
     visualSpec: t`Drag the taxable income along a bar cut into slabs and watch each part's tax fill in at its own rate, with the cess added on top.`,
   },
   misconceptions: [
