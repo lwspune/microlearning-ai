@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { movingIdea, signFig, bothFig, jumpFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c08: Concept = {
           t`So $\phi$ increases where $f(x) > 0$ and decreases where $f(x) < 0$.`,
           t`Example: $\phi(x) = \int_0^x (t - 1)(t - 3)\,dt$ increases for $x < 1$ and for $x > 3$.`,
         ],
+        figure: signFig,
       },
       {
         title: "When the limit is g(x)",
@@ -51,6 +53,7 @@ export const c08: Concept = {
           t`The lower limit counts whenever it moves; only a constant limit drops out.`,
           t`Example: $\frac{d}{dx}\int_x^{x^2} \cos t\,dt$ $= 2x\cos(x^2) - \cos x$.`,
         ],
+        figure: bothFig,
       },
       {
         title: "Integrating a derivative",
@@ -72,6 +75,7 @@ export const c08: Concept = {
           t`On $[-\sqrt{3}, \sqrt{3}]$ the integral is $-\left[\tan^{-1}x\right]_{-\sqrt3}^{\sqrt3}$ $= -\frac{2\pi}{3}$.`,
           t`The naive $\left[\tan^{-1}\frac{1}{x}\right]_{-\sqrt3}^{\sqrt3}$ gives $\frac{\pi}{3}$, which is wrong.`,
         ],
+        figure: jumpFig,
       },
     ],
     worked: {
@@ -85,6 +89,7 @@ export const c08: Concept = {
       ],
       answer: t`$\phi'(x) = 2e^{-4x^2} - e^{-x^2}$; yes, $\phi'(0) = 1 > 0$`,
     },
+    figure: movingIdea,
     visualSpec: t`A graph of $f(t)$ with the area from $a$ to a draggable $x$ shaded: as $x$ moves, the rate at which the area grows, read off a gauge, matches the height $f(x)$.`,
   },
   misconceptions: [
