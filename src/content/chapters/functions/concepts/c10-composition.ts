@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { twoMachines, orderFig, threeFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c10: Concept = {
           t`So $f \circ g \ne g \circ f$ in general, though some pairs do agree.`,
           t`For a value, work inside out: $(g \circ f)(2)$ needs $f(2) = 5$ first, then $g(5) = 7$.`,
         ],
+        figure: orderFig,
       },
       {
         title: "Three functions, or f twice",
@@ -49,6 +51,7 @@ export const c10: Concept = {
           t`For $f(x) = x^2 + 1$: $f(f(x)) = (x^2 + 1)^2 + 1$ $= x^4 + 2x^2 + 2$.`,
           t`That is not $[f(x)]^2$: squaring the output is a product, not a composite.`,
         ],
+        figure: threeFig,
       },
     ],
     worked: {
@@ -61,6 +64,7 @@ export const c10: Concept = {
       ],
       answer: t`$(f \circ g)(x) = 16x^2 + 8x - 1$ and $(g \circ f)(x) = 4x^2 - 7$: different, so the order matters.`,
     },
+    figure: twoMachines,
     visualSpec: t`Two machines in a row: drop $x$ into $g$, watch $g(x)$ fall into $f$, then swap the machines and see a different output.`,
   },
   misconceptions: [
