@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { poolIdea, plainFig, seesawFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c05: Concept = {
           t`Here it gives $\frac{40 + 35}{2} = 37.5$, not $38$.`,
           t`It is right only when the groups are the same size, $n_1 = n_2$.`,
         ],
+        figure: plainFig,
       },
       {
         title: "Three groups, or a ratio",
@@ -69,6 +71,7 @@ export const c05: Concept = {
           t`A ratio $3 : 2$ splits the whole into $3 + 2 = 5$ parts: $50$ people are $30$ and $20$.`,
           t`For percentages, split $100$: the men are $\frac{3}{5}$, that is $60\%$.`,
         ],
+        figure: seesawFig,
       },
     ],
     worked: {
@@ -81,6 +84,7 @@ export const c05: Concept = {
       ],
       answer: t`Section C's mean is $68$ marks.`,
     },
+    figure: poolIdea,
     visualSpec: t`Drag two weights, sized by the groups, along a number line: the balance point is the combined mean, and it slides towards the heavier group.`,
   },
   misconceptions: [

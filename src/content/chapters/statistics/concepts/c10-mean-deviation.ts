@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { farIdea, twoFig, leastFig, scaleFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -38,6 +39,7 @@ export const c10: Concept = {
           t`The distances from $8$ are $4, 1, 0, 1, 14$, a total of $20$.`,
           t`So the M.D. about the median is $\frac{20}{5} = 4$, which is smaller.`,
         ],
+        figure: twoFig,
       },
       {
         title: "Least about the median",
@@ -49,6 +51,7 @@ export const c10: Concept = {
           t`With an even count, any $A$ between the two middle observations gives this least value.`,
           t`The **standard deviation**, taught in Measures of Dispersion, is never smaller than the M.D. about the mean.`,
         ],
+        figure: leastFig,
       },
       {
         title: "With a frequency table",
@@ -70,6 +73,7 @@ export const c10: Concept = {
           t`If the M.D. of $x_i$ is $3$, the M.D. of $10 - 4x_i$ is $|-4| \times 3 = 12$.`,
           t`A mean deviation is never negative, even when $b$ is.`,
         ],
+        figure: scaleFig,
       },
     ],
     worked: {
@@ -84,6 +88,7 @@ $$\begin{array}{c|c} x & f \\ \hline 2 & 1 \\ 4 & 4 \\ 6 & 8 \\ 8 & 5 \\ 10 & 2 
       ],
       answer: t`The mean deviation about the median is $1.5$.`,
     },
+    figure: farIdea,
     visualSpec: t`Drag a marker $A$ along a number line of dots: the distances to $A$ redraw, and their average is lowest when $A$ sits at the median.`,
   },
   misconceptions: [

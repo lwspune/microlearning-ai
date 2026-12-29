@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { balanceIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -84,6 +85,7 @@ export const c03: Concept = {
       ],
       answer: t`$k = 4$.`,
     },
+    figure: balanceIdea,
     visualSpec: t`Drag dots along a number line: a pivot marks their mean, the balance point, and the deviations on its two sides always cancel.`,
   },
   misconceptions: [

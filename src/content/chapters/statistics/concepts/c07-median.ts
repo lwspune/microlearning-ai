@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { midIdea, queueFig, groupFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -51,6 +52,7 @@ export const c07: Concept = {
           t`So observations $9$ to $16$ all equal $6$, including the $10$th and $11$th.`,
           t`The median is $6$, not the middle of the listed values $2, 4, 6, 8$.`,
         ],
+        figure: queueFig,
       },
       {
         title: "Median of grouped data",
@@ -72,6 +74,7 @@ export const c07: Concept = {
           t`So $L = 40$, $cf = 17$, $f = 15$ and $h = 20$.`,
           t`Median $= 40 + \frac{20 - 17}{15} \times 20$ $= 40 + 4 = 44$.`,
         ],
+        figure: groupFig,
       },
       {
         title: "Unknowns and parts of data",
@@ -93,6 +96,7 @@ export const c07: Concept = {
       ],
       answer: t`$x = 21$.`,
     },
+    figure: midIdea,
     visualSpec: t`Drag observations along a number line: the middle of the sorted dots stays put while one far dot drags the mean away.`,
   },
   misconceptions: [
