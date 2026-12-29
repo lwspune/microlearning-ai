@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { squareIdea, patternFig, twoRoots } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c04: Concept = {
           t`So $x^2 + bx$ needs $\left(\frac{b}{2}\right)^2$ to become a perfect square.`,
           t`Example: $\left(\frac{6}{2}\right)^2 = 9$, and $x^2 + 6x + 9 = (x + 3)^2$.`,
         ],
+        figure: patternFig,
       },
       {
         title: "The steps of the method",
@@ -51,6 +53,7 @@ export const c04: Concept = {
           t`We write both at once as $x = -p \pm \sqrt{q}$.`,
           t`If $q$ is negative, no real number squares to it, so there is no real root.`,
         ],
+        figure: twoRoots,
       },
     ],
     worked: {
@@ -63,6 +66,7 @@ export const c04: Concept = {
       ],
       answer: t`$x = \frac{3 + \sqrt{7}}{2}$ or $x = \frac{3 - \sqrt{7}}{2}$.`,
     },
+    figure: squareIdea,
     visualSpec: t`A square of side $x$ and two strips of $\frac{b}{2}$ by $x$, with the missing corner $\left(\frac{b}{2}\right)^2$ that completes the big square.`,
   },
   misconceptions: [
