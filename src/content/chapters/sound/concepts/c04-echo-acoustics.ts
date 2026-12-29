@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { echoIdea, echoDistance, reverberation, acoustics, echoWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`In air at $22\ ^\circ\mathrm{C}$, $v \approx 344\ \mathrm{m/s}$: $2d = 344 \times 0.1$ $= 34.4\ \mathrm{m}$, so $d \geq 17.2\ \mathrm{m}$.`,
           t`Measuring $t$ and $d$ gives the speed of sound; knowing $v$ and $t$ gives the distance.`,
         ],
+        figure: echoDistance,
       },
       {
         title: "Reverberation",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`Too long, and each note blurs into the next; too short, and the hall sounds dead.`,
           t`Soft, porous materials such as curtains, carpets and cushioned seats absorb sound and shorten it.`,
         ],
+        figure: reverberation,
       },
       {
         title: "Acoustics at work",
@@ -46,6 +49,7 @@ export const c04: Concept = {
           t`Ultrasound echoes from inside the body give images for medical tests, such as scans of an unborn baby.`,
           t`Bats find their way, and their prey, by the echoes of their own high-pitched cries.`,
         ],
+        figure: acoustics,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c04: Concept = {
         t`$1.5\ \mathrm{s}$ is far more than $0.1\ \mathrm{s}$, so he hears a distinct echo.`,
       ],
       answer: t`$340\ \mathrm{m/s}$; yes, the echo is distinct`,
+      figure: echoWorked,
     },
+    figure: echoIdea,
     visualSpec: t`Move a person towards and away from a wall, send a pulse, and watch it travel there and back on a timeline, with the 0.1 s line that separates an echo from a blur.`,
   },
   misconceptions: [
