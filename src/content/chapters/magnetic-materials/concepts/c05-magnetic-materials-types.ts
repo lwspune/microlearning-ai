@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { threeKinds, diamagnetic, paramagnetic, ferromagnetic, domainWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`They move from a stronger to a weaker field. $\chi$ does not depend on temperature.`,
           t`Examples: bismuth, copper, water.`,
         ],
+        figure: diamagnetic,
       },
       {
         title: "Paramagnetic materials",
@@ -33,6 +35,7 @@ export const c05: Concept = {
           t`They move weakly towards a stronger field, and $\chi$ falls as the temperature rises.`,
           t`Examples: aluminium, sodium, oxygen.`,
         ],
+        figure: paramagnetic,
       },
       {
         title: "Ferromagnetic materials",
@@ -42,6 +45,7 @@ export const c05: Concept = {
           t`$\chi$ runs to hundreds or thousands, $M$ is not proportional to $H$, and magnetization stays when the field goes.`,
           t`Examples: iron, cobalt, nickel.`,
         ],
+        figure: ferromagnetic,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c05: Concept = {
         t`$M = \dfrac{m_{max}}{V}$ $= \dfrac{4.09 \times 10^{-12}}{8 \times 10^{-18}}$ $\approx 5.1 \times 10^5\ \mathrm{A/m}$.`,
       ],
       answer: t`$5.1 \times 10^5\ \mathrm{A/m}$`,
+      figure: domainWorked,
     },
+    figure: threeKinds,
     visualSpec: t`Bring a magnet to bismuth, aluminium and iron and watch the atomic moments: induced against the field, partly aligned, and whole domains turning.`,
   },
   misconceptions: [

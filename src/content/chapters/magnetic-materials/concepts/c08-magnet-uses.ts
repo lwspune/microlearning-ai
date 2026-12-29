@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { loopJobs, permanent, electromagnet, shield, coreWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`Need high **retentivity**, to stay strongly magnetised, and high **coercivity**, to resist demagnetising.`,
           t`So: a wide loop, a **hard** material such as steel, alnico or a ferrite.`,
         ],
+        figure: permanent,
       },
       {
         title: "Electromagnets and cores",
@@ -33,6 +35,7 @@ export const c08: Concept = {
           t`A transformer core needs low coercivity and retentivity: a narrow loop, little energy lost each cycle.`,
           t`Uses: cranes, electric bells, loudspeakers, circuit breakers.`,
         ],
+        figure: electromagnet,
       },
       {
         title: "Magnetic shielding",
@@ -41,6 +44,7 @@ export const c08: Concept = {
           t`So few lines cross the hollow of an iron box: the field inside is much weaker, though not zero.`,
           t`Delicate instruments are shielded this way.`,
         ],
+        figure: shield,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c08: Concept = {
         t`$B \approx 1.01\ \mathrm{T}$.`,
       ],
       answer: t`$1.01\ \mathrm{T}$`,
+      figure: coreWorked,
     },
+    figure: loopJobs,
     visualSpec: t`Switch a crane's electromagnet on and off with a soft iron core and with a steel core, and compare what each does to the load.`,
   },
   misconceptions: [

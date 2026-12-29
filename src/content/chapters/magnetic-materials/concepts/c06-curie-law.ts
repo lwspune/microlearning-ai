@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { curieIdea, curieLaw, curieTemp, curieWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`So $\chi_1T_1 = \chi_2T_2$; put both temperatures in kelvin.`,
           t`Saturation, every moment aligned, needs $mB$ far above the thermal energy $\dfrac{3}{2}k_BT$.`,
         ],
+        figure: curieLaw,
       },
       {
         title: "The Curie temperature",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`There $\chi = \dfrac{C}{T - T_C}$ for $T > T_C$.`,
           t`Iron's $T_C$ is about $1043\ \mathrm{K}$.`,
         ],
+        figure: curieTemp,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c06: Concept = {
         t`$\chi_2 = 2.5 \times 10^{-4}$.`,
       ],
       answer: t`$2.5 \times 10^{-4}$`,
+      figure: curieWorked,
     },
+    figure: curieIdea,
     visualSpec: t`Heat a paramagnet in a steady field and watch its aligned moments scatter as the temperature rises.`,
   },
   misconceptions: [

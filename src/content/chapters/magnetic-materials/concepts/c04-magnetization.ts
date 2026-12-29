@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { intensityIdea, magnetizationF, susceptibility, susceptWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`**Magnetic intensity** $H = \dfrac{B_0}{\mu_0}$, where $B_0$ is the field with no material; also in $\mathrm{A/m}$.`,
           t`The field inside the material: $B = \mu_0\left(H + M\right)$.`,
         ],
+        figure: magnetizationF,
       },
       {
         title: "Susceptibility and permeability",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`**Relative permeability** $\mu_r = \dfrac{\mu}{\mu_0}$ $= 1 + \chi$, also a pure number.`,
           t`Filling a winding raises the field by the fraction $\dfrac{B - B_0}{B_0} = \chi$.`,
         ],
+        figure: susceptibility,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c04: Concept = {
         t`$\chi = \mu_r - 1 \approx 397$.`,
       ],
       answer: t`$\mu_r \approx 398$, $\chi \approx 397$`,
+      figure: susceptWorked,
     },
+    figure: intensityIdea,
     visualSpec: t`Push a rod into a current-carrying coil and watch its atomic dipoles line up and add to the field.`,
   },
   misconceptions: [

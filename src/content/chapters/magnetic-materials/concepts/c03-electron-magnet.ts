@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { electronIdea, orbitMoment, bohrMagneton, electronWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`Moment $=$ current $\times$ area: $m_{orb}$ $= \dfrac{ev}{2\pi r} \times \pi r^2$ $= \dfrac{evr}{2}$.`,
           t`Its direction comes from the right-hand rule for the current, opposite to the electron's motion.`,
         ],
+        figure: orbitMoment,
       },
       {
         title: "Gyromagnetic ratio and Bohr magneton",
@@ -33,6 +35,7 @@ export const c03: Concept = {
           t`In the $n$th Bohr orbit $L = \dfrac{nh}{2\pi}$, so $m_{orb} = \dfrac{neh}{4\pi m_e}$.`,
           t`For $n = 1$ this is the **Bohr magneton**, $\dfrac{eh}{4\pi m_e} \approx 9.27 \times 10^{-24}\ \mathrm{A\,m^2}$.`,
         ],
+        figure: bohrMagneton,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c03: Concept = {
         t`$m_{orb}$ $= 1.2 \times 10^{-23}\ \mathrm{A\,m^2}$.`,
       ],
       answer: t`$1.2 \times 10^{-23}\ \mathrm{A\,m^2}$`,
+      figure: electronWorked,
     },
+    figure: electronIdea,
     visualSpec: t`Spin an electron round a nucleus and watch the equivalent current loop and its magnetic moment arrow appear.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { swingIdea, swingPeriod, barInertia, swingWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`So $T = 2\pi\sqrt{\dfrac{I}{mB}}$, and rearranged, $mB = \dfrac{4\pi^2I}{T^2}$.`,
           t`$T$ is the time for one oscillation: total time divided by the number of oscillations.`,
         ],
+        figure: swingPeriod,
       },
       {
         title: "Moment of inertia of a bar",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`A thin magnet of length $L$: $I = \dfrac{ML^2}{12}$.`,
           t`Cut across into halves: each has $I' = \dfrac{I}{8}$ and $m' = \dfrac{m}{2}$, so $T' = \dfrac{T}{2}$.`,
         ],
+        figure: barInertia,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c02: Concept = {
         t`$B \approx 3.95 \times 10^{-5}\ \mathrm{T}$.`,
       ],
       answer: t`$3.95 \times 10^{-5}\ \mathrm{T}$`,
+      figure: swingWorked,
     },
+    figure: swingIdea,
     visualSpec: t`Twist a magnet in a field, let it go, and time its swings as you change the field's strength.`,
   },
   misconceptions: [

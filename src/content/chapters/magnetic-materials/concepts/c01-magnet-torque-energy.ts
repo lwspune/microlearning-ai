@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { magnetIdea, torqueGraph, energyAngle, magnetWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`It is greatest, $mB$, at $90^\circ$, and zero at $0^\circ$ and $180^\circ$.`,
           t`A pole strength $q_m$ on poles $2l$ apart gives $m = q_m \times 2l$.`,
         ],
+        figure: torqueGraph,
       },
       {
         title: "Potential energy and work",
@@ -32,6 +34,7 @@ export const c01: Concept = {
           t`Work to turn from $\theta_1$ to $\theta_2$: $W$ $= mB\left(\cos\theta_1 - \cos\theta_2\right)$.`,
           t`From $0^\circ$ to $\theta$: $W = mB\left(1 - \cos\theta\right)$; to $180^\circ$, $2mB$.`,
         ],
+        figure: energyAngle,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c01: Concept = {
         t`$W = 0.05\ \mathrm{J}$.`,
       ],
       answer: t`$0.05\ \mathrm{N\,m}$; $0.05\ \mathrm{J}$`,
+      figure: magnetWorked,
     },
+    figure: magnetIdea,
     visualSpec: t`Twist a bar magnet in a uniform field and plot the torque and the energy against the angle.`,
   },
   misconceptions: [
