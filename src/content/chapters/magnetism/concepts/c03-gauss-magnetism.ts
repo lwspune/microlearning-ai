@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fluxLoops, gaussMagnet, gaussCompare, cubeFlux } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`For any closed surface: $\Phi_B$ $= \displaystyle\oint \vec{B}\cdot d\vec{S}$ $= 0$.`,
           t`Outward flux counts as positive and inward flux as negative; they always balance.`,
         ],
+        figure: gaussMagnet,
       },
       {
         title: "Comparison with electrostatics",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`No isolated magnetic pole exists, so the magnetic right-hand side is zero.`,
           t`If a monopole of strength $p$ could be enclosed, the law would read $\displaystyle\oint \vec{B}\cdot d\vec{S}$ $= \mu_0p$.`,
         ],
+        figure: gaussCompare,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`So the sixth face carries $+2 \times 10^{-4}\ \mathrm{Wb}$, outwards, balancing the other five.`,
       ],
       answer: t`$+2 \times 10^{-4}\ \mathrm{Wb}$, outwards`,
+      figure: cubeFlux,
     },
+    figure: fluxLoops,
     visualSpec: t`Draw closed surfaces round parts of a magnet and count the field lines going out and coming in.`,
   },
   misconceptions: [
