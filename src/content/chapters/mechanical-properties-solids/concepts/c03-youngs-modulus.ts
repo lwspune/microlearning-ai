@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { youngIdea, youngDefinition, youngUse, searle, copperWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`SI unit: $\mathrm{N/m^2}$, the same as stress, since strain has no unit.`,
           t`A perfectly rigid body has no strain, so its $Y$ would be infinite.`,
         ],
+        figure: youngDefinition,
       },
       {
         title: "Using the formula",
@@ -34,6 +36,7 @@ export const c03: Concept = {
           t`A load of $m\ \mathrm{kg}$ gives $F = mg$.`,
           t`For the same material and load, $l \propto \dfrac{L}{D^2}$.`,
         ],
+        figure: youngUse,
       },
       {
         title: "Measuring Y (Searle's method)",
@@ -43,6 +46,7 @@ export const c03: Concept = {
           t`Plot load against extension: the slope $\dfrac{F}{l}$ gives $Y$ $= \dfrac{L}{A} \times \dfrac{F}{l}$.`,
           t`The reference wire cancels any sagging of the support and any change of length with temperature.`,
         ],
+        figure: searle,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c03: Concept = {
         t`$l \approx 1.34 \times 10^{-3}\ \mathrm{m}$ $= 1.34\ \mathrm{mm}$.`,
       ],
       answer: t`$1.34\ \mathrm{mm}$`,
+      figure: copperWorked,
     },
+    figure: youngIdea,
     visualSpec: t`Change a wire's load, length and thickness and watch its extension, while its Young's modulus stays the same.`,
   },
   misconceptions: [

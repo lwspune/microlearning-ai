@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { moduliIdea, bulkFig, rigidityFig, poissonFig, rubberWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`So the change in volume is $dV = \dfrac{V\,dP}{K}$; a rise in pressure makes the volume decrease.`,
           t`$\dfrac{1}{K}$ is the **compressibility**: gases have a small $K$, solids a large one.`,
         ],
+        figure: bulkFig,
       },
       {
         title: "Modulus of rigidity",
@@ -34,6 +36,7 @@ export const c04: Concept = {
           t`Modulus of rigidity $\eta = \dfrac{F/A}{\theta}$ $= \dfrac{F}{A\theta}$, in $\mathrm{N/m^2}$.`,
           t`Only solids have $\eta$: a liquid cannot resist a change of shape.`,
         ],
+        figure: rigidityFig,
       },
       {
         title: "Poisson's ratio",
@@ -43,6 +46,7 @@ export const c04: Concept = {
           t`Poisson's ratio $\sigma$ $= \dfrac{\text{lateral strain}}{\text{longitudinal strain}}$, a pure number with no unit.`,
           t`For common metals $\sigma$ is about $0.25$ to $0.35$; for steel about $0.28$.`,
         ],
+        figure: poissonFig,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c04: Concept = {
         t`$\eta = \dfrac{5000}{0.02}$ $= 2.5 \times 10^{5}\ \mathrm{N/m^2}$.`,
       ],
       answer: t`$2.5 \times 10^{5}\ \mathrm{N/m^2}$`,
+      figure: rubberWorked,
     },
+    figure: moduliIdea,
     visualSpec: t`Shear a block sideways, or squeeze it from all sides, and watch which strain changes.`,
   },
   misconceptions: [

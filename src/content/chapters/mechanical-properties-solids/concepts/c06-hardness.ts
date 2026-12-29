@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hardnessIdea, hardnessTable, hardnessTests, hardnessUses, scratchWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`**Toughness**: the ability to resist fracturing, absorbing energy without breaking.`,
           t`**Ductility**: the ability to be drawn into wires.`,
         ],
+        figure: hardnessTable,
       },
       {
         title: "Measuring hardness",
@@ -35,6 +37,7 @@ export const c06: Concept = {
           t`**Indentation test**: a hard indenter is pressed into the metal under a known load.`,
           t`A smaller, shallower dent means a harder metal.`,
         ],
+        figure: hardnessTests,
       },
       {
         title: "Why hardness matters",
@@ -43,6 +46,7 @@ export const c06: Concept = {
           t`Gears, bearings and rails are hardened so they do not wear away.`,
           t`Hard materials are often brittle: glass is hard but not tough.`,
         ],
+        figure: hardnessUses,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c06: Concept = {
         t`Glass scratches copper, so glass is harder than copper.`,
       ],
       answer: t`Quartz $>$ glass $>$ copper`,
+      figure: scratchWorked,
     },
+    figure: hardnessIdea,
     visualSpec: t`Draw one material across another and see which one is scratched.`,
   },
   misconceptions: [
