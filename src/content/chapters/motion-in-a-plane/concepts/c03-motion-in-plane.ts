@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { planeIdea, positionVector, planeVelocity, planeAcceleration, planeConstant, planeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`The **displacement** from $\vec{r}_1$ to $\vec{r}_2$ is $\Delta\vec{r}$ $= \vec{r}_2 - \vec{r}_1$ $= \Delta x\,\hat{i} + \Delta y\,\hat{j}$.`,
           t`Its size is $\left|\Delta\vec{r}\right|$ $= \sqrt{\Delta x^2 + \Delta y^2}$.`,
         ],
+        figure: positionVector,
       },
       {
         title: "Velocity in a plane",
@@ -36,6 +38,7 @@ export const c03: Concept = {
           t`The speed is $v = \sqrt{v_x^2 + v_y^2}$; the angle $\theta$ with the $x$-axis has $\tan\theta = \dfrac{v_y}{v_x}$.`,
           t`The two velocities are equal for every interval only when the velocity does not change.`,
         ],
+        figure: planeVelocity,
       },
       {
         title: "Acceleration in a plane",
@@ -44,6 +47,7 @@ export const c03: Concept = {
           t`A change in the direction of $\vec{v}$ is an acceleration too, even at constant speed.`,
           t`$\vec{a}$ need not point along $\vec{v}$: it points the way $\vec{v}$ is changing.`,
         ],
+        figure: planeAcceleration,
       },
       {
         title: "Constant acceleration",
@@ -54,6 +58,7 @@ export const c03: Concept = {
           t`Each line uses only its own components: the two motions are independent.`,
           t`Find the components first, then the size and direction of the result.`,
         ],
+        figure: planeConstant,
       },
     ],
     worked: {
@@ -65,7 +70,9 @@ export const c03: Concept = {
         t`$x$ $= 3 \times 4 + \dfrac{1}{2} \times 1 \times 4^2$ $= 20\ \mathrm{m}$ and $y$ $= 4 \times 4 - \dfrac{1}{2} \times 2 \times 4^2$ $= 0$.`,
       ],
       answer: t`$\vec{v}$ $= \left(7\hat{i} - 4\hat{j}\right)\ \mathrm{m/s}$, about $8.06\ \mathrm{m/s}$; the body is at $\left(20\ \mathrm{m}, 0\right)$`,
+      figure: planeWorked,
     },
+    figure: planeIdea,
     visualSpec: t`Set an initial velocity arrow and a constant acceleration arrow, then play time forward: the body traces its path while its velocity's x and y parts grow separately.`,
   },
   misconceptions: [

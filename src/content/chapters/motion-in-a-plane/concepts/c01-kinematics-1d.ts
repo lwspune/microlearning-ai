@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { straightIdea, velocityDefs, threeEquations, freeFallFig, trainWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`Average acceleration $\bar{a}$ $= \dfrac{\Delta v}{\Delta t}$; instantaneous acceleration $a = \dfrac{dv}{dt}$.`,
           t`Average speed over a trip is total distance over total time, not the mean of the speeds.`,
         ],
+        figure: velocityDefs,
       },
       {
         title: "Equations for constant acceleration",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`$v^2 = u^2 + 2as$.`,
           t`Work in SI units: $1\ \mathrm{km/h}$ $= \dfrac{5}{18}\ \mathrm{m/s}$.`,
         ],
+        figure: threeEquations,
       },
       {
         title: "Free fall",
@@ -42,6 +45,7 @@ export const c01: Concept = {
           t`Take up as positive: $a = -g$ for a body thrown upwards, which slows, stops and falls back.`,
           t`Two bodies falling together have the same acceleration, so their relative velocity stays constant.`,
         ],
+        figure: freeFallFig,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c01: Concept = {
         t`$s = \dfrac{1}{2}at^2$ $= \dfrac{1}{2} \times 0.5 \times 40^2$ $= 400\ \mathrm{m}$.`,
       ],
       answer: t`$0.5\ \mathrm{m/s^2}$; $400\ \mathrm{m}$`,
+      figure: trainWorked,
     },
+    figure: straightIdea,
     visualSpec: t`Set an initial velocity and an acceleration and watch position and velocity change step by step along a line.`,
   },
   misconceptions: [
