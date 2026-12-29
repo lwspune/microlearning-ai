@@ -1,4 +1,4 @@
-import type { FigureElement, Pt } from "../../types.ts";
+import type { FigureElement } from "../../types.ts";
 import { arrow, bars, box, fig, flow, line, plot, table, tag, text, type Look } from "../../../figures/draw.ts";
 import { atom, bond, electron } from "../../../figures/molecule.ts";
 

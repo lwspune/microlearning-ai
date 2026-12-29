@@ -1,5 +1,5 @@
 import type { FigureElement, Pt } from "../../types.ts";
-import { area, arrow, box, circle, fig, flow, line, plot, table, tag, text, type Look } from "../../../figures/draw.ts";
+import { area, arrow, box, circle, fig, flow, line, plot, table, text, type Look } from "../../../figures/draw.ts";
 import { atom, bond, dipole, lonePair, sphere } from "../../../figures/molecule.ts";
 
 /** States of Matter's drawings (Balbharati Std XI Chemistry, Ch.10). */
