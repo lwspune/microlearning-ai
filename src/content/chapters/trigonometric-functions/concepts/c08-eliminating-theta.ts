@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dialIdea, ovalFig, roundWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -51,6 +52,7 @@ export const c08: Concept = {
           t`The square acts on the whole fraction, top and bottom: $\left(\frac{x}{a}\right)^2 = \frac{x^2}{a^2}$.`,
           t`So $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.`,
         ],
+        figure: ovalFig,
       },
       {
         title: "Constant terms",
@@ -80,7 +82,9 @@ export const c08: Concept = {
         t`Multiply by $9$: $(x - 2)^2 + (y - 5)^2 = 9$.`,
       ],
       answer: t`$(x - 2)^2 + (y - 5)^2 = 9$: a circle with centre $(2, 5)$ and radius $3$.`,
+      figure: roundWorked,
     },
+    figure: dialIdea,
     visualSpec: t`Drag $\theta$ and watch the point $(a\cos\theta, b\sin\theta)$ trace its curve; sliders for $a$ and $b$ reshape it while the equation $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ updates beside it.`,
   },
   misconceptions: [
