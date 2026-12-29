@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { artIdea, artFig, blackFig, artWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c08: Concept = {
           t`**Diathermanous** substances let heat radiation through ($t > 0$): glass, quartz, rock salt.`,
           t`A good reflector, such as a polished mirror, absorbs little: its $r$ is large and its $a$ small.`,
         ],
+        figure: artFig,
       },
       {
         title: "The perfect blackbody",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`Radiation entering the hole bounces round inside many times and is absorbed before it can get out.`,
           t`So the hole acts almost as a perfect blackbody; a cone facing the hole stops direct reflection out.`,
         ],
+        figure: blackFig,
       },
     ],
     worked: {
@@ -48,7 +51,9 @@ export const c08: Concept = {
         t`$t = 0.1$, that is $10\%$.`,
       ],
       answer: t`$t = 0.1$`,
+      figure: artWorked,
     },
+    figure: artIdea,
     visualSpec: t`Shine radiation on surfaces of different colours and materials and split each beam into its absorbed, reflected and transmitted shares.`,
   },
   misconceptions: [

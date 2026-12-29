@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { freeIdea, freeFig, freeDepends, freeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`With $n$ molecules per unit volume, it meets $n\pi d^2L$ of them, so $\lambda = \dfrac{1}{\pi nd^2}$.`,
           t`Allowing for the motion of the other molecules adds a factor $\sqrt{2}$: $\lambda = \dfrac{1}{\sqrt{2}\,\pi nd^2}$.`,
         ],
+        figure: freeFig,
       },
       {
         title: "What it depends on",
@@ -36,6 +38,7 @@ export const c02: Concept = {
           t`At constant pressure a hotter gas is thinner, so $\lambda$ grows in proportion to $T$.`,
           t`It does not depend on how fast the molecules move.`,
         ],
+        figure: freeDepends,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c02: Concept = {
         t`$\lambda \approx 1.0 \times 10^{-7}\ \mathrm{m}$.`,
       ],
       answer: t`$\lambda \approx 1.0 \times 10^{-7}\ \mathrm{m}$`,
+      figure: freeWorked,
     },
+    figure: freeIdea,
     visualSpec: t`Follow one molecule zigzagging through a crowd of others, and change their number and size with sliders to watch its average free path shrink.`,
   },
   misconceptions: [

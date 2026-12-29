@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rmsIdea, rmsFig, rmsCompare, rmsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`Per molecule: $v_{rms} = \sqrt{\dfrac{3k_BT}{m}}$, where $m$ is the mass of one molecule.`,
           t`The **mean square speed**, $\overline{v^2} = v_{rms}^2$, grows in proportion to $T$.`,
         ],
+        figure: rmsFig,
       },
       {
         title: "Comparing gases",
@@ -36,6 +38,7 @@ export const c04: Concept = {
           t`Two gases have equal rms speeds when $\dfrac{T_1}{M_1} = \dfrac{T_2}{M_2}$.`,
           t`Always use absolute temperature, $T = t + 273$.`,
         ],
+        figure: rmsCompare,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c04: Concept = {
         t`$v_{rms} \approx 517\ \mathrm{m/s}$.`,
       ],
       answer: t`$v_{rms} \approx 517\ \mathrm{m/s}$`,
+      figure: rmsWorked,
     },
+    figure: rmsIdea,
     visualSpec: t`Heat a box holding a light gas and a heavy gas with a slider and watch both sets of molecules speed up, the light ones always faster.`,
   },
   misconceptions: [

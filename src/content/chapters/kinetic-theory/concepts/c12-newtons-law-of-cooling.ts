@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coolIdea, coolFig, coolStefan, coolWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c12: Concept = {
           t`Halve the excess temperature, and the rate of cooling halves.`,
           t`The law holds only when the excess temperature is small.`,
         ],
+        figure: coolFig,
       },
       {
         title: "From Stefan's law",
@@ -36,6 +38,7 @@ export const c12: Concept = {
           t`So the loss is proportional to $T - T_0$, the same as $\theta - \theta_0$.`,
           t`Over an interval, use the average temperature: $\dfrac{\theta_1 - \theta_2}{t} = k\left(\dfrac{\theta_1 + \theta_2}{2} - \theta_0\right)$.`,
         ],
+        figure: coolStefan,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c12: Concept = {
         t`$0.25\,\theta_0 = 7.5$, so $\theta_0 = 30^\circ\mathrm{C}$.`,
       ],
       answer: t`$\theta_0 = 30^\circ\mathrm{C}$`,
+      figure: coolWorked,
     },
+    figure: coolIdea,
     visualSpec: t`Leave a hot cup in a cool room and watch its temperature graph fall steeply at first, then flatten as it nears room temperature.`,
   },
   misconceptions: [
