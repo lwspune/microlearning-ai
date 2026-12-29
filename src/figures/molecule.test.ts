@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FigureElement, Pt } from "@/content/types";
-import { atom, bond, dipole, hash, lobe, lonePair, sphere, text, wedge } from "./molecule.ts";
+import { atom, bond, dipole, hash, lobe, lonePair, nucleus, sphere, text, wedge } from "./molecule.ts";
 
 type Of<K extends FigureElement["kind"]> = Extract<FigureElement, { kind: K }>;
 const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -61,5 +61,13 @@ describe("molecule drawing helpers", () => {
     expect(atom([0, 0], "N", 0.4, { step: 2, tone: "good" })).toMatchObject({ kind: "atom", label: "N", step: 2, tone: "good" });
     expect("step" in atom([0, 0], "N", 0.4)).toBe(false);
     expect(text([0, 0], "polar", { step: 3 })).toMatchObject({ kind: "label", step: 3 });
+  });
+
+  it("packs a nucleus with the right protons and neutrons, near its centre and never on the same spot", () => {
+    const ps = nucleus([3, 3], 6, 8) as Of<"atom">[];
+    expect(ps.filter((p) => p.tone === "bad")).toHaveLength(6);
+    expect(ps.filter((p) => p.tone === "muted")).toHaveLength(8);
+    expect(ps.every((p) => dist(p.at, [3, 3]) < 0.17 * 5)).toBe(true);
+    ps.forEach((p, i) => ps.slice(i + 1).forEach((q) => expect(dist(p.at, q.at)).toBeGreaterThan(0.17)));
   });
 });

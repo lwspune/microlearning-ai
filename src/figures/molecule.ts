@@ -95,3 +95,12 @@ export function dipole(a: Pt, b: Pt, o: Look = { tone: "bad" }): FigureElement[]
     { kind: "segment", from: off(a, u, 0.2, 0.15), to: off(a, u, 0.2, -0.15), ...look(o) },
   ];
 }
+
+/** Protons (red) and neutrons (grey) packed round `c`; `r` is one particle's radius. */
+export const nucleus = (c: Pt, protons: number, neutrons: number, { r = 0.17, step }: { r?: number; step?: number } = {}): FigureElement[] => {
+  const n = protons + neutrons;
+  return Array.from({ length: n }, (_, i): FigureElement => {
+    const isProton = Math.floor(((i + 1) * protons) / n) > Math.floor((i * protons) / n);
+    return { kind: "atom", at: polarPt(c, 1.18 * r * Math.sqrt(i), i * 137.5), r, tone: isProton ? "bad" : "muted", ...(step && { step }) };
+  });
+};

@@ -1,18 +1,9 @@
 import type { FigureElement, Pt } from "../../types.ts";
 import { arrow, bars, box, circle, fig, line, plot, table, tag, text, type Look } from "../../../figures/draw.ts";
-import { atom, electron, pOrbital, polarPt, sphere } from "../../../figures/molecule.ts";
+import { atom, electron, nucleus, pOrbital, polarPt, sphere } from "../../../figures/molecule.ts";
 
 /** Structure of Atom's drawings (Balbharati Std XI Chemistry, Ch.4). Protons red, neutrons grey, electrons blue. */
 
-/** Protons and neutrons packed round `c`. */
-const nucleus = (c: Pt, p: number, n: number, o: Look = {}): FigureElement[] => {
-  const total = p + n;
-  return Array.from({ length: total }, (_, i): FigureElement => {
-    const isP = Math.floor(((i + 1) * p) / total) > Math.floor((i * p) / total);
-    const at = polarPt(c, 0.2 * Math.sqrt(i), i * 137.5);
-    return { kind: "atom", at, r: 0.17, tone: isP ? "bad" : "muted", ...(o.step && { step: o.step }) };
-  });
-};
 /** Electrons spaced round a ring. */
 const ring = (c: Pt, r: number, n: number, o: Look & { start?: number } = {}): FigureElement[] => [
   circle(c, r, { dashed: true, tone: "muted", step: o.step }),
