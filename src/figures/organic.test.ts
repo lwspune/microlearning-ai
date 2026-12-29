@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FigureElement } from "@/content/types";
-import { benzene, mol, rxn, zigzag } from "./organic.ts";
+import { benzene, marks, mol, rxn, tetra, zigzag } from "./organic.ts";
 
 type Of<K extends FigureElement["kind"]> = Extract<FigureElement, { kind: K }>;
 const only = <K extends FigureElement["kind"]>(els: FigureElement[], kind: K) => els.filter((e) => e.kind === kind) as Of<K>[];
@@ -50,5 +50,25 @@ describe("organic drawing helpers", () => {
     expect(z.at).toHaveLength(4);
     expect(z.at[0][1]).not.toBe(z.at[1][1]);
     expect(only(z.els, "segment")).toHaveLength(4);
+  });
+});
+
+describe("marks and tetrahedral carbons", () => {
+  it("writes a word under each group that has one", () => {
+    const m = mol([5, 2], "CH₃-CH₂-Br");
+    const els = marks(m.at, ["1°", "", "X"], { step: 2 }) as Of<"label">[];
+    expect(els.map((e) => e.label)).toEqual(["1°", "X"]);
+    expect(els[1].at[0]).toBeCloseTo(m.at[2][0]);
+  });
+
+  it("draws a carbon with two plain bonds, one wedge and one dashed, and all four groups", () => {
+    const els = tetra([3, 3], ["Cl", "CH₃", "H", "C₂H₅"]);
+    expect(only(els, "label").map((l) => l.label)).toEqual(["Cl", "CH₃", "H", "C₂H₅", "C"]);
+    expect(only(els, "area")).toHaveLength(1);
+  });
+
+  it("mirrors left and right for the other hand, keeping the same groups", () => {
+    const [a, b] = [false, true].map((mirror) => only(tetra([3, 3], ["Cl", "CH₃", "H", "C₂H₅"], { mirror }), "label"));
+    b.forEach((l, i) => expect(l.at[0] - 3).toBeCloseTo(3 - a[i].at[0]));
   });
 });

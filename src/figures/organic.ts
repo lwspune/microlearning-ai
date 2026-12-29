@@ -1,7 +1,7 @@
 import type { FigureElement, Pt } from "@/content/types";
 import { arrow, line, type Look } from "./draw.ts";
 import { LABEL_CHAR_PX } from "./geometry.ts";
-import { bond, polarPt, text } from "./molecule.ts";
+import { bond, hash, polarPt, text, wedge } from "./molecule.ts";
 
 /**
  * Organic molecules for figures with `axes: "none"` on a view 10 wide. A molecule is written as chemists type it:
@@ -119,4 +119,27 @@ export function zigzag(at: Pt, n: number, o: Look & { double?: number[]; dx?: nu
   const pts = Array.from({ length: n }, (_, i): Pt => [r3(at[0] + i * dx), r3(at[1] + (i % 2 ? (o.down ? -dy : dy) : 0))]);
   const look = { step: o.step, tone: o.tone };
   return { at: pts, els: pts.slice(1).flatMap((p, i) => bond(pts[i], p, { ...look, order: o.double?.includes(i) ? 2 : 1 })) };
+}
+
+/** Small words under (or, with a positive `dy`, over) the groups of a molecule: "1°", "δ⁺", a locant. */
+export const marks = (at: Pt[], words: string[], o: Look & { dy?: number } = {}): FigureElement[] =>
+  at.flatMap((p, i) => (words[i] ? [text([p[0], r3(p[1] + (o.dy ?? -0.5))], words[i], { step: o.step, tone: o.tone ?? "bad" })] : []));
+
+/** A tetrahedral carbon: groups on top, at the left, towards you (wedge) and away (dashes). `mirror` draws its mirror image. */
+export function tetra(c: Pt, groups: [string, string, string, string], o: Look & { mirror?: boolean; tones?: Tone[]; centre?: Tone } = {}): FigureElement[] {
+  const m = (deg: number) => (o.mirror ? 180 - deg : deg);
+  const dirs = [90, 200, 290, 340].map(m);
+  const s = { step: o.step };
+  return [
+    line(c, polarPt(c, 0.8, dirs[0]), s),
+    line(c, polarPt(c, 0.8, dirs[1]), s),
+    ...wedge(c, polarPt(c, 0.8, dirs[2]), s),
+    ...hash(c, polarPt(c, 0.8, dirs[3]), s),
+    ...groups.map((g, i) => {
+      const e = polarPt(c, 1.05, dirs[i]);
+      const side = Math.cos((dirs[i] * Math.PI) / 180);
+      return text([r3(e[0] + (Math.abs(side) > 0.5 ? Math.sign(side) * (width(g) / 2 - 0.12) : 0)), e[1]], g, { ...s, tone: o.tones?.[i] });
+    }),
+    text(c, "C", { ...s, tone: o.centre }),
+  ];
 }
