@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { etherIdea, williamson, cleavage, otherEther, anisoleHI } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`So ethyl isopropyl ether comes from sodium isopropoxide and chloroethane.`,
           t`Aryl ethers: sodium phenoxide with an alkyl halide gives, for example, anisole.`,
         ],
+        figure: williamson,
       },
       {
         title: "Cleavage by HI",
@@ -34,6 +36,7 @@ export const c08: Concept = {
           t`With excess HI the alcohol also becomes an alkyl iodide.`,
           t`Anisole gives phenol and iodomethane: the strong aryl-O bond does not break.`,
         ],
+        figure: cleavage,
       },
       {
         title: "Other reactions",
@@ -42,6 +45,7 @@ export const c08: Concept = {
           t`In air and light ethers slowly form explosive **peroxides**.`,
           t`So they are kept in airtight brown bottles.`,
         ],
+        figure: otherEther,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c08: Concept = {
         t`Iodomethane leaves, and phenol remains.`,
       ],
       answer: t`Phenol and iodomethane`,
+      figure: anisoleHI,
     },
+    figure: etherIdea,
     visualSpec: t`Choose which partner is the alkoxide and which the halide, and watch whether substitution or elimination wins.`,
   },
   misconceptions: [

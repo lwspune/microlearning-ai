@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { makingIdea, hydration, reductions, grignardAlcohols, propanoneGrignard } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`**Hydroboration-oxidation**: $\ce{B2H6}$, then $\ce{H2O2}$ and $\ce{NaOH}$, adds OH to the less substituted carbon.`,
           t`Propene gives propan-1-ol.`,
         ],
+        figure: hydration,
       },
       {
         title: "Reducing carbonyl compounds",
@@ -34,6 +36,7 @@ export const c02: Concept = {
           t`Propanone, $\ce{CH3COCH3}$, gives propan-2-ol.`,
           t`$\ce{LiAlH4}$ also reduces carboxylic acids and esters to primary alcohols.`,
         ],
+        figure: reductions,
       },
       {
         title: "Grignard reagents and carbonyls",
@@ -43,6 +46,7 @@ export const c02: Concept = {
           t`Other aldehydes give **secondary** alcohols; ketones give **tertiary** ones.`,
           t`$\ce{CH3CHO + CH3MgBr}$, then water, gives propan-2-ol.`,
         ],
+        figure: grignardAlcohols,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c02: Concept = {
         t`$\ce{(CH3)3C-OH}$: a tertiary alcohol.`,
       ],
       answer: t`2-Methylpropan-2-ol`,
+      figure: propanoneGrignard,
     },
+    figure: makingIdea,
     visualSpec: t`Choose a carbonyl compound and a Grignard reagent, snap the R group onto the carbonyl carbon, and read off the alcohol's class.`,
   },
   misconceptions: [

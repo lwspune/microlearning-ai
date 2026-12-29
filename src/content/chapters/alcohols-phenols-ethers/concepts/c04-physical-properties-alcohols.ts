@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hbondIdea, boilingBars, waterSolubility, nitrophenols, threeBoil } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`Branching lowers them: the molecules touch less.`,
           t`Butyl alcohols: n- $118$, iso- $108$, sec- $99.5$, tert- $83^\circ\mathrm{C}$.`,
         ],
+        figure: boilingBars,
       },
       {
         title: "Solubility in water",
@@ -35,6 +37,7 @@ export const c04: Concept = {
           t`Ethers accept hydrogen bonds from water, so small ethers dissolve a little.`,
           t`Alkanes cannot hydrogen bond at all, so they do not dissolve.`,
         ],
+        figure: waterSolubility,
       },
       {
         title: "Intramolecular hydrogen bonds",
@@ -44,6 +47,7 @@ export const c04: Concept = {
           t`So o-nitrophenol is more volatile and less soluble than p-nitrophenol.`,
           t`p-Nitrophenol bonds between molecules and with water instead.`,
         ],
+        figure: nitrophenols,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c04: Concept = {
         t`Propan-1-ol hydrogen bonds through its OH.`,
       ],
       answer: t`Butane < methoxyethane < propan-1-ol`,
+      figure: threeBoil,
     },
+    figure: hbondIdea,
     visualSpec: t`Switch hydrogen bonds on and off between molecules and watch the boiling point bar rise and fall.`,
   },
   misconceptions: [

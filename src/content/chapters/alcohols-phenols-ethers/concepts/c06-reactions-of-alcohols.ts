@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alcoholRoads, dehydration, oxidation, toHalides, pccPair } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`When there is a choice, the more substituted alkene forms mainly (Saytzeff).`,
           t`Butan-2-ol gives mainly but-2-ene, less but-1-ene.`,
         ],
+        figure: dehydration,
       },
       {
         title: "Oxidation",
@@ -34,6 +36,7 @@ export const c06: Concept = {
           t`Secondary alcohols give ketones.`,
           t`Tertiary alcohols have no such H and resist oxidation.`,
         ],
+        figure: oxidation,
       },
       {
         title: "Making alkyl halides",
@@ -42,6 +45,7 @@ export const c06: Concept = {
           t`With $\ce{PCl5}$: $\ce{ROH + PCl5}$ $\ce{-> RCl + POCl3 + HCl}$.`,
           t`With $\ce{SOCl2}$: $\ce{ROH + SOCl2}$ $\ce{-> RCl + SO2 + HCl}$; the by-products are gases.`,
         ],
+        figure: toHalides,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c06: Concept = {
         t`(b) Propan-1-ol is primary: PCC stops at the aldehyde, propanal.`,
       ],
       answer: t`(a) Propanone, $\ce{CH3COCH3}$; (b) propanal, $\ce{CH3CH2CHO}$`,
+      figure: pccPair,
     },
+    figure: alcoholRoads,
     visualSpec: t`Count the hydrogens on the carbon carrying OH, then try to oxidise primary, secondary and tertiary alcohols in turn.`,
   },
   misconceptions: [

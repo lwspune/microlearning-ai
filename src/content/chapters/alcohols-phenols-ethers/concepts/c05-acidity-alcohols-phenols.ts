@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { acidityIdea, alcoholAcid, phenolAcid, ringGroups, picricOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Alkyl groups push electrons (+I) and destabilise the alkoxide.`,
           t`So acid strength: primary > secondary > tertiary alcohols.`,
         ],
+        figure: alcoholAcid,
       },
       {
         title: "Phenol is more acidic",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`Phenol reacts with $\ce{NaOH}$ to give sodium phenoxide.`,
           t`It is weaker than carbonic acid, so it does not react with $\ce{NaHCO3}$.`,
         ],
+        figure: phenolAcid,
       },
       {
         title: "Substituents on the ring",
@@ -43,6 +46,7 @@ export const c05: Concept = {
           t`Electron-donating groups such as $\ce{CH3}$ destabilise phenoxide: acidity falls.`,
           t`So 4-methylphenol < phenol < 3-nitrophenol < 4-nitrophenol.`,
         ],
+        figure: ringGroups,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c05: Concept = {
         t`Three $\ce{NO2}$ groups at ortho and para stabilise it far more.`,
       ],
       answer: t`2,4,6-trinitrophenol > phenol > ethanol`,
+      figure: picricOrder,
     },
+    figure: acidityIdea,
     visualSpec: t`Remove $\ce{H+}$ from different O-H compounds and watch how far the negative charge can spread.`,
   },
   misconceptions: [

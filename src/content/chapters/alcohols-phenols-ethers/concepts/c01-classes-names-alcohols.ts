@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { classesIdea, alcoholClasses, namingAlcohols, namingEthers, tertButanol } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`$\ce{CH3CH2OH}$ is primary, $\ce{(CH3)2CHOH}$ secondary, $\ce{(CH3)3COH}$ tertiary.`,
           t`OH on a carbon next to a ring, as in benzyl alcohol $\ce{C6H5CH2OH}$, is still an alcohol (benzylic).`,
         ],
+        figure: alcoholClasses,
       },
       {
         title: "Naming alcohols",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`Replace the alkane's final $-e$ by $-ol$: butan-2-ol.`,
           t`Two OH groups keep the $e$ and add $-diol$: butane-1,3-diol.`,
         ],
+        figure: namingAlcohols,
       },
       {
         title: "Naming ethers",
@@ -43,6 +46,7 @@ export const c01: Concept = {
           t`$\ce{CH3-O-CH2CH3}$ is methoxyethane; its common name is ethyl methyl ether.`,
           t`Aryl ethers: $\ce{C6H5-O-CH3}$ is methoxybenzene, or anisole.`,
         ],
+        figure: namingEthers,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c01: Concept = {
         t`Number to give the OH carbon locant 2: 2-methylpropan-2-ol.`,
       ],
       answer: t`A tertiary alcohol, 2-methylpropan-2-ol`,
+      figure: tertButanol,
     },
+    figure: classesIdea,
     visualSpec: t`Drag an OH group between an alkyl carbon, a ring carbon and the middle of a chain, and watch the class and name change.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phenolRingIdea, bromNitro, kolbe, zincDust, coldBromine } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`Dilute $\ce{HNO3}$ at room temperature gives 2- and 4-nitrophenol.`,
           t`Concentrated $\ce{HNO3}$ gives 2,4,6-trinitrophenol, called picric acid.`,
         ],
+        figure: bromNitro,
       },
       {
         title: "Kolbe's reaction",
@@ -34,6 +36,7 @@ export const c07: Concept = {
           t`Acid then gives salicylic acid, 2-hydroxybenzoic acid.`,
           t`Salicylic acid is the starting material for aspirin.`,
         ],
+        figure: kolbe,
       },
       {
         title: "Reduction with zinc dust",
@@ -41,6 +44,7 @@ export const c07: Concept = {
           t`Distilling phenol with zinc dust removes its oxygen.`,
           t`$\ce{C6H5OH + Zn}$ $\ce{-> C6H6 + ZnO}$: benzene forms.`,
         ],
+        figure: zincDust,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c07: Concept = {
         t`OH directs to ortho and para; para is less crowded.`,
       ],
       answer: t`4-Bromophenol (mainly), with some 2-bromophenol`,
+      figure: coldBromine,
     },
+    figure: phenolRingIdea,
     visualSpec: t`Shade the ring's electron density with and without an OH group, then drop electrophiles where it is darkest.`,
   },
   misconceptions: [

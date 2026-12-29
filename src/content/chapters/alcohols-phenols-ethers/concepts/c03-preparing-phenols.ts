@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phenolIdea, fromChloro, fromDiazonium, fromCumene, sulfonicRoute } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Sodium benzenesulfonate fused with $\ce{NaOH}$ also gives sodium phenoxide.`,
           t`Dilute acid then frees phenol: $\ce{C6H5ONa + HCl}$ $\ce{-> C6H5OH + NaCl}$.`,
         ],
+        figure: fromChloro,
       },
       {
         title: "From diazonium salts",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Aniline with $\ce{NaNO2}$ and $\ce{HCl}$ at $273$–$278\ \mathrm{K}$ gives benzenediazonium chloride.`,
           t`Warming its solution: $\ce{C6H5N2Cl + H2O}$ $\ce{-> C6H5OH + N2 + HCl}$.`,
         ],
+        figure: fromDiazonium,
       },
       {
         title: "From cumene",
@@ -40,6 +43,7 @@ export const c03: Concept = {
           t`Dilute acid splits it into phenol and acetone, $\ce{CH3COCH3}$.`,
           t`Cheap raw materials and a useful by-product make this the main industrial route.`,
         ],
+        figure: fromCumene,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c03: Concept = {
         t`Dilute acid frees phenol.`,
       ],
       answer: t`Benzene → benzenesulfonic acid → sodium salt → (fuse, $\ce{NaOH}$) sodium phenoxide → (acid) phenol`,
+      figure: sulfonicRoute,
     },
+    figure: phenolIdea,
     visualSpec: t`Pick a starting compound on the ring and follow it, step by step, until the OH appears and the acid frees phenol.`,
   },
   misconceptions: [
