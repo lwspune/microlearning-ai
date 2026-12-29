@@ -174,6 +174,14 @@ describe("validateChapter", () => {
   });
 
   describe("text", () => {
+    it("rejects a star with no partner, which the page eats as italics (π* orbitals)", () => {
+      const errors = errorsAfter((ch) => {
+        c3(ch).hook.reveal = "Two electrons sit in the π* orbitals.";
+        c3(ch).items[0].solution!.steps[0] = "**Bold**, *italic*, $\\pi^*$ and `a * b` are fine.";
+      });
+      expect(errors).toEqual([expect.stringMatching(/C3 hook\.reveal: a single \*/)]);
+    });
+
     it("rejects control characters, which a mangled escape leaves behind (\\t in \\times becomes a tab)", () => {
       const errors = errorsAfter((ch) => {
         c3(ch).hook.reveal = "$2 \times 3$";

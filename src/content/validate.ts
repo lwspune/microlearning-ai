@@ -133,12 +133,27 @@ function bookProblems(v: string, path: string): string[] {
   return errors;
 }
 
+/** Not shown as rich text: figure labels and alt text, checks, notes. */
+const UNRENDERED_PATH = /(^|\.)(figure|verify|value|visualSpec|engineNotes|source)(\.|$)/;
+
+/** Shipped text with the fault, left as it is until the owner OKs a fix (SUGGESTIONS.md, "A single star"). */
+const LONE_STAR_KNOWN = ["Yuvraj 183*", "Thinks * has higher precedence", "the two pi* electrons of O2"];
+
+/** A `*` left over once code, maths and `**` are taken out: the renderer would eat it and slant the rest. */
+function loneStar(src: string): boolean {
+  if (LONE_STAR_KNOWN.some((known) => src.includes(known))) return false;
+  const text = src.replace(FENCED_OR_INLINE_CODE, "").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "").replaceAll("**", "");
+  return text.split("*").length % 2 === 0;
+}
+const FENCED_OR_INLINE_CODE = /(`+)[\s\S]*?[^`]\1(?!`)/g;
+
 function validateText(c: Concept): string[] {
   const errors: string[] = [];
   const walk = (v: unknown, path: string) => {
     if (typeof v === "string") {
       errors.push(...codeProblems(v, `${c.id} ${path}`));
       errors.push(...bookProblems(v, path).map((e) => `${c.id} ${path}: ${e}`));
+      if (!UNRENDERED_PATH.test(path) && loneStar(v)) errors.push(`${c.id} ${path}: a single * starts italics and is lost: put it in maths ($\\pi^*$)`);
       const m = CONTROL.exec(v);
       if (m) errors.push(`${c.id} ${path}: control character U+${m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`);
       for (const [, env, body] of v.matchAll(ROWS)) {

@@ -32,7 +32,7 @@ export const c08: Concept = {
         title: "Magnetism",
         points: [
           t`Unpaired electrons make a molecule paramagnetic.`,
-          t`$\ce{O2}$ has two unpaired electrons in its π* orbitals.`,
+          t`$\ce{O2}$ has two unpaired electrons in its $\pi^*$ orbitals.`,
         ],
         figure: oxygenMo,
       },
@@ -107,7 +107,7 @@ export const c08: Concept = {
     {
       id: "C08-M10",
       mistake: t`Thinks all of $\ce{O2}$'s electrons pair.`,
-      remediation: "Its two π* electrons occupy separate orbitals, unpaired.",
+      remediation: t`Its two $\pi^*$ electrons occupy separate orbitals, unpaired.`,
       fallback: { kind: "none" },
     },
     {
@@ -119,7 +119,7 @@ export const c08: Concept = {
     {
       id: "C08-M12",
       mistake: "Puts the unpaired electrons in bonding orbitals.",
-      remediation: "They are in the antibonding π* orbitals.",
+      remediation: t`They are in the antibonding $\pi^*$ orbitals.`,
       fallback: { kind: "none" },
     },
   ],
@@ -203,13 +203,13 @@ export const c08: Concept = {
       verify: { kind: "value", inputs: {  }, params: { q: "paramagnetic" } },
       options: [
         { key: "A", text: t`it has unpaired electrons in bonding σ orbitals`, correct: false, misconceptionId: "C08-M12", value: "unpaired_bonding" },
-        { key: "B", text: t`it has two unpaired electrons in antibonding π* orbitals`, correct: true, value: "unpaired_antibonding" },
+        { key: "B", text: t`it has two unpaired electrons in antibonding $\pi^*$ orbitals`, correct: true, value: "unpaired_antibonding" },
         { key: "C", text: t`all its electrons are paired`, correct: false, misconceptionId: "C08-M10", value: "all_paired" },
         { key: "D", text: t`it has a double bond`, correct: false, misconceptionId: "C08-M11", value: "double_bond" },
       ],
       solution: {
         steps: [
-          t`Two electrons sit singly in the π* orbitals.`,
+          t`Two electrons sit singly in the $\pi^*$ orbitals.`,
           t`Unpaired electrons: paramagnetic.`,
         ],
       },
