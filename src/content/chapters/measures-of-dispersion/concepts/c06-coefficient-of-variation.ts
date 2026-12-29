@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { shareIdea, steadyFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -52,6 +53,7 @@ export const c06: Concept = {
           t`When the means differ, compare the C.V.s, not the S.D.s.`,
           t`Consistency is not a high mean: the best average need not be the steadiest.`,
         ],
+        figure: steadyFig,
       },
     ],
     worked: {
@@ -64,6 +66,7 @@ export const c06: Concept = {
       ],
       answer: t`C.V. $= 4\%$; the first shop is more consistent.`,
     },
+    figure: shareIdea,
     visualSpec: t`Two dot plots with sliders for each group's mean and S.D.; a bar beside each shows its C.V., and the group with the shorter bar is marked more consistent.`,
   },
   misconceptions: [

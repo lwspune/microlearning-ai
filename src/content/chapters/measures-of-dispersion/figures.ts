@@ -1,0 +1,8 @@
+import { box, fig, line, text } from "../../../figures/draw.ts";
+import { dot } from "../../../figures/data.ts";
+
+/** Measures of Dispersion's drawings: the same spread beside a big mean and beside a small one. */
+
+export const shareIdea = fig("Two bars for means of 100 and 10, each with the same spread of 5 marked: a sliver of one, half of the other.", 9, text([5, 8.5], "σ: a typical distance from the mean", { step: 1 }), box([5, 7.1], 8, 0.8, undefined, { step: 2 }), text([5, 7.9], "mean 100 kg", { step: 2 }), box([1.4, 5.3], 0.8, 0.8, undefined, { step: 2 }), text([1.9, 5.3], "mean 10 kg", { left: true, step: 2 }), box([1.2, 7.1], 0.4, 0.8, undefined, { step: 3, tone: "bad" }), box([1.2, 5.3], 0.4, 0.8, undefined, { step: 3, tone: "bad" }), text([5, 6.2], "red: the same spread, 5 kg", { step: 3, tone: "bad" }), text([5, 4.2], "divide by the mean: the kg go", { step: 4 }), text([5, 3.2], "5 ÷ 100 = 5%", { step: 5, tone: "good" }), text([5, 2.4], "5 ÷ 10 = 50%", { step: 5, tone: "bad" }), text([5, 1.2], "smaller: more consistent", { step: 6, tone: "good" }));
+const row = (y: number, at: number[], step: number, tone: "good" | "bad") => [line([1, y], [9, y], { step, tone: "muted" }), ...at.map((x) => dot([x, y], { step, tone }))];
+export const steadyFig = fig("One group's dots close together and another's far apart.", 7.4, row(6, [4.4, 4.7, 5, 5.3, 5.6], 1, "good"), text([5, 6.7], "small C.V.: consistent", { step: 1, tone: "good" }), row(4.2, [1.6, 3.2, 5, 6.8, 8.4], 2, "bad"), text([5, 4.9], "large C.V.: variable", { step: 2, tone: "bad" }), text([5, 2.8], "means differ? compare C.V., not S.D.", { step: 3 }), text([5, 1.6], "best average is not always steadiest", { step: 4 }));
