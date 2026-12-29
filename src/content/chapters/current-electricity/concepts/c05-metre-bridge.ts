@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { metreIdea, metreFind, metreError, kelvin, metreWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`So $X = R\dfrac{l}{100 - l}$; interchanging $X$ and $R$ and averaging reduces errors.`,
           t`At balance no current crosses the galvanometer: the gaps act in series, in parallel with the wire.`,
         ],
+        figure: metreFind,
       },
       {
         title: "Keeping the error small",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`Then both lengths are large, so a reading error is the smallest percentage of each.`,
           t`Other errors: end resistances at the copper strips, and a wire that is not quite uniform.`,
         ],
+        figure: metreError,
       },
       {
         title: "Kelvin's method",
@@ -43,6 +46,7 @@ export const c05: Concept = {
           t`At balance the galvanometer's deflection does not change when the jockey touches the wire.`,
           t`Then $\dfrac{G}{R} = \dfrac{l}{100 - l}$, as before.`,
         ],
+        figure: kelvin,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c05: Concept = {
         t`$l' = 40\ \mathrm{cm}$ from the left end.`,
       ],
       answer: t`$X = 15\ \Omega$; the new null point is at $40\ \mathrm{cm}$`,
+      figure: metreWorked,
     },
+    figure: metreIdea,
     visualSpec: t`Slide a jockey along a metre bridge wire and watch the galvanometer needle swing through zero at the null point.`,
   },
   misconceptions: [

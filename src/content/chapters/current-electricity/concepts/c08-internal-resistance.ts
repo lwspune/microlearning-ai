@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { internalIdea, internalReadings, internalFormula, internalLengths, internalDepends, internalWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c08: Concept = {
           t`With $K_2$ closed, the cell sends $I$ through $R$: the length $l_2$ gives $V = Kl_2$.`,
           t`Since $V < \varepsilon$, the shunted length $l_2$ is shorter than $l_1$.`,
         ],
+        figure: internalReadings,
       },
       {
         title: "The formula",
@@ -38,6 +40,7 @@ export const c08: Concept = {
           t`With $\dfrac{\varepsilon}{V} = \dfrac{l_1}{l_2}$, $r = R\left(\dfrac{l_1 - l_2}{l_2}\right)$.`,
           t`Equivalently $l_1 = l_2\left(\dfrac{R + r}{R}\right)$.`,
         ],
+        figure: internalFormula,
       },
       {
         title: "Reading the lengths",
@@ -47,6 +50,7 @@ export const c08: Concept = {
           t`If a question gives the reduction in length, first find $l_2 = l_1 - \text{reduction}$.`,
           t`$K$ cancels, so the lengths may be in any one unit.`,
         ],
+        figure: internalLengths,
       },
       {
         title: "What r depends on",
@@ -57,6 +61,7 @@ export const c08: Concept = {
           t`A warmer electrolyte has a smaller $r$, unlike a metal wire.`,
           t`An old or heavily used cell has a larger $r$.`,
         ],
+        figure: internalDepends,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c08: Concept = {
         t`$r = 3\left(\dfrac{270 - 180}{180}\right) = 1.5\ \Omega$.`,
       ],
       answer: t`$l = 270\ \mathrm{cm}$, $r = 1.5\ \Omega$`,
+      figure: internalWorked,
     },
+    figure: internalIdea,
     visualSpec: t`Close the key across the cell and watch the balance point slide back from the emf length to the terminal p.d. length, with r worked out live.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { voltmeterIdea, seriesResistance, realVoltmeter, voltmeterWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c10: Concept = {
           t`$V = I_g\left(G + X\right)$, so $X = \dfrac{V}{I_g} - G$.`,
           t`The voltmeter's resistance is $G + X = \dfrac{V}{I_g}$: very large for a sensitive galvanometer.`,
         ],
+        figure: seriesResistance,
       },
       {
         title: "A real voltmeter",
@@ -32,6 +34,7 @@ export const c10: Concept = {
           t`It reads the terminal potential difference $IR_V = \dfrac{\varepsilon R_V}{R_V + r}$, less than $\varepsilon$.`,
           t`The larger $R_V$, the closer the reading to $\varepsilon$; an ideal voltmeter has infinite resistance.`,
         ],
+        figure: realVoltmeter,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c10: Concept = {
         t`Connect $980\ \Omega$ in series with the galvanometer.`,
       ],
       answer: t`$980\ \Omega$ in series`,
+      figure: voltmeterWorked,
     },
+    figure: voltmeterIdea,
     visualSpec: t`Add a series resistor to a galvanometer and watch the voltage needed for full-scale deflection climb.`,
   },
   misconceptions: [

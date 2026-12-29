@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { emfIdea, emfIndividual, sumDifference, emfRatio, balanceNeeds, emfWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`Dividing, $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{l_1}{l_2}$.`,
           t`The rheostat is not touched between the readings, so $K$ is the same.`,
         ],
+        figure: emfIndividual,
       },
       {
         title: "Sum and difference method",
@@ -38,6 +40,7 @@ export const c07: Concept = {
           t`Its balancing length $l_2$ gives $\varepsilon_1 - \varepsilon_2 = Kl_2$, with $\varepsilon_1 > \varepsilon_2$.`,
           t`The difference mode is not a parallel connection: the cells are still in series.`,
         ],
+        figure: sumDifference,
       },
       {
         title: "Getting the ratio",
@@ -47,6 +50,7 @@ export const c07: Concept = {
           t`Use this formula only for sum and difference lengths, never for cells balanced one at a time.`,
           t`Write both lengths in the same unit before dividing.`,
         ],
+        figure: emfRatio,
       },
       {
         title: "Conditions for a balance",
@@ -56,6 +60,7 @@ export const c07: Concept = {
           t`Every positive terminal goes to the high-potential end A, or no balance point appears.`,
           t`Keep $K$ fixed for both readings: the ratio rests on it cancelling.`,
         ],
+        figure: balanceNeeds,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c07: Concept = {
         t`$\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{5}{3} \approx 1.67$.`,
       ],
       answer: t`$\varepsilon_1 : \varepsilon_2 = 5 : 3$`,
+      figure: emfWorked,
     },
+    figure: emfIdea,
     visualSpec: t`Flip a two-way key between two cells and drag the jockey to each balance point, with the two lengths shown side by side.`,
   },
   misconceptions: [

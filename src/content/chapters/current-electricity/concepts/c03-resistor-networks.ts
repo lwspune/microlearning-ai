@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { networkIdea, seriesParallel, ringArcs, ladder, noReduction, ladderWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`For two only, $R_p = \dfrac{R_1 R_2}{R_1 + R_2}$; this product-over-sum rule does not extend to three.`,
           t`$R_p$ is smaller than the smallest resistance in the group.`,
         ],
+        figure: seriesParallel,
       },
       {
         title: "A ring between two points",
@@ -35,6 +37,7 @@ export const c03: Concept = {
           t`Both arcs join the same two points, so they are in parallel, not in series.`,
           t`Current divides between the arcs: the shorter arc carries more, but both carry some.`,
         ],
+        figure: ringArcs,
       },
       {
         title: "The infinite ladder",
@@ -44,6 +47,7 @@ export const c03: Concept = {
           t`This gives a quadratic in $R$; take its positive root.`,
           t`Keeping only the first section, $r + s$, is wrong: the rest of the ladder shunts $s$.`,
         ],
+        figure: ladder,
       },
       {
         title: "When reduction fails",
@@ -54,6 +58,7 @@ export const c03: Concept = {
           t`If not, put $V = 0$ at one terminal and $V$ at the other, and apply the junction law at each middle point.`,
           t`Find the current $I$ that enters; then $R = \dfrac{V}{I}$.`,
         ],
+        figure: noReduction,
       },
     ],
     worked: {
@@ -65,7 +70,9 @@ export const c03: Concept = {
         t`$R = 1 \pm \sqrt{5}$; resistance is positive, so $R = 1 + \sqrt{5} = 3.24\ \Omega$.`,
       ],
       answer: t`$R = 1 + \sqrt{5} \approx 3.24\ \Omega$`,
+      figure: ladderWorked,
     },
+    figure: networkIdea,
     visualSpec: t`Add sections to a ladder one by one and watch its resistance climb towards a fixed value.`,
   },
   misconceptions: [

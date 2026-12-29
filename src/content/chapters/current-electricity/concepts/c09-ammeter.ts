@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ammeterIdea, shuntFormula, shuntShare, shuntWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c09: Concept = {
           t`So $S = \dfrac{GI_g}{I - I_g}$.`,
           t`With $n = \dfrac{I}{I_g}$, $S = \dfrac{G}{n - 1}$.`,
         ],
+        figure: shuntFormula,
       },
       {
         title: "Sharing the current",
@@ -33,6 +35,7 @@ export const c09: Concept = {
           t`The fraction through the galvanometer is $\dfrac{I_g}{I} = \dfrac{S}{S + G}$.`,
           t`The ammeter's resistance is $\dfrac{GS}{G + S}$: less than the shunt alone, so very small.`,
         ],
+        figure: shuntShare,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c09: Concept = {
         t`$S \approx 0.1\ \Omega$, connected in parallel with the galvanometer.`,
       ],
       answer: t`About $0.1\ \Omega$, in parallel`,
+      figure: shuntWorked,
     },
+    figure: ammeterIdea,
     visualSpec: t`Add a shunt beside a galvanometer and watch the current split, most of it bypassing the coil.`,
   },
   misconceptions: [
