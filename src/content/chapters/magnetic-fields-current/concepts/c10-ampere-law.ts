@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ampereIdea, ampereLaw, wireField, coaxial, thickWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c10: Concept = {
           t`Sign: curl the right hand's fingers along the loop; current along the thumb counts positive.`,
           t`A current running past the loop without threading it contributes zero.`,
         ],
+        figure: ampereLaw,
       },
       {
         title: "A long straight wire",
@@ -33,6 +35,7 @@ export const c10: Concept = {
           t`Inside a wire of radius $R$ with uniform current, the circle encloses $I\dfrac{r^2}{R^2}$.`,
           t`So inside $B = \dfrac{\mu_0Ir}{2\pi R^2} = \dfrac{\mu_0Jr}{2}$, rising from zero at the axis.`,
         ],
+        figure: wireField,
       },
       {
         title: "A coaxial cable",
@@ -40,6 +43,7 @@ export const c10: Concept = {
           t`Between the core and the sheath, only the core's current $I$ is enclosed: $B = \dfrac{\mu_0I}{2\pi r}$.`,
           t`Outside the sheath, $+I$ and $-I$ are both enclosed: the net current is zero, so $B = 0$.`,
         ],
+        figure: coaxial,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c10: Concept = {
         t`Outside, at $r = 8\ \mathrm{mm}$: $B = \dfrac{\mu_0I}{2\pi r} = \dfrac{2 \times 10^{-7} \times 8}{0.008}$ $= 2 \times 10^{-4}\ \mathrm{T}$.`,
       ],
       answer: t`$2 \times 10^{-4}\ \mathrm{T}$ at both points`,
+      figure: thickWorked,
     },
+    figure: ampereIdea,
     visualSpec: t`Drag an Amperian loop around a set of wires and watch the sum of B along it track only the currents it encloses.`,
   },
   misconceptions: [

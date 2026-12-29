@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { loopIdea, loopCentre, loopAxis, loopWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`A closely wound coil of $N$ turns: $B = \dfrac{\mu_0NI}{2R}$, with $R$ the radius.`,
           t`Its direction comes from the right-hand rule: fingers along the current, thumb along $\vec{B}$.`,
         ],
+        figure: loopCentre,
       },
       {
         title: "On the axis",
@@ -32,6 +34,7 @@ export const c06: Concept = {
           t`At a distance $x$ along the axis from the centre: $B = \dfrac{\mu_0NIR^2}{2\left(R^2 + x^2\right)^{3/2}}$.`,
           t`At $x = 0$ this is $\dfrac{\mu_0NI}{2R}$; far away it falls as $\dfrac{1}{x^3}$.`,
         ],
+        figure: loopAxis,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c06: Concept = {
         t`$B \approx 1.26 \times 10^{-3}\ \mathrm{T}$, along the coil's axis.`,
       ],
       answer: t`$1.26 \times 10^{-3}\ \mathrm{T}$`,
+      figure: loopWorked,
     },
+    figure: loopIdea,
     visualSpec: t`Bend a wire into an arc and then a full circle, watching the field at the centre grow with the angle enclosed.`,
   },
   misconceptions: [

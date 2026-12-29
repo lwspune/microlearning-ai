@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { parallelIdea, perMetre, ampereUnit, wiresWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`So $\dfrac{F}{l} = \dfrac{\mu_0I_1I_2}{2\pi d}$, the same on both wires, by Newton's third law.`,
           t`$\dfrac{\mu_0}{2\pi} = 2 \times 10^{-7}\ \mathrm{T\,m/A}$.`,
         ],
+        figure: perMetre,
       },
       {
         title: "Direction and the ampere",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`Like currents attract; unlike currents repel.`,
           t`One **ampere**: the current that, in two long parallel wires $1\ \mathrm{m}$ apart in vacuum, gives each $2 \times 10^{-7}\ \mathrm{N}$ per metre.`,
         ],
+        figure: ampereUnit,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c07: Concept = {
         t`On $2\ \mathrm{m}$: $F = 2.4 \times 10^{-3}\ \mathrm{N}$, attractive, since the currents are in the same direction.`,
       ],
       answer: t`$2.4 \times 10^{-3}\ \mathrm{N}$, attractive`,
+      figure: wiresWorked,
     },
+    figure: parallelIdea,
     visualSpec: t`Run currents through two parallel wires, flip one, and watch the wires swing together or apart.`,
   },
   misconceptions: [

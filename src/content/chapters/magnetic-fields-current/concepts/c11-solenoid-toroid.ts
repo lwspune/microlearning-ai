@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { solenoidIdea, solenoidLaw, toroidLaw, solenoidWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c11: Concept = {
           t`$Bl = \mu_0nlI$, so $B = \mu_0nI$, where $n = \dfrac{N}{L}$ is turns per metre.`,
           t`The field is uniform inside, about half as much at an end, and nearly zero outside.`,
         ],
+        figure: solenoidLaw,
       },
       {
         title: "Toroid",
@@ -33,6 +35,7 @@ export const c11: Concept = {
           t`It is threaded $N$ times by the current: $B \times 2\pi r = \mu_0NI$.`,
           t`So $B = \dfrac{\mu_0NI}{2\pi r}$ inside; outside the windings $B = 0$.`,
         ],
+        figure: toroidLaw,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c11: Concept = {
         t`At an end it is about half: $1.26 \times 10^{-3}\ \mathrm{T}$.`,
       ],
       answer: t`$2.51 \times 10^{-3}\ \mathrm{T}$ at the centre; $1.26 \times 10^{-3}\ \mathrm{T}$ at an end`,
+      figure: solenoidWorked,
     },
+    figure: solenoidIdea,
     visualSpec: t`Stretch a coil from a loose spiral into a tight solenoid and watch the field lines inside straighten and the outside field fade.`,
   },
   misconceptions: [
