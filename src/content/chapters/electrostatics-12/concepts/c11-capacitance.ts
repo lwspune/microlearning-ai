@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { capacitorIdea, parallelPlate, isolated, capacitorWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`So $V = Ed$ $= \dfrac{Qd}{\varepsilon_0A}$, and $C = \dfrac{Q}{V}$ $= \dfrac{\varepsilon_0A}{d}$.`,
           t`Larger plates or a smaller gap give a larger capacitance.`,
         ],
+        figure: parallelPlate,
       },
       {
         title: "Charged and then isolated",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`So $V = \dfrac{Q}{C}$ grows: the same charge at a higher potential difference.`,
           t`Kept connected to a battery instead, $V$ stays fixed and $Q = CV$ changes.`,
         ],
+        figure: isolated,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c11: Concept = {
         t`$Q = CV$ $= 1.77 \times 10^{-10} \times 200$ $= 3.54 \times 10^{-8}\ \mathrm{C}$.`,
       ],
       answer: t`$1.77 \times 10^{-10}\ \mathrm{F}$; $3.54 \times 10^{-8}\ \mathrm{C}$`,
+      figure: capacitorWorked,
     },
+    figure: capacitorIdea,
     visualSpec: t`Slide two plates apart and change their area, watching the stored charge per volt rise and fall.`,
   },
   misconceptions: [

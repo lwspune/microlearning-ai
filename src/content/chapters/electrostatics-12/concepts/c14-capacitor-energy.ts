@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { energyGraph, storedEnergy, energyDensity, sharing, capEnergyWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c14: Concept = {
           t`For a fixed capacitor, doubling $Q$ or $V$ makes the energy four times as large.`,
           t`The battery supplies $QV$: half is stored and half lost while charging.`,
         ],
+        figure: storedEnergy,
       },
       {
         title: "Energy density",
@@ -33,6 +35,7 @@ export const c14: Concept = {
           t`So the energy per unit volume of the field is $u = \dfrac{1}{2}\varepsilon_0E^2$.`,
           t`In a dielectric of constant $k$, $u = \dfrac{1}{2}k\varepsilon_0E^2$.`,
         ],
+        figure: energyDensity,
       },
       {
         title: "Sharing charge",
@@ -41,6 +44,7 @@ export const c14: Concept = {
           t`The total charge is conserved, but some energy is lost as heat and radiation.`,
           t`Find the energy before and after, using $U = \dfrac{Q^2}{2C}$ with the total charge and total capacitance.`,
         ],
+        figure: sharing,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c14: Concept = {
         t`The battery supplied $QV = 0.16\ \mathrm{J}$: twice what is stored.`,
       ],
       answer: t`$0.08\ \mathrm{J}$ stored; $8 \times 10^{-4}\ \mathrm{C}$; $0.16\ \mathrm{J}$ supplied`,
+      figure: capEnergyWorked,
     },
+    figure: energyGraph,
     visualSpec: t`Fill a capacitor charge by charge and shade the triangle under its V–Q line: its area is the stored energy.`,
   },
   misconceptions: [

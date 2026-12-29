@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { slabIdea, slabFull, slabPart, batteryOnOff, slabWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c13: Concept = {
           t`Filling the gap: $C = \dfrac{k\varepsilon_0A}{d}$ $= kC_0$, where $C_0$ is the air value.`,
           t`Removing it divides the capacitance by $k$.`,
         ],
+        figure: slabFull,
       },
       {
         title: "A slab filling part",
@@ -33,6 +35,7 @@ export const c13: Concept = {
           t`So $C$ $= \dfrac{\varepsilon_0A}{d - t + \dfrac{t}{k}}$.`,
           t`A metal slab has no field inside: $C = \dfrac{\varepsilon_0A}{d - t}$.`,
         ],
+        figure: slabPart,
       },
       {
         title: "Battery on or off",
@@ -41,6 +44,7 @@ export const c13: Concept = {
           t`Battery disconnected first: $Q$ stays fixed, so $V = \dfrac{Q}{C}$ changes the opposite way to $C$.`,
           t`Removing the dielectric from an isolated capacitor lowers $C$ and raises $V$.`,
         ],
+        figure: batteryOnOff,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c13: Concept = {
         t`$C' = 24\ \mu\mathrm{F}$.`,
       ],
       answer: t`$24\ \mu\mathrm{F}$`,
+      figure: slabWorked,
     },
+    figure: slabIdea,
     visualSpec: t`Push a dielectric slab between charged plates and watch the field inside it shrink, with and without the battery attached.`,
   },
   misconceptions: [

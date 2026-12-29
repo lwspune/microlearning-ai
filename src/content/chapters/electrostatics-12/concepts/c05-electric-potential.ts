@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { potentialIdea, potentialPoint, potentialWork, drops, potentialWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`For several charges, $V$ $= \dfrac{1}{4\pi\varepsilon_0}\left(\dfrac{q_1}{r_1} + \dfrac{q_2}{r_2} + \ldots\right)$, each $r$ a straight-line distance.`,
           t`All the charge on a ring is the same distance $R$ from its centre: $V = \dfrac{q}{4\pi\varepsilon_0R}$.`,
         ],
+        figure: potentialPoint,
       },
       {
         title: "Work and potential difference",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`Work to carry $q_0$ from A to B: $W_{AB} = q_0\left(V_B - V_A\right)$, whatever the path.`,
           t`So $V_B = V_A + \dfrac{W_{AB}}{q_0}$.`,
         ],
+        figure: potentialWork,
       },
       {
         title: "Charged drops and zero potential",
@@ -42,6 +45,7 @@ export const c05: Concept = {
           t`The charge adds too: $Q = Nq$. Then $V = \dfrac{Q}{4\pi\varepsilon_0R}$ at its surface.`,
           t`Between unlike charges $q_1$ and $-q_2$, $V = 0$ where $\dfrac{q_1}{x}$ $= \dfrac{q_2}{d - x}$.`,
         ],
+        figure: drops,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c05: Concept = {
         t`$W = q_0V$ $= 10^{-6} \times 6 \times 10^4$ $= 0.06\ \mathrm{J}$.`,
       ],
       answer: t`$6 \times 10^4\ \mathrm{V}$; $0.06\ \mathrm{J}$`,
+      figure: potentialWorked,
     },
+    figure: potentialIdea,
     visualSpec: t`Move a test charge around two charges and read the potential at each point as a height on a landscape of hills and pits.`,
   },
   misconceptions: [

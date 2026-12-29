@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { energyIdea, twoCharges, manyCharges, assembleEnergy, energyWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`So $U$ $= \dfrac{q_1q_2}{4\pi\varepsilon_0r}$, keeping the signs of the charges.`,
           t`$r$ is the separation of the charges, and $U$ falls as $\dfrac{1}{r}$, not $\dfrac{1}{r^2}$.`,
         ],
+        figure: twoCharges,
       },
       {
         title: "Several charges",
@@ -33,6 +35,7 @@ export const c08: Concept = {
           t`Three charges have three pairs; four charges have six.`,
           t`Use each pair's own separation: the end charges of three in a row are $2r$ apart.`,
         ],
+        figure: manyCharges,
       },
       {
         title: "Work and energy",
@@ -41,6 +44,7 @@ export const c08: Concept = {
           t`Work needed to separate them to infinity $= -U$.`,
           t`So pulling unlike charges apart takes positive work.`,
         ],
+        figure: assembleEnergy,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c08: Concept = {
         t`$U = -0.18\ \mathrm{J}$.`,
       ],
       answer: t`$-0.18\ \mathrm{J}$`,
+      figure: energyWorked,
     },
+    figure: energyIdea,
     visualSpec: t`Bring charges in from far away one at a time and add up the work for each new pair as it forms.`,
   },
   misconceptions: [

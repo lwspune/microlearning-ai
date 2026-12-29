@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lineIdea, lineGauss, lineUse, lineWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Charge enclosed: $\lambda l$. So $E \times 2\pi rl$ $= \dfrac{\lambda l}{\varepsilon_0}$.`,
           t`Hence $E$ $= \dfrac{\lambda}{2\pi\varepsilon_0r}$, falling as $\dfrac{1}{r}$.`,
         ],
+        figure: lineGauss,
       },
       {
         title: "Using it",
@@ -34,6 +36,7 @@ export const c03: Concept = {
           t`In a medium of dielectric constant $K$: $E$ $= \dfrac{\lambda}{2\pi\varepsilon_0Kr}$.`,
           t`$\dfrac{1}{2\pi\varepsilon_0}$ $= 2 \times 9 \times 10^9$ $= 1.8 \times 10^{10}\ \mathrm{N\,m^2/C^2}$.`,
         ],
+        figure: lineUse,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c03: Concept = {
         t`At twice the distance the field halves: $1.8 \times 10^5\ \mathrm{N/C}$ at $0.5\ \mathrm{m}$.`,
       ],
       answer: t`$3.6 \times 10^5\ \mathrm{N/C}$ and $1.8 \times 10^5\ \mathrm{N/C}$`,
+      figure: lineWorked,
     },
+    figure: lineIdea,
     visualSpec: t`Draw a cylinder round a charged wire and stretch its radius: the field lines crossing it stay the same while each square metre gets fewer.`,
   },
   misconceptions: [

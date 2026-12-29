@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fluxIdea, gaussSurface, gaussUse, fluxWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`The closed surface used is called a **Gaussian surface**; it is imagined, not real.`,
           t`The flux does not depend on the surface's size or shape, or on where the charge sits inside.`,
         ],
+        figure: gaussSurface,
       },
       {
         title: "Using it",
@@ -35,6 +37,7 @@ export const c01: Concept = {
           t`A charge at the centre of a cube sends equal flux through all six faces: $\dfrac{q}{6\varepsilon_0}$ each.`,
           t`With a symmetric surface, $E$ is the same all over it, and Gauss' law gives $E$ directly.`,
         ],
+        figure: gaussUse,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c01: Concept = {
         t`$\phi \approx 1.13 \times 10^5\ \mathrm{N\,m^2/C}$, outward.`,
       ],
       answer: t`$1.13 \times 10^5\ \mathrm{N\,m^2/C}$`,
+      figure: fluxWorked,
     },
+    figure: fluxIdea,
     visualSpec: t`Grow and reshape a closed surface around a charge and watch the count of field lines crossing it stay fixed.`,
   },
   misconceptions: [

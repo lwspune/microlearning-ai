@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gradientIdea, fieldGradient, uniformField, gradientWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`The minus sign: the field points from high potential to low potential.`,
           t`Its SI unit is $\mathrm{V/m}$, the same as $\mathrm{N/C}$.`,
         ],
+        figure: fieldGradient,
       },
       {
         title: "Uniform field",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`Put $d$ in metres to get $E$ in $\mathrm{V/m}$.`,
           t`A charge $q$ held at rest between horizontal plates has $qE = mg$.`,
         ],
+        figure: uniformField,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c06: Concept = {
         t`$F = 8 \times 10^{-15}\ \mathrm{N}$, towards the positive plate, since the electron is negative.`,
       ],
       answer: t`$5 \times 10^4\ \mathrm{V/m}$; $8 \times 10^{-15}\ \mathrm{N}$ towards the positive plate`,
+      figure: gradientWorked,
     },
+    figure: gradientIdea,
     visualSpec: t`Draw the potential along a line as a hill and show the field arrows pointing downhill, longest where the hill is steepest.`,
   },
   misconceptions: [

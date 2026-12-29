@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sheetIdea, sheetGauss, conductorGauss, twoSheets, sheetWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Charge enclosed: $\sigma A$. So $2EA$ $= \dfrac{\sigma A}{\varepsilon_0}$ and $E = \dfrac{\sigma}{2\varepsilon_0}$.`,
           t`The field is the same at every distance from a large sheet.`,
         ],
+        figure: sheetGauss,
       },
       {
         title: "Next to a conductor",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`$EA$ $= \dfrac{\sigma A}{\varepsilon_0}$, so $E = \dfrac{\sigma}{\varepsilon_0}$, with $\sigma = \dfrac{q}{\text{area}}$.`,
           t`The charges push each other outward: force per unit area $\dfrac{\sigma^2}{2\varepsilon_0}$.`,
         ],
+        figure: conductorGauss,
       },
       {
         title: "Two parallel sheets",
@@ -41,6 +44,7 @@ export const c04: Concept = {
           t`Between them the two fields point the same way and add: $E = \dfrac{\sigma}{\varepsilon_0}$.`,
           t`Outside they point opposite ways and cancel: $E = 0$. This is a parallel plate capacitor.`,
         ],
+        figure: twoSheets,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c04: Concept = {
         t`A large sheet's field does not depend on distance: $1 \times 10^5\ \mathrm{N/C}$ at both points.`,
       ],
       answer: t`$1 \times 10^5\ \mathrm{N/C}$ at both points`,
+      figure: sheetWorked,
     },
+    figure: sheetIdea,
     visualSpec: t`Show parallel field lines leaving both faces of a charged sheet, and a test charge feeling the same push at every distance.`,
   },
   misconceptions: [

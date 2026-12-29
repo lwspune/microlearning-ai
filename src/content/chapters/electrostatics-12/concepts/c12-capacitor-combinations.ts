@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { combosIdea, parallelCaps, seriesCaps, networkCaps, seriesWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c12: Concept = {
           t`Total charge $Q = Q_1 + Q_2 + \ldots$ $= \left(C_1 + C_2 + \ldots\right)V$.`,
           t`So $C = C_1 + C_2 + \ldots$; the larger capacitor takes the larger charge.`,
         ],
+        figure: parallelCaps,
       },
       {
         title: "Series",
@@ -33,6 +35,7 @@ export const c12: Concept = {
           t`So $\dfrac{1}{C}$ $= \dfrac{1}{C_1} + \dfrac{1}{C_2} + \ldots$; for two, $C = \dfrac{C_1C_2}{C_1 + C_2}$.`,
           t`The smaller capacitor takes the larger potential difference.`,
         ],
+        figure: seriesCaps,
       },
       {
         title: "Networks",
@@ -40,6 +43,7 @@ export const c12: Concept = {
           t`Reduce step by step: replace each simple series or parallel group by its equivalent.`,
           t`Then combine the results, working out from the innermost group.`,
         ],
+        figure: networkCaps,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c12: Concept = {
         t`$V_1 = \dfrac{360}{6}$ $= 60\ \mathrm{V}$ and $V_2 = \dfrac{360}{12}$ $= 30\ \mathrm{V}$.`,
       ],
       answer: t`$4\ \mu\mathrm{F}$; $360\ \mu\mathrm{C}$; $60\ \mathrm{V}$ and $30\ \mathrm{V}$`,
+      figure: seriesWorked,
     },
+    figure: combosIdea,
     visualSpec: t`Wire capacitors in series and in parallel and watch the charge on each and the voltage across each fill in.`,
   },
   misconceptions: [

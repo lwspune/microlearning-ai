@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { conductorIdea, conductors, dielectrics, vanDeGraaff, glassMetal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`The field just outside is perpendicular to the surface, $\dfrac{\sigma}{\varepsilon_0}$.`,
           t`A hollow conductor shields its inside from outside charges: a car, or a Faraday cage.`,
         ],
+        figure: conductors,
       },
       {
         title: "Dielectrics",
@@ -35,6 +37,7 @@ export const c10: Concept = {
           t`Either way the dielectric is polarized, and its field opposes the applied one.`,
           t`The **dielectric constant** $k$ is how many times the field is reduced: $E = \dfrac{E_0}{k}$.`,
         ],
+        figure: dielectrics,
       },
       {
         title: "Van de Graaff generator",
@@ -44,6 +47,7 @@ export const c10: Concept = {
           t`So the sphere builds up millions of volts, though it can supply only a tiny current.`,
           t`It is used to accelerate charged particles, such as protons, for nuclear experiments.`,
         ],
+        figure: vanDeGraaff,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c10: Concept = {
         t`Inside the metal, charges shift until the field is zero: $E = 0$.`,
       ],
       answer: t`$1.5 \times 10^4\ \mathrm{V/m}$ in the glass; $0$ inside the metal`,
+      figure: glassMetal,
     },
+    figure: conductorIdea,
     visualSpec: t`Place a hollow conductor in a field and watch the free electrons shift until the inside is field-free.`,
   },
   misconceptions: [

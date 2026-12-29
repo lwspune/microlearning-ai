@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sphereIdea, sphereOutside, sphereGraph, sphereWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`So $E$ $= \dfrac{q}{4\pi\varepsilon_0r^2}$, as if the charge sat at the centre; $r$ is measured from the centre.`,
           t`In a medium of dielectric constant $K$, $E$ $= \dfrac{q}{4\pi\varepsilon_0Kr^2}$.`,
         ],
+        figure: sphereOutside,
       },
       {
         title: "At the surface and inside",
@@ -34,6 +36,7 @@ export const c02: Concept = {
           t`Inside, $r < R$, a Gaussian sphere encloses no charge, so $E = 0$.`,
           t`So a hollow conductor shields its inside from outside charges: **electrostatic shielding**.`,
         ],
+        figure: sphereGraph,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c02: Concept = {
         t`At $60\ \mathrm{cm}$, three times as far, $E$ is $\dfrac{1}{9}$ as much: $7.5 \times 10^4\ \mathrm{N/C}$.`,
       ],
       answer: t`$6.75 \times 10^5\ \mathrm{N/C}$ at the surface; $7.5 \times 10^4\ \mathrm{N/C}$ at $60\ \mathrm{cm}$`,
+      figure: sphereWorked,
     },
+    figure: sphereIdea,
     visualSpec: t`Move a test point from inside a charged sphere outwards and plot E: zero inside, a jump at the surface, then falling as 1/r².`,
   },
   misconceptions: [
