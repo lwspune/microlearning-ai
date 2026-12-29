@@ -414,7 +414,7 @@ export function validateFigure(fig: Figure, where: string, maxStep?: number): st
   return errors;
 }
 
-const ROUND = new Set(["circle", "ellipse", "hyperbola", "arc", "turn", "angle", "rightAngle"]);
+const ROUND = new Set(["atom", "circle", "ellipse", "hyperbola", "arc", "turn", "angle", "rightAngle"]);
 
 /** Shapes that a chart's unequal x and y scales would stretch out of shape. */
 function isRound(el: FigureElement): boolean {
@@ -440,6 +440,9 @@ function elementProblems(el: FigureElement): string[] {
       return samePt(...el.through) ? ["a line needs two different points"] : [];
     case "ray":
       return finitePts(el.from) && finite(el.angle) ? [] : ["coordinates must be finite numbers"];
+    case "atom":
+      if (!finitePts(el.at) || !finite(el.r)) return ["coordinates must be finite numbers"];
+      return el.r > 0 ? [] : ["radius must be positive"];
     case "circle":
     case "arc":
       if (!finitePts(el.centre) || !finite(el.r)) return ["coordinates must be finite numbers"];

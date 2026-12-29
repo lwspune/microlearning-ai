@@ -102,8 +102,13 @@ export type FigureElement = {
   /** Colour role (default: accent for the main object). */
   tone?: "accent" | "muted" | "good" | "bad";
 } & (
-  /** `hollow` marks an excluded point (e.g. the start of a ray). */
-  | { kind: "point"; at: Pt; hollow?: boolean }
+  /** `hollow` marks an excluded point (e.g. the start of a ray); `small` draws an electron's dot. */
+  | { kind: "point"; at: Pt; hollow?: boolean; small?: boolean }
+  /**
+   * An atom or ion: a disc of radius `r` with its symbol (the label) in the middle, hiding the bonds behind it.
+   * List the bonds before the atoms (figures/molecule.ts has helpers).
+   */
+  | { kind: "atom"; at: Pt; r: number }
   /** An arrow; `from` defaults to the origin. */
   | { kind: "vector"; from?: Pt; to: Pt }
   /** `ticks` marks equal sides: 1 to 3 short strokes across its middle, the same count on each equal side. */
@@ -149,8 +154,8 @@ export type FigureElement = {
    * a flowchart step, a timeline band, a pyramid tier.
    */
   | { kind: "box"; at: Pt; w: number; h: number }
-  /** A filled shape through `points`, closed back to the first: a map region, an outline. Its label sits at its middle. */
-  | { kind: "area"; points: Pt[] }
+  /** A filled shape through `points`, closed back to the first: a map region, an outline. Its label sits at its middle. `solid` fills it fully (a wedge bond). */
+  | { kind: "area"; points: Pt[]; solid?: boolean }
   /**
    * A picture (a textbook figure) filling the rectangle whose top-left corner is `at`, `w` wide and `h` tall.
    * `src` is a file under public/figures/. Drawn under every other element; the figure's `credit` names its source.

@@ -59,6 +59,40 @@ describe("FigureView: boxes, areas and pictures", () => {
   });
 });
 
+describe("FigureView: atoms and electrons", () => {
+  const mol: Figure = {
+    alt: "An oxygen atom with an electron and a solid wedge",
+    axes: "none",
+    view: { x: [0, 10], y: [0, 6] }, // 40px a unit
+    elements: [
+      { kind: "atom", at: [5, 3], r: 0.5, label: "O", tone: "bad" },
+      { kind: "point", at: [2, 3], small: true },
+      { kind: "area", points: [[1, 1], [3, 1], [2, 2]], solid: true },
+    ],
+  };
+
+  it("hides the bonds behind an atom: an opaque disc under its tint", () => {
+    const discs = html({ figure: mol }).match(/<circle[^>]*cx="200" cy="120" r="20"[^>]*>/g) ?? [];
+    expect(discs[0]).toContain('fill="var(--figure-bg, var(--background))"');
+    expect(discs[1]).toContain('fill="var(--danger)"');
+  });
+
+  it("writes the symbol in the middle of its atom, with no halo", () => {
+    const label = html({ figure: mol }).match(/<text[^>]*>O<\/text>/)![0];
+    expect(label).toContain('x="200"');
+    expect(label).toContain('y="125"');
+    expect(label).toContain('stroke-width="0"');
+  });
+
+  it("draws an electron as a smaller dot than a point", () => {
+    expect(html({ figure: mol })).toMatch(/<circle[^>]*cx="80" cy="120" r="3"/);
+  });
+
+  it("fills a solid area fully (a wedge bond)", () => {
+    expect(html({ figure: mol })).toMatch(/<path[^>]*Z"[^>]*fill-opacity="1"/);
+  });
+});
+
 describe("FigureView", () => {
   it("is an image named by its alt text, for screen readers", () => {
     const out = html({ figure: fig });

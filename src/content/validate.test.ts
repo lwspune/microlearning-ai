@@ -524,6 +524,13 @@ describe("validateChapter", () => {
         expect(errors).toContainEqual(expect.stringMatching(/C3 idea figure element 2 \(box\).*positive/));
       });
 
+      it("accepts an atom, and rejects one with no size", () => {
+        expect(idea(plain([{ kind: "atom", at: [5, 3], r: 0.4, label: "N" }]))).toEqual([]);
+        expect(idea(plain([{ kind: "atom", at: [5, 3], r: 0, label: "N" }]))).toContainEqual(
+          expect.stringMatching(/C3 idea figure element 1 \(atom\).*positive/),
+        );
+      });
+
       it("rejects an area of fewer than three points", () => {
         expect(idea(plain([{ kind: "area", points: [[1, 1], [2, 2]] }]))).toContainEqual(
           expect.stringMatching(/C3 idea figure element 1 \(area\).*three points/),

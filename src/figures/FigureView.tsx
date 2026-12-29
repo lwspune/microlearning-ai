@@ -146,6 +146,7 @@ function labelAnchor(el: FigureElement, view: View, f: Frame): Pt | null {
     case "rightAngle":
       return polar(el.at, (RIGHT_MARK_PX * 2) / f.scale, el.from + 45);
     case "box":
+    case "atom":
       return el.at;
     case "area":
       return [el.points.reduce((a, p) => a + p[0], 0) / el.points.length, el.points.reduce((a, p) => a + p[1], 0) / el.points.length];
@@ -319,7 +320,17 @@ function ElementView({ el, id, view, f, motion, start }: { el: FigureElement; id
       return el.hollow ? (
         <circle {...motion} cx={fmt(cx)} cy={fmt(cy)} r={4.5} fill="var(--figure-bg, var(--background))" stroke={color} strokeWidth={2} />
       ) : (
-        <circle {...motion} cx={fmt(cx)} cy={fmt(cy)} r={4.5} fill={color} />
+        <circle {...motion} cx={fmt(cx)} cy={fmt(cy)} r={el.small ? 3 : 4.5} fill={color} />
+      );
+    }
+    case "atom": {
+      const [cx, cy] = f.px(el.at);
+      const disc = { cx: fmt(cx), cy: fmt(cy), r: fmt(el.r * f.scale) };
+      return (
+        <g {...motion}>
+          <circle {...disc} fill="var(--figure-bg, var(--background))" />
+          <circle {...disc} fill={color} fillOpacity={0.18} stroke={color} strokeWidth={2} />
+        </g>
       );
     }
     case "vector": {
@@ -405,7 +416,7 @@ function ElementView({ el, id, view, f, motion, start }: { el: FigureElement; id
     }
     case "area": {
       const d = `${el.points.map((p, i) => `${i === 0 ? "M" : "L"} ${f.px(p).map(fmt).join(" ")}`).join(" ")} Z`;
-      return <path {...motion} d={d} fill={color} fillOpacity={0.18} stroke={color} strokeWidth={1.5} strokeLinejoin="round" />;
+      return <path {...motion} d={d} fill={color} fillOpacity={el.solid ? 1 : 0.18} stroke={color} strokeWidth={1.5} strokeLinejoin="round" />;
     }
     case "image": {
       const [x, y] = f.px(el.at);
@@ -522,8 +533,8 @@ function Label({ el, view, f, motion }: { el: FigureElement; view: View; f: Fram
   const anchor = labelAnchor(el, view, f);
   if (!anchor) return null;
   const [ax, ay] = f.px(anchor);
-  // A box or an area holds its label at its middle.
-  const inside = el.kind === "box" || el.kind === "area";
+  // A box, an area or an atom holds its label at its middle.
+  const inside = el.kind === "box" || el.kind === "area" || el.kind === "atom";
   const [dx, dy, textAnchor] = inside ? ([0, 5, "middle"] as const) : LABEL_OFFSET[el.labelAt ?? (el.kind === "label" ? "n" : "ne")];
   // Clamp into the frame: a label anchored near an edge would otherwise be cut off.
   const w = el.label.length * LABEL_CHAR_PX;
@@ -540,7 +551,7 @@ function Label({ el, view, f, motion }: { el: FigureElement; view: View; f: Fram
       fontWeight={500}
       fill={el.tone && el.tone !== "accent" ? TONE[el.tone] : "var(--foreground)"}
       stroke="var(--figure-bg, var(--background))"
-      strokeWidth={4}
+      strokeWidth={el.kind === "atom" ? 0 : 4}
       paintOrder="stroke"
       strokeLinejoin="round"
     >
