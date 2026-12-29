@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { linearIdea, linearCoefficient, lengthAfter, dailyExpansion, ironRodWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`Its unit is $\mathrm{K^{-1}}$ or $/^\circ\mathrm{C}$: these are equal, since a one-degree rise is the same on both scales.`,
           t`For metals $\alpha$ is about $10^{-5}\ \mathrm{K^{-1}}$, so the change is small.`,
         ],
+        figure: linearCoefficient,
       },
       {
         title: "Length after heating",
@@ -36,6 +38,7 @@ export const c03: Concept = {
           t`Keep $\Delta l$ and $l$ in the same unit; their ratio has no unit.`,
           t`Every length of the body grows by the same fraction, so a hole in a plate grows too, like the metal around it.`,
         ],
+        figure: lengthAfter,
       },
       {
         title: "Expansion in daily life",
@@ -44,6 +47,7 @@ export const c03: Concept = {
           t`Overhead wires are hung with some sag, so they do not snap when they shorten in winter.`,
           t`A blacksmith heats an iron ring to slip it over a wheel's rim; it grips tightly as it cools and shrinks.`,
         ],
+        figure: dailyExpansion,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c03: Concept = {
         t`$T_2 = T_1 + \Delta T$ $= 27 + 235 = 262\ ^\circ\mathrm{C}$.`,
       ],
       answer: t`About $262\ ^\circ\mathrm{C}$`,
+      figure: ironRodWorked,
     },
+    figure: linearIdea,
     visualSpec: t`Heat a rod with a slider and watch its length grow in proportion to its original length and to the rise in temperature.`,
   },
   misconceptions: [

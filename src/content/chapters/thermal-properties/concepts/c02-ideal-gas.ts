@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { absoluteIdea, gasLaws, absoluteZero, idealGas, gasThermoWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`At constant volume, $P$ also grows linearly with temperature.`,
           t`These laws hold well for gases at low density, called **ideal gases**.`,
         ],
+        figure: gasLaws,
       },
       {
         title: "Absolute zero and the kelvin scale",
@@ -37,6 +39,7 @@ export const c02: Concept = {
           t`On this scale $V \propto T$ at constant pressure, and $P \propto T$ at constant volume.`,
           t`The triple point of water, where ice, water and vapour coexist, is fixed at $273.16\ \mathrm{K}$.`,
         ],
+        figure: absoluteZero,
       },
       {
         title: "The ideal gas equation",
@@ -46,6 +49,7 @@ export const c02: Concept = {
           t`For $n$ moles, $PV = nRT$, where $R = 8.314\ \mathrm{J/(mol\,K)}$ is the **universal gas constant**.`,
           t`Use SI units: $P$ in pascal, $V$ in cubic metre, $T$ in kelvin.`,
         ],
+        figure: idealGas,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c02: Concept = {
         t`$P_{tr}$ $= 1.367 \times 10^3 \times \dfrac{273.16}{373.15}$ $= 1.000 \times 10^3\ \mathrm{Pa}$.`,
       ],
       answer: t`$1.000 \times 10^3\ \mathrm{Pa}$`,
+      figure: gasThermoWorked,
     },
+    figure: absoluteIdea,
     visualSpec: t`Slide a gas's temperature down and watch its V-T line head for zero volume at -273.15 degrees Celsius, whatever the gas.`,
   },
   misconceptions: [

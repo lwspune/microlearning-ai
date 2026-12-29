@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { specificIdea, specificFormula, thermalCapacity, calorimetryFig, aluminiumWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Its SI unit is $\mathrm{J/(kg\,K)}$; for water, $s \approx 4186\ \mathrm{J/(kg\,K)}$, or $1\ \mathrm{cal/(g\,^\circ C)}$.`,
           t`$\Delta T$ is the rise in temperature, the same number in $^\circ\mathrm{C}$ and in $\mathrm{K}$.`,
         ],
+        figure: specificFormula,
       },
       {
         title: "Thermal capacity",
@@ -35,6 +37,7 @@ export const c05: Concept = {
           t`Specific heat belongs to a material; thermal capacity belongs to a particular body.`,
           t`A gas has two specific heats: one at constant volume, and a larger one at constant pressure, where it also does work expanding.`,
         ],
+        figure: thermalCapacity,
       },
       {
         title: "Calorimetry",
@@ -44,6 +47,7 @@ export const c05: Concept = {
           t`The calorimeter itself warms up too, so its own $m\,s\,\Delta T$ counts as heat gained.`,
           t`Every body ends at the same final temperature $T$; each $\Delta T$ is measured from its own starting temperature to $T$.`,
         ],
+        figure: calorimetryFig,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c05: Concept = {
         t`Heat lost $=$ heat gained: $s = \dfrac{3901.3}{4.32}$ $\approx 903\ \mathrm{J/(kg\,K)}$.`,
       ],
       answer: t`About $903\ \mathrm{J/(kg\,K)}$`,
+      figure: aluminiumWorked,
     },
+    figure: specificIdea,
     visualSpec: t`Pour a hot block into a calorimeter and watch the two temperatures meet, with bars showing heat lost and heat gained staying equal.`,
   },
   misconceptions: [

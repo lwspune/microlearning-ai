@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { heatIdea, heatFlow, calibrate, scalesFig, convertFig, bodyTempWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`A big cool body can hold more energy than a small hot one, yet heat still flows from the hot one.`,
           t`Temperature measures the average kinetic energy of a body's molecules.`,
         ],
+        figure: heatFlow,
       },
       {
         title: "Calibrating a thermometer",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`Then $T$ $= \dfrac{100\,(P - P_1)}{P_2 - P_1}\ ^\circ\mathrm{C}$.`,
           t`Any two linear scales agree on the same **fraction** of the gap between their fixed points.`,
         ],
+        figure: calibrate,
       },
       {
         title: "The three scales",
@@ -45,6 +48,7 @@ export const c01: Concept = {
           t`Kelvin: ice point $273.15\ \mathrm{K}$, steam point $373.15\ \mathrm{K}$, so $100$ divisions.`,
           t`$\dfrac{T_C}{100}$ $= \dfrac{T_F - 32}{180}$ $= \dfrac{T_K - 273.15}{100}$.`,
         ],
+        figure: scalesFig,
       },
       {
         title: "Converting readings and differences",
@@ -53,6 +57,7 @@ export const c01: Concept = {
           t`A temperature **difference** has no starting point, so the offsets $32$ and $273.15$ drop out.`,
           t`A difference of $1\ ^\circ\mathrm{C}$ equals $1\ \mathrm{K}$, but equals $1.8\ ^\circ\mathrm{F}$.`,
         ],
+        figure: convertFig,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c01: Concept = {
         t`$T_K = T_C + 273.15$ $= 36.89 + 273.15$ $= 310.04\ \mathrm{K}$.`,
       ],
       answer: t`$36.89\ ^\circ\mathrm{C}$, $310.04\ \mathrm{K}$`,
+      figure: bodyTempWorked,
     },
+    figure: heatIdea,
     visualSpec: t`Drag a marker up one thermometer and watch the matching readings move on Celsius, Fahrenheit and Kelvin scales side by side.`,
   },
   misconceptions: [
