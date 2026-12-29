@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phraseIdea, acidWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -90,7 +91,9 @@ export const c06: Concept = {
         t`Both must hold: $120 < x < 300$.`,
       ],
       answer: t`More than $120$ litres but less than $300$ litres of the $30\%$ solution.`,
+      figure: acidWorked,
     },
+    figure: phraseIdea,
     visualSpec: t`A slider for the unknown mark shows the average changing and turns green once the average reaches the target.`,
   },
   misconceptions: [

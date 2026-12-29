@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chaseFig, ropeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -60,6 +61,7 @@ export const c07: Concept = {
           t`So if a $60$ km gap closes in $4$ hours: $4(x - y) = 60$.`,
           t`In each case, distance $=$ speed $\times$ time gives the equation.`,
         ],
+        figure: chaseFig,
       },
     ],
     worked: {
@@ -72,6 +74,7 @@ export const c07: Concept = {
         t`Check: $2 \times 60 = 120$ and half of $240$ is $120$, true.`,
       ],
       answer: t`The larger part is $240$ cm (and the smaller part is $60$ cm).`,
+      figure: ropeWorked,
     },
     visualSpec: t`Two cars on a road: drag their speeds and choose the same or opposite direction; the gap between them shrinks at x + y or x - y km each hour.`,
   },

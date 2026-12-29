@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sameIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -71,6 +72,7 @@ export const c01: Concept = {
       ],
       answer: t`$3 : 5$, that is $60\%$`,
     },
+    figure: sameIdea,
     visualSpec: t`Two bars stand for the two quantities; dragging a unit switch redraws both in one unit, and a slider divides both bars into equal blocks of the HCF so the reduced ratio can be counted.`,
   },
   misconceptions: [

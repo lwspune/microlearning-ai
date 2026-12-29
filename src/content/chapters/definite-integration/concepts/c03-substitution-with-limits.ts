@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { subsIdea, limitsFig, downFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c03: Concept = {
           t`Example: for $\int_1^3 \frac{2x\,dx}{x^2 + 1}$, put $u = x^2 + 1$.`,
           t`Then $u$ runs from $2$ to $10$, so the integral is $\int_2^{10} \frac{du}{u}$ $= \log 5$.`,
         ],
+        figure: limitsFig,
       },
       {
         title: "Why the limits must change",
@@ -50,6 +52,7 @@ export const c03: Concept = {
           t`Here $du = -\sin x\,dx$ brings its own minus, and the two minuses cancel.`,
           t`Swapping the limits without the sign gives the negative of the answer.`,
         ],
+        figure: downFig,
       },
       {
         title: "Both limits, and the constant",
@@ -72,6 +75,7 @@ export const c03: Concept = {
       ],
       answer: t`$\int_0^{\pi/2} \sqrt{\cos x}\,\sin^3 x\,dx = \dfrac{8}{21}$`,
     },
+    figure: subsIdea,
     visualSpec: t`Drag the upper limit $b$ and watch the area under $f(g(x))\,g'(x)$ on $[a, b]$ stay equal to the area under $f(u)$ on $[g(a), g(b)]$, while the area on $[a, b]$ under $f(u)$ does not.`,
   },
   misconceptions: [

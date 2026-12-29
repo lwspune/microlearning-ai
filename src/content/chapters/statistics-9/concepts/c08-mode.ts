@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { modeIdea, sizesFig, biFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c08: Concept = {
           t`So the mode is $5$, the value against $11$; it is not $11$ itself.`,
           t`Do not multiply $f_i \times x_i$ here; that product is for the mean.`,
         ],
+        figure: sizesFig,
       },
       {
         title: "More than one mode",
@@ -50,6 +52,7 @@ export const c08: Concept = {
           t`Data $3$, $4$, $4$, $6$, $7$, $7$: $4$ and $7$ each occur twice.`,
           t`So the modes are $4$ and $7$.`,
         ],
+        figure: biFig,
       },
     ],
     worked: {
@@ -62,6 +65,7 @@ export const c08: Concept = {
       ],
       answer: t`The mode is $4$ goals.`,
     },
+    figure: modeIdea,
     visualSpec: t`A row of value cards that stack into columns as the student drops equal cards together; the tallest column lights up as the mode, and two equal tallest columns both light up.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { runIdea, downFig, readLessFig, upFig, readMoreFig, checksFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c04: Concept = {
           t`Last: $21 + 4 = 25$, which is $N$.`,
           t`So the less than column reads $2, 7, 15, 21, 25$ from top to bottom.`,
         ],
+        figure: downFig,
       },
       {
         title: "Reading a less than entry",
@@ -39,6 +41,7 @@ export const c04: Concept = {
           t`To answer “how many are less than $40$?”, use the class that **ends** at $40$: $30$–$40$.`,
           t`The answer is $21$.`,
         ],
+        figure: readLessFig,
       },
       {
         title: "Equal to or more than type",
@@ -49,6 +52,7 @@ export const c04: Concept = {
           t`Top: $23 + 2 = 25$, which is again $N$.`,
           t`So the column reads $25, 23, 18, 10, 4$ from top to bottom.`,
         ],
+        figure: upFig,
       },
       {
         title: "Reading an or-more entry",
@@ -59,6 +63,7 @@ export const c04: Concept = {
           t`The answer is $10$.`,
           t`The first class's or-more entry is always $N$: every observation is at least its lower limit.`,
         ],
+        figure: readMoreFig,
       },
       {
         title: "Checks",
@@ -67,6 +72,7 @@ export const c04: Concept = {
           t`The less than column ends at $N$; the or-more column starts at $N$.`,
           t`Less than $30$ plus $30$ or more is everyone: $15 + 10 = 25 = N$.`,
         ],
+        figure: checksFig,
       },
     ],
     worked: {
@@ -79,6 +85,7 @@ export const c04: Concept = {
       ],
       answer: t`$26$ people are $20$ years or older.`,
     },
+    figure: runIdea,
     visualSpec: t`A frequency table beside a stack of blocks; tapping a class fills its cumulative box by stacking that class's blocks on all the blocks above it, or below it for the or-more type.`,
   },
   misconceptions: [

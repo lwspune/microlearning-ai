@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { middleIdea, markFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c01: Concept = {
           t`The **class width** is upper limit minus lower limit, here $10$; it is not the class mark.`,
           t`For $40$–$49$, the class mark is $\frac{40 + 49}{2} = 44.5$, the same as for $39.5$–$49.5$.`,
         ],
+        figure: markFig,
       },
       {
         title: "The direct method formula",
@@ -74,6 +76,7 @@ export const c01: Concept = {
       ],
       answer: t`The mean time is $25.3$ hours.`,
     },
+    figure: middleIdea,
     visualSpec: t`Drag the frequencies of a grouped table up and down: a pointer at the mean $\bar{x}$ slides towards the classes with more values.`,
   },
   misconceptions: [

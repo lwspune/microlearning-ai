@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { midIdea, midFig, otherEnd, centroidFig, centroidUnknown, fourthVertex, medianFig, mediansWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c04: Concept = {
           t`It is half the **sum**; half the difference, $\frac{x_2 - x_1}{2}$, is only the step from $P$.`,
           t`Example: the mid-point of $(1, -2, 5)$ and $(3, 6, -1)$ is $(2, 2, 2)$.`,
         ],
+        figure: midFig,
       },
       {
         title: "Finding the other end",
@@ -37,6 +39,7 @@ export const c04: Concept = {
           t`Do the same for $y$ and $z$: double the mid-point's coordinate, then subtract the known end's.`,
           t`Example: mid-point $(1, 3, 0)$ and end $(4, 2, -5)$ give the other end $(-2, 4, 5)$.`,
         ],
+        figure: otherEnd,
       },
       {
         title: "The centroid of a triangle",
@@ -47,6 +50,7 @@ export const c04: Concept = {
           t`Three vertices, so divide by $3$; the $2$ belongs to the mid-point of two points.`,
           t`Example: $(1, 0, 4)$, $(2, 5, -1)$ and $(3, -2, 3)$ have centroid $(2, 1, 2)$.`,
         ],
+        figure: centroidFig,
       },
       {
         title: "Unknowns from a given centroid",
@@ -57,6 +61,7 @@ export const c04: Concept = {
           t`Then $2a - 4 + 8 = 0$, $2 + 3b + 14 = 0$ and $6 - 10 + 2c = 0$.`,
           t`So $a = -2$, $b = -\frac{16}{3}$ and $c = 2$.`,
         ],
+        figure: centroidUnknown,
       },
       {
         title: "The fourth vertex",
@@ -68,6 +73,7 @@ export const c04: Concept = {
           t`Example: $A(1, 2, 0)$, $B(3, 1, 2)$ and $C(4, 5, 1)$ give $D(2, 6, -1)$.`,
           t`Pairing $A$ with $B$ instead gives a vertex of a different parallelogram, not of $ABCD$.`,
         ],
+        figure: fourthVertex,
       },
       {
         title: "The length of a median",
@@ -78,6 +84,7 @@ export const c04: Concept = {
           t`Example: for $A(2, 1, 3)$, $B(0, 4, 1)$ and $C(4, 2, -1)$, the mid-point of $BC$ is $D(2, 3, 0)$.`,
           t`Then $AD = \sqrt{0 + 4 + 9} = \sqrt{13}$.`,
         ],
+        figure: medianFig,
       },
     ],
     worked: {
@@ -89,7 +96,9 @@ export const c04: Concept = {
         t`$CF = \sqrt{(-6)^2 + 2^2 + 3^2}$ $= \sqrt{49} = 7$.`,
       ],
       answer: t`The medians are $AD = 7$, $BE = \sqrt{34}$ and $CF = 7$.`,
+      figure: mediansWorked,
     },
+    figure: midIdea,
     visualSpec: t`Drag two points in 3D and watch the mid-point stay halfway along each axis; add a third point to see the medians meet at the centroid.`,
   },
   misconceptions: [

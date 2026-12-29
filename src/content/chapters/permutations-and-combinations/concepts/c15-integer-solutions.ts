@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { starsIdea, placesFig, boundFig, nineWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c15: Concept = {
           t`So positive solutions number $^{n-1}C_{r-1}$.`,
           t`$n$ identical objects into $r$ distinct boxes counts the same way.`,
         ],
+        figure: placesFig,
       },
       {
         title: "Lower bounds",
@@ -33,6 +35,7 @@ export const c15: Concept = {
           t`Subtract every lower bound from $n$, then count non-negative solutions.`,
           t`Distinct objects into boxes are different: $r^n$ ways.`,
         ],
+        figure: boundFig,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c15: Concept = {
         t`$= 28$`,
       ],
       answer: t`28`,
+      figure: nineWorked,
     },
+    figure: starsIdea,
     visualSpec: t`Stars in a row with movable bars, the count of groups updating as the bars slide.`,
   },
   misconceptions: [

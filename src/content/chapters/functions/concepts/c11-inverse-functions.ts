@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inverseIdea, existsFig, undoFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c11: Concept = {
           t`$f(x) = x^2$ on $\mathrm{R}$ fails: $f(3) = f(-3) = 9$, so $f^{-1}(9)$ has no single value.`,
           t`When $f^{-1}$ exists, $f^{-1}(y) = x$ exactly when $f(x) = y$.`,
         ],
+        figure: existsFig,
       },
       {
         title: "Finding the rule",
@@ -48,6 +50,7 @@ export const c11: Concept = {
           t`Not the reciprocal: $f^{-1}(x) = \frac{x + 5}{4}$, but $\frac{1}{f(x)} = \frac{1}{4x - 5}$.`,
           t`Not the same steps in order: $f$ multiplies by $4$, then subtracts $5$, so $f^{-1}$ adds $5$ first, then divides by $4$.`,
         ],
+        figure: undoFig,
       },
     ],
     worked: {
@@ -60,6 +63,7 @@ export const c11: Concept = {
       ],
       answer: t`Yes: $f$ is one-one and onto, and $f^{-1}(x) = \frac{3x + 1}{x - 2}$, $x \ne 2$.`,
     },
+    figure: inverseIdea,
     visualSpec: t`Drag a point along the graph of $y = f(x)$ and watch its mirror image in the line $y = x$ trace the graph of $y = f^{-1}(x)$; for $y = x^2$ two points share a height and the mirror image fails the function test.`,
   },
   misconceptions: [

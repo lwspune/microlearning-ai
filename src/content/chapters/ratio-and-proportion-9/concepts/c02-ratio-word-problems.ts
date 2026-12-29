@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { kIdea, shareFig, jobFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c02: Concept = {
           t`Multiply back: Asha gets ₹ 240 and Ravi gets ₹ 360.`,
           t`Check: the shares add up to $600$, and $240 : 360 = 2 : 3$.`,
         ],
+        figure: shareFig,
       },
       {
         title: "The same number added to both",
@@ -61,6 +63,7 @@ export const c02: Concept = {
           t`To finish it in $6$ days, the number of persons is $24 \div 6 = 4$.`,
           t`Do not add or subtract: $2$ days fewer does not mean $2$ more persons.`,
         ],
+        figure: jobFig,
       },
     ],
     worked: {
@@ -74,6 +77,7 @@ export const c02: Concept = {
       ],
       answer: t`Albert is $25$ years old and Salim is $45$ years old.`,
     },
+    figure: kIdea,
     visualSpec: t`Two bars in the ratio a : b are built from equal blocks of size k; drag k until the bars match the question's other fact, then read off the answer.`,
   },
   misconceptions: [

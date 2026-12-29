@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { promiseFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -48,6 +49,7 @@ export const c02: Concept = {
           t`If the antecedent is F, the promise is never tested, so $p \to q$ is T.`,
           t`So $T \to T = T$, $T \to F = F$, $F \to T = T$ and $F \to F = T$.`,
         ],
+        figure: promiseFig,
       },
       {
         title: "Biconditional",

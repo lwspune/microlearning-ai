@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { areaIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -62,6 +63,7 @@ export const c02: Concept = {
       ],
       answer: t`$k = 4\sqrt{2}$`,
     },
+    figure: areaIdea,
     visualSpec: t`A graph of an antiderivative $F$ with draggable markers at $a$ and $b$: the rise $F(b) - F(a)$ updates beside the shaded area under $f$, and shifting $F$ up by $c$ leaves the rise unchanged.`,
   },
   misconceptions: [

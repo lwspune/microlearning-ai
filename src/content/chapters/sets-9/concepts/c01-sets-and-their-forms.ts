@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ringIdea, nestFig, ruleFig, squareWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -38,6 +39,7 @@ export const c01: Concept = {
           t`$\mathbb{R}$ is the set of **real numbers**: all rational and irrational numbers.`,
           t`So $0 \in \mathbb{W}$ but $0 \notin \mathbb{N}$, and $-2 \in \mathbb{I}$ but $-2 \notin \mathbb{W}$.`,
         ],
+        figure: nestFig,
       },
       {
         title: "Listing method",
@@ -68,6 +70,7 @@ export const c01: Concept = {
           t`Read each end with care: $n < 4$ leaves out $4$, but $n \le 4$ keeps it.`,
           t`To go back, spot the pattern: $\{3, 6, 9, 12\}$ is $3n$ for $n = 1$ to $4$.`,
         ],
+        figure: ruleFig,
       },
     ],
     worked: {
@@ -79,7 +82,9 @@ export const c01: Concept = {
         t`No value repeats, so all four are written once.`,
       ],
       answer: t`$A = \{1, 2, 5, 10\}$`,
+      figure: squareWorked,
     },
+    figure: ringIdea,
     visualSpec: t`Drag the two ends of a range of $n$ on a number line and switch each between $<$ and $\le$; the listed set updates as each $n$ goes through the rule.`,
   },
   misconceptions: [

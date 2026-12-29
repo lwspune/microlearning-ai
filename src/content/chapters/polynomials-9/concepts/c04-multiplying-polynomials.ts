@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gridIdea, middleFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -59,6 +60,7 @@ export const c04: Concept = {
           t`The degree of the product is the sum of the two degrees.`,
           t`A degree 3 polynomial times a degree 2 one has degree $3 + 2 = 5$.`,
         ],
+        figure: middleFig,
       },
     ],
     worked: {
@@ -72,6 +74,7 @@ export const c04: Concept = {
       ],
       answer: t`$2a^5 + 5a^3 - 2a^2 - 12a + 3$`,
     },
+    figure: gridIdea,
     visualSpec: t`A grid with the terms of one polynomial down the side and the other's along the top: each cell fills with its product, and cells with the same power light up in one colour before they are added.`,
   },
   misconceptions: [

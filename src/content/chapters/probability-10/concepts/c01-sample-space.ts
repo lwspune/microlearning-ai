@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coinIdea, spacesFig, pairFig, digitFig, dieCoinWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c01: Concept = {
           t`Two coins are tossed together: $S = \{HH, HT, TH, TT\}$, so $n(S) = 4$.`,
           t`Two dice are thrown together: each of $6$ faces pairs with each of $6$, so $n(S) = 36$.`,
         ],
+        figure: spacesFig,
       },
       {
         title: "Numbered cards",
@@ -58,6 +60,7 @@ export const c01: Concept = {
           t`So $n(S) = 2 \times 7 = 14$, not $2 + 7 = 9$.`,
           t`Pair each outcome of the first with each outcome of the second, then count the pairs: multiply.`,
         ],
+        figure: pairFig,
       },
       {
         title: "Two-digit numbers",
@@ -69,6 +72,7 @@ export const c01: Concept = {
           t`Count by places: tens digit first, then units digit, and multiply the choices.`,
           t`With $3$ digits and no repetition: $3$ choices for tens, $2$ for units, so $3 \times 2 = 6$.`,
         ],
+        figure: digitFig,
       },
       {
         title: "Committees of two",
@@ -90,7 +94,9 @@ export const c01: Concept = {
         t`Count the pairs: $n(S) = 6 \times 2 = 12$, not $6 + 2 = 8$.`,
       ],
       answer: t`$n(S) = 12$.`,
+      figure: dieCoinWorked,
     },
+    figure: coinIdea,
     visualSpec: t`Tap objects (a coin, a die, digit cards, children) into an experiment and watch its sample space fill in as a list, with $n(S)$ counting up.`,
   },
   misconceptions: [

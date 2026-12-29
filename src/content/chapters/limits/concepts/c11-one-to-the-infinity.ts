@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { growIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -36,6 +37,7 @@ export const c11: Concept = {
       ],
       answer: t`$e^{12}$`,
     },
+    figure: growIdea,
     visualSpec: t`Plot $\left(1 + \frac1n\right)^n$ against $n$ and watch it climb towards $e$, never to 1.`,
   },
   misconceptions: [

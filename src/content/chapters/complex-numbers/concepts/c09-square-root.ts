@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rootIdea, signsFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -48,6 +49,7 @@ export const c09: Concept = {
           t`Recall: the **conjugate** of $x + iy$ is $x - iy$. A sign slip here gives the conjugate instead.`,
           t`The two roots are $x + iy$ and $-(x + iy)$, written $\pm(x + iy)$.`,
         ],
+        figure: signsFig,
       },
       {
         title: "No splitting over a sum",
@@ -68,6 +70,7 @@ export const c09: Concept = {
       ],
       answer: t`$\pm(2 + 3i)$`,
     },
+    figure: rootIdea,
     visualSpec: t`Drag a point $w$; its square $w^2$ moves with it, turning twice as fast. Placing $w^2$ on a target shows the two positions of $w$, opposite each other through the origin.`,
   },
   misconceptions: [

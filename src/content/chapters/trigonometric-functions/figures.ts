@@ -1,0 +1,14 @@
+import type { FigureElement, Pt } from "../../types.ts";
+import { arrow, circle, fig, line, text } from "../../../figures/draw.ts";
+import { dot } from "../../../figures/data.ts";
+
+/** Trigonometric Functions' drawings: a hidden dial θ that moves a point along a curve. */
+
+const el = (o: { at: Pt; a: number; b: number }) => ({ p: (deg: number): Pt => [o.at[0] + o.a * Math.cos((deg * Math.PI) / 180), o.at[1] + o.b * Math.sin((deg * Math.PI) / 180)], curve: (step: number): FigureElement => ({ kind: "ellipse", centre: o.at, rx: o.a, ry: o.b, step, tone: "good" }) });
+
+// C08
+const E = el({ at: [6.9, 6.3], a: 2.2, b: 1.4 });
+export const dialIdea = fig("A dial set to an angle θ, and the point it gives on an oval; every setting gives another point of the same curve.", 9, circle([2, 6.3], 1.2, { step: 1 }), arrow([2, 6.3], [2 + 1.1 * Math.cos(0.7), 6.3 + 1.1 * Math.sin(0.7)], { step: 1, tone: "bad" }), text([2, 4.7], "dial θ", { step: 1, tone: "bad" }), arrow([3.4, 6.3], [4.4, 6.3], { step: 1 }), dot(E.p(40), { step: 1, tone: "bad" }), text([8.9, 8], "(x, y)", { step: 1, tone: "bad" }), [85, 130, 180, 230, 280, 330].map((d) => dot(E.p(d), { step: 1 })), E.curve(2), text([6.9, 6.3], "no θ here", { step: 2, tone: "good" }), text([5, 3.7], "get cos θ and sin θ alone", { step: 3 }), text([5, 2.8], "cos² θ + sin² θ = 1, always", { step: 4 }), text([5, 1.9], "put them in: θ drops out", { step: 5, tone: "good" }), text([5, 0.8], "the skill: the right identity", { step: 6 }));
+const F = el({ at: [3.4, 6.6], a: 2.4, b: 1.5 });
+export const ovalFig = fig("The oval traced by x = a cos θ, y = b sin θ, reaching a along x and b along y.", 9, arrow([0.6, 6.6], [6.4, 6.6], { step: 1 }), arrow([3.4, 4.8], [3.4, 8.7], { step: 1 }), dot(F.p(50), { step: 1, tone: "bad" }), text([8, 8.3], "x = a cos θ", { step: 1 }), text([8, 7.5], "y = b sin θ", { step: 1 }), text([8, 6.4], "cos θ = x/a", { step: 2 }), text([8, 5.6], "sin θ = y/b", { step: 2 }), text([5, 4], "squares add to 1", { step: 3 }), text([5, 3.1], "(x/a)² + (y/b)² = 1", { step: 4, tone: "good" }), text([5, 2.2], "square the top and the bottom", { step: 5 }), F.curve(6), text([5.95, 6.2], "a", { step: 6, tone: "good" }), text([3.7, 8.4], "b", { step: 6, tone: "good" }), text([5, 1.1], "every θ gives a point of this oval", { step: 6, tone: "good" }));
+export const roundWorked = fig("A circle with centre (2, 5) and radius 3.", 5.8, text([7.2, 5.1], "x − 2 = 3 cos θ", { step: 1 }), text([7.2, 4.4], "y − 5 = 3 sin θ", { step: 1 }), dot([2.5, 3.1], { step: 1 }), text([2.5, 2.6], "(2, 5)", { step: 1 }), line([2.5, 3.1], [2.5 + 2 * Math.cos(0.8), 3.1 + 2 * Math.sin(0.8)], { step: 2, tone: "bad" }), text([2.9, 4], "3", { step: 2, tone: "bad" }), text([7.2, 3.3], "÷ 3, square, add: 1", { step: 3 }), circle([2.5, 3.1], 2, { step: 4, tone: "good" }), text([5.4, 0.5], "(x − 2)² + (y − 5)² = 9", { step: 4, tone: "good" }));

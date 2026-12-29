@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { shapeIdea, collinearFig, triangleFig, paraFig, equalOnAxis, paraWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c03: Concept = {
           t`$3 + 6 = 9$, so $A$, $B$, $C$ are collinear, with $B$ between $A$ and $C$.`,
           t`If no such sum works, the points form a triangle; two equal distances alone never make a line.`,
         ],
+        figure: collinearFig,
       },
       {
         title: "Which kind of triangle",
@@ -40,6 +42,7 @@ export const c03: Concept = {
           t`$9 + 20 = 29$, so the angle at $A$, opposite $BC$, is $90^\circ$; no two sides are equal.`,
           t`If the lengths themselves add up, $a + b = c$, the points are collinear: there is no triangle.`,
         ],
+        figure: triangleFig,
       },
       {
         title: "Parallelograms and rectangles",
@@ -51,6 +54,7 @@ export const c03: Concept = {
           t`A parallelogram is a **rectangle** when, in addition, its diagonals are equal: $AC = BD$.`,
           t`This side test relies on the four points lying in one plane, as they do in NCERT's questions.`,
         ],
+        figure: paraFig,
       },
       {
         title: "A point on an axis",
@@ -62,6 +66,7 @@ export const c03: Concept = {
           t`So $4x = 8$ and $P = (2, 0, 0)$; check: $PA^2 = PB^2 = 9$.`,
           t`The mid-point of $AB$ is not the answer: its $x = 1$ gives $PA^2 = 6$ but $PB^2 = 10$.`,
         ],
+        figure: equalOnAxis,
       },
     ],
     worked: {
@@ -74,7 +79,9 @@ export const c03: Concept = {
         t`$AC \ne BD$, so the parallelogram is not a rectangle.`,
       ],
       answer: t`$ABCD$ is a parallelogram, with $AB = CD = 6$ and $BC = DA = \sqrt{43}$, but not a rectangle: $AC = \sqrt{3}$ and $BD = \sqrt{155}$.`,
+      figure: paraWorked,
     },
+    figure: shapeIdea,
     visualSpec: t`Drag three or four points in space and watch the distances; a sum lights up when two lengths add to the third (a line) or two squares add to the third (a right angle).`,
   },
   misconceptions: [

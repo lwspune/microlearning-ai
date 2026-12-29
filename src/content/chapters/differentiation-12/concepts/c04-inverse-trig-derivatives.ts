@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { arcsinIdea, coFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c04: Concept = {
           t`$\frac{d}{dx}\operatorname{cosec}^{-1}x$ $= -\frac{1}{|x|\sqrt{x^2 - 1}}$, for $|x| > 1$.`,
           t`So a function whose name starts with **co** gets a minus.`,
         ],
+        figure: coFig,
       },
       {
         title: "With the chain rule",
@@ -72,6 +74,7 @@ export const c04: Concept = {
       ],
       answer: t`$\frac{dy}{dx} = \frac{2^x\log 2}{\sqrt{1 - 4^x}}$`,
     },
+    figure: arcsinIdea,
     visualSpec: t`A slider moves $x$ along $y = \sin^{-1}x$ from $-1$ to $1$; the tangent's slope readout matches $\frac{1}{\sqrt{1 - x^2}}$ and shoots up near the ends.`,
   },
   misconceptions: [

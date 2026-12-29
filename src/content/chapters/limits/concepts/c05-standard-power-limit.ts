@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { slopeIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -71,6 +72,7 @@ export const c05: Concept = {
       ],
       answer: t`$\frac{3}{125}$`,
     },
+    figure: slopeIdea,
     visualSpec: t`Drag $a$ and $n$: the graph of $y = \frac{x^n - a^n}{x - a}$ has a hole at $x = a$, at height $na^{n-1}$, and the hole moves as you drag.`,
   },
   misconceptions: [

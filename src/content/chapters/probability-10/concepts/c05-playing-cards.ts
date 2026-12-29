@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { packIdea, suitsFig, facesFig, kingFig, redWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c05: Concept = {
           t`A suit is one family of $13$ cards; a colour covers two suits, $26$ cards.`,
           t`So a spade is a black card, but only half the black cards are spades.`,
         ],
+        figure: suitsFig,
       },
       {
         title: "Face cards and aces",
@@ -39,6 +41,7 @@ export const c05: Concept = {
           t`Each suit has one ace, so the pack has $4$ aces: $2$ red and $2$ black.`,
           t`In the same way there are $4$ kings, $4$ queens and $4$ jacks.`,
         ],
+        figure: facesFig,
       },
       {
         title: "Finding the probability",
@@ -59,6 +62,7 @@ export const c05: Concept = {
           t`For **not** a heart, count the other cards: $52 - 13 = 39$.`,
           t`So $P(\text{not a heart}) = \frac{39}{52} = \frac{3}{4}$.`,
         ],
+        figure: kingFig,
       },
     ],
     worked: {
@@ -71,7 +75,9 @@ export const c05: Concept = {
         t`$P(A) = \frac{n(A)}{n(S)} = \frac{20}{52} = \frac{5}{13}$.`,
       ],
       answer: t`$P(A) = \frac{5}{13}$`,
+      figure: redWorked,
     },
+    figure: packIdea,
     visualSpec: t`Tap conditions (red, black, a suit, face card, ace, not) and a grid of all $52$ cards lights up the cards in the event, with the count over $52$.`,
   },
   misconceptions: [

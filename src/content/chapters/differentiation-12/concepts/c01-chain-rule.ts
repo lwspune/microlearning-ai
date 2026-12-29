@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chainIdea, layersFig, pathFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -58,6 +59,7 @@ export const c01: Concept = {
           t`Example: $\frac{d}{dx}\sin^3(2x)$ $= 3\sin^2(2x)\cdot\cos(2x)\cdot 2$.`,
           t`Three layers give three factors: count them before you finish.`,
         ],
+        figure: layersFig,
       },
       {
         title: "Values from a table",
@@ -67,6 +69,7 @@ export const c01: Concept = {
           t`Multiply by $g'(a)$: the answer is $f'[g(a)]\cdot g'(a)$.`,
           t`Example: if $g(1) = 3$, $g'(1) = 2$ and $f'(3) = 5$, the derivative at $x = 1$ is $5 \times 2 = 10$.`,
         ],
+        figure: pathFig,
       },
     ],
     worked: {
@@ -80,6 +83,7 @@ export const c01: Concept = {
       ],
       answer: t`$\frac{dy}{dx}$ $= -6x\cos^2(x^2 + 1)\sin(x^2 + 1)$`,
     },
+    figure: chainIdea,
     visualSpec: t`Two linked gears: turn $x$ and watch $u$ turn $g'(x)$ times as fast, and $y$ turn $f'(u)$ times as fast as $u$, so $y$ turns at the product of the two rates.`,
   },
   misconceptions: [

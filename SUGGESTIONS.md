@@ -527,8 +527,10 @@ keyboard as well as by drag; alt text as now.
 Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
 need none). Owner, 2026-12-29: do all of PCM, wave by wave, without a stop per wave. Done: the pilot (Chemical
 Bonding, 8 concepts); waves 1 to 4 (all of chemistry), 5 (electricity and magnetism), 6 (waves, optics, modern physics) and 7 (mechanics
-and heat: all of physics now), drawn from the lesson text, not checked against textbook
-pages. Left: 8 maths' real misses (3D Geometry, Sphere and a few more).
+and heat: all of physics now) and 8 (39 maths chapters, where a picture teaches), drawn from the lesson text, not checked
+against textbook pages. **Complete 2026-12-30.** 137 maths concepts still have no figure, on purpose: they are algebra on
+the page and a picture would add nothing (all of Matrices and Binary Numbers, most of Indefinite Integration, the Binomial
+Theorem, Logarithms, factorising, rationalising, the shortcut methods for a mean, parts of Financial Planning).
 
 **A formula too wide for a phone (found 2026-12-30, needs the owner's OK).** Thermodynamics C05's worked example,
 step 1, is one unbreakable formula (`W = nRΔT = 1 × 8.314 × 20 ≈ 166.3 J`), so the whole page scrolls sideways at 390 px

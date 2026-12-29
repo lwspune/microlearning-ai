@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { joinFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c04: Concept = {
           t`Now $b = 15$ in both, so $a : b : c = 12 : 15 : 10$.`,
           t`Read off $a : c = 12 : 10 = 6 : 5$.`,
         ],
+        figure: joinFig,
       },
       {
         title: "Value of an expression",

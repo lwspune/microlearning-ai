@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { peakIdea, lettersFig, modeFig, skewFig, scoresWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -49,6 +50,7 @@ export const c08: Concept = {
           t`Then the mode is $L + \frac{f_1 - f_0}{2f_1 - f_0 - f_2} \times h$.`,
           t`The fraction pulls the mode toward the bigger neighbouring class.`,
         ],
+        figure: lettersFig,
       },
       {
         title: "Grouped mode: an example",
@@ -60,6 +62,7 @@ export const c08: Concept = {
           t`$= 20 + \frac{6}{10} \times 10 = 26$.`,
           t`It is not the class mark $25$: the heavier class after it pulls the mode up.`,
         ],
+        figure: modeFig,
       },
       {
         title: "The empirical relation",
@@ -81,6 +84,7 @@ export const c08: Concept = {
           t`**Left-skewed** (negatively skewed) data are the mirror image: mode $>$ median $>$ mean.`,
           t`The mode stays at the peak, and the median always lies between the other two.`,
         ],
+        figure: skewFig,
       },
     ],
     worked: {
@@ -93,7 +97,9 @@ export const c08: Concept = {
         t`So mean $>$ median $>$ mode: the far score $17$ makes a tail on the right.`,
       ],
       answer: t`$x = 2$; mean $6 >$ median $5 >$ mode $2$, so the scores are right-skewed.`,
+      figure: scoresWorked,
     },
+    figure: peakIdea,
     visualSpec: t`Drag the tail of a one-peaked frequency curve left or right and watch the mean, median and mode markers separate, with the median always between the other two.`,
   },
   misconceptions: [

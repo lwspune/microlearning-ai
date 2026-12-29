@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { removeIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -71,6 +72,7 @@ export const c02: Concept = {
       ],
       answer: t`$x = 2$, $y = -1$, that is $(x, y) = (2, -1)$.`,
     },
+    figure: removeIdea,
     visualSpec: t`Drag a multiplier for each equation; the matching coefficients light up, and adding or subtracting the equations shows that variable vanish.`,
   },
   misconceptions: [

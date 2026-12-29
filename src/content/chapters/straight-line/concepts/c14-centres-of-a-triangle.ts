@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { centresIdea, centroidIncentre, circumOrtho, centresWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c14: Concept = {
           t`$I = \frac{aA + bB + cC}{a + b + c}$, coordinate by coordinate.`,
           t`Here $a = BC$ is the side opposite $A$, and so on.`,
         ],
+        figure: centroidIncentre,
       },
       {
         title: "Circumcentre and orthocentre",
@@ -33,6 +35,7 @@ export const c14: Concept = {
           t`Right angle at $A$: $O$ is the midpoint of the hypotenuse, $H$ is $A$.`,
           t`$H$, $G$, $O$ lie on one line with $HG : GO = 2 : 1$.`,
         ],
+        figure: circumOrtho,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c14: Concept = {
         t`$H$ is the right-angled vertex: $(0, 0)$.`,
       ],
       answer: t`$O = (2, 3)$, $H = (0, 0)$`,
+      figure: centresWorked,
     },
+    figure: centresIdea,
     visualSpec: t`Drag a vertex and watch the four centres move, three of them sliding along Euler's line.`,
   },
   misconceptions: [

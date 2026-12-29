@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { implicitIdea, pointFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -67,6 +68,7 @@ export const c07: Concept = {
           t`If only $x$ is given, find $y$ from the curve's equation first.`,
           t`Example: on $xy = 6$, $y + x\frac{dy}{dx} = 0$, so at $(2, 3)$, $\frac{dy}{dx} = -\frac{3}{2}$.`,
         ],
+        figure: pointFig,
       },
       {
         title: "Roots that repeat forever",
@@ -89,6 +91,7 @@ export const c07: Concept = {
       ],
       answer: t`$\frac{dy}{dx} = -\frac{1 + y\sin(xy)}{1 + x\sin(xy)}$`,
     },
+    figure: implicitIdea,
     visualSpec: t`The circle $x^2 + y^2 = 25$ with a draggable point: its tangent's slope $-\frac{x}{y}$ updates as the point moves, and becomes undefined where $y = 0$.`,
   },
   misconceptions: [

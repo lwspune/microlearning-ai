@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { threeIdea, tableFig, lampWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c12: Concept = {
           t`That row becomes the constraint $ax + by \le c$ (or $\ge$).`,
           t`Each row becomes one constraint, read across.`,
         ],
+        figure: tableFig,
       },
       {
         title: "Choosing the direction",
@@ -66,7 +68,9 @@ export const c12: Concept = {
         t`Profit is to be as large as possible: maximise $Z = 120x + 150y$.`,
       ],
       answer: t`Maximise $Z = 120x + 150y$ subject to $3x + 2y \le 24$, $x + 2y \le 15$, $x, y \ge 0$`,
+      figure: lampWorked,
     },
+    figure: threeIdea,
     visualSpec: t`A resource table where each row lights up and turns into its constraint as you tap it, with a unit switch that converts minutes to hours and redraws the coefficients.`,
   },
   misconceptions: [

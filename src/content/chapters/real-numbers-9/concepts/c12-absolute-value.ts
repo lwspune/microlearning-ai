@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { farIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -61,6 +62,7 @@ export const c12: Concept = {
       ],
       answer: t`$|2 \times 3 - 11| - |-4| = 1$`,
     },
+    figure: farIdea,
     visualSpec: t`Drag a point along a number line: a rope from 0 to the point shows its length as the absolute value, and the length stays positive as the point crosses to the left of 0.`,
   },
   misconceptions: [

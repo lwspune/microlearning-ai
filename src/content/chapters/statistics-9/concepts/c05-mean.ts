@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { meanIdea, pileFig, tableFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -37,6 +38,7 @@ export const c05: Concept = {
           t`$N = \sum f_i$ is the number of observations.`,
           t`Mean $\bar{x} = \dfrac{\sum f_i x_i}{\sum f_i}$.`,
         ],
+        figure: pileFig,
       },
       {
         title: "Using the table",
@@ -48,6 +50,7 @@ export const c05: Concept = {
           t`Values $1, 2, 3$ with frequencies $2, 5, 3$: $\sum f_i x_i = 2 + 10 + 9 = 21$.`,
           t`$N = 2 + 5 + 3 = 10$, so $\bar{x} = \dfrac{21}{10} = 2.1$.`,
         ],
+        figure: tableFig,
       },
       {
         title: "A missing frequency",
@@ -72,6 +75,7 @@ export const c05: Concept = {
       ],
       answer: t`$p = 7$`,
     },
+    figure: meanIdea,
     visualSpec: t`A row of bars of different heights; dragging the level line until the bars above it exactly fill the gaps below shows the mean as the fair-share height.`,
   },
   misconceptions: [

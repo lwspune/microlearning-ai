@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chanceIdea, sweetsFig, endsFig, teamWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c03: Concept = {
           t`For a coffee chocolate, $n(A) = 6$, so $P(A) = \frac{6}{13}$.`,
           t`For a peppermint chocolate, $n(A) = 2$, so $P(A) = \frac{2}{13}$.`,
         ],
+        figure: sweetsFig,
       },
       {
         title: "Impossible and sure events",
@@ -50,6 +52,7 @@ export const c03: Concept = {
           t`Then $n(A) = 6$, so $P(A) = \frac{6}{6} = 1$.`,
           t`Since $0 \le n(A) \le n(S)$, every probability obeys $0 \le P(A) \le 1$.`,
         ],
+        figure: endsFig,
       },
       {
         title: "Fraction, decimal or percentage",
@@ -80,7 +83,9 @@ export const c03: Concept = {
         t`Check: $\frac{6}{11}$ lies between $0$ and $1$.`,
       ],
       answer: t`$P(A) = \frac{6}{11}$.`,
+      figure: teamWorked,
     },
+    figure: chanceIdea,
     visualSpec: t`Drag a slider to change how many of the objects in a box are favourable; the fraction $\frac{n(A)}{n(S)}$ and a bar from $0$ to $1$ update together.`,
   },
   misconceptions: [

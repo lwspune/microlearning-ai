@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { machineIdea, shiftFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c02: Concept = {
           t`$f(x) + 1 = x^2 - 4x + 1$ is different: it adds $1$ to the output instead.`,
           t`And $f$ is not a number: $f(x + 1)$ is not $f(x) + f(1)$, and $f(2x)$ is not $2f(x)$.`,
         ],
+        figure: shiftFig,
       },
       {
         title: "Finding constants from values",
@@ -61,6 +63,7 @@ export const c02: Concept = {
       ],
       answer: t`$f(x + 2) = 2x^2 + 9x + 9$, not $f(x) + 2 = 2x^2 + x + 1$.`,
     },
+    figure: machineIdea,
     visualSpec: t`Drag the input $a$ along the $x$-axis and watch $f(a)$ move on the curve, beside $f(a) + 1$, which only lifts the output.`,
   },
   misconceptions: [

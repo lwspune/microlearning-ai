@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { signsIdea, oppositeFig, betweenFig, beyondFig, insideFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c09: Concept = {
           t`The sum says which root is larger in size: a positive sum means the positive root.`,
           t`$x^2 + 2x - 8 = 0$: product $-8$, sum $-2$; the roots $2$ and $-4$ fit.`,
         ],
+        figure: oppositeFig,
       },
       {
         title: t`Keep $a$ in every test`,
@@ -62,6 +64,7 @@ export const c09: Concept = {
           t`Both cases at once: $m$ lies between the roots exactly when $a\,f(m) < 0$.`,
           t`For $m = 0$ this is $ac < 0$: the opposite-signs test again.`,
         ],
+        figure: betweenFig,
       },
       {
         title: "Both roots beyond a number",
@@ -73,6 +76,7 @@ export const c09: Concept = {
           t`$-\frac{b}{2a} > m$: the roots sit to the right of $m$, so both exceed it.`,
           t`Both roots less than $m$ keeps the first two tests and needs $-\frac{b}{2a} < m$.`,
         ],
+        figure: beyondFig,
       },
       {
         title: "Roots inside an interval",
@@ -84,6 +88,7 @@ export const c09: Concept = {
           t`If $f(p)$ and $f(q)$ have opposite signs, exactly one root lies between $p$ and $q$.`,
           t`Each test you drop lets in wrong values of the parameter, so use them all.`,
         ],
+        figure: insideFig,
       },
     ],
     worked: {
@@ -96,6 +101,7 @@ export const c09: Concept = {
       ],
       answer: t`$k \ge 4$.`,
     },
+    figure: signsIdea,
     visualSpec: t`Drag $k$ and watch the parabola $y = f(x)$ move: its roots cross $0$, or a marked number $m$, exactly where $D$, the sum, the product or $a\,f(m)$ changes sign.`,
   },
   misconceptions: [

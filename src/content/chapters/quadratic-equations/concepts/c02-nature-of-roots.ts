@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { discIdea, wordsFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -50,6 +51,7 @@ export const c02: Concept = {
           t`"No real roots" means $D < 0$.`,
           t`Then solve that equation or inequality for the parameter.`,
         ],
+        figure: wordsFig,
       },
       {
         title: "Solving for the parameter",
@@ -84,6 +86,7 @@ export const c02: Concept = {
       ],
       answer: t`$2b = a + c$, so $a, b, c$ are in A.P.`,
     },
+    figure: discIdea,
     visualSpec: t`Slide $c$ and watch the parabola $y = ax^2 + bx + c$ cross, touch or miss the $x$-axis as $D$ changes sign.`,
   },
   misconceptions: [

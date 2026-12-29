@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rootIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -62,6 +63,7 @@ export const c02: Concept = {
       ],
       answer: t`$k = -12$.`,
     },
+    figure: rootIdea,
     visualSpec: t`Drag a value along a number line; the left side $ax^2 + bx + c$ updates, and turns green when it reaches $0$.`,
   },
   misconceptions: [

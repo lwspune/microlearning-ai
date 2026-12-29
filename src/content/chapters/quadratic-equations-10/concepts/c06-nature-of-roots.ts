@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { natureIdea, natureFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -51,6 +52,7 @@ export const c06: Concept = {
           t`A negative $\Delta$ does not give negative roots; it gives no real roots at all.`,
           t`$x^2 - 3x - 4 = 0$ has $\Delta = 25 > 0$, so its roots are real and unequal.`,
         ],
+        figure: natureFig,
       },
       {
         title: "Finding k for equal roots",
@@ -74,6 +76,7 @@ export const c06: Concept = {
       ],
       answer: t`$k = 12$ or $k = -12$.`,
     },
+    figure: natureIdea,
     visualSpec: t`A slider for $c$ in $x^2 + 4x + c = 0$: watch $\Delta = 16 - 4c$ change sign and the two roots meet, then leave the real line.`,
   },
   misconceptions: [

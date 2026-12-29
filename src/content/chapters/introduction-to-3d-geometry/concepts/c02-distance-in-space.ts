@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { distIdea, pythagTwice, distFormula, originDist, unknownFig, axisPoints, distWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c02: Concept = {
           t`In the base, Pythagoras gives $PR^2 = (x_2 - x_1)^2$ $+ (y_2 - y_1)^2$.`,
           t`$RQ$ is parallel to the $z$-axis, so angle $PRQ$ is $90^\circ$ and $PQ^2 = PR^2 + RQ^2$.`,
         ],
+        figure: pythagTwice,
       },
       {
         title: "The distance formula",
@@ -40,6 +42,7 @@ export const c02: Concept = {
           t`Example: $(2, 3, 5)$ and $(4, 3, 1)$ differ by $2$, $0$ and $-4$.`,
           t`So their distance is $\sqrt{4 + 0 + 16} = \sqrt{20}$ $= 2\sqrt{5}$ units.`,
         ],
+        figure: distFormula,
       },
       {
         title: "Distance from the origin",
@@ -49,6 +52,7 @@ export const c02: Concept = {
           t`So $OP = \sqrt{x^2 + y^2 + z^2}$.`,
           t`Example: $(1, -2, 2)$ is $\sqrt{1 + 4 + 4} = 3$ units from $O$.`,
         ],
+        figure: originDist,
       },
       {
         title: "An unknown coordinate",
@@ -59,6 +63,7 @@ export const c02: Concept = {
           t`When $m > 0$, both $k = a + \sqrt{m}$ and $k = a - \sqrt{m}$ fit: two answers.`,
           t`When $m = 0$ there is one answer, and when $m < 0$ there is none.`,
         ],
+        figure: unknownFig,
       },
       {
         title: "Points on an axis",
@@ -68,6 +73,7 @@ export const c02: Concept = {
           t`The distance from $(0, 0, z)$ gives $4 + 1 + z^2 = 9$, so $z^2 = 4$.`,
           t`So $z = 2$ or $z = -2$: the points $(0, 0, 2)$ and $(0, 0, -2)$.`,
         ],
+        figure: axisPoints,
       },
     ],
     worked: {
@@ -80,7 +86,9 @@ export const c02: Concept = {
         t`Check $(0, -5, 0)$: $\sqrt{9 + 36 + 4} = \sqrt{49} = 7$.`,
       ],
       answer: t`The points are $(0, 7, 0)$ and $(0, -5, 0)$.`,
+      figure: distWorked,
     },
+    figure: distIdea,
     visualSpec: t`Drag two corners of a box in 3D and watch the base diagonal and the height combine, by Pythagoras twice, into the distance.`,
   },
   misconceptions: [

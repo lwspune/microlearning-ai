@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { leanIdea, lettersFig, crossFig, sweetWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c05: Concept = {
           t`$f_2$ is the frequency of the class just **after** the modal class.`,
           t`If the modal class is the first or the last class, the missing neighbour has frequency $0$.`,
         ],
+        figure: lettersFig,
       },
       {
         title: "The mode formula",
@@ -40,6 +42,7 @@ export const c05: Concept = {
           t`Multiply the fraction by $h$ before adding it to $L$.`,
           t`Check: the answer must lie between the limits of the modal class.`,
         ],
+        figure: crossFig,
       },
       {
         title: "Classes with gaps",
@@ -61,7 +64,9 @@ export const c05: Concept = {
         t`Mode $= 250 + \frac{50}{80} \times 250$ $= 250 + 156.25 = 406.25$.`,
       ],
       answer: t`The mode is $406.25$ gram, which lies in $250$–$500$.`,
+      figure: sweetWorked,
     },
+    figure: leanIdea,
     visualSpec: t`Drag the frequencies of the classes on either side of the modal class: a marker for the mode slides inside the modal class towards the taller neighbour.`,
   },
   misconceptions: [

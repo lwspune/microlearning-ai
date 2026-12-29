@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { givenIdea, concentric, diameterEnds, centrePlane, tangentPlane, cutPlane, throughOrigin, touchAxes, centroidWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c02: Concept = {
           t`So the sphere concentric with $x^2 + y^2 + z^2$ $- 2x - 6y - 8z - 5 = 0$ through $O$ is $x^2 + y^2 + z^2$ $- 2x - 6y - 8z = 0$.`,
           t`Its radius is the distance from the centre to the given point.`,
         ],
+        figure: concentric,
       },
       {
         title: "The ends of a diameter",
@@ -39,6 +41,7 @@ export const c02: Concept = {
           t`So $u = -\frac{3}{2}$, $v = 0$, $w = -\frac{1}{2}$: the signs flip.`,
           t`For any other point $P$ of the sphere, $\angle APB = 90^\circ$, so $PA^2 + PB^2 = AB^2$.`,
         ],
+        figure: diameterEnds,
       },
       {
         title: "Distance from centre to plane",
@@ -49,6 +52,7 @@ export const c02: Concept = {
           t`$p = \frac{|la + mb + nc + k|}{\sqrt{l^2 + m^2 + n^2}}$.`,
           t`To test whether the centre lies on a plane, put it into the plane's equation: it must give $0$.`,
         ],
+        figure: centrePlane,
       },
       {
         title: "A tangent plane",
@@ -60,6 +64,7 @@ export const c02: Concept = {
           t`With centre $(a, b, c)$, the sphere touches the $xy$-plane when $r = |c|$.`,
           t`It touches the $z$-axis when $r = \sqrt{a^2 + b^2}$, the centre's distance from that axis.`,
         ],
+        figure: tangentPlane,
       },
       {
         title: "A plane cutting a sphere",
@@ -70,6 +75,7 @@ export const c02: Concept = {
           t`So, by Pythagoras, the circle's radius is $\sqrt{r^2 - p^2}$.`,
           t`A plane through the centre has $p = 0$ and cuts a **great circle**, of radius $r$.`,
         ],
+        figure: cutPlane,
       },
       {
         title: "Through the origin and axes",
@@ -81,6 +87,7 @@ export const c02: Concept = {
           t`The **centroid** of triangle $ABC$, the average of its three vertices, is $\frac{1}{3}(-2u, -2v, -2w)$.`,
           t`That is $\frac{2}{3}$ of the centre's coordinates, so the centroid is not the centre.`,
         ],
+        figure: throughOrigin,
       },
       {
         title: "Touching all three axes",
@@ -91,6 +98,7 @@ export const c02: Concept = {
           t`Three free signs give $2^3 = 8$ spheres, one in each **octant**, the eight regions the coordinate planes make.`,
           t`Touching the three coordinate planes instead needs centre $(\pm r, \pm r, \pm r)$: again $8$ spheres.`,
         ],
+        figure: touchAxes,
       },
     ],
     worked: {
@@ -102,7 +110,9 @@ export const c02: Concept = {
         t`Put these into $u^2 + v^2 + w^2 = r^2$: $\frac{9}{4}(x^2 + y^2 + z^2) = r^2$.`,
       ],
       answer: t`The centroid moves on the sphere $9(x^2 + y^2 + z^2) = 4r^2$, with centre $O$ and radius $\frac{2r}{3}$.`,
+      figure: centroidWorked,
     },
+    figure: givenIdea,
     visualSpec: t`Slide a plane towards a sphere's centre: the circle of section grows from a single point, where the plane is tangent, to a great circle, its radius always $\sqrt{r^2 - p^2}$.`,
   },
   misconceptions: [

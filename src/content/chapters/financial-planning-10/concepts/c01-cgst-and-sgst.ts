@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { billIdea, insideFig, acrossFig, mixerWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c01: Concept = {
           t`In a union territory, **UTGST** takes the place of SGST.`,
           t`Pune and Nagpur are both in Maharashtra, so a sale between them is within the state.`,
         ],
+        figure: insideFig,
       },
       {
         title: "IGST between two states",
@@ -51,6 +53,7 @@ export const c01: Concept = {
           t`IGST $= \frac{12}{100} \times 10000 = 1200$, so the invoice shows IGST ₹ 1,200.`,
           t`Check the states, not the cities: two cities in one state means CGST and SGST.`,
         ],
+        figure: acrossFig,
       },
       {
         title: "Amounts on the tax invoice",
@@ -84,7 +87,9 @@ export const c01: Concept = {
         t`Price for the customer $= 3500 + 630 = 4130$, that is ₹ 4,130.`,
       ],
       answer: t`CGST ₹ 315, SGST ₹ 315, and the customer pays ₹ 4,130.`,
+      figure: mixerWorked,
     },
+    figure: billIdea,
     visualSpec: t`Drag the GST rate and flip a switch between same state and other state; the bill splits the tax into equal CGST and SGST halves or shows one IGST amount.`,
   },
   misconceptions: [

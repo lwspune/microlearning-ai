@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { twoIdea, tenWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -61,7 +62,9 @@ export const c13: Concept = {
         t`Check: $|4 \times 3 - 2| = |10| = 10$ and $|4 \times (-2) - 2| = |-10| = 10$.`,
       ],
       answer: t`$x = 3$ or $x = -2$`,
+      figure: tenWorked,
     },
+    figure: twoIdea,
     visualSpec: t`A number line with the inside value as a slider: it lights up at the two points c and −c, and each lights the matching value of x below.`,
   },
   misconceptions: [

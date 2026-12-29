@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { emptyIdea, endlessFig, listWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -61,6 +62,7 @@ export const c02: Concept = {
           t`So the rational numbers between two numbers form an infinite set.`,
           t`Only integers between two numbers can be counted: $\{x \mid x \in I,\ 0 < x < 5\}$ has $4$.`,
         ],
+        figure: endlessFig,
       },
     ],
     worked: {
@@ -72,7 +74,9 @@ export const c02: Concept = {
         t`The count stops at $4$, so $D$ is a finite set.`,
       ],
       answer: t`$D = \{-1, 0, 1, 2\}$, a finite set with $4$ elements.`,
+      figure: listWorked,
     },
+    figure: emptyIdea,
     visualSpec: t`Slide the end number of a rule such as $x < n$ and watch the listed set grow, shrink to $\varnothing$, or run on for ever.`,
   },
   misconceptions: [
