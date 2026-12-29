@@ -1,0 +1,14 @@
+import type { FigureElement } from "../../types.ts";
+import { box, fig, flow, text } from "../../../figures/draw.ts";
+
+/** Linear Programming's drawings: a word problem laid out as a table, one constraint a row. */
+
+type Tone = "good" | "bad" | "accent" | "muted";
+const cell = (c: number, r: number, t: string, step: number, tone?: Tone): FigureElement => box([[1.7, 4.1, 6.1, 8.3][c], 7 - r], [2.5, 1.8, 1.8, 2.2][c], 0.85, t, { step, tone });
+
+// C12
+export const threeIdea = fig("A story turned into variables, then an objective, then constraints.", 8.6, flow(7.8, ["story", "maths", "best value"], { step: 1 }), text([5, 6.9], "three translations", { step: 2 }), box([5, 5.9], 8.4, 0.8, "1. x and y: what you choose", { step: 3 }), box([5, 4.9], 8.4, 0.8, "2. Z: what should be best", { step: 4, tone: "good" }), box([5, 3.9], 8.4, 0.8, "3. a limit for each resource", { step: 5, tone: "bad" }), text([5, 2.8], "eggs, hours, money: one line each", { step: 5 }), text([5, 1.5], "and x, y ≥ 0: never a negative number", { step: 6 }));
+export const tableFig = fig("A resource table with rows for resources, columns for products x and y, and a limit.", 8.8, text([5, 8.4], "rows: resources, columns: products", { step: 1 }), [0, 1].flatMap((r) => [cell(0, r + 1, r ? "resource 2" : "resource 1", 1, "muted"), box([4.1, 6 - r], 1.8, 0.85, undefined, { step: 1 }), box([6.1, 6 - r], 1.8, 0.85, undefined, { step: 1, tone: "good" })]), text([4.1, 7.6], "product A", { step: 1 }), text([6.3, 7.6], "product B", { step: 1 }), text([4.1, 6.9], "× x", { step: 2 }), text([6.1, 6.9], "× y", { step: 2, tone: "good" }), text([8.3, 7.2], "limit", { step: 3, tone: "bad" }), box([8.3, 6], 2.2, 0.85, undefined, { step: 3, tone: "bad" }), box([8.3, 5], 2.2, 0.85, undefined, { step: 3, tone: "bad" }), text([4.1, 6], "a", { step: 4 }), text([6.1, 6], "b", { step: 4 }), text([8.3, 6], "c", { step: 4 }), text([5, 3.6], "read across: ax + by ≤ c", { step: 5, tone: "good" }), text([5, 2.7], "(or ≥, if the words say so)", { step: 5 }), text([5, 1.4], "one row, one constraint", { step: 6 }));
+const top = [text([4.1, 5.4], "lamp x", { step: 1 }), text([6.1, 5.4], "fan y", { step: 1 }), text([8.3, 5.4], "limit", { step: 1 })];
+const row = (y: number, t: [string, string, string, string], step: number): FigureElement[] => t.map((s, c) => box([[1.7, 4.1, 6.1, 8.3][c], y], [2.5, 1.8, 1.8, 2.2][c], 0.75, s, { step, tone: (["muted", "accent", "good", "bad"] as Tone[])[c] }));
+export const lampWorked = fig("A table for lamps and fans: wiring 3, 2, limit 24 hours; packing 20, 40, limit 300 minutes; profit 120 and 150.", 5.8, top, row(4.6, ["wiring h", "3", "2", "24"], 2), row(3.7, ["pack min", "20", "40", "300"], 3), row(2.8, ["profit", "120", "150", ""], 4).slice(0, 3), text([2.6, 1.8], "3x + 2y ≤ 24", { step: 2 }), text([7.4, 1.8], "x + 2y ≤ 15", { step: 3 }), text([5, 0.8], "maximise Z = 120x + 150y", { step: 4, tone: "good" }));
