@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { medIdea, oddFig, evenFig, medWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -36,6 +37,7 @@ export const c07: Concept = {
           t`For $n = 9$, the middle is the $\dfrac{9 + 1}{2} = 5$th observation.`,
           t`Data $12$, $15$, $20$, $26$, $31$: $n = 5$, so the median is the $3$rd value, $20$.`,
         ],
+        figure: oddFig,
       },
       {
         title: "Even number of observations",
@@ -46,6 +48,7 @@ export const c07: Concept = {
           t`Data $4$, $8$, $11$, $15$, $17$, $20$: $n = 6$, so take the $3$rd and $4$th values.`,
           t`Median $= \dfrac{11 + 15}{2} = \dfrac{26}{2} = 13$.`,
         ],
+        figure: evenFig,
       },
       {
         title: "Finding an unknown observation",
@@ -68,7 +71,9 @@ export const c07: Concept = {
         t`Median $= \dfrac{18 + 21}{2} = \dfrac{39}{2} = 19.5$.`,
       ],
       answer: t`The median is $19.5$.`,
+      figure: medWorked,
     },
+    figure: medIdea,
     visualSpec: t`A row of number cards that the student sorts by dragging; a marker then slides to the middle card, or between the two middle cards and shows their mean.`,
   },
   misconceptions: [
