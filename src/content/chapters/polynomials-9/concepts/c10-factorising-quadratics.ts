@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { splitIdea, squaresFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -60,6 +61,7 @@ export const c10: Concept = {
           t`$a^2 - b^2$ is not $(a - b)^2$, because $(3x - 2)^2 = 9x^2 - 12x + 4$.`,
           t`Always check a factorisation by multiplying the factors back.`,
         ],
+        figure: squaresFig,
       },
     ],
     worked: {
@@ -73,6 +75,7 @@ export const c10: Concept = {
       ],
       answer: t`$(2x - 3)(3x + 2)$`,
     },
+    figure: splitIdea,
     visualSpec: t`Tiles for $ax^2 + bx + c$: a student slides the $x$-strips into two groups and the tiles snap into one rectangle whose sides are the two factors.`,
   },
   misconceptions: [
