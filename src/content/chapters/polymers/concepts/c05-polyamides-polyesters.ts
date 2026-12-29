@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amideEster, nylons, terylene, why66 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`**Nylon 6**: caprolactam, a seven-membered ring of six C and one N, heated with a trace of water.`,
           t`Uses: fabrics, ropes, bristles, tyre cords.`,
         ],
+        figure: nylons,
       },
       {
         title: "Terylene",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`Terylene is also called Dacron or PET.`,
           t`Uses: crease-resistant fabrics, bottles.`,
         ],
+        figure: terylene,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`Adipic acid has 6 carbons.`,
       ],
       answer: t`Both monomers have six carbons`,
+      figure: why66,
     },
+    figure: amideEster,
     visualSpec: t`Snap amine and acid ends together, popping out a water molecule at each link.`,
   },
   misconceptions: [

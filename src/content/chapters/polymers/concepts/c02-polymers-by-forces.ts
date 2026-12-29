@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { forcesIdea, fourKinds, polystyreneCycle } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`**Thermoplastics**: intermediate forces; soften on heating, harden on cooling, again and again. Polythene, PVC, PET.`,
           t`**Thermosetting polymers**: cross-link on heating and set permanently. Bakelite, urea- and melamine-formaldehyde.`,
         ],
+        figure: fourKinds,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c02: Concept = {
         t`No cross-links form.`,
       ],
       answer: t`A thermoplastic`,
+      figure: polystyreneCycle,
     },
+    figure: forcesIdea,
     visualSpec: t`Heat and stretch each kind of polymer and watch how its chains respond.`,
   },
   misconceptions: [

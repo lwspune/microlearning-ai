@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polymerIdea, dpCount, polymerClasses, pvcDp } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`DP = molar mass of polymer ÷ molar mass of repeat unit.`,
           t`Polythene of 28 000 g/mol has DP = 28 000 ÷ 28 = 1000.`,
         ],
+        figure: dpCount,
       },
       {
         title: "Classes",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`By structure: linear (HDP, PVC), branched (LDP), cross-linked (Bakelite).`,
           t`By monomers: **homopolymer**, one kind (PVC, Teflon); **copolymer**, two or more kinds (Buna-S, nylon 6,6, PHBV).`,
         ],
+        figure: polymerClasses,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`= 1000.`,
       ],
       answer: t`1000`,
+      figure: pvcDp,
     },
+    figure: polymerIdea,
     visualSpec: t`Line up monomer beads into chains, then branch them or tie them together into a network.`,
   },
   misconceptions: [

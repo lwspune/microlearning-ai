@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { twoGrowths, radicalSteps, condenseStep, pvcAddition } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`**Termination**: two radicals combine and the chain stops.`,
           t`Examples: polythene, PVC, Teflon, polystyrene.`,
         ],
+        figure: radicalSteps,
       },
       {
         title: "Condensation",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Each step loses water, HCl or methanol.`,
           t`Examples: nylon 6,6, terylene (PET), Bakelite.`,
         ],
+        figure: condenseStep,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`It adds without losing any atoms.`,
       ],
       answer: t`Addition`,
+      figure: pvcAddition,
     },
+    figure: twoGrowths,
     visualSpec: t`Watch a radical march along a line of ethene molecules, and compare two monomers joining with a water molecule leaving.`,
   },
   misconceptions: [

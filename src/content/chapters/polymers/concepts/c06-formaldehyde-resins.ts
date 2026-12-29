@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bakeliteIdea, phenolResin, otherResins, bakeliteSet } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Heating with more HCHO cross-links Novolac into Bakelite.`,
           t`Bakelite: thermosetting; for switches, handles and combs.`,
         ],
+        figure: phenolResin,
       },
       {
         title: "Other resins",
@@ -32,6 +34,7 @@ export const c06: Concept = {
           t`Melamine-formaldehyde: unbreakable crockery.`,
           t`Glyptal (ethylene glycol + phthalic acid): paints and lacquers.`,
         ],
+        figure: otherResins,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c06: Concept = {
         t`Heat cannot make them slide.`,
       ],
       answer: t`Thermosetting`,
+      figure: bakeliteSet,
     },
+    figure: bakeliteIdea,
     visualSpec: t`Link phenol rings with $\ce{CH2}$ bridges, first in a line, then in every direction.`,
   },
   misconceptions: [

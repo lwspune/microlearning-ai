@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polytheneIdea, ldpHdp, vinylFamily, pvcUnit } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c04: Concept = {
           t`**LDP**: free-radical polymerization at 1000–2000 atm and 350–570 K; branched; for bags and films.`,
           t`**HDP**: Ziegler-Natta catalyst ($\ce{TiCl4 + Al(C2H5)3}$) at low pressure, about 333–343 K; linear; for buckets and pipes.`,
         ],
+        figure: ldpHdp,
       },
       {
         title: "Other addition polymers",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`**PVC** from vinyl chloride, $\ce{CH2=CHCl}$.`,
           t`**PAN** (Orlon) from acrylonitrile, $\ce{CH2=CH-CN}$.`,
         ],
+        figure: vinylFamily,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`The double bond opens to link units.`,
       ],
       answer: t`$\ce{-CH2-CHCl-}$`,
+      figure: pvcUnit,
     },
+    figure: polytheneIdea,
     visualSpec: t`Pack branched and straight chains into the same box and compare how many fit.`,
   },
   misconceptions: [

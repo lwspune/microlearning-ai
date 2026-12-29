@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rubberIdea, vulcanise, syntheticRubbers, chloroprene } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c07: Concept = {
           t`cis-1,4-Polyisoprene; isoprene is 2-methylbuta-1,3-diene, $\ce{CH2=C(CH3)-CH=CH2}$.`,
           t`**Vulcanisation**: heating with sulfur at 373–415 K forms S cross-links.`,
         ],
+        figure: vulcanise,
       },
       {
         title: "Synthetic rubbers",
@@ -31,6 +33,7 @@ export const c07: Concept = {
           t`**Buna-S** (SBR): buta-1,3-diene + styrene; tyres.`,
           t`**Buna-N**: buta-1,3-diene + acrylonitrile; resists oil, for hoses and seals.`,
         ],
+        figure: syntheticRubbers,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c07: Concept = {
         t`Chloroprene has Cl on C-2.`,
       ],
       answer: t`Cl replaces $\ce{CH3}$`,
+      figure: chloroprene,
     },
+    figure: rubberIdea,
     visualSpec: t`Stretch a bundle of coiled chains, then add sulfur bridges and stretch again.`,
   },
   misconceptions: [
