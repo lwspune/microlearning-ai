@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { walkIdea, classFig, whyFig, gapFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c04: Concept = {
           t`It need not be the class with the highest frequency.`,
           t`Grouped data uses $\frac{N}{2}$, not $\frac{N + 1}{2}$; that is for a list of single values.`,
         ],
+        figure: classFig,
       },
       {
         title: "The median formula",
@@ -61,6 +63,7 @@ export const c04: Concept = {
           t`So we go the fraction $\frac{N/2 - cf}{f}$ of the way across it.`,
           t`That fraction of $h$, added to $L$, gives the median.`,
         ],
+        figure: whyFig,
       },
       {
         title: "Inclusive classes",
@@ -71,6 +74,7 @@ export const c04: Concept = {
           t`Now $L$ is the new lower limit, such as $19.5$.`,
           t`The width is $h = 29.5 - 19.5 = 10$, not $29 - 20 = 9$.`,
         ],
+        figure: gapFig,
       },
       {
         title: "Finding a missing frequency",
@@ -94,6 +98,7 @@ export const c04: Concept = {
       ],
       answer: t`$11.4$ hours`,
     },
+    figure: walkIdea,
     visualSpec: t`A cumulative-frequency bar that fills class by class, stopping at the $\frac{N}{2}$ mark inside the median class.`,
   },
   misconceptions: [
