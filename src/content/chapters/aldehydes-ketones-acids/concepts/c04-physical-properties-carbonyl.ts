@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { attractIdea, boilingLadder, carbonylWater, threeForces } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Aldehydes and ketones: dipole-dipole attraction only.`,
           t`Acids: two hydrogen bonds per pair of molecules, a **dimer**.`,
         ],
+        figure: boilingLadder,
       },
       {
         title: "Solubility and uses",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`**Formalin** is a $40\%$ solution of methanal in water, used to preserve specimens.`,
           t`Many carbonyl compounds have strong smells: vanillin, cinnamaldehyde, acetophenone (pistachio).`,
         ],
+        figure: carbonylWater,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c04: Concept = {
         t`Propan-1-ol: hydrogen bonds.`,
       ],
       answer: t`Butane < propanal < propan-1-ol`,
+      figure: threeForces,
     },
+    figure: attractIdea,
     visualSpec: t`Line up molecules of similar mass and switch on dipole attractions and hydrogen bonds to see their boiling points rise.`,
   },
   misconceptions: [

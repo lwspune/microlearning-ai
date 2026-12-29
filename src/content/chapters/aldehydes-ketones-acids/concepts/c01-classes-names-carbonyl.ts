@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { carbonylIdea, carbonylNames, aromaticCarbonyls, methylButanal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`Acids: suffix $-oic$ acid; the COOH carbon is C1: propanoic acid.`,
           t`The functional carbon counts as part of the chain.`,
         ],
+        figure: carbonylNames,
       },
       {
         title: "Aliphatic and aromatic",
@@ -34,6 +36,7 @@ export const c01: Concept = {
           t`If a $\ce{CH2}$ separates the ring from C=O, the compound is aliphatic, as in $\ce{C6H5CH2COOH}$.`,
           t`Common names survive: formaldehyde, acetone, acetic acid.`,
         ],
+        figure: aromaticCarbonyls,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c01: Concept = {
         t`Four carbons with $-al$: butanal.`,
       ],
       answer: t`3-Methylbutanal`,
+      figure: methylButanal,
     },
+    figure: carbonylIdea,
     visualSpec: t`Swap the groups on a carbonyl carbon between H, alkyl, aryl and OH, and watch the family and name change.`,
   },
   misconceptions: [

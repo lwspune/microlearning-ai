@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { addIdea, hcnBisulfite, acetals, ammoniaKin, ethanalCyano } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Sodium bisulfite adds to aldehydes and methyl ketones, giving crystalline adducts.`,
           t`Acid or alkali releases the carbonyl compound again, so this separates them from mixtures.`,
         ],
+        figure: hcnBisulfite,
       },
       {
         title: "Adding alcohols",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`A second molecule replaces the OH, giving an **acetal**, $\ce{RCH(OR')2}$.`,
           t`Ethanal and methanol give $\ce{CH3CH(OCH3)2}$, ethanal dimethyl acetal.`,
         ],
+        figure: acetals,
       },
       {
         title: "Ammonia derivatives",
@@ -40,6 +43,7 @@ export const c05: Concept = {
           t`Hydroxylamine gives an **oxime**; hydrazine a **hydrazone**.`,
           t`2,4-DNP gives an orange-yellow 2,4-dinitrophenylhydrazone: a test for any aldehyde or ketone.`,
         ],
+        figure: ammoniaKin,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c05: Concept = {
         t`The oxygen takes $\ce{H+}$, becoming OH.`,
       ],
       answer: t`$\ce{CH3CH(OH)CN}$, ethanal cyanohydrin`,
+      figure: ethanalCyano,
     },
+    figure: addIdea,
     visualSpec: t`Bring different nucleophiles to a carbonyl carbon and watch which ones stay added and which go on to lose water.`,
   },
   misconceptions: [

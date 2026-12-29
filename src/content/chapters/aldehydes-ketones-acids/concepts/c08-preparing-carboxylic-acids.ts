@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { acidRoads, acidOxidation, acidFromNitrile, bromoToBenzoic } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`Hot alkaline $\ce{KMnO4}$ turns any alkyl side chain on benzene into $\ce{-COOH}$.`,
           t`Hot acidified $\ce{KMnO4}$ cleaves $\ce{C=C}$: cyclohexene gives adipic acid, $\ce{HOOC(CH2)4COOH}$.`,
         ],
+        figure: acidOxidation,
       },
       {
         title: "From nitriles and Grignard reagents",
@@ -32,6 +34,7 @@ export const c08: Concept = {
           t`Grignard reagents add to $\ce{CO2}$ (dry ice); acid then gives $\ce{RCOOH}$.`,
           t`$\ce{CH3MgBr}$ gives ethanoic acid: one carbon more than R.`,
         ],
+        figure: acidFromNitrile,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c08: Concept = {
         t`It adds to dry ice; acid gives $\ce{C6H5COOH}$.`,
       ],
       answer: t`Via phenylmagnesium bromide and $\ce{CO2}$`,
+      figure: bromoToBenzoic,
     },
+    figure: acidRoads,
     visualSpec: t`Pick a starting compound and see which carbon ends up as the COOH carbon and which carbons are cut away.`,
   },
   misconceptions: [

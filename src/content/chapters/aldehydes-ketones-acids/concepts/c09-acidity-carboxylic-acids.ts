@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { carboxylateIdea, acidOrder, substituentAcid, fluoroOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c09: Concept = {
           t`Carboxylic acids release $\ce{CO2}$ from $\ce{NaHCO3}$; phenols do not.`,
           t`$\ce{HCOOH}$ > $\ce{CH3COOH}$: the methyl group pushes electrons (+I).`,
         ],
+        figure: acidOrder,
       },
       {
         title: "Effect of substituents",
@@ -33,6 +35,7 @@ export const c09: Concept = {
           t`The nearer they are to COOH, the bigger the effect: 2-chloro > 3-chloro > 4-chlorobutanoic acid.`,
           t`Electron-donating groups ($\ce{CH3}$, $\ce{OCH3}$, $\ce{NH2}$) lower acidity.`,
         ],
+        figure: substituentAcid,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c09: Concept = {
         t`F is more electronegative than Cl, so it withdraws more.`,
       ],
       answer: t`Ethanoic < chloroethanoic < fluoroethanoic acid`,
+      figure: fluoroOrder,
     },
+    figure: carboxylateIdea,
     visualSpec: t`Attach groups to a carboxylate ion and watch its negative charge spread out or bunch up.`,
   },
   misconceptions: [

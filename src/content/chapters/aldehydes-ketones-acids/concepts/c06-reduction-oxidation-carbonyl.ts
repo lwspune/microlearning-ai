@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { redoxIdea, carbonylReduction, silverRed, threeTests } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`**Wolff-Kishner**: hydrazine gives the hydrazone; KOH in ethylene glycol then gives $\ce{CH2}$.`,
           t`Acetophenone gives ethylbenzene either way.`,
         ],
+        figure: carbonylReduction,
       },
       {
         title: "Tollens' and Fehling's tests",
@@ -34,6 +36,7 @@ export const c06: Concept = {
           t`Benzaldehyde gives Tollens' and Schiff's tests but not Fehling's.`,
           t`Ketones and alcohols give neither test.`,
         ],
+        figure: silverRed,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c06: Concept = {
         t`Fehling's: only ethanal gives a red precipitate.`,
       ],
       answer: t`Ethanal: both positive; benzaldehyde: Tollens' only; propanone: neither`,
+      figure: threeTests,
     },
+    figure: redoxIdea,
     visualSpec: t`Run the same unknown through Tollens', Fehling's and 2,4-DNP tests and sort it as aliphatic aldehyde, aromatic aldehyde or ketone.`,
   },
   misconceptions: [

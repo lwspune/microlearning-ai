@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { aldolIdea, aldolSteps, cannizzaro, methanalCannizzaro } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`Addition, then elimination of water: an addition-elimination reaction.`,
           t`The new C-C bond joins one molecule's $\alpha$-carbon to the other's carbonyl carbon.`,
         ],
+        figure: aldolSteps,
       },
       {
         title: "Cannizzaro reaction",
@@ -35,6 +37,7 @@ export const c07: Concept = {
           t`$\ce{2C6H5CHO + NaOH}$ $\ce{-> C6H5CH2OH + C6H5COONa}$.`,
           t`This self oxidation-reduction is a disproportionation.`,
         ],
+        figure: cannizzaro,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c07: Concept = {
         t`Cannizzaro: one molecule becomes methanol, another sodium methanoate.`,
       ],
       answer: t`Methanol and sodium methanoate`,
+      figure: methanalCannizzaro,
     },
+    figure: aldolIdea,
     visualSpec: t`Highlight the alpha-hydrogens of an aldehyde, then choose aldol or Cannizzaro depending on whether any exist.`,
   },
   misconceptions: [

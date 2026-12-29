@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polarIdea, carbonylResonance, aldehydeKetone, ethanalFaster } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`In $\ce{>C=O}$ oxygen has two lone pairs (4 electrons); in $\ce{>C+-O-}$ it has three (6).`,
           t`So C is $\delta+$ and O $\delta-$.`,
         ],
+        figure: carbonylResonance,
       },
       {
         title: "Aldehydes versus ketones",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`A ketone has two alkyl groups, an aldehyde one, methanal none.`,
           t`So reactivity: $\ce{HCHO}$ > other aldehydes > ketones.`,
         ],
+        figure: aldehydeKetone,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c02: Concept = {
         t`Two methyls make propanone's carbon less positive and more crowded.`,
       ],
       answer: t`Ethanal`,
+      figure: ethanalFaster,
     },
+    figure: polarIdea,
     visualSpec: t`Shade the charge on a carbonyl group, then add alkyl groups and watch the carbon's positive charge fade and the space around it shrink.`,
   },
   misconceptions: [

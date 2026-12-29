@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { carbonylRoads, fromAlkenes, fromAcidParts, aromaticRoutes, buteneSplit } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Alkynes with $\ce{HgSO4}$ and dilute $\ce{H2SO4}$ add water; the enol rearranges to a carbonyl.`,
           t`Ethyne gives ethanal; other alkynes give ketones (propyne gives propanone).`,
         ],
+        figure: fromAlkenes,
       },
       {
         title: "From acid derivatives and nitriles",
@@ -34,6 +36,7 @@ export const c03: Concept = {
           t`Nitriles with a Grignard reagent, then water, give ketones.`,
           t`Esters with DIBAL-H at low temperature give aldehydes.`,
         ],
+        figure: fromAcidParts,
       },
       {
         title: "Aromatic carbonyl compounds",
@@ -42,6 +45,7 @@ export const c03: Concept = {
           t`**Gattermann-Koch**: benzene with CO and HCl ($\ce{AlCl3}$, $\ce{CuCl}$) gives benzaldehyde.`,
           t`**Friedel-Crafts acylation**: benzene with $\ce{CH3COCl}$ and $\ce{AlCl3}$ gives acetophenone.`,
         ],
+        figure: aromaticRoutes,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c03: Concept = {
         t`Each half, $\ce{CH3CH=}$, becomes $\ce{CH3CHO}$.`,
       ],
       answer: t`Two molecules of ethanal`,
+      figure: buteneSplit,
     },
+    figure: carbonylRoads,
     visualSpec: t`Pick a starting compound and a reagent, and see whether the reaction stops at the carbonyl or runs past it.`,
   },
   misconceptions: [

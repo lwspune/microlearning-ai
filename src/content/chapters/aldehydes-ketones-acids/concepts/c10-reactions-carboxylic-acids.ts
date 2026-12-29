@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { acidSites, replaceOH, acidReduction, thionylAcid } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c10: Concept = {
           t`With $\ce{PCl5}$, $\ce{PCl3}$ or $\ce{SOCl2}$: an acid chloride, $\ce{RCOCl}$.`,
           t`With $\ce{P2O5}$ or on strong heating, two molecules lose water: an anhydride.`,
         ],
+        figure: replaceOH,
       },
       {
         title: "Reduction and the alpha-carbon",
@@ -32,6 +34,7 @@ export const c10: Concept = {
           t`**Hell-Volhard-Zelinsky**: $\ce{Cl2}$ or $\ce{Br2}$ with red P replaces an $\alpha$-hydrogen: $\ce{ClCH2COOH}$.`,
           t`**Decarboxylation**: $\ce{RCOONa}$ with soda-lime gives $\ce{RH}$; sodium acetate gives methane.`,
         ],
+        figure: acidReduction,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c10: Concept = {
         t`$\ce{CH3COOH + SOCl2}$ $\ce{-> CH3COCl + SO2 + HCl}$.`,
       ],
       answer: t`Ethanoyl chloride, $\ce{CH3COCl}$`,
+      figure: thionylAcid,
     },
+    figure: acidSites,
     visualSpec: t`Choose a reagent and see which bond of the COOH group it attacks: O-H, C-OH or the alpha C-H.`,
   },
   misconceptions: [
