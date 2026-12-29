@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { painIdea, painKinds, painPair } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Paracetamol: relieves pain and fever.`,
           t`Morphine: narcotic, for severe pain; habit-forming.`,
         ],
+        figure: painKinds,
       },
     ],
     worked: {
@@ -33,7 +35,9 @@ export const c05: Concept = {
         t`Aspirin and paracetamol.`,
       ],
       answer: t`Aspirin and paracetamol`,
+      figure: painPair,
     },
+    figure: painIdea,
     visualSpec: t`Add an acetyl group to salicylic acid and compare the two molecules.`,
   },
   misconceptions: [

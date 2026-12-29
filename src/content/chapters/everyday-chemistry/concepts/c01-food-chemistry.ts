@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { foodIdea, fatChains, cooking, oleic } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Unsaturated fats: one (mono) or more (poly) C=C bonds; usually oils.`,
           t`Monounsaturated fats are healthier; trans fats are harmful.`,
         ],
+        figure: fatChains,
       },
       {
         title: "Cooking",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`Heat gelatinises starch and denatures proteins.`,
           t`Cooked food is softer and easier to digest.`,
         ],
+        figure: cooking,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`Only one: monounsaturated.`,
       ],
       answer: t`A monounsaturated fat`,
+      figure: oleic,
     },
+    figure: foodIdea,
     visualSpec: t`Compare fatty acid chains with and without double bonds, and starch before and after cooking.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { homeIdea, homeAcids, antacid, homeSalts, stingWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c09: Concept = {
           t`Ant and bee stings: methanoic (formic) acid.`,
           t`The stomach makes hydrochloric acid to help digestion.`,
         ],
+        figure: homeAcids,
       },
       {
         title: "Bases and antacids",
@@ -33,6 +35,7 @@ export const c09: Concept = {
           t`It neutralises excess stomach acid.`,
           t`Slaked lime, $\ce{Ca(OH)2}$, neutralises acidic soil.`,
         ],
+        figure: antacid,
       },
       {
         title: "Common salts",
@@ -43,6 +46,7 @@ export const c09: Concept = {
           t`Plaster of Paris, $\ce{CaSO4.1/2H2O}$: sets hard with water, for casts.`,
           t`It sets back to gypsum, $\ce{CaSO4.2H2O}$.`,
         ],
+        figure: homeSalts,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c09: Concept = {
         t`It neutralises the acid.`,
       ],
       answer: t`Baking soda neutralises the sting's methanoic acid`,
+      figure: stingWorked,
     },
+    figure: homeIdea,
     visualSpec: t`A kitchen shelf where each jar flips over to show its chemical name and formula.`,
   },
   misconceptions: [

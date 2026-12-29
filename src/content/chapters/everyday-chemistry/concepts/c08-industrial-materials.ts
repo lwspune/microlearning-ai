@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { industryIdea, fertilisers, cementGlass, paints, ammoniumWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`Potassium: potash, such as potassium chloride.`,
           t`NPK fertilisers mix all three.`,
         ],
+        figure: fertilisers,
       },
       {
         title: "Cement and glass",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`Ordinary glass: sand ($\ce{SiO2}$) fused with soda ash and limestone.`,
           t`Glass is amorphous: it has no sharp melting point.`,
         ],
+        figure: cementGlass,
       },
       {
         title: "Paints",
@@ -44,6 +47,7 @@ export const c08: Concept = {
           t`**Thinner**: turpentine, to make it easy to spread.`,
           t`**Drier**: speeds up the drying of the oil.`,
         ],
+        figure: paints,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c08: Concept = {
         t`The $\ce{NH4+}$ ions carry nitrogen.`,
       ],
       answer: t`Nitrogen, from the ammonium ions`,
+      figure: ammoniumWorked,
     },
+    figure: industryIdea,
     visualSpec: t`Three production lines, for fertiliser, cement and glass, each fed by its raw materials.`,
   },
   misconceptions: [

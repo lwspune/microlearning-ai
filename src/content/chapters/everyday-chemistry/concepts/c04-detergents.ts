@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { detIdea, detKinds, detHard, plusHead } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Cationic: quaternary ammonium salts, e.g. cetyltrimethylammonium bromide; germicidal.`,
           t`Nonionic: no ions, e.g. polyethylene glycol esters (dishwashing liquids).`,
         ],
+        figure: detKinds,
       },
       {
         title: "Hard water",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`Detergents' $\ce{Ca^{2+}}$ and $\ce{Mg^{2+}}$ salts are soluble.`,
           t`So they lather and clean in hard water.`,
         ],
+        figure: detHard,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`Cationic.`,
       ],
       answer: t`Cationic`,
+      figure: plusHead,
     },
+    figure: detIdea,
     visualSpec: t`Sort detergent molecules by the charge on their water-loving head.`,
   },
   misconceptions: [

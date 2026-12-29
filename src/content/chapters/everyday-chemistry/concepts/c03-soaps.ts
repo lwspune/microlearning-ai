@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { soapIdea, fatSplit, micelle, stearate } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c03: Concept = {
           t`Fat + 3NaOH → 3 soap + glycerol, an alkaline hydrolysis.`,
           t`Glycerol is propane-1,2,3-triol.`,
         ],
+        figure: fatSplit,
       },
       {
         title: "Cleansing",
@@ -31,6 +33,7 @@ export const c03: Concept = {
           t`Micelles carry grease away in the water.`,
           t`In hard water, $\ce{Ca^{2+}}$ and $\ce{Mg^{2+}}$ form insoluble scum.`,
         ],
+        figure: micelle,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c03: Concept = {
         t`Its sodium salt is a soap.`,
       ],
       answer: t`A soap`,
+      figure: stearate,
     },
+    figure: soapIdea,
     visualSpec: t`Surround an oil drop with soap molecules, tails in and heads out.`,
   },
   misconceptions: [

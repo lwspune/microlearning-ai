@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { antibioticIdea, antibioticTable, broadWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`Penicillin: narrow spectrum; discovered by Fleming.`,
           t`Chloramphenicol: broad spectrum.`,
         ],
+        figure: antibioticTable,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c07: Concept = {
         t`Broad spectrum.`,
       ],
       answer: t`Broad spectrum`,
+      figure: broadWorked,
     },
+    figure: antibioticIdea,
     visualSpec: t`Map antibiotics by how many kinds of bacteria they act against.`,
   },
   misconceptions: [

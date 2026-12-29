@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { spoilIdea, spoilage, preventing, nitrogenBag } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c02: Concept = {
           t`Rancidity: free-radical oxidation of fats; butyric acid gives the rancid smell.`,
           t`Enzymatic browning: polyphenol oxidase oxidises phenols in cut fruit.`,
         ],
+        figure: spoilage,
       },
       {
         title: "Prevention",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`$\ce{SO2}$ slows browning; lemon juice's acid and vitamin C do too.`,
           t`Cool, airtight, dark storage slows all of these reactions.`,
         ],
+        figure: preventing,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`Nitrogen keeps oxygen out.`,
       ],
       answer: t`To keep oxygen away and slow rancidity`,
+      figure: nitrogenBag,
     },
+    figure: spoilIdea,
     visualSpec: t`Follow a radical chain through a fat molecule, then add an antioxidant to stop it.`,
   },
   misconceptions: [

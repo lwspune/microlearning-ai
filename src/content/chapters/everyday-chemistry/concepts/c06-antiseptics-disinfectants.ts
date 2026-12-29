@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { germIdea, antiseptics, disinfectants, bleachWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`Tincture of iodine: 2–3 % iodine in alcohol-water.`,
           t`Turmeric has antiseptic compounds; dilute phenol (about 0.2 %) is antiseptic.`,
         ],
+        figure: antiseptics,
       },
       {
         title: "Disinfectants",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`Concentrated phenol (about 1 %) disinfects floors and drains.`,
           t`Chlorine compounds disinfect water.`,
         ],
+        figure: disinfectants,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`It is used on surfaces and water.`,
       ],
       answer: t`A disinfectant`,
+      figure: bleachWorked,
     },
+    figure: germIdea,
     visualSpec: t`Dilute a disinfectant step by step until it is gentle enough for skin.`,
   },
   misconceptions: [
