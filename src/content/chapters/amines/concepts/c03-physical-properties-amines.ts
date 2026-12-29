@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amineBondsIdea, amineBoiling, amineWater, twoVsOne } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Branching lowers bp: n-butylamine > isobutylamine > sec-butylamine > tert-butylamine.`,
           t`Similar mass: alkane < amine < alcohol, e.g. propane < ethanamine < ethanol.`,
         ],
+        figure: amineBoiling,
       },
       {
         title: "Solubility",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Lower aliphatic amines dissolve in water: they hydrogen bond with it.`,
           t`Solubility falls as the hydrocarbon part grows; aniline is only slightly soluble.`,
         ],
+        figure: amineWater,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`More N-H bonds mean more hydrogen bonding.`,
       ],
       answer: t`Ethanamine`,
+      figure: twoVsOne,
     },
+    figure: amineBondsIdea,
     visualSpec: t`Compare primary, secondary and tertiary amine molecules and count the hydrogen bonds each can make to its neighbours.`,
   },
   misconceptions: [

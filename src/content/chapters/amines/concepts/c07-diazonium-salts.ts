@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { diazoIdea, diazotise, replaceN2, coupling, iodobenzene } from "../figures.ts";
 
 const t = String.raw;
 
@@ -22,6 +23,7 @@ export const c07: Concept = {
         points: [
           t`$\ce{C6H5NH2 + NaNO2 + 2HCl}$ $\ce{->[273-278 K] C6H5N2+Cl-}$ $\ce{+ NaCl + 2H2O}$`,
         ],
+        figure: diazotise,
       },
       {
         title: t`Replacing $\ce{N2}$`,
@@ -30,6 +32,7 @@ export const c07: Concept = {
           t`KI gives iodobenzene; warm water gives phenol.`,
           t`Ethanol or $\ce{H3PO2}$ replaces $\ce{N2}$ by H, giving benzene.`,
         ],
+        figure: replaceN2,
       },
       {
         title: "Coupling",
@@ -38,6 +41,7 @@ export const c07: Concept = {
           t`With aniline in weak acid: p-aminoazobenzene, yellow.`,
           t`Coupling goes to the para position; the $\ce{-N=N-}$ azo group is kept.`,
         ],
+        figure: coupling,
       },
     ],
     worked: {
@@ -47,7 +51,9 @@ export const c07: Concept = {
         t`Warm the diazonium salt with KI.`,
       ],
       answer: t`Diazotise, then add KI`,
+      figure: iodobenzene,
     },
+    figure: diazoIdea,
     visualSpec: t`Start from benzenediazonium chloride and branch to each product by choosing a reagent.`,
   },
   misconceptions: [

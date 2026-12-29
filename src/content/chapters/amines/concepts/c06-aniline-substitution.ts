@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { anilineRing, anilineBromine, anilineNitro, noFriedel, nitroPlan } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`For 4-bromoaniline: acetylate to acetanilide, brominate, then hydrolyse.`,
           t`The $\ce{NHCOCH3}$ group still directs ortho and para but activates less.`,
         ],
+        figure: anilineBromine,
       },
       {
         title: "Nitration and sulfonation",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`For 4-nitroaniline, acetylate first.`,
           t`Heating aniline with conc. $\ce{H2SO4}$ at 453–473 K gives sulphanilic acid.`,
         ],
+        figure: anilineNitro,
       },
       {
         title: "No Friedel-Crafts",
@@ -40,6 +43,7 @@ export const c06: Concept = {
           t`$\ce{NH2}$ is a Lewis base and forms a salt with $\ce{AlCl3}$.`,
           t`The positive N then deactivates the ring, so no reaction occurs.`,
         ],
+        figure: noFriedel,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c06: Concept = {
         t`Hydrolyse the amide back to $\ce{NH2}$.`,
       ],
       answer: t`Acetylate, nitrate, then hydrolyse`,
+      figure: nitroPlan,
     },
+    figure: anilineRing,
     visualSpec: t`Follow the lone pair of $\ce{NH2}$ around the ring and see where negative charge builds up.`,
   },
   misconceptions: [

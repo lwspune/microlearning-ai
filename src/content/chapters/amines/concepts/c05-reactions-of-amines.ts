@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amineSites, alkylAcyl, amineTests, twoMethyls } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Acid chlorides and anhydrides replace an N-H hydrogen by an acyl group, giving amides.`,
           t`Primary and secondary amines are acylated; tertiary amines are not.`,
         ],
+        figure: alkylAcyl,
       },
       {
         title: "Tests",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`**Nitrous acid**: primary aliphatic amines give an alcohol and $\ce{N2}$ gas; secondary amines give yellow N-nitrosamines.`,
           t`**Hinsberg's reagent** ($\ce{C6H5SO2Cl}$): the primary product dissolves in NaOH; the secondary does not; tertiary amines do not react.`,
         ],
+        figure: amineTests,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`Each $\ce{CH3Br}$ replaces one of them.`,
       ],
       answer: t`2 mol`,
+      figure: twoMethyls,
     },
+    figure: amineSites,
     visualSpec: t`Line up primary, secondary and tertiary amines and run each test, watching which N-H hydrogens get used up.`,
   },
   misconceptions: [

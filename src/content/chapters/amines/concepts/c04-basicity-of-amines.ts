@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { baseIdea, pkbScale, methylOrder, arylBases, toluidine } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c04: Concept = {
           t`$K_b = \frac{[\ce{RNH3+}][\ce{OH-}]}{[\ce{RNH2}]}$ and $pK_b = -\log K_b$.`,
           t`A larger $K_b$ or a smaller $pK_b$ means a stronger base.`,
         ],
+        figure: pkbScale,
       },
       {
         title: "Aliphatic amines",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`In water, solvation of the cation and crowding also count.`,
           t`For methylamines: $\ce{(CH3)2NH}$ > $\ce{CH3NH2}$ > $\ce{(CH3)3N}$ > $\ce{NH3}$.`,
         ],
+        figure: methylOrder,
       },
       {
         title: "Aromatic amines",
@@ -39,6 +42,7 @@ export const c04: Concept = {
           t`Electron-donating ring groups ($\ce{CH3}$, $\ce{OCH3}$, $\ce{NH2}$) raise basicity.`,
           t`Electron-withdrawing groups ($\ce{NO2}$, $\ce{COOH}$, Cl) lower it: 4-nitroaniline has $pK_b$ 13.0.`,
         ],
+        figure: arylBases,
       },
     ],
     worked: {
@@ -48,7 +52,9 @@ export const c04: Concept = {
         t`The lone pair is richer, so it takes a proton more readily.`,
       ],
       answer: t`4-Methylaniline`,
+      figure: toluidine,
     },
+    figure: baseIdea,
     visualSpec: t`Slide groups onto the nitrogen or the ring and watch the lone pair grow richer or drain into the ring.`,
   },
   misconceptions: [

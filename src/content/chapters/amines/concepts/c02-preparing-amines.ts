@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { makeAmines, reduceToAmine, hofmann, fromHalides, propanamide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Nitriles: $\ce{RCN}$ with Na/ethanol or $\ce{LiAlH4}$ gives $\ce{RCH2NH2}$.`,
           t`Amides: $\ce{LiAlH4}$ turns $\ce{RCONH2}$ into $\ce{RCH2NH2}$.`,
         ],
+        figure: reduceToAmine,
       },
       {
         title: "Hofmann bromamide degradation",
@@ -32,6 +34,7 @@ export const c02: Concept = {
           t`The amine has one carbon fewer than the amide.`,
           t`Acetamide gives methanamine.`,
         ],
+        figure: hofmann,
       },
       {
         title: "From alkyl halides",
@@ -40,6 +43,7 @@ export const c02: Concept = {
           t`**Gabriel synthesis**: potassium phthalimide with $\ce{RX}$, then hydrolysis, gives pure primary amines.`,
           t`Gabriel cannot make aniline: aryl halides do not substitute.`,
         ],
+        figure: fromHalides,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c02: Concept = {
         t`$\ce{CH3CH2CONH2}$ becomes $\ce{CH3CH2NH2}$.`,
       ],
       answer: t`Ethanamine`,
+      figure: propanamide,
     },
+    figure: makeAmines,
     visualSpec: t`Count the carbons from starting compound to amine for each route and see which keeps, adds or removes one.`,
   },
   misconceptions: [

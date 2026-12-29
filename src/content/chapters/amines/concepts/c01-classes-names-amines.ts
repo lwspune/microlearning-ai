@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amineIdea, classifyAmines, nameAmines, dimethylEthanamine } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Aliphatic amines have alkyl groups on N; aromatic amines (arylamines) have N on the ring, as in aniline.`,
           t`Aryl groups count as carbon groups: diphenylamine, $\ce{(C6H5)2NH}$, is secondary.`,
         ],
+        figure: classifyAmines,
       },
       {
         title: "Naming amines",
@@ -33,6 +35,7 @@ export const c01: Concept = {
           t`$\ce{CH3CH2N(CH3)CH2CH2CH3}$ is N-ethyl-N-methylpropan-1-amine.`,
           t`$\ce{C6H5NH2}$ is aniline (benzenamine); $\ce{C6H5CH2NH2}$ is benzylamine (phenylmethanamine).`,
         ],
+        figure: nameAmines,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c01: Concept = {
         t`Parent: ethanamine; two methyls on N.`,
       ],
       answer: t`Tertiary; N,N-dimethylethanamine`,
+      figure: dimethylEthanamine,
     },
+    figure: amineIdea,
     visualSpec: t`Replace the hydrogens on an ammonia molecule one by one with carbon groups and watch the class change.`,
   },
   misconceptions: [
