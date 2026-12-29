@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { imageIdea, imageFig, simpleLines, imageWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c13: Concept = {
           t`Image: $(x_1 - 2ad,\; y_1 - 2bd)$.`,
           t`The direction $(a, b)$ is perpendicular to the line.`,
         ],
+        figure: imageFig,
       },
       {
         title: "Simple lines",
@@ -33,6 +35,7 @@ export const c13: Concept = {
           t`In $y = -x$: $(x, y) \to (-y, -x)$.`,
           t`In the x-axis: $(x, y) \to (x, -y)$; in the y-axis: $(x, y) \to (-x, y)$.`,
         ],
+        figure: simpleLines,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c13: Concept = {
         t`$= (0, 3)$`,
       ],
       answer: t`$(0, 3)$`,
+      figure: imageWorked,
     },
+    figure: imageIdea,
     visualSpec: t`Drag a point and watch its image move on the other side, the line always bisecting the dashed perpendicular.`,
   },
   misconceptions: [
