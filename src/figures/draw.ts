@@ -50,7 +50,7 @@ export function bars(items: [string, number, Look?, string?][], o: { top: number
     return [
       { kind: "label", at: [r3(left - 0.05), y], label: name, labelAt: "w", ...s } as FigureElement,
       box([r3(left + w / 2), y], w, 0.55, undefined, l),
-      text([r3(left + w + 0.02), y], words ?? String(value), { left: true, ...s }),
+      ...(words === "" ? [] : [text([r3(left + w + 0.02), y], words ?? String(value), { left: true, ...s })]),
     ];
   });
 }
