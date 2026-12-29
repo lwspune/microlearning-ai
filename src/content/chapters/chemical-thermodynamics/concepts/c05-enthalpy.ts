@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { enthalpyIdea, enthalpyDefine, gasMoles, reactionWork, sulfurWork } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`At constant volume no work is done, so $\Delta U = Q_v$.`,
           t`$\Delta H$ negative: an exothermic change; $\Delta H$ positive: an endothermic change.`,
         ],
+        figure: enthalpyDefine,
       },
       {
         title: "ΔH and ΔU for gases",
@@ -37,6 +39,7 @@ export const c05: Concept = {
           t`So $\Delta H = \Delta U + \Delta n_g RT$.`,
           t`If $\Delta n_g = 0$, as in $\ce{H2(g) + Cl2(g)}$ $\ce{-> 2HCl(g)}$, then $\Delta H = \Delta U$.`,
         ],
+        figure: gasMoles,
       },
       {
         title: "Work in a reaction",
@@ -47,6 +50,7 @@ export const c05: Concept = {
           t`Scale $\Delta n_g$ to the amount that actually reacts.`,
           t`Use $T$ in kelvin and $R = 8.314\ \mathrm{J\,K^{-1}\,mol^{-1}}$; divide by 1000 for kJ.`,
         ],
+        figure: reactionWork,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c05: Concept = {
         t`$W = +4955\ \mathrm{J}$: positive, so work is done on the system.`,
       ],
       answer: t`$W = +4955\ \mathrm{J}$, done on the system`,
+      figure: sulfurWork,
     },
+    figure: enthalpyIdea,
     visualSpec: t`Pick a gas reaction and watch the piston move as gas moles change, with ΔH and ΔU bars differing by Δn_g RT.`,
   },
   misconceptions: [

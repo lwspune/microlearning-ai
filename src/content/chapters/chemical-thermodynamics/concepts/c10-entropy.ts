@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { entropyIdea, entropyChange, secondLaw, surroundingsEntropy, ammoniaEntropy } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c10: Concept = {
           t`$\Delta S < 0$ for freezing, condensation, and changes like $\ce{2H(g) -> H2(g)}$.`,
           t`**Third law**: a perfectly ordered crystal at $0\ \mathrm{K}$ has zero entropy.`,
         ],
+        figure: entropyChange,
       },
       {
         title: "The second law",
@@ -37,6 +39,7 @@ export const c10: Concept = {
           t`$\Delta S_{total} = 0$ only at equilibrium; entropy, unlike energy, is not conserved.`,
           t`So $\Delta S_{sys}$ may be negative if the surroundings gain more.`,
         ],
+        figure: secondLaw,
       },
       {
         title: "Entropy of the surroundings",
@@ -46,6 +49,7 @@ export const c10: Concept = {
           t`An exothermic change ($\Delta H < 0$) raises the entropy of the surroundings.`,
           t`Put $\Delta H$ in joules and $T$ in kelvin.`,
         ],
+        figure: surroundingsEntropy,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c10: Concept = {
         t`$\Delta S_{total} > 0$, so the reaction is spontaneous though $\Delta S_{sys} < 0$.`,
       ],
       answer: t`$\Delta S_{total} = +110.7\ \mathrm{J\,K^{-1}}$: spontaneous`,
+      figure: ammoniaEntropy,
     },
+    figure: entropyIdea,
     visualSpec: t`Slide the temperature and $\Delta H$ and watch the system and surroundings entropy bars add up to $\Delta S_{total}$, turning green when it is positive.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gibbsKIdea, gibbsQ, gibbsK, gibbsUse, kFive } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c12: Concept = {
           t`$Q$ has products over reactants, each to the power of its coefficient; for gases, partial pressures in bar.`,
           t`At equilibrium $\Delta G = 0$ and $Q = K$.`,
         ],
+        figure: gibbsQ,
       },
       {
         title: "The relation with K",
@@ -36,6 +38,7 @@ export const c12: Concept = {
           t`$\Delta G^0 > 0$: $K < 1$, reactants are favoured.`,
           t`$\Delta G^0 = 0$: $K = 1$.`,
         ],
+        figure: gibbsK,
       },
       {
         title: "Using the relation",
@@ -45,6 +48,7 @@ export const c12: Concept = {
           t`At $298\ \mathrm{K}$, $2.303\,RT$ $= 5706\ \mathrm{J\,mol^{-1}}$.`,
           t`To find $K$: $\log_{10} K = -\dfrac{\Delta G^0}{2.303\,RT}$, then take the antilog.`,
         ],
+        figure: gibbsUse,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c12: Concept = {
         t`$\Delta G^0 \approx -28.5\ \mathrm{kJ\,mol^{-1}}$, negative as $K > 1$.`,
       ],
       answer: t`$\Delta G^0 \approx -28.5\ \mathrm{kJ\,mol^{-1}}$`,
+      figure: kFive,
     },
+    figure: gibbsKIdea,
     visualSpec: t`Slide $\Delta G^0$ from negative to positive and watch $K$ on a log scale fall through $1$ as the equilibrium mixture shifts from products to reactants.`,
   },
   misconceptions: [

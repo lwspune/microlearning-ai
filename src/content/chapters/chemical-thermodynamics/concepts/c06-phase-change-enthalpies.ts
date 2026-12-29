@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { phaseIdea, fusionVapour, sublimeAtoms, heatStages, ethanolVapour } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c06: Concept = {
           t`Freezing releases heat: its enthalpy change is $-\Delta_{fus}H$.`,
           t`Condensation releases heat: its enthalpy change is $-\Delta_{vap}H$.`,
         ],
+        figure: fusionVapour,
       },
       {
         title: "Sublimation and atomization",
@@ -39,6 +41,7 @@ export const c06: Concept = {
           t`$\ce{Cl2(g) -> 2Cl(g)}$: $\Delta_{atom}H = 242\ \mathrm{kJ\,mol^{-1}}$.`,
           t`$\ce{CH4(g) -> C(g) + 4H(g)}$: $\Delta_{atom}H = 1660\ \mathrm{kJ\,mol^{-1}}$.`,
         ],
+        figure: sublimeAtoms,
       },
       {
         title: "Heat for several stages",
@@ -49,6 +52,7 @@ export const c06: Concept = {
           t`A change of $1^\circ\mathrm{C}$ is a change of $1\ \mathrm{K}$.`,
           t`Add the stages in kJ: for example melt, warm, then vaporize.`,
         ],
+        figure: heatStages,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c06: Concept = {
         t`$\Delta_{vap}H = \dfrac{5.89}{0.1357}$ $= 43.4\ \mathrm{kJ\,mol^{-1}}$.`,
       ],
       answer: t`$\Delta_{vap}H = 43.4\ \mathrm{kJ\,mol^{-1}}$`,
+      figure: ethanolVapour,
     },
+    figure: phaseIdea,
     visualSpec: t`Heat a block of ice at a steady rate and watch the temperature-time graph rise, then flatten at each phase change.`,
   },
   misconceptions: [

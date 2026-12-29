@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { firstLawIdea, firstLaw, specialProcesses, releaseWork } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`$W$ is positive when work is done on the system and negative when work is done by it.`,
           t`$U$ is a state function: $\Delta U$ depends only on the initial and final states.`,
         ],
+        figure: firstLaw,
       },
       {
         title: "Special processes",
@@ -38,6 +40,7 @@ export const c04: Concept = {
           t`**Isochoric**: $\Delta V = 0$, so $W = 0$ and $\Delta U = Q_v$.`,
           t`**Isobaric**: $\Delta U = Q_p - P_{ext}\Delta V$.`,
         ],
+        figure: specialProcesses,
       },
     ],
     worked: {
@@ -49,7 +52,9 @@ export const c04: Concept = {
         t`The internal energy falls by $0.4\ \mathrm{kJ}$.`,
       ],
       answer: t`$\Delta U = -0.4\ \mathrm{kJ}$`,
+      figure: releaseWork,
     },
+    figure: firstLawIdea,
     visualSpec: t`Feed heat in and let the gas push a piston; bars for Q, W and ΔU show the energy balance.`,
   },
   misconceptions: [

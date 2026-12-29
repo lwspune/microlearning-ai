@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hessIdea, hessLaw, hessRules, hessSteps, hessCarbon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`So the $\Delta H$ of a reaction is the sum of the $\Delta H$ values of the steps that add up to it.`,
           t`It follows because enthalpy is a state function.`,
         ],
+        figure: hessLaw,
       },
       {
         title: "Rules for combining equations",
@@ -34,6 +36,7 @@ export const c08: Concept = {
           t`Adding equations adds their $\Delta H$ values.`,
           t`A substance on both sides of the sum cancels, like a term in algebra.`,
         ],
+        figure: hessRules,
       },
       {
         title: "Finding an unknown ΔH",
@@ -44,6 +47,7 @@ export const c08: Concept = {
           t`Add the adjusted equations and check that only the target is left.`,
           t`Add the adjusted $\Delta H$ values the same way.`,
         ],
+        figure: hessSteps,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c08: Concept = {
         t`$\Delta H^0 = -393.5 + 283.0$ $= -110.5\ \mathrm{kJ}$.`,
       ],
       answer: t`$\Delta H^0 = -110.5\ \mathrm{kJ}$`,
+      figure: hessCarbon,
     },
+    figure: hessIdea,
     visualSpec: t`Drag given equations into a sum, flip and scale them, and watch their $\Delta H$ bars flip and stretch until they stack into the target's $\Delta H$.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { reversibleIdea, reversibleSum, workingFormula, maxConditions, halfMoleWork } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`For an ideal gas $P = \dfrac{nRT}{V}$, with $T$ constant.`,
           t`Adding all the steps from $V_1$ to $V_2$ gives $W_{max} = -nRT\ln\dfrac{V_2}{V_1}$.`,
         ],
+        figure: reversibleSum,
       },
       {
         title: "The working formula",
@@ -37,6 +39,7 @@ export const c03: Concept = {
           t`Take $n$ in moles, $T$ in kelvin and $R = 8.314\ \mathrm{J\,K^{-1}\,mol^{-1}}$: $W$ comes in J.`,
           t`An expansion gives a negative $W_{max}$; a compression gives a positive one.`,
         ],
+        figure: workingFormula,
       },
       {
         title: "Conditions for maximum work",
@@ -45,6 +48,7 @@ export const c03: Concept = {
           t`It must be reversible: $P_{ext}$ differs from the gas pressure only infinitesimally at every stage.`,
           t`Any real, faster expansion against a lower pressure gives less work.`,
         ],
+        figure: maxConditions,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c03: Concept = {
         t`Negative: the gas does $864.5\ \mathrm{J}$ of work on the surroundings.`,
       ],
       answer: t`$W_{max} = -864.5\ \mathrm{J}$`,
+      figure: halfMoleWork,
     },
+    figure: reversibleIdea,
     visualSpec: t`Lower the outside pressure step by step and watch the work area under the curve grow toward the smooth isotherm.`,
   },
   misconceptions: [

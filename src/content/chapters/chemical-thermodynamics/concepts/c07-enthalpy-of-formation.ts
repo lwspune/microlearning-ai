@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { standardIdea, formation, productsMinus, combustion, etheneBurns } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`The elements are in their standard states: graphite, not diamond; $\ce{O2(g)}$, not ozone.`,
           t`$\Delta_f H^0 = 0$ for $\ce{H2(g)}$, $\ce{O2(g)}$, $\ce{C(graphite)}$, $\ce{Fe(s)}$.`,
         ],
+        figure: formation,
       },
       {
         title: "Reaction enthalpy from formation",
@@ -35,6 +37,7 @@ export const c07: Concept = {
           t`Products come first: $\Delta H$ is always final minus initial.`,
           t`Elements in their standard states add nothing to either sum.`,
         ],
+        figure: productsMinus,
       },
       {
         title: "Enthalpy of combustion",
@@ -44,6 +47,7 @@ export const c07: Concept = {
           t`Combustion is always exothermic, so $\Delta_c H^0$ is negative.`,
           t`If the equation burns $2$ mol of fuel, divide its $\Delta_r H^0$ by $2$.`,
         ],
+        figure: combustion,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c07: Concept = {
         t`One mole of ethene burns, so $\Delta_c H^0 = -1410.9\ \mathrm{kJ\,mol^{-1}}$.`,
       ],
       answer: t`$\Delta_c H^0 = -1410.9\ \mathrm{kJ\,mol^{-1}}$`,
+      figure: etheneBurns,
     },
+    figure: standardIdea,
     visualSpec: t`Drag reactants down to an 'elements' baseline and products up from it, and watch the two formation-enthalpy bars combine into $\Delta_r H^0$.`,
   },
   misconceptions: [

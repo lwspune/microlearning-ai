@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gibbsIdea, gibbsSecond, fourSigns, changeOver, limeGibbs } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c11: Concept = {
           t`$\Delta G = 0$: the system is at equilibrium.`,
           t`Keep units together: $\Delta H$ in kJ needs $\Delta S$ in $\mathrm{kJ\,K^{-1}}$.`,
         ],
+        figure: gibbsSecond,
       },
       {
         title: "Signs of ΔH and ΔS",
@@ -37,6 +39,7 @@ export const c11: Concept = {
           t`$\Delta H < 0$, $\Delta S < 0$: spontaneous only at low temperatures.`,
           t`$\Delta H > 0$, $\Delta S > 0$: spontaneous only at high temperatures.`,
         ],
+        figure: fourSigns,
       },
       {
         title: "The change-over temperature",
@@ -45,6 +48,7 @@ export const c11: Concept = {
           t`On one side of this temperature the reaction is spontaneous; on the other, not.`,
           t`Find the side by asking which term wins: $\Delta H$ at low $T$, $T\Delta S$ at high $T$.`,
         ],
+        figure: changeOver,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c11: Concept = {
         t`$T = \dfrac{178}{0.161}$ $\approx 1106\ \mathrm{K}$: spontaneous above about $1106\ \mathrm{K}$.`,
       ],
       answer: t`Nonspontaneous at $298\ \mathrm{K}$; spontaneous above about $1106\ \mathrm{K}$`,
+      figure: limeGibbs,
     },
+    figure: gibbsIdea,
     visualSpec: t`Slide the temperature and watch the $\Delta H$ bar and the growing $T\Delta S$ bar; $\Delta G$ changes sign where they are equal.`,
   },
   misconceptions: [

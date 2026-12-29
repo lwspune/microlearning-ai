@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { systemIdea, systemTypes, twoProperties, statePath, processes, intensiveSort } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`A **closed system** exchanges energy but not matter: hot water in a sealed flask.`,
           t`An **isolated system** exchanges neither matter nor energy: hot coffee in an ideal thermos flask.`,
         ],
+        figure: systemTypes,
       },
       {
         title: "Intensive and extensive properties",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`A ratio of two extensive properties is intensive, like density $\rho = \dfrac{m}{V}$.`,
           t`Double the sample and both $m$ and $V$ double, so their ratio stays the same.`,
         ],
+        figure: twoProperties,
       },
       {
         title: "State and path functions",
@@ -46,6 +49,7 @@ export const c01: Concept = {
           t`Their sum $Q + W$ equals $\Delta U$ (the first law), so it is the same on every path.`,
           t`Combinations of state functions, like $G = H - TS$, are also state functions.`,
         ],
+        figure: statePath,
       },
       {
         title: "Thermodynamic processes",
@@ -56,6 +60,7 @@ export const c01: Concept = {
           t`**Adiabatic**: no heat enters or leaves the system, $Q = 0$.`,
           t`**Reversible**: carried out in infinitely small steps, so it can be reversed at any stage.`,
         ],
+        figure: processes,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c01: Concept = {
         t`Molar volume is volume over moles, a ratio of two extensive properties: intensive.`,
       ],
       answer: t`Pressure and molar volume`,
+      figure: intensiveSort,
     },
+    figure: systemIdea,
     visualSpec: t`Drag two samples together and watch which property bars add up and which stay level.`,
   },
   misconceptions: [

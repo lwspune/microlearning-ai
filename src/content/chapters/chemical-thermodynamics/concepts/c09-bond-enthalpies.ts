@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bondIdea, bondRule, countBonds, ammoniaBonds } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c09: Concept = {
           t`Bond enthalpies are averages over many molecules, so the result is an estimate.`,
           t`The rule applies to reactions in which everything is a gas.`,
         ],
+        figure: bondRule,
       },
       {
         title: "Counting the bonds",
@@ -37,6 +39,7 @@ export const c09: Concept = {
           t`For an enthalpy of formation, write the equation for one mole of product, with fractions if needed.`,
           t`An unknown bond enthalpy comes from a known $\Delta_r H^0$ by solving the same equation.`,
         ],
+        figure: countBonds,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c09: Concept = {
         t`$\Delta_r H^0 = 2251 - 2334$ $= -83\ \mathrm{kJ}$.`,
       ],
       answer: t`$\Delta_r H^0 \approx -83\ \mathrm{kJ}$`,
+      figure: ammoniaBonds,
     },
+    figure: bondIdea,
     visualSpec: t`Break the reactant bonds to lift atoms up an energy ladder, then snap the product bonds together and watch the drop: the net step is $\Delta_r H^0$.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { pvIdea, pistonWork, workSigns, workUnits, gasReactionWork, threeMolesWork } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`Work done on the system is the negative of this: $W = -P_{ext}\Delta V$.`,
           t`Here $\Delta V = V_2 - V_1$, the final volume minus the initial volume.`,
         ],
+        figure: pistonWork,
       },
       {
         title: "Sign of work",
@@ -34,6 +36,7 @@ export const c02: Concept = {
           t`Compression: $V_2 < V_1$, so $\Delta V$ is negative and $W$ positive; work is done on the system.`,
           t`Free expansion into a vacuum: $P_{ext} = 0$, so $W = 0$.`,
         ],
+        figure: workSigns,
       },
       {
         title: "Units of work",
@@ -43,6 +46,7 @@ export const c02: Concept = {
           t`$1\ \mathrm{L} = 1\ \mathrm{dm^3} = 1000\ \mathrm{mL}$: convert mL before using these factors.`,
           t`With $P$ in Pa and $V$ in $\mathrm{m^3}$, $W$ comes out directly in J.`,
         ],
+        figure: workUnits,
       },
       {
         title: "Work in gas reactions",
@@ -52,6 +56,7 @@ export const c02: Concept = {
           t`Only the gas that actually reacts counts: the gas used up first sets the amount.`,
           t`A fall in volume makes $W$ positive: the surroundings do work on the system.`,
         ],
+        figure: gasReactionWork,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c02: Concept = {
         t`The sign is negative: the gas does work on the surroundings.`,
       ],
       answer: t`$W = -6\ \mathrm{dm^3\,bar} = -600\ \mathrm{J}$`,
+      figure: threeMolesWork,
     },
+    figure: pvIdea,
     visualSpec: t`Push a piston in and out against a set external pressure and watch the sign and size of W change.`,
   },
   misconceptions: [
