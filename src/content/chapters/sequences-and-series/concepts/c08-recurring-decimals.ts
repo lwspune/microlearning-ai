@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { piecesIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -75,6 +76,7 @@ export const c08: Concept = {
       ],
       answer: t`$0.5\overline{27} = \frac{29}{55}$.`,
     },
+    figure: piecesIdea,
     visualSpec: t`Drag the number of terms of $0.36 + 0.0036 + 0.000036 + \ldots$: a bar fills towards $\frac{4}{11}$, each new piece $100$ times thinner, while the running total's decimal grows by one block of $36$ at a time.`,
   },
   misconceptions: [

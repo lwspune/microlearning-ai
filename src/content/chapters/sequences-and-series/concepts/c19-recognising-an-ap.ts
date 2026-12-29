@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { jumpIdea, everyFig, fallWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c19: Concept = {
           t`$9, 9, 9, \ldots$ has every difference $0$: it is an A.P. with $d = 0$.`,
           t`Surds work the same way: $3, 3 + \sqrt{2}, 3 + 2\sqrt{2}, \ldots$ has $d = \sqrt{2}$.`,
         ],
+        figure: everyFig,
       },
       {
         title: "Terms from a and d",
@@ -61,7 +63,9 @@ export const c19: Concept = {
         t`Next two terms: $t_5 = -6 + (-5) = -11$ and $t_6 = -11 + (-5) = -16$.`,
       ],
       answer: t`$t_1 = 9$, $t_2 = 4$, $t_3 = -1$, $t_4 = -6$; every difference is $-5$; $a = 9$, $d = -5$; the next two terms are $-11$ and $-16$.`,
+      figure: fallWorked,
     },
+    figure: jumpIdea,
     visualSpec: t`Type a list of numbers and watch the jump from each term to the next appear above it; the list lights up as an A.P. only when every jump is the same.`,
   },
   misconceptions: [
