@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ballsFig, blockFig, packFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -38,6 +39,7 @@ export const c03: Concept = {
           t`All the draws: $n(S) = {}^{10}C_3 = 120$.`,
           t`So $P = \frac{60}{120} = \frac{1}{2}$.`,
         ],
+        figure: ballsFig,
       },
       {
         title: "Fill the whole outcome",
@@ -59,6 +61,7 @@ export const c03: Concept = {
           t`Letters in **fixed places**, such as the first or the last place: fill those places first.`,
           t`Then arrange the remaining letters in the places left.`,
         ],
+        figure: blockFig,
       },
       {
         title: "The pack of cards",
@@ -69,6 +72,7 @@ export const c03: Concept = {
           t`$12$ are **face cards**: the jack, queen and king (J, Q, K) of each suit.`,
           t`$4$ are aces, one in each suit.`,
         ],
+        figure: packFig,
       },
     ],
     worked: {
