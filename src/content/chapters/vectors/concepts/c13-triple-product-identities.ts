@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { flatFig, wheelFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -40,6 +41,7 @@ export const c13: Concept = {
           t`So keep only the terms whose three vectors are all different.`,
           t`At most six survive: $\vec a$, $\vec b$, $\vec c$ in each of their six orders.`,
         ],
+        figure: flatFig,
       },
       {
         title: "Reordering each surviving term",
@@ -51,6 +53,7 @@ export const c13: Concept = {
           t`In $[\vec a + \vec b\ \ \vec b + \vec c\ \ \vec c + \vec a]$ only $[\vec a\ \vec b\ \vec c]$ and $[\vec b\ \vec c\ \vec a]$ survive.`,
           t`Both are cyclic, so the bracket is $2[\vec a\ \vec b\ \vec c]$.`,
         ],
+        figure: wheelFig,
       },
       {
         title: "The determinant shortcut",
