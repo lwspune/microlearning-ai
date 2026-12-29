@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { densityIdea, densityFormula, densityBackwards, cellCount, copperCell } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c07: Concept = {
           t`$n = 1$ for simple cubic, $2$ for bcc and $4$ for fcc.`,
           t`With $a$ in cm, $\rho$ comes in $\mathrm{g\,cm^{-3}}$; $1\ \mathrm{pm} = 10^{-10}\ \mathrm{cm}$.`,
         ],
+        figure: densityFormula,
       },
       {
         title: "Using the relation backwards",
@@ -36,6 +38,7 @@ export const c07: Concept = {
           t`$a^3 = \dfrac{nM}{\rho N_A}$ gives the edge length; the edge then gives the radius.`,
           t`$M = \dfrac{\rho a^3 N_A}{n}$ gives the molar mass.`,
         ],
+        figure: densityBackwards,
       },
       {
         title: "Counting unit cells and atoms",
@@ -44,6 +47,7 @@ export const c07: Concept = {
           t`One unit cell fills $a^3$, so the number of unit cells is $\dfrac{x}{\rho a^3}$.`,
           t`Each unit cell holds $n$ atoms, so the number of atoms is $\dfrac{nx}{\rho a^3}$.`,
         ],
+        figure: cellCount,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c07: Concept = {
         t`Four atoms per unit cell: the cell is fcc.`,
       ],
       answer: t`$n = 4$: face-centred cubic`,
+      figure: copperCell,
     },
+    figure: densityIdea,
     visualSpec: t`Change the edge length and the atoms per cell and watch the density of the repeated cell change.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { magnetIdea, magneticKinds, cobaltIon, nickelIon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`Fe, Co, Ni, Gd and $\ce{CrO2}$ are ferromagnetic.`,
           t`In them the unpaired electrons line up in regions called **domains**; a field brings the domains into line.`,
         ],
+        figure: magneticKinds,
       },
       {
         title: "Counting unpaired electrons",
@@ -35,6 +37,7 @@ export const c10: Concept = {
           t`Fill the five d orbitals singly before pairing any (Hund's rule): $3d^7$ has 3 unpaired.`,
           t`Any unpaired electron makes the ion paramagnetic; none makes it diamagnetic.`,
         ],
+        figure: cobaltIon,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c10: Concept = {
         t`Unpaired electrons: $\ce{Ni^2+}$ is paramagnetic, weakly attracted while a field acts.`,
       ],
       answer: t`2 unpaired electrons; paramagnetic`,
+      figure: nickelIon,
     },
+    figure: magnetIdea,
     visualSpec: t`Add electrons to five d orbitals one at a time and watch the count of unpaired electrons, and the pull of a magnet, change.`,
   },
   misconceptions: [

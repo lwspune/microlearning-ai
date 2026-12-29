@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { voidsIdea, voidCounts, countsToFormula, spinel } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`Ions filling a fraction $f$ of the tetrahedral voids number $f \times 2N$.`,
           t`Ions filling a fraction $f$ of the octahedral voids number $f \times N$.`,
         ],
+        figure: voidCounts,
       },
       {
         title: "From counts to formula",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`Example: B in ccp, A in all octahedral voids: A $= N$, B $= N$, so $\ce{AB}$.`,
           t`For ions, check that the charges balance: the formula must be neutral.`,
         ],
+        figure: countsToFormula,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c05: Concept = {
         t`Check: $2 + 2(3) + 4(-2) = 0$, so the formula is neutral.`,
       ],
       answer: t`$\ce{MgAl2O4}$`,
+      figure: spinel,
     },
+    figure: voidsIdea,
     visualSpec: t`Fill a chosen fraction of the tetrahedral or octahedral voids of a close-packed layer and watch the formula update as the count of each ion changes.`,
   },
   misconceptions: [

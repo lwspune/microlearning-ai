@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { solidsIdea, orderCompared, ionicMetallic, networkSolids, molecularSolid, molecularKinds, carborundum } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c01: Concept = {
           t`An amorphous solid softens gradually over a range of temperatures.`,
           t`Softness does not make a solid amorphous: ice is soft but crystalline, and melts sharply at $0\,^\circ\mathrm{C}$.`,
         ],
+        figure: orderCompared,
       },
       {
         title: "Ionic and metallic solids",
@@ -37,6 +39,7 @@ export const c01: Concept = {
           t`In a **metallic solid**, metal ions sit in a sea of delocalised electrons ($\ce{Cu}$, $\ce{Fe}$).`,
           t`Those mobile electrons let a metal conduct even as a solid; metals are also malleable and lustrous.`,
         ],
+        figure: ionicMetallic,
       },
       {
         title: "Covalent network solids",
@@ -46,6 +49,7 @@ export const c01: Concept = {
           t`Graphite is a network too, but its flat layers slide over each other, so it is soft.`,
           t`Graphite conducts because each carbon atom has one electron free to move along its layer.`,
         ],
+        figure: networkSolids,
       },
       {
         title: "Molecular solids",
@@ -55,6 +59,7 @@ export const c01: Concept = {
           t`So molecular solids are soft, melt at low temperatures and do not conduct.`,
           t`They are still crystalline: their molecules repeat in a regular pattern.`,
         ],
+        figure: molecularSolid,
       },
       {
         title: "Three kinds of molecular solid",
@@ -64,6 +69,7 @@ export const c01: Concept = {
           t`**Hydrogen bonded molecular solids**: hydrogen bonds join molecules with $\ce{O-H}$, $\ce{N-H}$ or $\ce{F-H}$ bonds (ice).`,
           t`Polar bonds can still give a non-polar molecule: in linear $\ce{O=C=O}$ the two bond dipoles cancel.`,
         ],
+        figure: molecularKinds,
       },
     ],
     worked: {
@@ -75,7 +81,9 @@ export const c01: Concept = {
         t`So its atoms are joined by covalent bonds into one giant network.`,
       ],
       answer: t`a covalent network solid`,
+      figure: carborundum,
     },
+    figure: solidsIdea,
     visualSpec: t`Sort a deck of solids into the four classes by dragging each onto its particles and forces, then heat each to see a sharp melt or a slow softening.`,
   },
   misconceptions: [

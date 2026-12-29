@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { defectsIdea, schottky, frenkel, impurity, metalDeficient, cadmiumDoped } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`Mass is lost while the volume stays the same, so the density decreases.`,
           t`It occurs when cation and anion are similar in size, with a high coordination number: $\ce{NaCl}$, $\ce{KCl}$, $\ce{AgBr}$.`,
         ],
+        figure: schottky,
       },
       {
         title: "Frenkel defect",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`No ion leaves the crystal, so its density is unchanged and it stays neutral.`,
           t`It needs a large difference in ion sizes and a low coordination number: $\ce{ZnS}$, $\ce{AgCl}$, $\ce{AgBr}$.`,
         ],
+        figure: frenkel,
       },
       {
         title: "Impurity defects",
@@ -45,6 +48,7 @@ export const c08: Concept = {
           t`Each $\ce{Sr^2+}$ removes two $\ce{Na+}$ ions, fills one of their sites and leaves the other as a **cation vacancy**.`,
           t`So the number of cation vacancies equals the number of $\ce{Sr^2+}$ ions added.`,
         ],
+        figure: impurity,
       },
       {
         title: "Non-stoichiometric defects",
@@ -53,6 +57,7 @@ export const c08: Concept = {
           t`**Metal deficiency**: in $\ce{NiO}$ some $\ce{Ni^2+}$ sites are empty, and nearby $\ce{Ni^3+}$ ions balance the charge.`,
           t`Its formula becomes about $\ce{Ni_{0.98}O}$; a Schottky defect, by contrast, keeps the formula unchanged.`,
         ],
+        figure: metalDeficient,
       },
     ],
     worked: {
@@ -64,7 +69,9 @@ export const c08: Concept = {
         t`Vacancies $= 10^{-3} \times 6.022 \times 10^{23}$ $= 6.02 \times 10^{20}$.`,
       ],
       answer: t`$6.02 \times 10^{20}$ cation vacancies per mole`,
+      figure: cadmiumDoped,
     },
+    figure: defectsIdea,
     visualSpec: t`Pull ions out of a model crystal or push them into the gaps and watch its density and charge.`,
   },
   misconceptions: [
