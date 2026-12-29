@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { boatIdea, speedsFig, partsFig, ridersFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c09: Concept = {
           t`Downstream the current carries it along, so its speed is $(x + y)$ km/hr.`,
           t`For example, $x = 9$ and $y = 3$ give $6$ km/hr upstream and $12$ km/hr downstream.`,
         ],
+        figure: speedsFig,
       },
       {
         title: "Writing the time equations",
@@ -70,6 +72,7 @@ export const c09: Concept = {
           t`Multiply by $120$: $3x + 1200 - 2x$ $= 1440$, so $x = 240$ km by bus.`,
           t`If you name the two times as unknowns instead, finish with distance $=$ speed $\times$ time.`,
         ],
+        figure: partsFig,
       },
       {
         title: "Meeting and catching up",
@@ -81,6 +84,7 @@ export const c09: Concept = {
           t`If the faster catches up in $6$ hours, then $(x - y) \times 6 = 60$, so $x - y = 10$.`,
           t`So $2x = 70$: $x = 35$ and $y = 25$.`,
         ],
+        figure: ridersFig,
       },
     ],
     worked: {
@@ -94,6 +98,7 @@ export const c09: Concept = {
       ],
       answer: t`The boat goes at $10$ km/hr in still water, and the stream flows at $4$ km/hr.`,
     },
+    figure: boatIdea,
     visualSpec: t`A river with a slider for the current's speed, showing the boat's upstream and downstream speeds and the two trip times change together.`,
   },
   misconceptions: [
