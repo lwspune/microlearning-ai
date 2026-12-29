@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { shmIdea, shmDefinition, shmAcceleration, shmWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`$k$ is the **force constant**: the restoring force per unit displacement, in N/m.`,
           t`Double the displacement, and the restoring force doubles.`,
         ],
+        figure: shmDefinition,
       },
       {
         title: "Acceleration in S.H.M.",
@@ -35,6 +37,7 @@ export const c01: Concept = {
           t`At the mean position, $x = 0$: no force and no acceleration.`,
           t`At the extreme positions, the force and acceleration are greatest.`,
         ],
+        figure: shmAcceleration,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c01: Concept = {
         t`$a = -0.25\ \mathrm{m/s^2}$, towards the mean position.`,
       ],
       answer: t`$k = 10\ \mathrm{N/m}$, $a = -0.25\ \mathrm{m/s^2}$`,
+      figure: shmWorked,
     },
+    figure: shmIdea,
     visualSpec: t`Pull a mass on a spring to different displacements and watch the restoring-force arrow grow in step with the displacement, always pointing home.`,
   },
   misconceptions: [

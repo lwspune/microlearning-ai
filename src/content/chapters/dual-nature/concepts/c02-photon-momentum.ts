@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { momentumIdea, photonMomentum, duality, momentumWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`$E = pc$ holds for massless particles moving at $c$, such as photons.`,
           t`It does not hold for an electron, which has rest mass and moves slower than $c$.`,
         ],
+        figure: photonMomentum,
       },
       {
         title: "Wave-particle duality",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`Light has both natures; an experiment shows one of them, never both at once.`,
           t`Its wave and particle properties are linked by $E = h\nu$ and $p = \dfrac{h}{\lambda}$.`,
         ],
+        figure: duality,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c02: Concept = {
         t`$E = pc$ $= 6.63 \times 10^{-24} \times 3 \times 10^8$ $\approx 1.99 \times 10^{-15}\ \mathrm{J}$.`,
       ],
       answer: t`$6.63 \times 10^{-24}\ \mathrm{kg\,m/s}$; $1.99 \times 10^{-15}\ \mathrm{J}$`,
+      figure: momentumWorked,
     },
+    figure: momentumIdea,
     visualSpec: t`Shrink a photon's wavelength and watch both its energy and its momentum grow together.`,
   },
   misconceptions: [

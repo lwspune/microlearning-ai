@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bindingIdea, massDefect, perNucleon, bindingWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`With a bare nucleus: use the proton's mass, $Zm_p + \left(A - Z\right)m_n - M_{nucleus}$.`,
           t`Binding energy $E_B = \Delta mc^2$; with $\Delta m$ in u, $E_B$ $= \Delta m \times 931.5\ \mathrm{MeV}$.`,
         ],
+        figure: massDefect,
       },
       {
         title: "Binding energy per nucleon",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`It rises steeply for light nuclei, peaks near $^{56}\mathrm{Fe}$, and falls slowly for heavy ones.`,
           t`So joining light nuclei (fusion) or splitting heavy ones (fission) releases energy.`,
         ],
+        figure: perNucleon,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c07: Concept = {
         t`$\dfrac{E_B}{A} = \dfrac{92.1}{12}$ $\approx 7.68\ \mathrm{MeV}$ per nucleon.`,
       ],
       answer: t`$92.1\ \mathrm{MeV}$; $7.68\ \mathrm{MeV}$ per nucleon`,
+      figure: bindingWorked,
     },
+    figure: bindingIdea,
     visualSpec: t`Weigh a nucleus against its separate nucleons and watch the missing mass appear as binding energy.`,
   },
   misconceptions: [

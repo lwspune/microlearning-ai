@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { pendulumIdea, pendulumForce, pendulumLaws, pendulumWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`That is $F = -kx$ with $k = \dfrac{mg}{L}$: S.H.M. with $\omega^2 = \dfrac{g}{L}$.`,
           t`So $T = 2\pi\sqrt{\dfrac{L}{g}}$, and the mass cancels.`,
         ],
+        figure: pendulumForce,
       },
       {
         title: "Laws of the simple pendulum",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`**Law of mass**: $T$ does not depend on the mass of the bob.`,
           t`**Law of isochronism**: for small amplitudes, $T$ does not depend on the amplitude.`,
         ],
+        figure: pendulumLaws,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c08: Concept = {
         t`$T_1 \approx 2.007\ \mathrm{s}$.`,
       ],
       answer: t`$L_1 = 1\ \mathrm{m}$, $T_1 \approx 2.007\ \mathrm{s}$`,
+      figure: pendulumWorked,
     },
+    figure: pendulumIdea,
     visualSpec: t`Swing pendulums of different lengths and bob masses side by side, and watch only the length change the beat.`,
   },
   misconceptions: [

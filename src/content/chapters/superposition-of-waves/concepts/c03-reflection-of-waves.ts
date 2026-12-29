@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { reflectIdea, reflectDense, reflectRare, reflectKeeps, reflectWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`For sound, a compression returns as a compression: the pressure is not turned over.`,
           t`The boundary itself never moves: its displacement is always zero.`,
         ],
+        figure: reflectDense,
       },
       {
         title: "From a rarer medium",
@@ -35,6 +37,7 @@ export const c03: Concept = {
           t`For sound, a compression returns as a rarefaction, as at the open end of a pipe.`,
           t`The boundary moves the most: incident and reflected displacements add there.`,
         ],
+        figure: reflectRare,
       },
       {
         title: "What reflection keeps",
@@ -44,6 +47,7 @@ export const c03: Concept = {
           t`At a joint with another medium, part of the wave goes on: the reflected part is then weaker.`,
           t`The extra-large swing at a free end is the two waves adding, not a bigger reflected wave.`,
         ],
+        figure: reflectKeeps,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c03: Concept = {
         t`The pressure is not turned over, so a compression returns as a compression.`,
       ],
       answer: t`$y = -A\sin\left(\omega t + kx\right)$; a compression returns as a compression`,
+      figure: reflectWorked,
     },
+    figure: reflectIdea,
     visualSpec: t`Send a pulse along a rope to a wall, then to a sliding ring, and compare the returning pulses side by side.`,
   },
   misconceptions: [

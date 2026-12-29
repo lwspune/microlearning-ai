@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gasIdea, newtonGas, laplace, gasEffects, gasWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`So Newton's formula for air is $v = \sqrt{\dfrac{P}{\rho}}$.`,
           t`At NTP it gives about $280\ \mathrm{m/s}$, some $16\%$ below the measured $332\ \mathrm{m/s}$.`,
         ],
+        figure: newtonGas,
       },
       {
         title: "Laplace's correction",
@@ -36,6 +38,7 @@ export const c03: Concept = {
           t`So the speed of sound in a gas is $v = \sqrt{\dfrac{\gamma P}{\rho}}$.`,
           t`For air $\gamma = 1.41$, and at NTP the formula gives about $332\ \mathrm{m/s}$.`,
         ],
+        figure: laplace,
       },
       {
         title: "Pressure, temperature and moisture",
@@ -46,6 +49,7 @@ export const c03: Concept = {
           t`**Moisture**: moist air is less dense than dry air, and $v \propto \dfrac{1}{\sqrt{\rho}}$, so sound is faster in moist air.`,
           t`For $k$ times the speed, the quantity under the root must change $k^2$ times.`,
         ],
+        figure: gasEffects,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c03: Concept = {
         t`$v_2 = 332 \times 1.048$ $\approx 348\ \mathrm{m/s}$.`,
       ],
       answer: t`About $348\ \mathrm{m/s}$`,
+      figure: gasWorked,
     },
+    figure: gasIdea,
     visualSpec: t`Drag a temperature slider and watch the speed of sound in air rise along a square-root curve; drag a pressure slider and see it stay put.`,
   },
   misconceptions: [

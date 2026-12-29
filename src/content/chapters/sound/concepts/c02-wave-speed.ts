@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { speedIdea, stringSpeed, rodSpeed, mediumSpeed, speedWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`So a tighter string carries a faster wave, and a heavier string a slower one.`,
           t`Units: $\dfrac{\mathrm{N}}{\mathrm{kg/m}}$ $= \dfrac{\mathrm{m^2}}{\mathrm{s^2}}$, so the square root is a speed.`,
         ],
+        figure: stringSpeed,
       },
       {
         title: "Longitudinal waves in a solid rod",
@@ -37,6 +39,7 @@ export const c02: Concept = {
           t`In a liquid or a gas the bulk modulus $K$ takes the place of $Y$: $v = \sqrt{\dfrac{K}{\rho}}$.`,
           t`Solids are far stiffer for their density than liquids and gases, so sound is fastest in solids.`,
         ],
+        figure: rodSpeed,
       },
       {
         title: "The medium sets the speed",
@@ -46,6 +49,7 @@ export const c02: Concept = {
           t`Its speed changes to the new medium's, so its wavelength $\lambda = \dfrac{v}{n}$ changes too.`,
           t`Light and radio waves are electromagnetic: they need no medium and travel at $3 \times 10^8\ \mathrm{m/s}$.`,
         ],
+        figure: mediumSpeed,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c02: Concept = {
         t`$\lambda = \dfrac{v}{n}$ $= \dfrac{5090}{1000}$ $\approx 5.09\ \mathrm{m}$.`,
       ],
       answer: t`$v \approx 5090\ \mathrm{m/s}$, $\lambda \approx 5.09\ \mathrm{m}$`,
+      figure: speedWorked,
     },
+    figure: speedIdea,
     visualSpec: t`Tighten a string or load it with beads and watch a pulse speed up or slow down; then send a pulse along a steel rod and through air side by side.`,
   },
   misconceptions: [

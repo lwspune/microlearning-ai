@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bohrIdea, postulates, usePostulates, bohrWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`**2.** Only orbits with angular momentum $L = mvr = \dfrac{nh}{2\pi}$ are allowed, $n = 1, 2, 3, \dots$; in them it does not radiate.`,
           t`**3.** A jump from energy $E_m$ to a lower $E_n$ emits one photon: $h\nu = E_m - E_n$.`,
         ],
+        figure: postulates,
       },
       {
         title: "Using the postulates",
@@ -34,6 +36,7 @@ export const c02: Concept = {
           t`The photon's frequency depends on the difference of the two energies: $\nu = \dfrac{E_m - E_n}{h}$.`,
           t`Absorbing a photon of exactly that energy lifts the electron back up.`,
         ],
+        figure: usePostulates,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c02: Concept = {
         t`$h\nu = E_5 - E_2$ $= -0.544 - \left(-3.4\right)$ $= 2.856\ \mathrm{eV}$.`,
       ],
       answer: t`$\Delta L \approx 3.17 \times 10^{-34}\ \mathrm{J\,s}$; photon $2.856\ \mathrm{eV}$`,
+      figure: bohrWorked,
     },
+    figure: bohrIdea,
     visualSpec: t`Let an electron sit in one allowed orbit without radiating, then make it jump down and watch a single photon leave.`,
   },
   misconceptions: [

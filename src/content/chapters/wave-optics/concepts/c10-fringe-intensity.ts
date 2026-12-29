@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { intensityIdea, maxMin, fromIntensities, intensityBack, intensityWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c10: Concept = {
           t`So $\dfrac{I_{\max}}{I_{\min}} = \left(\dfrac{a_1 + a_2}{a_1 - a_2}\right)^2$.`,
           t`When $a_1 = a_2$, $I_{\min} = 0$: the dark fringes are completely dark.`,
         ],
+        figure: maxMin,
       },
       {
         title: "Working from intensities",
@@ -32,6 +34,7 @@ export const c10: Concept = {
           t`So $\dfrac{I_{\max}}{I_{\min}} = \left(\dfrac{\sqrt{I_1} + \sqrt{I_2}}{\sqrt{I_1} - \sqrt{I_2}}\right)^2$.`,
           t`Never add the intensities themselves: interference adds amplitudes.`,
         ],
+        figure: fromIntensities,
       },
       {
         title: "Working backwards",
@@ -39,6 +42,7 @@ export const c10: Concept = {
           t`Given $\dfrac{I_{\max}}{I_{\min}} = R$, take the square root: $\dfrac{a_1 + a_2}{a_1 - a_2} = \sqrt{R}$.`,
           t`Solve for $\dfrac{a_1}{a_2}$, then square it for $\dfrac{I_1}{I_2}$.`,
         ],
+        figure: intensityBack,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c10: Concept = {
         t`$\dfrac{I_1}{I_2} = \left(\dfrac{4}{3}\right)^2 = \dfrac{16}{9}$.`,
       ],
       answer: t`Amplitudes $4 : 3$; intensities $16 : 9$`,
+      figure: intensityWorked,
     },
+    figure: intensityIdea,
     visualSpec: t`Dim one slit with a slider and watch the dark fringes turn grey while the bright ones fade.`,
   },
   misconceptions: [

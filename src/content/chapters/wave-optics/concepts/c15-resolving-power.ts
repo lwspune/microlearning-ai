@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { resolveIdea, rayleigh, telescope, microscope, resolveWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c15: Concept = {
           t`The **limit of resolution** is the smallest separation, or angle, that can be resolved.`,
           t`The **resolving power** is its reciprocal: a smaller limit means a greater resolving power.`,
         ],
+        figure: rayleigh,
       },
       {
         title: "Telescope",
@@ -33,6 +35,7 @@ export const c15: Concept = {
           t`The $1.22$ comes from the round aperture; $D$ is the diameter, not the radius.`,
           t`Resolving power $= \dfrac{1}{\theta} = \dfrac{D}{1.22\lambda}$: big objectives see finer detail.`,
         ],
+        figure: telescope,
       },
       {
         title: "Microscope",
@@ -41,6 +44,7 @@ export const c15: Concept = {
           t`The least distance it can resolve is $d_{\min} = \dfrac{0.61\lambda}{\sin\alpha}$.`,
           t`A shorter wavelength, as in an electron microscope, resolves finer detail.`,
         ],
+        figure: microscope,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c15: Concept = {
         t`At $10\ \mathrm{m}$ the points must be $10\theta \approx 2.4 \times 10^{-3}\ \mathrm{m}$ apart, about $2.4\ \mathrm{mm}$.`,
       ],
       answer: t`$2.44 \times 10^{-4}\ \mathrm{rad}$; about $2.4\ \mathrm{mm}$ apart`,
+      figure: resolveWorked,
     },
+    figure: resolveIdea,
     visualSpec: t`Slide two point sources together and watch their diffraction patterns merge, with the just-resolved position marked.`,
   },
   misconceptions: [

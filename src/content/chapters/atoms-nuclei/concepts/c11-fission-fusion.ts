@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fissionIdea, fission, chain, reactor, reactorBomb, fusion, fuel, fissionWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`The energy released is $Q$ $= \left[m_{parent} - \sum m_{products}\right]c^2$, about $200\ \mathrm{MeV}$ a fission.`,
           t`Most of it appears as the kinetic energy of the fragments, that is, as heat.`,
         ],
+        figure: fission,
       },
       {
         title: "Chain reaction",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`This cascade is a **chain reaction**; left alone, the number of fissions grows very fast.`,
           t`If on average just one neutron from each fission causes another, the rate stays steady.`,
         ],
+        figure: chain,
       },
       {
         title: "Parts of a nuclear reactor",
@@ -45,6 +48,7 @@ export const c11: Concept = {
           t`**Coolant** (water or heavy water): carries the heat away to raise steam that drives turbines.`,
           t`**Shielding** (thick concrete): stops the radiation from reaching people outside.`,
         ],
+        figure: reactor,
       },
       {
         title: "A reactor and a bomb",
@@ -53,6 +57,7 @@ export const c11: Concept = {
           t`In a reactor the chain reaction is **controlled**: the energy comes out steadily, at a useful rate.`,
           t`In a bomb it is **uncontrolled**: fissions multiply unchecked and release huge energy in a very short time.`,
         ],
+        figure: reactorBomb,
       },
       {
         title: "Nuclear fusion",
@@ -63,6 +68,7 @@ export const c11: Concept = {
           t`In the Sun, four protons fuse into a helium nucleus: $4p \rightarrow \alpha + 2e^+ +$ neutrinos.`,
           t`The energy released is $Q$ $= \left[\sum m_{reactants} - \sum m_{products}\right]c^2$.`,
         ],
+        figure: fusion,
       },
       {
         title: "Fuel for a given power",
@@ -72,6 +78,7 @@ export const c11: Concept = {
           t`Number of fissions $n$ $= \dfrac{E}{\text{energy per fission}}$.`,
           t`Mass of fuel $= \dfrac{n}{N_A} \times M$, with $M$ the molar mass.`,
         ],
+        figure: fuel,
       },
     ],
     worked: {
@@ -83,7 +90,9 @@ export const c11: Concept = {
         t`$Q$ $= 0.18358 \times 931.5 \approx 171\ \mathrm{MeV}$, near the usual $200\ \mathrm{MeV}$ a fission.`,
       ],
       answer: t`$171\ \mathrm{MeV}$`,
+      figure: fissionWorked,
     },
+    figure: fissionIdea,
     visualSpec: t`Fire a slow neutron at a uranium nucleus and watch it split, its neutrons go on to split more, and control rods soak some up to hold the rate steady.`,
   },
   misconceptions: [

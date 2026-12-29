@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gatesIdea, nandNor, xorGate, universal, nandWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c10: Concept = {
           t`**NOR**: $Y = \overline{A + B}$; outputs $1, 0, 0, 0$.`,
           t`The bar covers the whole expression: $\overline{A \cdot B}$ is not $\overline{A} \cdot \overline{B}$.`,
         ],
+        figure: nandNor,
       },
       {
         title: "XOR",
@@ -33,6 +35,7 @@ export const c10: Concept = {
           t`Outputs $0, 1, 1, 0$: $1$ exactly when the inputs differ.`,
           t`Its inverse, XNOR, is $1$ when the inputs agree.`,
         ],
+        figure: xorGate,
       },
       {
         title: "Universal gates",
@@ -41,6 +44,7 @@ export const c10: Concept = {
           t`NAND followed by such a NOT gives AND; NOTs on both inputs of a NAND give OR.`,
           t`So NAND, and likewise NOR, can build every gate: they are **universal gates**.`,
         ],
+        figure: universal,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c10: Concept = {
         t`$Y$ $= \overline{\overline{A \cdot B}}$ $= A \cdot B$: an AND gate.`,
       ],
       answer: t`$Y = A \cdot B$`,
+      figure: nandWorked,
     },
+    figure: gatesIdea,
     visualSpec: t`Toggle inputs A and B and watch NAND, NOR and XOR outputs light up beside the AND and OR they come from.`,
   },
   misconceptions: [

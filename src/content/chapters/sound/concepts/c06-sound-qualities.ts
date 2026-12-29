@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { qualityIdea, pitchLoudness, soundQuality, superposition, addSounds, soundLevelWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c06: Concept = {
           t`The ear hears loudness on a log scale: the **sound level** is $L = 10\log_{10}\dfrac{I}{I_0}$ decibels (dB).`,
           t`$I_0 = 10^{-12}\ \mathrm{W/m^2}$ is the faintest sound we can hear; each tenfold rise in $I$ adds $10\ \mathrm{dB}$.`,
         ],
+        figure: pitchLoudness,
       },
       {
         title: "Quality of sound",
@@ -37,6 +39,7 @@ export const c06: Concept = {
           t`Each instrument or voice mixes in its own overtones, with their own strengths.`,
           t`So two instruments playing the same note have waves of different shapes: their **quality** differs.`,
         ],
+        figure: soundQuality,
       },
       {
         title: "Principle of superposition",
@@ -47,6 +50,7 @@ export const c06: Concept = {
           t`After crossing, each wave carries on with its own shape, frequency and amplitude.`,
           t`Superposition explains interference, beats and stationary waves.`,
         ],
+        figure: superposition,
       },
       {
         title: "Adding two sounds",
@@ -56,6 +60,7 @@ export const c06: Concept = {
           t`Turn each level into an intensity, add, then turn the result back into decibels.`,
           t`Decibels never simply add: two $60\ \mathrm{dB}$ sounds do not make $120\ \mathrm{dB}$.`,
         ],
+        figure: addSounds,
       },
     ],
     worked: {
@@ -66,7 +71,9 @@ export const c06: Concept = {
         t`The street is a million times as intense, yet only $60\ \mathrm{dB}$ higher: the scale is logarithmic.`,
       ],
       answer: t`$20\ \mathrm{dB}$ and $80\ \mathrm{dB}$`,
+      figure: soundLevelWorked,
     },
+    figure: qualityIdea,
     visualSpec: t`Slide two pulses along a string towards each other and watch their displacements add as they overlap, then pass on unchanged.`,
   },
   misconceptions: [

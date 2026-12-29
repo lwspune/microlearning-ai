@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { optoIdea, photodiode, solarCell, led, ledCircuit, ledWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c05: Concept = {
           t`The junction's field sweeps them across, so the reverse current grows in proportion to the light intensity.`,
           t`In forward bias this small photocurrent would be lost in the large forward current, so reverse bias is used.`,
         ],
+        figure: photodiode,
       },
       {
         title: "The solar cell",
@@ -40,6 +42,7 @@ export const c05: Concept = {
           t`Joined to a load, the cell drives a current with no bias battery at all.`,
           t`Uses: calculators and watches, satellites, street lights and rooftop power.`,
         ],
+        figure: solarCell,
       },
       {
         title: "The light emitting diode",
@@ -51,6 +54,7 @@ export const c05: Concept = {
           t`The colour depends on the material: AlGaAs gives infrared, GaAsP red or yellow, ZnSe blue.`,
           t`The brightness grows with the forward current; the colour does not change.`,
         ],
+        figure: led,
       },
       {
         title: "Using an LED",
@@ -61,6 +65,7 @@ export const c05: Concept = {
           t`In its symbol, two arrows point away from the diode: light leaves it. A photodiode's arrows point in.`,
           t`Advantages: little power wasted as heat, a long life, rugged, quick to switch, nearly one colour.`,
         ],
+        figure: ledCircuit,
       },
     ],
     worked: {
@@ -72,7 +77,9 @@ export const c05: Concept = {
         t`$R = \dfrac{2.0}{0.020}$ $= 100\ \Omega$.`,
       ],
       answer: t`$\lambda \approx 449\ \mathrm{nm}$ (blue), $R = 100\ \Omega$`,
+      figure: ledWorked,
     },
+    figure: optoIdea,
     visualSpec: t`Slide the band gap of an LED's material and watch the colour of its light and the wavelength $\lambda = \dfrac{hc}{E_g}$ change together.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gainsIdea, twoGains, alphaBeta, gainsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`**Common-base** DC current gain $\alpha_{DC} = \dfrac{I_C}{I_E}$, a little less than $1$.`,
           t`**Common-emitter** DC current gain $\beta_{DC} = \dfrac{I_C}{I_B}$, typically $20$ to $200$.`,
         ],
+        figure: twoGains,
       },
       {
         title: "Relating alpha and beta",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`So $\alpha = \dfrac{\beta}{1 + \beta}$ and $\beta = \dfrac{\alpha}{1 - \alpha}$.`,
           t`For $\alpha = 0.99$, $\beta = \dfrac{0.99}{0.01} = 99$.`,
         ],
+        figure: alphaBeta,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c07: Concept = {
         t`$\alpha = \dfrac{I_C}{I_E}$ $= \dfrac{2}{2.04}$ $\approx 0.980$.`,
       ],
       answer: t`$I_C = 2\ \mathrm{mA}$, $I_E = 2.04\ \mathrm{mA}$, $\alpha \approx 0.980$`,
+      figure: gainsWorked,
     },
+    figure: gainsIdea,
     visualSpec: t`Raise the base current a little and watch the collector current rise β times as much.`,
   },
   misconceptions: [

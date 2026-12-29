@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { levelsIdea, orbitEnergy, excitation, levelsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Total $E = K + U = -K$ $= -\dfrac{me^4}{8\varepsilon_0^2h^2n^2}$ $= -\dfrac{13.6}{n^2}\ \mathrm{eV}$.`,
           t`$E_1 = -13.6$, $E_2 = -3.4$, $E_3 = -1.51\ \mathrm{eV}$; the levels crowd together towards $E = 0$.`,
         ],
+        figure: orbitEnergy,
       },
       {
         title: "Excitation and ionization",
@@ -34,6 +36,7 @@ export const c04: Concept = {
           t`**Ionization energy**: the least energy to free the electron from the ground state, $13.6\ \mathrm{eV}$ for hydrogen.`,
           t`**Binding energy** of the atom: the same $13.6\ \mathrm{eV}$; from orbit $n$, freeing the electron takes $\dfrac{13.6}{n^2}\ \mathrm{eV}$.`,
         ],
+        figure: excitation,
       },
     ],
     worked: {
@@ -44,7 +47,9 @@ export const c04: Concept = {
         t`To ionize from $n = 4$: raise $E$ from $-0.85$ to $0$, so $0.85\ \mathrm{eV}$.`,
       ],
       answer: t`$-0.85\ \mathrm{eV}$; $12.75\ \mathrm{eV}$; $0.85\ \mathrm{eV}$`,
+      figure: levelsWorked,
     },
+    figure: levelsIdea,
     visualSpec: t`Lift the electron up the ladder of levels and watch the rungs crowd together as they approach zero energy.`,
   },
   misconceptions: [

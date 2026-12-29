@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { beatsIdea, beatFrequency, unknownFork, beatWavelengths, forkSeries, beatsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c13: Concept = {
           t`Successive maxima are $\dfrac{1}{N}$ apart; a maximum and the next minimum, $\dfrac{1}{2N}$.`,
           t`The ear can count beats only when $N$ is less than about 10 per second.`,
         ],
+        figure: beatFrequency,
       },
       {
         title: "Finding an unknown frequency",
@@ -35,6 +37,7 @@ export const c13: Concept = {
           t`**Loading** a fork with wax lowers its frequency; **filing** its prongs raises it.`,
           t`If the change makes the beats fewer, it moved $n$ towards $n_0$; more beats, away from it.`,
         ],
+        figure: unknownFork,
       },
       {
         title: "Beats and wavelengths",
@@ -44,6 +47,7 @@ export const c13: Concept = {
           t`So $v = \dfrac{N}{\dfrac{1}{\lambda_1} - \dfrac{1}{\lambda_2}}$.`,
           t`The difference of wavelengths is $\dfrac{v}{n_1} - \dfrac{v}{n_2}$: work out each one first.`,
         ],
+        figure: beatWavelengths,
       },
       {
         title: "A series of forks",
@@ -52,6 +56,7 @@ export const c13: Concept = {
           t`So the last differs from the first by $(k - 1)N$.`,
           t`The $j$th fork is $j - 1$ gaps from the first.`,
         ],
+        figure: forkSeries,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c13: Concept = {
         t`The beats rose, so $n_B = 508\ \mathrm{Hz}$.`,
       ],
       answer: t`$508\ \mathrm{Hz}$`,
+      figure: beatsWorked,
     },
+    figure: beatsIdea,
     visualSpec: t`Play two tones a few hertz apart, show their sum swelling and shrinking, and slide one frequency to change the beat rate.`,
   },
   misconceptions: [

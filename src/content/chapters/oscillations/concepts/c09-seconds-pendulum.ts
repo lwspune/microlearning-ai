@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { secondsIdea, secondsLength, clocks, secondsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`With $g = 9.8\ \mathrm{m/s^2}$, $L \approx 0.993\ \mathrm{m}$.`,
           t`$L \propto g$: on the Moon, where $g$ is a sixth as large, it is a sixth as long.`,
         ],
+        figure: secondsLength,
       },
       {
         title: "Pendulum clocks",
@@ -35,6 +37,7 @@ export const c09: Concept = {
           t`A longer pendulum swings slower: the clock **loses**.`,
           t`$T \propto \sqrt{L}$, so a small change in length changes the period by about half as much, in per cent.`,
         ],
+        figure: clocks,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c09: Concept = {
         t`$L \approx 0.973\ \mathrm{m}$: about $2\ \mathrm{cm}$ shorter.`,
       ],
       answer: t`$0.973\ \mathrm{m}$ there, $0.993\ \mathrm{m}$ where $g = 9.8\ \mathrm{m/s^2}$`,
+      figure: secondsWorked,
     },
+    figure: secondsIdea,
     visualSpec: t`Shorten and lengthen a pendulum clock's rod and watch its hands race ahead of, or fall behind, a true clock.`,
   },
   misconceptions: [

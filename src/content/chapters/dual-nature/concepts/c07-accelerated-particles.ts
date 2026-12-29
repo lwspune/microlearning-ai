@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { wavelengthIdea, fromEnergy, fromVoltage, voltageWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`$\lambda \propto \dfrac{1}{\sqrt{K}}$: four times the energy halves the wavelength.`,
           t`At equal $K$, $\lambda \propto \dfrac{1}{\sqrt{m}}$: an electron's is about $43$ times a proton's.`,
         ],
+        figure: fromEnergy,
       },
       {
         title: "Wavelength from an accelerating voltage",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`For an electron, $\lambda = \dfrac{h}{\sqrt{2m_eeV}}$ $\approx \dfrac{1.227}{\sqrt{V}}\ \mathrm{nm}$.`,
           t`Its momentum is $p = \sqrt{2m_eeV}$ and its speed $v = \sqrt{\dfrac{2eV}{m_e}}$.`,
         ],
+        figure: fromVoltage,
       },
     ],
     worked: {
@@ -43,7 +46,9 @@ export const c07: Concept = {
         t`$\lambda \approx \dfrac{1.227}{10.95}$ $\approx 0.112\ \mathrm{nm}$.`,
       ],
       answer: t`$0.112\ \mathrm{nm}$`,
+      figure: voltageWorked,
     },
+    figure: wavelengthIdea,
     visualSpec: t`Turn up the accelerating voltage on an electron and watch its matter wave shorten as one over the square root of V.`,
   },
   misconceptions: [

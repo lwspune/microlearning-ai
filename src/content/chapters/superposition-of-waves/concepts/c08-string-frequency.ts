@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stringIdea, stringSpeed, stringModes, stringUse, stringWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`A wire of mass $M$ and length $L$ has $m = \dfrac{M}{L}$.`,
           t`A wire of radius $r$ and density $\rho$ has $m = \pi r^2\rho$.`,
         ],
+        figure: stringSpeed,
       },
       {
         title: "Frequency of the string",
@@ -34,6 +36,7 @@ export const c08: Concept = {
           t`The $p$th harmonic has $p$ loops: $n_p = \dfrac{p}{2L}\sqrt{\dfrac{T}{m}} = pn$.`,
           t`Successive harmonics differ by the fundamental: $n_{p+1} - n_p = n$.`,
         ],
+        figure: stringModes,
       },
       {
         title: "Using the formula",
@@ -43,6 +46,7 @@ export const c08: Concept = {
           t`Put lengths in metres and masses in kilograms first.`,
           t`A wire **in unison** with a tuning fork vibrates at the fork's frequency.`,
         ],
+        figure: stringUse,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c08: Concept = {
         t`$n = \dfrac{v}{2L} = \dfrac{100}{2 \times 0.5} = 100\ \mathrm{Hz}$.`,
       ],
       answer: t`$v = 100\ \mathrm{m/s}$, $n = 100\ \mathrm{Hz}$`,
+      figure: stringWorked,
     },
+    figure: stringIdea,
     visualSpec: t`Slide the tension, length and linear density of a string and hear and see its fundamental change.`,
   },
   misconceptions: [

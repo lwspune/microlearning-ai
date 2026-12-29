@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { coherentIdea, coherentSources, labMethods, brightDark, goodPattern, coherentWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c08: Concept = {
           t`So the phase difference between two lamps changes randomly, millions of times a second.`,
           t`Their fringes shift faster than the eye can follow, and we see uniform brightness.`,
         ],
+        figure: coherentSources,
       },
       {
         title: "Two lab methods",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`In a thin oil film, light reflected from its top and bottom surfaces interferes.`,
           t`Each colour is reinforced at a different thickness, so white light shows colours.`,
         ],
+        figure: labMethods,
       },
       {
         title: "Bright and dark",
@@ -47,6 +50,7 @@ export const c08: Concept = {
           t`A path difference $\Delta$ is a phase difference $\dfrac{2\pi}{\lambda}\Delta$.`,
           t`So bright fringes have phase difference $2n\pi$, dark fringes $(2n - 1)\pi$.`,
         ],
+        figure: brightDark,
       },
       {
         title: "A good, steady pattern",
@@ -58,6 +62,7 @@ export const c08: Concept = {
           t`The slits should be close together and the screen far away, so the fringes are wide enough to see.`,
           t`With polarized light, both waves must be in the same state of polarization.`,
         ],
+        figure: goodPattern,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c08: Concept = {
         t`$(2n - 1)\dfrac{\lambda}{2} = 4.5\lambda$ gives $n = 5$: the $5^{\text{th}}$ dark fringe.`,
       ],
       answer: t`P: the $4^{\text{th}}$ bright fringe; Q: the $5^{\text{th}}$ dark fringe`,
+      figure: coherentWorked,
     },
+    figure: coherentIdea,
     visualSpec: t`Toggle between one lamp behind two slits and two separate lamps, and watch the fringes hold still or flicker away; drag a point on the screen to read its path difference in wavelengths.`,
   },
   misconceptions: [

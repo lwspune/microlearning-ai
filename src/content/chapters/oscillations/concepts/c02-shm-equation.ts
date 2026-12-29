@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { equationIdea, diffEquation, periodRules, springWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`Any equation of the form $\dfrac{d^2x}{dt^2} = -cx$ describes S.H.M. with $\omega = \sqrt{c}$.`,
           t`$\omega$ is in rad/s; it is $\dfrac{k}{m}$ that is $\omega^2$, not $\omega$.`,
         ],
+        figure: diffEquation,
       },
       {
         title: "Period and frequency",
@@ -34,6 +36,7 @@ export const c02: Concept = {
           t`$T \propto \sqrt{m}$: four times the mass doubles the period.`,
           t`Springs in series give $\dfrac{k}{2}$ for two identical springs; in parallel, $2k$.`,
         ],
+        figure: periodRules,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c02: Concept = {
         t`$n = \dfrac{1}{T} \approx 0.563\ \mathrm{Hz}$.`,
       ],
       answer: t`$\omega \approx 3.54\ \mathrm{rad/s}$, $T \approx 1.78\ \mathrm{s}$, $n \approx 0.563\ \mathrm{Hz}$`,
+      figure: springWorked,
     },
+    figure: equationIdea,
     visualSpec: t`Hang different masses on springs of different stiffness and time their bounces, matching each period to $2\pi\sqrt{\dfrac{m}{k}}$.`,
   },
   misconceptions: [

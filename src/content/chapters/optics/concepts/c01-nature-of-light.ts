@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lightIdea, pictures, rayOptics, refractiveIndex, lightWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`The **particle (photon) picture** explains the photoelectric effect and the emission of spectral lines.`,
           t`The photon picture is needed wherever light interacts with matter.`,
         ],
+        figure: pictures,
       },
       {
         title: "Ray optics",
@@ -35,6 +37,7 @@ export const c01: Concept = {
           t`It also assumes rays crossing at a point go on undisturbed, and that light obeys the laws of reflection and refraction.`,
           t`Ray optics explains reflection, refraction and images formed by mirrors, lenses and prisms.`,
         ],
+        figure: rayOptics,
       },
       {
         title: "Refractive index",
@@ -45,6 +48,7 @@ export const c01: Concept = {
           t`Optically denser need not mean heavier: kerosene is optically denser than water, yet floats on it.`,
           t`Light takes time $t = \dfrac{d}{v}$ $= \dfrac{nd}{c}$ to cross a thickness $d$ of the medium.`,
         ],
+        figure: refractiveIndex,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c01: Concept = {
         t`$t = \dfrac{d}{v}$ $= \dfrac{0.12}{1.875 \times 10^{8}}$ $= 6.4 \times 10^{-10}\ \mathrm{s}$ $= 640\ \mathrm{ps}$.`,
       ],
       answer: t`$1.875 \times 10^{8}\ \mathrm{m/s}$; $640\ \mathrm{ps}$`,
+      figure: lightWorked,
     },
+    figure: lightIdea,
     visualSpec: t`Send a pulse of light through slabs of air, water and glass side by side and watch it fall behind in the denser ones.`,
   },
   misconceptions: [

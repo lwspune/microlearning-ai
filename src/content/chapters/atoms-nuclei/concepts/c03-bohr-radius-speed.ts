@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { orbitIdea, orbitRadius, orbitSpeed, orbitWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`So $r_n = a_0n^2$, with the **Bohr radius** $a_0 = 0.053\ \mathrm{nm}$.`,
           t`For a nucleus of charge $Ze$ with one electron, $r_n = \dfrac{a_0n^2}{Z}$.`,
         ],
+        figure: orbitRadius,
       },
       {
         title: "Speed and revolutions",
@@ -33,6 +35,7 @@ export const c03: Concept = {
           t`Period $T = \dfrac{2\pi r}{v}$; frequency of revolution $f = \dfrac{v}{2\pi r}$ $\propto \dfrac{1}{n^3}$.`,
           t`Revolutions in a time $t$: $N = ft$.`,
         ],
+        figure: orbitSpeed,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c03: Concept = {
         t`$v_2 = \dfrac{v_1}{2}$ $= \dfrac{2.18 \times 10^6}{2}$ $= 1.09 \times 10^6\ \mathrm{m/s}$.`,
       ],
       answer: t`$0.212\ \mathrm{nm}$; $1.09 \times 10^6\ \mathrm{m/s}$`,
+      figure: orbitWorked,
     },
+    figure: orbitIdea,
     visualSpec: t`Step the quantum number up and watch the orbit swell as n² while the electron slows as 1/n.`,
   },
   misconceptions: [
