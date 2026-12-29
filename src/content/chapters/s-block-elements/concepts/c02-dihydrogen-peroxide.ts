@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dihydrogenIdea, waterGas, peroxide, elevenVolume } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c02: Concept = {
           t`$\ce{C + H2O}$ $\ce{->[1270 K] CO + H2}$ (water gas).`,
           t`Water gas shift: $\ce{CO + H2O}$ $\ce{-> CO2 + H2}$.`,
         ],
+        figure: waterGas,
       },
       {
         title: "Hydrogen peroxide",
@@ -32,6 +34,7 @@ export const c02: Concept = {
           t`'$x$ volume': 1 L gives $x$ L of $\ce{O2}$ at STP.`,
           t`Strength (g/L) = $\tfrac{x}{22.4} \times 2 \times 34$.`,
         ],
+        figure: peroxide,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c02: Concept = {
         t`1 × 34 = 34 g/L.`,
       ],
       answer: t`34 g/L`,
+      figure: elevenVolume,
     },
+    figure: dihydrogenIdea,
     visualSpec: t`Let a litre of peroxide decompose and collect its oxygen in litre flasks.`,
   },
   misconceptions: [

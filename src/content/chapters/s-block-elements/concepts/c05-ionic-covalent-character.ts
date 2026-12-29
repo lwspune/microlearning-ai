@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polariseIdea, fajans, lithiumIodide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c05: Concept = {
           t`$\ce{BeCl2}$ is covalent, $\ce{MgCl2}$ ionic; LiCl has covalent character, NaCl is ionic.`,
           t`$\ce{BeCl2}$ is electron deficient, so it is a Lewis acid.`,
         ],
+        figure: fajans,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c05: Concept = {
         t`$\ce{I-}$ is larger and more easily polarised.`,
       ],
       answer: t`LiI`,
+      figure: lithiumIodide,
     },
+    figure: polariseIdea,
     visualSpec: t`Bring cations of different sizes up to an anion and watch its electron cloud distort.`,
   },
   misconceptions: [

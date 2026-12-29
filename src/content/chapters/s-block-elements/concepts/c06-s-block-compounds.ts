@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { compoundsIdea, solvay, otherCompounds, bakingGas } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`$\ce{NaCl + NH4HCO3}$ $\ce{-> NaHCO3 + NH4Cl}$: $\ce{NaHCO3}$ precipitates.`,
           t`$\ce{2NaHCO3}$ $\ce{-> Na2CO3 + CO2 + H2O}$.`,
         ],
+        figure: solvay,
       },
       {
         title: "Other compounds",
@@ -33,6 +35,7 @@ export const c06: Concept = {
           t`$\ce{LiAlH4}$ reduces aldehydes, ketones and acids.`,
           t`$\ce{K+}$ is the chief cation in cell sap; $\ce{Na+}$ in blood plasma.`,
         ],
+        figure: otherCompounds,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c06: Concept = {
         t`Carbon dioxide.`,
       ],
       answer: t`$\ce{CO2}$`,
+      figure: bakingGas,
     },
+    figure: compoundsIdea,
     visualSpec: t`Follow brine, ammonia and $\ce{CO2}$ through the Solvay plant to the sodium carbonate at the end.`,
   },
   misconceptions: [

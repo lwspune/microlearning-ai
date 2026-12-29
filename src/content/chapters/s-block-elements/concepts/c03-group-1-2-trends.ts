@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { groupsIdea, sTrends, diagonalPair, naVersusK } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Electronegativity is low and falls down the group.`,
           t`Very negative $E^0$: strong reducing agents.`,
         ],
+        figure: sTrends,
       },
       {
         title: "Diagonal relationship",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Li resembles Mg: both form nitrides and normal oxides, and their carbonates decompose on heating.`,
           t`Francium is the radioactive alkali metal.`,
         ],
+        figure: diagonalPair,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`Further out: easier to remove.`,
       ],
       answer: t`K`,
+      figure: naVersusK,
     },
+    figure: groupsIdea,
     visualSpec: t`Step down groups 1 and 2 and watch radius grow and ionisation enthalpy fall.`,
   },
   misconceptions: [

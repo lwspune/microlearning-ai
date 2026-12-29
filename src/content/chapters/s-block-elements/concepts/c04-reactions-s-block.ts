@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { reactIdea, sReactions, calciumWater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`BeO reacts with both acids and bases: amphoteric.`,
           t`Na in liquid ammonia: $\ce{Na+}$ and ammoniated electrons, blue and conducting.`,
         ],
+        figure: sReactions,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c04: Concept = {
         t`Calcium hydroxide and hydrogen.`,
       ],
       answer: t`$\ce{Ca(OH)2}$ and $\ce{H2}$`,
+      figure: calciumWater,
     },
+    figure: reactIdea,
     visualSpec: t`Drop each metal into water and compare how fast it fizzes.`,
   },
   misconceptions: [

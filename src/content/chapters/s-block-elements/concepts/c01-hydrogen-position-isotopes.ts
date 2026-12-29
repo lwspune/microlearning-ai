@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hydrogenIdea, isotopes, hydrogenPlace, deuteriumNeutron } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Deuterium, $^{2}_{1}\mathrm{H}$: 1 proton, 1 neutron.`,
           t`Tritium, $^{3}_{1}\mathrm{H}$: 1 proton, 2 neutrons; radioactive.`,
         ],
+        figure: isotopes,
       },
       {
         title: "Position",
@@ -32,6 +34,7 @@ export const c01: Concept = {
           t`Like halogens: one short of a noble gas, forms $\ce{H-}$ (NaH), diatomic.`,
           t`Hydrogen is the most abundant element in the universe.`,
         ],
+        figure: hydrogenPlace,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c01: Concept = {
         t`2 − 1 = 1.`,
       ],
       answer: t`1`,
+      figure: deuteriumNeutron,
     },
+    figure: hydrogenIdea,
     visualSpec: t`Place hydrogen above group 1 and then above group 17, and list the likenesses each spot shows.`,
   },
   misconceptions: [

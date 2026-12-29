@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hardIdea, temporaryHard, permanentHard, scum, boilTest } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`Boiling removes it: $\ce{Ca(HCO3)2}$ $\ce{-> CaCO3 v + H2O + CO2}$.`,
           t`**Clark's method**: slaked lime, $\ce{Ca(OH)2}$, precipitates the carbonate.`,
         ],
+        figure: temporaryHard,
       },
       {
         title: "Permanent hardness",
@@ -33,6 +35,7 @@ export const c07: Concept = {
           t`**Washing soda**, $\ce{Na2CO3}$, precipitates $\ce{CaCO3}$ and $\ce{MgCO3}$.`,
           t`Ion exchange swaps $\ce{Ca^2+}$ and $\ce{Mg^2+}$ for $\ce{Na+}$.`,
         ],
+        figure: permanentHard,
       },
       {
         title: "Why it matters",
@@ -41,6 +44,7 @@ export const c07: Concept = {
           t`So soap is wasted until all those ions are used up.`,
           t`Detergents work in hard water, since their calcium salts dissolve.`,
         ],
+        figure: scum,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c07: Concept = {
         t`So it was $\ce{Ca(HCO3)2}$ or $\ce{Mg(HCO3)2}$.`,
       ],
       answer: t`A hydrogencarbonate of calcium or magnesium`,
+      figure: boilTest,
     },
+    figure: hardIdea,
     visualSpec: t`A beaker of hard water where ions grab soap molecules and fall out as scum, until washing soda removes them first.`,
   },
   misconceptions: [
