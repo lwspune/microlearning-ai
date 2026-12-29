@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { systemIdea, systemTerms, bandwidth, antennas, antennaWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`**Attenuation**: the loss of signal strength as it travels through the channel.`,
           t`**Amplification**: raising a signal's strength with an amplifier, powered from outside.`,
         ],
+        figure: systemTerms,
       },
       {
         title: "Bandwidth and range",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`Speech needs about $2800\ \mathrm{Hz}$, music about $20\ \mathrm{kHz}$, video about $4.2\ \mathrm{MHz}$.`,
           t`**Range**: the greatest distance over which the signal can be received usefully.`,
         ],
+        figure: bandwidth,
       },
       {
         title: "Antennas and demodulation",
@@ -41,6 +44,7 @@ export const c04: Concept = {
           t`**Modulation** puts the message onto a high-frequency carrier at the transmitter.`,
           t`**Demodulation** recovers the message from the modulated carrier at the receiver.`,
         ],
+        figure: antennas,
       },
     ],
     worked: {
@@ -50,7 +54,9 @@ export const c04: Concept = {
         t`Halving $\lambda$ multiplies $P$ by $2^2 = 4$: $P = 4 \times 40$ $= 160\ \mathrm{W}$.`,
       ],
       answer: t`$160\ \mathrm{W}$`,
+      figure: antennaWorked,
     },
+    figure: systemIdea,
     visualSpec: t`Follow a message from the transmitter through a noisy channel to the receiver.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { spectrumIdea, longWaves, shortWaves, usingC, spectrumWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`**Microwaves** ($1\ \mathrm{mm}$ to $0.1\ \mathrm{m}$): radar, satellite communication and microwave ovens.`,
           t`**Infrared**: given out by hot bodies; it warms the Earth's surface and atmosphere (the greenhouse effect).`,
         ],
+        figure: longWaves,
       },
       {
         title: "Light, UV, X-rays and gamma rays",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`**X-rays**: from fast electrons striking a target; used to image bones.`,
           t`**Gamma rays**: from atomic nuclei; the most energetic, used in treating cancer.`,
         ],
+        figure: shortWaves,
       },
       {
         title: "Working with c = fλ",
@@ -40,6 +43,7 @@ export const c02: Concept = {
           t`$f = \dfrac{c}{\lambda}$ and $\lambda = \dfrac{c}{f}$, with $c = 3 \times 10^{8}\ \mathrm{m/s}$.`,
           t`$1\ \mathrm{MHz}$ $= 10^{6}\ \mathrm{Hz}$, $1\ \mathrm{GHz}$ $= 10^{9}\ \mathrm{Hz}$, $1\ \mathrm{nm}$ $= 10^{-9}\ \mathrm{m}$.`,
         ],
+        figure: usingC,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c02: Concept = {
         t`$f \approx 4.6 \times 10^{14}\ \mathrm{Hz}$.`,
       ],
       answer: t`$\approx 4.6 \times 10^{14}\ \mathrm{Hz}$`,
+      figure: spectrumWorked,
     },
+    figure: spectrumIdea,
     visualSpec: t`Slide along the electromagnetic spectrum and watch the wavelength, frequency and uses change together.`,
   },
   misconceptions: [
