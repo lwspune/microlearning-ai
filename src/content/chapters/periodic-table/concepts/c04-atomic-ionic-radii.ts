@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { radiiIdea, radiiTrends, mgCa } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Higher cation charge, smaller ion: $\ce{Fe^{2+}}$ > $\ce{Fe^{3+}}$.`,
           t`Isoelectronic: $\ce{N^{3-}}$ > $\ce{O^{2-}}$ > $\ce{F-}$ > $\ce{Na+}$ > $\ce{Mg^{2+}}$.`,
         ],
+        figure: radiiTrends,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c04: Concept = {
         t`An extra shell: $\ce{Ca^{2+}}$.`,
       ],
       answer: t`$\ce{Ca^{2+}}$`,
+      figure: mgCa,
     },
+    figure: radiiIdea,
     visualSpec: t`Line up atoms and ions to scale and watch sizes change across, down and on ionising.`,
   },
   misconceptions: [

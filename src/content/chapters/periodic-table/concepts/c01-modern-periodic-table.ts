@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { tableIdea, periodLengths, periodFour } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`Period 6: 6s, 4f, 5d, 6p = 2 + 14 + 10 + 6 = 32 elements.`,
           t`Lanthanoids and actinoids are placed in two rows at the bottom.`,
         ],
+        figure: periodLengths,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c01: Concept = {
         t`2 + 10 + 6 = 18.`,
       ],
       answer: t`18`,
+      figure: periodFour,
     },
+    figure: tableIdea,
     visualSpec: t`Build the table period by period, adding s, p, d and f blocks as the subshells fill.`,
   },
   misconceptions: [

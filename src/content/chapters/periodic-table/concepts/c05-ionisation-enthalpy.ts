@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ionisationIdea, ionisationGraph, beB } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Dips: Be > B (2s full) and N > O (2p half-filled); likewise P > S.`,
           t`Noble gases have the highest values; alkali metals the lowest.`,
         ],
+        figure: ionisationGraph,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c05: Concept = {
         t`Be's $2s^2$ is full and stable.`,
       ],
       answer: t`Be`,
+      figure: beB,
     },
+    figure: ionisationIdea,
     visualSpec: t`Plot first ionisation enthalpy against atomic number and mark the peaks and dips.`,
   },
   misconceptions: [

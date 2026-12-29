@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { metallicIdea, oxideTrends, carbonDioxide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`$\ce{Al2O3}$ reacts with HCl and with NaOH.`,
           t`Group valences predict formulas: Ge (4) and S (2) give $\ce{GeS2}$.`,
         ],
+        figure: oxideTrends,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c07: Concept = {
         t`Nonmetal oxides are acidic: $\ce{CO2 + H2O -> H2CO3}$.`,
       ],
       answer: t`Acidic`,
+      figure: carbonDioxide,
     },
+    figure: metallicIdea,
     visualSpec: t`Colour period 3's oxides from basic to acidic and test each with acid and alkali.`,
   },
   misconceptions: [

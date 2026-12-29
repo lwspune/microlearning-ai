@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gainIdea, electronegativityBars, clBr } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Cl has a more negative electron gain enthalpy than F: F's small size crowds the added electron.`,
           t`F's electron gain enthalpy is more negative than O's.`,
         ],
+        figure: electronegativityBars,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c06: Concept = {
         t`The added electron is held less tightly in Br.`,
       ],
       answer: t`Cl`,
+      figure: clBr,
     },
+    figure: gainIdea,
     visualSpec: t`Compare an atom pulling an extra electron in alone with one pulling on a shared pair in a bond.`,
   },
   misconceptions: [

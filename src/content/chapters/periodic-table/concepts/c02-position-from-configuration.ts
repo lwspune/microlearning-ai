@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { placeIdea, placeRules, copperPlace } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`d block: group = $(n-1)d$ + $ns$ electrons.`,
           t`Elements in one group share outer configurations, so similar properties.`,
         ],
+        figure: placeRules,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c02: Concept = {
         t`10 + 1 = 11: group 11 (copper).`,
       ],
       answer: t`Period 4, group 11`,
+      figure: copperPlace,
     },
+    figure: placeIdea,
     visualSpec: t`Read a configuration from left to right and drop the element into its period, block and group.`,
   },
   misconceptions: [

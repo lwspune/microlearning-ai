@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { blocksIdea, blocksTable, scandiumIon } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`d block (3–12): variable oxidation states; coloured ions with incomplete d subshells.`,
           t`f block: lanthanoids and actinoids at the bottom.`,
         ],
+        figure: blocksTable,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c03: Concept = {
         t`$3d^0$ has none.`,
       ],
       answer: t`No, it is colourless`,
+      figure: scandiumIon,
     },
+    figure: blocksIdea,
     visualSpec: t`Colour-code the table by block and compare typical members of each.`,
   },
   misconceptions: [
