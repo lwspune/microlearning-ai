@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dopingIdea, types, massAction, dopedBands, dopedWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Each donor gives one electron: $n_e \approx N_D$, the donor density. Each acceptor gives one hole: $n_h \approx N_A$.`,
           t`An extrinsic semiconductor is still electrically neutral: the donor or acceptor ions balance the carriers.`,
         ],
+        figure: types,
       },
       {
         title: "The mass action law",
@@ -33,6 +35,7 @@ export const c03: Concept = {
           t`So adding electrons lowers the number of holes: $n_h = \dfrac{n_i^2}{n_e}$.`,
           t`$1$ ppm means one impurity atom in $10^{6}$ atoms of the crystal.`,
         ],
+        figure: massAction,
       },
       {
         title: "Energy levels and conduction",
@@ -41,6 +44,7 @@ export const c03: Concept = {
           t`So very little energy frees a donor electron or fills an acceptor level.`,
           t`Electrons are more mobile than holes, so n-type conducts better than p-type at the same doping.`,
         ],
+        figure: dopedBands,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c03: Concept = {
         t`Holes are the majority carriers: it is p-type.`,
       ],
       answer: t`$n_h = 4.8 \times 10^{22}$, $n_e$ $= 1.2 \times 10^{16}\ \mathrm{m^{-3}}$; p-type`,
+      figure: dopedWorked,
     },
+    figure: dopingIdea,
     visualSpec: t`Add donor or acceptor atoms to a silicon crystal and watch the numbers of electrons and holes change.`,
   },
   misconceptions: [

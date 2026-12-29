@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { intrinsicIdea, intrinsic, holes, conduction, intrinsicWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Electrons and holes are made in pairs, so $n_e = n_h = n_i$, the **intrinsic carrier density**.`,
           t`The total number of free carriers is $n_e + n_h = 2n_i$.`,
         ],
+        figure: intrinsic,
       },
       {
         title: "Holes",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`A hole moves when an electron from a neighbouring bond jumps into it, leaving a new vacancy behind.`,
           t`Under a field, holes drift towards the negative terminal, opposite to the electrons.`,
         ],
+        figure: holes,
       },
       {
         title: "Conduction",
@@ -40,6 +43,7 @@ export const c02: Concept = {
           t`The total current is the electron current plus the hole current: $I = I_e + I_h$.`,
           t`Raising the temperature breaks more bonds, so $n_i$ and the conductivity rise steeply.`,
         ],
+        figure: conduction,
       },
     ],
     worked: {
@@ -49,7 +53,9 @@ export const c02: Concept = {
         t`Total carriers $= n_e + n_h$ $= 4.8 \times 10^{19}\ \mathrm{m^{-3}}$.`,
       ],
       answer: t`$2.4 \times 10^{19}$ electrons; $4.8 \times 10^{19}$ carriers per $\mathrm{m^3}$`,
+      figure: intrinsicWorked,
     },
+    figure: intrinsicIdea,
     visualSpec: t`Warm a silicon crystal and watch bonds break into electron-hole pairs that drift in opposite directions.`,
   },
   misconceptions: [
