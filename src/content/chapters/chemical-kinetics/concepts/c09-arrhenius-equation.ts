@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { arrheniusIdea, arrheniusParts, arrheniusLine, twoTemps, findEa } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c09: Concept = {
           t`Taking logs: $\ln k = \ln A - \dfrac{E_a}{RT}$.`,
           t`In base 10: $\log_{10}k = \log_{10}A - \dfrac{E_a}{2.303RT}$.`,
         ],
+        figure: arrheniusParts,
       },
       {
         title: "Activation energy from a graph",
@@ -38,6 +40,7 @@ export const c09: Concept = {
           t`Its intercept on the $\log_{10}k$ axis is $\log_{10}A$.`,
           t`A steeper line means a larger $E_a$, and a $k$ more sensitive to $T$.`,
         ],
+        figure: arrheniusLine,
       },
       {
         title: "Rate constants at two temperatures",
@@ -48,6 +51,7 @@ export const c09: Concept = {
           t`Convert Celsius to kelvin first: $T = t + 273$.`,
           t`First order: $t_{1/2} = \dfrac{0.693}{k}$, so $\dfrac{(t_{1/2})_1}{(t_{1/2})_2}$ $= \dfrac{k_2}{k_1}$.`,
         ],
+        figure: twoTemps,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c09: Concept = {
         t`$E_a = 98800\ \mathrm{J\,mol^{-1}}$ $= 98.8\ \mathrm{kJ\,mol^{-1}}$.`,
       ],
       answer: t`$E_a = 98.8\ \mathrm{kJ\,mol^{-1}}$`,
+      figure: findEa,
     },
+    figure: arrheniusIdea,
     visualSpec: t`Drag the temperature up and watch the tail of the energy distribution beyond $E_a$ swell, with $k$ climbing on a $\log_{10}k$ against $1/T$ line beside it.`,
   },
   misconceptions: [

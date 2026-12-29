@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halfLifeIdea, halfLifeK, fractionTime, countHalves, sixtyPercent } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c06: Concept = {
           t`Hence $t_{1/2} = \dfrac{0.693}{k}$ and $k = \dfrac{0.693}{t_{1/2}}$.`,
           t`$[\ce{A}]_0$ has cancelled: $t_{1/2}$ is the same from any start.`,
         ],
+        figure: halfLifeK,
       },
       {
         title: "Time for any fraction",
@@ -37,6 +39,7 @@ export const c06: Concept = {
           t`$90\%$ reacted: $t = \dfrac{2.303}{k}\log_{10}10$ $= \dfrac{2.303}{k}$.`,
           t`$99.9\%$ reacted: $t = \dfrac{2.303}{k}\log_{10}1000$, three times as long.`,
         ],
+        figure: fractionTime,
       },
       {
         title: "Counting half lives",
@@ -47,6 +50,7 @@ export const c06: Concept = {
           t`A zero order reaction is different: its $t_{1/2} = \dfrac{[\ce{A}]_0}{2k}$ grows with the start.`,
           t`Keep $t$ and $t_{1/2}$ in one unit; $k$ is in the inverse of that unit.`,
         ],
+        figure: countHalves,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c06: Concept = {
         t`$t_{1/2} = \dfrac{0.693}{0.0204}$ $= 34\ \mathrm{min}$.`,
       ],
       answer: t`$t_{1/2} = 34\ \mathrm{min}$`,
+      figure: sixtyPercent,
     },
+    figure: halfLifeIdea,
     visualSpec: t`Drag the starting concentration up and down: the decay curve stretches, but the half-life marks stay at the same times.`,
   },
   misconceptions: [

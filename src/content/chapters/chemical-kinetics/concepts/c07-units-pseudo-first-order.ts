@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { unitsIdea, unitsTable, orderFromUnit, pseudo, noOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c07: Concept = {
           t`Second order: $\mathrm{mol^{-1}\,L\,s^{-1}}$; third order: $\mathrm{mol^{-2}\,L^2\,s^{-1}}$.`,
           t`The book often writes $\mathrm{dm^3}$ for $\mathrm{L}$: $\mathrm{mol\,dm^{-3}\,s^{-1}}$ is zero order.`,
         ],
+        figure: unitsTable,
       },
       {
         title: "Order from the units",
@@ -37,6 +39,7 @@ export const c07: Concept = {
           t`$\mathrm{mol^{-1}\,L\,s^{-1}}$: the power is $-1$, so $n = 2$.`,
           t`The order comes from experiment, never from the balanced equation's coefficients.`,
         ],
+        figure: orderFromUnit,
       },
       {
         title: "Pseudo first order reactions",
@@ -48,6 +51,7 @@ export const c07: Concept = {
           t`Water is the solvent, so $[\ce{H2O}]$ hardly changes as the ester reacts.`,
           t`The reaction is second order but behaves as first order: it is **pseudo first order**.`,
         ],
+        figure: pseudo,
       },
     ],
     worked: {
@@ -58,7 +62,9 @@ export const c07: Concept = {
         t`$\mathrm{mol^{1-3}\,L^{3-1}\,s^{-1}}$ $= \mathrm{mol^{-2}\,L^2\,s^{-1}}$.`,
       ],
       answer: t`Third order; $k$ is in $\mathrm{mol^{-2}\,L^2\,s^{-1}}$`,
+      figure: noOrder,
     },
+    figure: unitsIdea,
     visualSpec: t`Slide the order $n$ from $0$ to $3$ and watch the powers of $\mathrm{mol}$ and $\mathrm{L}$ in the units of $k$ change step by step.`,
   },
   misconceptions: [

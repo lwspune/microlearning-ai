@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { rateIdea, rateLaw, orderData, findK, nobrK } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c02: Concept = {
           t`An order may be zero, a whole number or a fraction.`,
           t`$x$ and $y$ need not equal $a$ and $b$: they are found only by experiment.`,
         ],
+        figure: rateLaw,
       },
       {
         title: "Orders from rate data",
@@ -38,6 +40,7 @@ export const c02: Concept = {
           t`In general $x = \dfrac{\log(\text{rate factor})}{\log f}$.`,
           t`For example, rate $\times 8$ when $f = 4$ gives $4^x = 8$, so $x = 1.5$.`,
         ],
+        figure: orderData,
       },
       {
         title: "Finding the rate constant",
@@ -46,6 +49,7 @@ export const c02: Concept = {
           t`Raise each concentration to its order before dividing.`,
           t`The rate is always in $\mathrm{mol\,L^{-1}\,s^{-1}}$, so the unit of $k$ depends on the overall order.`,
         ],
+        figure: findK,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c02: Concept = {
         t`Unit: $\dfrac{\mathrm{mol\,L^{-1}\,s^{-1}}}{(\mathrm{mol\,L^{-1}})^2}$ $= \mathrm{mol^{-1}\,L\,s^{-1}}$.`,
       ],
       answer: t`Second order; $k = 1.63\ \mathrm{mol^{-1}\,L\,s^{-1}}$`,
+      figure: nobrK,
     },
+    figure: rateIdea,
     visualSpec: t`Drag the order slider for one reactant and a concentration slider, and watch the rate bar grow as the concentration raised to that power.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stepsIdea, molecularity, stepLaw, slowStep, orderVsMolecularity, noclSteps } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c03: Concept = {
           t`Two colliding is **bimolecular**; count particles, not kinds: $\ce{2HI -> H2 + I2}$ is bimolecular.`,
           t`Three is **termolecular** and rare; four particles almost never meet at once.`,
         ],
+        figure: molecularity,
       },
       {
         title: "Rate law of one step",
@@ -38,6 +40,7 @@ export const c03: Concept = {
           t`So for a single step, the order equals the molecularity.`,
           t`An overall reaction is different: its order is found only by experiment.`,
         ],
+        figure: stepLaw,
       },
       {
         title: "Mechanism and slow step",
@@ -48,6 +51,7 @@ export const c03: Concept = {
           t`The slowest step is the **rate determining step**: the reaction goes no faster than it.`,
           t`So the overall rate law is the rate law of the slow step.`,
         ],
+        figure: slowStep,
       },
       {
         title: "Order versus molecularity",
@@ -57,6 +61,7 @@ export const c03: Concept = {
           t`Order is found by experiment, for the overall reaction.`,
           t`It can be zero, a whole number or a fraction.`,
         ],
+        figure: orderVsMolecularity,
       },
     ],
     worked: {
@@ -69,7 +74,9 @@ export const c03: Concept = {
         t`Step 1 is slow, so rate $= k[\ce{NO}][\ce{Cl2}]$: first order in NO, though the equation has $\ce{2NO}$.`,
       ],
       answer: t`$\ce{2NO + Cl2 -> 2NOCl}$; intermediate $\ce{NOCl2}$; rate $= k[\ce{NO}][\ce{Cl2}]$`,
+      figure: noclSteps,
     },
+    figure: stepsIdea,
     visualSpec: t`Play a two-step mechanism as two conveyor belts of different speeds, and watch the product pile up only as fast as the slower belt allows.`,
   },
   misconceptions: [
