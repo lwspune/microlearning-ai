@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { timeIdea, timeDisplacement, timeVelocity, timeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`To find **when** it reaches $x$, solve $\sin\left(\omega t + \alpha\right) = \dfrac{x}{A}$, with the angle in radians.`,
           t`Distance from the extreme, $d$, means $x = A - d$.`,
         ],
+        figure: timeDisplacement,
       },
       {
         title: "Velocity and acceleration at any time",
@@ -35,6 +37,7 @@ export const c05: Concept = {
           t`Find $x$ at that time first, then the acceleration.`,
           t`$A\omega^2$ is only the largest acceleration, reached at the extremes.`,
         ],
+        figure: timeVelocity,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c05: Concept = {
         t`$v \approx 10 \times 0.524 \times 0.866$ $\approx 4.53\ \mathrm{cm/s}$.`,
       ],
       answer: t`$x = 5\ \mathrm{cm}$, $v \approx 4.53\ \mathrm{cm/s}$`,
+      figure: timeWorked,
     },
+    figure: timeIdea,
     visualSpec: t`Run a clock beside an oscillating mass and mark where it is every tenth of a period: the marks bunch up near the ends.`,
   },
   misconceptions: [

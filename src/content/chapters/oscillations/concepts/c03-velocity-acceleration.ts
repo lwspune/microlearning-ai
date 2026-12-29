@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { speedIdea, speedCurve, accelLine, speedWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c03: Concept = {
           t`At the extremes, $x = \pm A$: $v = 0$.`,
           t`$v$ does not fall linearly with $x$: at $x = \dfrac{A}{2}$ it is still $\dfrac{\sqrt{3}}{2}v_{max}$.`,
         ],
+        figure: speedCurve,
       },
       {
         title: "Acceleration in S.H.M.",
@@ -35,6 +37,7 @@ export const c03: Concept = {
           t`Dividing, $\dfrac{a_{max}}{v_{max}} = \omega$, and $\dfrac{v_{max}^2}{a_{max}} = A$.`,
           t`A body resting on a vibrating support stays on it only while $A\omega^2 \le g$.`,
         ],
+        figure: accelLine,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c03: Concept = {
         t`$a_{max} = A\omega^2 = 10\ \mathrm{cm/s^2}$.`,
       ],
       answer: t`$v_{max} = 10\ \mathrm{cm/s}$, $v = 6\ \mathrm{cm/s}$, $a_{max} = 10\ \mathrm{cm/s^2}$`,
+      figure: speedWorked,
     },
+    figure: speedIdea,
     visualSpec: t`Watch a mass on a spring with speed and acceleration arrows attached: the speed arrow is longest at the middle, the acceleration arrow at the ends.`,
   },
   misconceptions: [

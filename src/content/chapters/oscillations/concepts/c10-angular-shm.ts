@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { angularIdea, angularShm, magnetShm, magnetShmWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`Period: $T = 2\pi\sqrt{\dfrac{I}{c}}$.`,
           t`A disc on a twisted wire: $I = \dfrac{1}{2}MR^2$; the largest torque is $c\,\theta_{max}$, with $\theta$ in radians.`,
         ],
+        figure: angularShm,
       },
       {
         title: "A magnet vibrating in a field",
@@ -36,6 +38,7 @@ export const c10: Concept = {
           t`A bar magnet turning about its vertical side $h$ has $I = M\dfrac{l^2 + b^2}{12}$.`,
           t`Magnets joined by like poles add their moments; by unlike poles, they subtract.`,
         ],
+        figure: magnetShm,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c10: Concept = {
         t`$T \approx 1.99\ \mathrm{s}$.`,
       ],
       answer: t`$T \approx 1.99\ \mathrm{s}$`,
+      figure: magnetShmWorked,
     },
+    figure: angularIdea,
     visualSpec: t`Nudge a compass needle in a field, then strengthen the field, and watch its swings speed up as $\mu B$ grows.`,
   },
   misconceptions: [

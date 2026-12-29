@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { composeIdea, composeAdd, composeSpecial, composeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c12: Concept = {
           t`$R\cos\delta = A_1\cos\alpha_1 + A_2\cos\alpha_2$ and $R\sin\delta = A_1\sin\alpha_1 + A_2\sin\alpha_2$.`,
           t`So $R^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\left(\alpha_1 - \alpha_2\right)$ and $\tan\delta = \dfrac{A_1\sin\alpha_1 + A_2\sin\alpha_2}{A_1\cos\alpha_1 + A_2\cos\alpha_2}$.`,
         ],
+        figure: composeAdd,
       },
       {
         title: "Special cases",
@@ -35,6 +37,7 @@ export const c12: Concept = {
           t`A quarter cycle apart, $\dfrac{\pi}{2}$: $R = \sqrt{A_1^2 + A_2^2}$.`,
           t`So $x = a\sin\omega t + b\cos\omega t$ is S.H.M. with amplitude $\sqrt{a^2 + b^2}$.`,
         ],
+        figure: composeSpecial,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c12: Concept = {
         t`$\delta = \tan^{-1}\dfrac{3}{4} \approx 36.9^\circ$.`,
       ],
       answer: t`$R = 5$, $\delta \approx 36.9^\circ$`,
+      figure: composeWorked,
     },
+    figure: composeIdea,
     visualSpec: t`Add two rotating arrows of fixed lengths, tip to tail, and watch their sum turn steadily: its length is the resultant amplitude.`,
   },
   misconceptions: [

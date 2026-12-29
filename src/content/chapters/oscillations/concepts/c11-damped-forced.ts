@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { dampingIdea, damped, resonanceCurves, dampedWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`The total energy $\dfrac{1}{2}m\omega^2A^2$ falls with it: $E \propto A^2$.`,
           t`The period stays almost the same; heavy damping can stop the oscillation altogether.`,
         ],
+        figure: damped,
       },
       {
         title: "Free, forced and resonant",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`Its amplitude depends on how close the driving frequency is to the natural frequency.`,
           t`**Resonance**: when the two match, the amplitude is greatest; less damping makes it sharper and higher.`,
         ],
+        figure: resonanceCurves,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c11: Concept = {
         t`A quarter of the energy remains; the other three quarters has become heat.`,
       ],
       answer: t`$\dfrac{1}{4}$ of the energy`,
+      figure: dampedWorked,
     },
+    figure: dampingIdea,
     visualSpec: t`Drive a pendulum with a slowly changing push frequency and watch its swings stay small, then soar as the frequency passes its natural one.`,
   },
   misconceptions: [
