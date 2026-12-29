@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { isomersIdea, structuralKinds, geometricalKinds, propanols } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`Functional group: different groups (butan-2-ol, diethyl ether).`,
           t`Metamerism: different groups on one functional group (diethylamine, N-methylpropylamine).`,
         ],
+        figure: structuralKinds,
       },
       {
         title: "Geometrical isomerism",
@@ -32,6 +34,7 @@ export const c04: Concept = {
           t`C=C cannot rotate, so groups can be cis (same side) or trans.`,
           t`Each double-bond carbon needs two different groups: but-2-ene, not but-1-ene.`,
         ],
+        figure: geometricalKinds,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c04: Concept = {
         t`Only the OH's position differs.`,
       ],
       answer: t`Position isomers`,
+      figure: propanols,
     },
+    figure: isomersIdea,
     visualSpec: t`Rearrange the same set of atoms into different isomers and sort them by type.`,
   },
   misconceptions: [

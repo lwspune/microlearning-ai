@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { formulasIdea, formulaKinds, carbonClasses, propaneClasses } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Condensed: $\ce{CH3CH2CH2CH3}$, $\ce{(CH3)3CH}$.`,
           t`Bond-line: corners and ends are C; H on C is not drawn.`,
         ],
+        figure: formulaKinds,
       },
       {
         title: "Classifying carbons",
@@ -31,6 +33,7 @@ export const c01: Concept = {
           t`Primary (1°): bonded to one carbon; secondary (2°): two.`,
           t`Tertiary (3°): three; quaternary (4°): four.`,
         ],
+        figure: carbonClasses,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c01: Concept = {
         t`The middle carbon bonds to two: secondary.`,
       ],
       answer: t`Two 1° and one 2°`,
+      figure: propaneClasses,
     },
+    figure: formulasIdea,
     visualSpec: t`Convert a molecule between complete, condensed and bond-line formulas.`,
   },
   misconceptions: [

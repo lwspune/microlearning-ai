@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fissionIdea, intermediates, reagentKinds, hydroxide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Carbocation: positive C, $sp^2$, planar; stability 3° > 2° > 1° > methyl.`,
           t`Carbanion: negative C with a lone pair.`,
         ],
+        figure: intermediates,
       },
       {
         title: "Reagents",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`Electrophile: electron-pair acceptor ($\ce{CH3+}$, $\ce{H+}$).`,
           t`Nucleophile: electron-pair donor ($\ce{NH3}$, $\ce{OH-}$).`,
         ],
+        figure: reagentKinds,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`It donates electron pairs: a nucleophile.`,
       ],
       answer: t`A nucleophile`,
+      figure: hydroxide,
     },
+    figure: fissionIdea,
     visualSpec: t`Break a bond both ways and compare the pieces.`,
   },
   misconceptions: [

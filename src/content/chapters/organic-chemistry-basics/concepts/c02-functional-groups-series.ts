@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { groupsIdea, seriesSteps, groupKinds, nextHomologue } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c02: Concept = {
           t`Successive members differ by $\ce{CH2}$, 14 u.`,
           t`Properties change gradually along a series.`,
         ],
+        figure: seriesSteps,
       },
       {
         title: "Groups and rings",
@@ -31,6 +33,7 @@ export const c02: Concept = {
           t`–OH alcohol; –CHO aldehyde; >C=O ketone; –COOH acid; –O– ether.`,
           t`Carbocyclic (homocyclic) rings hold only C; heterocyclic rings include N, O or S.`,
         ],
+        figure: groupKinds,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c02: Concept = {
         t`$\ce{CH3CH2CHO}$, propanal.`,
       ],
       answer: t`$\ce{CH3CH2CHO}$`,
+      figure: nextHomologue,
     },
+    figure: groupsIdea,
     visualSpec: t`Line up the first members of a series and highlight the common group and the extra $\ce{CH2}$.`,
   },
   misconceptions: [

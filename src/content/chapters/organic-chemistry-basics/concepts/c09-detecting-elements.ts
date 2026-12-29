@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lassaigneIdea, sodiumFusion, nitrogenSulfur, halogenTests, bloodRed } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`A halogen X becomes sodium halide, NaX.`,
           t`N and S together give sodium thiocyanate, NaSCN: blood red with $\ce{Fe^3+}$.`,
         ],
+        figure: sodiumFusion,
       },
       {
         title: "Nitrogen and sulfur",
@@ -35,6 +37,7 @@ export const c09: Concept = {
           t`Sulfur: sodium nitroprusside gives a violet colour.`,
           t`Or lead acetate gives a black precipitate of $\ce{PbS}$.`,
         ],
+        figure: nitrogenSulfur,
       },
       {
         title: "Halogens",
@@ -45,6 +48,7 @@ export const c09: Concept = {
           t`AgBr is pale yellow and dissolves only partly in ammonia.`,
           t`AgI is yellow and does not dissolve in ammonia.`,
         ],
+        figure: halogenTests,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c09: Concept = {
         t`NaSCN forms only when N and S are both present.`,
       ],
       answer: t`Both nitrogen and sulfur`,
+      figure: bloodRed,
     },
+    figure: lassaigneIdea,
     visualSpec: t`Test tubes that change colour as each reagent is added to a sodium fusion extract.`,
   },
   misconceptions: [

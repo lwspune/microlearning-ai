@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { resonanceIdea, resonanceRules, conjugation, butadiene } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`More stable structures: no separated charges; negative charge on electronegative atoms.`,
           t`Equivalent structures (acetate, formate) give equal bonds.`,
         ],
+        figure: resonanceRules,
       },
       {
         title: "Conjugation",
@@ -31,6 +33,7 @@ export const c07: Concept = {
           t`Alternating single and double bonds form a conjugated system: $\ce{CH2=CH-CH=CH2}$.`,
           t`Double bonds separated by a $\ce{CH2}$ are isolated, not conjugated.`,
         ],
+        figure: conjugation,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c07: Concept = {
         t`Conjugated π electrons delocalise: yes.`,
       ],
       answer: t`Yes`,
+      figure: butadiene,
     },
+    figure: resonanceIdea,
     visualSpec: t`Push curly arrows around acetate and watch the charge spread over both oxygens.`,
   },
   misconceptions: [

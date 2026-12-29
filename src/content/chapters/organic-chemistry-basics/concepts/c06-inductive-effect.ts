@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inductiveIdea, inductiveGroups, inductiveFades, haloAcids } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`+I: alkyl groups such as $\ce{CH3}$.`,
           t`More −I groups: stronger effect ($\ce{CHCl2}$ > $\ce{CH2Cl}$).`,
         ],
+        figure: inductiveGroups,
       },
       {
         title: "Character",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`Permanent: present in the molecule at all times.`,
           t`Fades along the chain; negligible beyond about three carbons.`,
         ],
+        figure: inductiveFades,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`Its anion is more stabilised.`,
       ],
       answer: t`$\ce{FCH2COOH}$`,
+      figure: haloAcids,
     },
+    figure: inductiveIdea,
     visualSpec: t`Show δ+ and δ− charges fading along a chain from an electronegative atom.`,
   },
   misconceptions: [

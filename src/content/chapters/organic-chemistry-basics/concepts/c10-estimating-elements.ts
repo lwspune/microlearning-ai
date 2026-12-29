@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { estimateIdea, liebig, nitrogenMethods, carius, chlorineShare } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c10: Concept = {
           t`$\% \ce{H} = \dfrac{2}{18} \times \dfrac{m(\ce{H2O})}{m} \times 100$`,
           t`Here $m$ is the mass of the compound taken.`,
         ],
+        figure: liebig,
       },
       {
         title: "Nitrogen",
@@ -35,6 +37,7 @@ export const c10: Concept = {
           t`Kjeldahl fails for nitro, azo and ring nitrogen (pyridine).`,
           t`**Dumas' method** works for all: measure the $\ce{N2}$ gas formed.`,
         ],
+        figure: nitrogenMethods,
       },
       {
         title: "Halogens and sulfur",
@@ -43,6 +46,7 @@ export const c10: Concept = {
           t`$\% \ce{Br} = \dfrac{80}{188} \times \dfrac{m(\ce{AgBr})}{m} \times 100$`,
           t`Sulfur is oxidised to sulfate and weighed as $\ce{BaSO4}$.`,
         ],
+        figure: carius,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c10: Concept = {
         t`$= 35.5\%$`,
       ],
       answer: t`$35.5\%$`,
+      figure: chlorineShare,
     },
+    figure: estimateIdea,
     visualSpec: t`A bar for the compound's mass splitting into its elements as each estimation is done.`,
   },
   misconceptions: [

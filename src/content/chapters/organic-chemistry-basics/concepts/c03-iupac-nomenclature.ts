@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { namesIdea, namingSteps, namedExamples, methylbutane } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`Lowest locant to the principal group, then to multiple bonds and substituents.`,
           t`Ties: the alphabetically first prefix gets the lower number.`,
         ],
+        figure: namingSteps,
       },
       {
         title: "Examples",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`$\ce{CH2=CHCH=CH2}$: buta-1,3-diene ('a' added before a consonant suffix).`,
           t`$\ce{CH3CH(OH)CH2OH}$: propane-1,2-diol.`,
         ],
+        figure: namedExamples,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`2-methylbutane.`,
       ],
       answer: t`2-methylbutane`,
+      figure: methylbutane,
     },
+    figure: namesIdea,
     visualSpec: t`Highlight the parent chain, number it, then attach prefixes and suffix step by step.`,
   },
   misconceptions: [

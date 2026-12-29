@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hyperIdea, hyperStructures, hyperOrder, ethylAlpha } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,12 +25,14 @@ export const c08: Concept = {
           t`Also called no-bond resonance: structures show H⁺ with no bond to C.`,
           t`Isopropyl cation: two α-carbons, 6 α-hydrogens.`,
         ],
+        figure: hyperStructures,
       },
       {
         title: "Stability order",
         points: [
           t`tert-butyl (9 α-H) > isopropyl (6) > ethyl (3) > methyl (0).`,
         ],
+        figure: hyperOrder,
       },
     ],
     worked: {
@@ -39,7 +42,9 @@ export const c08: Concept = {
         t`It carries 3 hydrogens.`,
       ],
       answer: t`3`,
+      figure: ethylAlpha,
     },
+    figure: hyperIdea,
     visualSpec: t`Tilt a C–H bond towards an empty p orbital and watch electron density leak across.`,
   },
   misconceptions: [
