@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lawsIdea, threeLaws, lawRatios, sonometerWork, lawsWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`**Law of linear density**: $n \propto \dfrac{1}{\sqrt{m}}$, when $l$ and $T$ are fixed.`,
           t`For a wire of radius $r$ and density $\rho$, $m = \pi r^2\rho$, so $n \propto \dfrac{1}{r\sqrt{\rho}}$.`,
         ],
+        figure: threeLaws,
       },
       {
         title: "Ratio problems",
@@ -35,6 +37,7 @@ export const c09: Concept = {
           t`Loads in kg can stay in kg in a ratio, since $g$ cancels.`,
           t`Pressing a string shortens its **vibrating length**, the part between the supports that moves.`,
         ],
+        figure: lawRatios,
       },
       {
         title: "The sonometer",
@@ -44,6 +47,7 @@ export const c09: Concept = {
           t`Move a bridge until the wire is in **unison**, or resonance, with a tuning fork.`,
           t`Repeat with several forks: $nl$ stays constant, which checks the law of length.`,
         ],
+        figure: sonometerWork,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c09: Concept = {
         t`$\dfrac{T_2}{T_1} = 1.25^2 \approx 1.56$: about $1.56$ times the load.`,
       ],
       answer: t`$32\ \mathrm{cm}$; the load must become about $1.56$ times as large`,
+      figure: lawsWorked,
     },
+    figure: lawsIdea,
     visualSpec: t`Move a sonometer's bridge and change its load while a fork sounds, and watch the paper rider fly off at resonance.`,
   },
   misconceptions: [

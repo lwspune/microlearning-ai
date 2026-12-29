@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { endIdea, endLengths, endMeasure, endWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c12: Concept = {
           t`Open pipe, two open ends: effective length $L + 2e$, and $n = \dfrac{v}{2\left(L + 2e\right)}$.`,
           t`With $e = 0.3d$: $L + 0.3d$ for a closed pipe and $L + 0.6d$ for an open one.`,
         ],
+        figure: endLengths,
       },
       {
         title: "Measuring the end correction",
@@ -35,6 +37,7 @@ export const c12: Concept = {
           t`Open pipe: $L_1 + 2e = \dfrac{\lambda}{2}$ and $L_2 + 2e = \lambda$, giving $e = \dfrac{L_2 - 2L_1}{2}$.`,
           t`With $\lambda$ known from $\dfrac{v}{n}$, one length is enough: closed, $e = \dfrac{\lambda}{4} - L_1$.`,
         ],
+        figure: endMeasure,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c12: Concept = {
         t`$L = 25 - 1.5 = 23.5\ \mathrm{cm}$.`,
       ],
       answer: t`$23.5\ \mathrm{cm}$`,
+      figure: endWorked,
     },
+    figure: endIdea,
     visualSpec: t`Show the displacement envelope spilling just past an open end, and slide the pipe's diameter to change the overshoot.`,
   },
   misconceptions: [

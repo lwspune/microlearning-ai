@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { beatSourcesIdea, twoPipes, wireFork, forkSide, beatSourcesWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c14: Concept = {
           t`The shorter pipe has the higher note: $N = n_1 - n_2$ with $L_1 < L_2$.`,
           t`Solve $N = \dfrac{v}{2L_1} - \dfrac{v}{2L_2}$ for $v$, with the lengths in metres.`,
         ],
+        figure: twoPipes,
       },
       {
         title: "A wire against a fork",
@@ -33,6 +35,7 @@ export const c14: Concept = {
           t`The beats per second are $\left|n_1 - n_2\right|$; in $t$ seconds there are $t$ times as many.`,
           t`A $5\%$ longer wire has $n_2 = \dfrac{n_1}{1.05}$, not $0.95n_1$.`,
         ],
+        figure: wireFork,
       },
       {
         title: "Which side of the fork",
@@ -41,6 +44,7 @@ export const c14: Concept = {
           t`Lengthening a pipe or a wire, or slackening a wire, lowers its frequency.`,
           t`If the beats then speed up, the note moved away from the fork's; if they slow down, towards it.`,
         ],
+        figure: forkSide,
       },
     ],
     worked: {
@@ -51,7 +55,9 @@ export const c14: Concept = {
         t`Beats: $n_2 - n_1 \approx 5.1$, so about $5$ beats per second.`,
       ],
       answer: t`About $5$ beats per second`,
+      figure: beatSourcesWorked,
     },
+    figure: beatSourcesIdea,
     visualSpec: t`Slide a wire's tension or a pipe's length against a fixed fork and watch the beat rate fall to zero at unison.`,
   },
   misconceptions: [
