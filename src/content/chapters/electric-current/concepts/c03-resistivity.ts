@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { resistivityIdea, resistivity, stretching, conductorScale, tempGraph, nichromeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`Its unit is the ohm metre, $\Omega\,\mathrm{m}$ (not ohm per metre).`,
           t`**Conductivity** is $\sigma = \dfrac{1}{\rho}$, in $(\Omega\,\mathrm{m})^{-1}$.`,
         ],
+        figure: resistivity,
       },
       {
         title: "Stretching a wire",
@@ -36,6 +38,7 @@ export const c03: Concept = {
           t`Halving the radius quarters $A$, so $L$ becomes $4L$ and $R$ becomes $16R$.`,
           t`The resistivity does not change: it is the same metal at the same temperature.`,
         ],
+        figure: stretching,
       },
       {
         title: "Conductors and insulators",
@@ -45,6 +48,7 @@ export const c03: Concept = {
           t`**Semiconductors** such as silicon lie in between.`,
           t`Alloys such as nichrome, constantan and manganin have a larger resistivity than pure metals.`,
         ],
+        figure: conductorScale,
       },
       {
         title: "Resistance and temperature",
@@ -56,6 +60,7 @@ export const c03: Concept = {
           t`Alloys such as constantan and manganin have a very small $\alpha$, so they suit standard resistors.`,
           t`A semiconductor's resistance falls as it is heated.`,
         ],
+        figure: tempGraph,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c03: Concept = {
         t`$R_2 = 4.4(1 + 0.04)$ $= 4.576\ \Omega$ $\approx 4.58\ \Omega$.`,
       ],
       answer: t`$4.4\ \Omega$; about $4.58\ \Omega$`,
+      figure: nichromeWorked,
     },
+    figure: resistivityIdea,
     visualSpec: t`Stretch a wire with a slider and watch its length, cross-section and resistance change; then heat it and watch the resistance climb.`,
   },
   misconceptions: [

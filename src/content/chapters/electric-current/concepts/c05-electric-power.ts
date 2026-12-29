@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { powerIdea, elecEnergy, elecPower, rated, kwh, ironWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`In a resistor this energy becomes heat: the **heating effect** of a current.`,
           t`Heat in calories is $H = \dfrac{W}{J}$, where $J = 4.2\ \mathrm{J/cal}$.`,
         ],
+        figure: elecEnergy,
       },
       {
         title: "Electrical power",
@@ -34,6 +36,7 @@ export const c05: Concept = {
           t`With $V = IR$: $P = I^2R$ $= \dfrac{V^2}{R}$.`,
           t`Its unit is the **watt**: $1\ \mathrm{W} = 1\ \mathrm{J/s}$; $1\ \mathrm{kW} = 1000\ \mathrm{W}$.`,
         ],
+        figure: elecPower,
       },
       {
         title: "Rated values",
@@ -43,6 +46,7 @@ export const c05: Concept = {
           t`At the same voltage, a higher power rating means a lower resistance.`,
           t`On another voltage $V'$ it takes $P' = \dfrac{V'^2}{R}$: half the voltage gives a quarter of the power.`,
         ],
+        figure: rated,
       },
       {
         title: "The commercial unit",
@@ -52,6 +56,7 @@ export const c05: Concept = {
           t`Energy in $\mathrm{kWh}$ $=$ power in $\mathrm{kW}$ $\times$ time in hours.`,
           t`The $\mathrm{kWh}$ is a unit of energy; the $\mathrm{kW}$ is a unit of power.`,
         ],
+        figure: kwh,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c05: Concept = {
         t`Cost $= 60 \times 6$ $=$ Rs $360$.`,
       ],
       answer: t`$4\ \mathrm{A}$; $62.5\ \Omega$; Rs $360$`,
+      figure: ironWorked,
     },
+    figure: powerIdea,
     visualSpec: t`Pick appliances and how long each runs, and watch the power, the kWh used and the bill add up.`,
   },
   misconceptions: [
