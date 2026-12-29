@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxoIdea, basicity, reducing, twoNaoh } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`$\ce{H3PO4}$ (orthophosphoric acid, P $+5$): three P–OH: tribasic.`,
           t`$\ce{H4P2O7}$ (pyrophosphoric acid): four P–OH: tetrabasic.`,
         ],
+        figure: basicity,
       },
       {
         title: "Reducing power",
@@ -35,6 +37,7 @@ export const c08: Concept = {
           t`On heating, $\ce{H3PO3}$ disproportionates:`,
           t`$\ce{4H3PO3 -> 3H3PO4 + PH3}$: P goes to $+5$ and $-3$.`,
         ],
+        figure: reducing,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c08: Concept = {
         t`So 2 mol NaOH.`,
       ],
       answer: t`2 mol`,
+      figure: twoNaoh,
     },
+    figure: oxoIdea,
     visualSpec: t`Ball-and-stick acids where each P–OH hydrogen can be pulled off and each P–H hydrogen cannot.`,
   },
   misconceptions: [

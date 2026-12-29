@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { pTrendIdea, pTrends, bismuthMetal } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`$\ce{M^{3+}}$ radii: $\ce{B^{3+}}$ < $\ce{Al^{3+}}$ < $\ce{Ga^{3+}}$ < $\ce{In^{3+}}$ < $\ce{Tl^{3+}}$.`,
           t`Metallic character rises down a group: C nonmetal → Pb metal.`,
         ],
+        figure: pTrends,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c01: Concept = {
         t`Bi is at the bottom, where metallic character is greatest.`,
       ],
       answer: t`Bismuth`,
+      figure: bismuthMetal,
     },
+    figure: pTrendIdea,
     visualSpec: t`Lay out groups 13 to 15 and shade each element from nonmetal to metal.`,
   },
   misconceptions: [

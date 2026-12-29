@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { notableIdea, boronSilicon, ammoniaUses, whiteFumes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`Boron nitride, $\ce{(BN)_{x}}$: layered like graphite, 'inorganic graphite'.`,
           t`Silicones: $\ce{-Si(R2)-O-}$ chains; water-repellent, heat-stable, used in sealants and lubricants.`,
         ],
+        figure: boronSilicon,
       },
       {
         title: "Ammonia",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`A base: $\ce{NH3 + HCl -> NH4Cl}$.`,
           t`A complexing agent: its lone pair binds metal ions, as in $\ce{[Cu(NH3)4]^{2+}}$.`,
         ],
+        figure: ammoniaUses,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`White fumes of ammonium chloride.`,
       ],
       answer: t`$\ce{NH4Cl}$`,
+      figure: whiteFumes,
     },
+    figure: notableIdea,
     visualSpec: t`Match each compound to its use: bakeware, lubricants, fertilisers and lab tests.`,
   },
   misconceptions: [

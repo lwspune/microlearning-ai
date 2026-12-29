@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nitrogenIdea, nitrogenOxides, ostwald, nitricOxidant, n2o4State } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`$\ce{NO2}$ ($+4$): brown, paramagnetic (an odd electron).`,
           t`$\ce{NO2}$ dimerises on cooling: $\ce{2NO2 <=> N2O4}$, colourless.`,
         ],
+        figure: nitrogenOxides,
       },
       {
         title: "Ostwald's process",
@@ -34,6 +36,7 @@ export const c09: Concept = {
           t`NO meets air: $\ce{2NO + O2 -> 2NO2}$.`,
           t`$\ce{NO2}$ dissolves in water: $\ce{3NO2 + H2O}$ $\ce{-> 2HNO3 + NO}$.`,
         ],
+        figure: ostwald,
       },
       {
         title: "Nitric acid as an oxidant",
@@ -43,6 +46,7 @@ export const c09: Concept = {
           t`No hydrogen is given off: nitrate oxidises it.`,
           t`Concentrated acid makes iron and aluminium **passive**: a thin oxide layer stops the attack.`,
         ],
+        figure: nitricOxidant,
       },
     ],
     worked: {
@@ -52,7 +56,9 @@ export const c09: Concept = {
         t`$x = +4$, the same as in $\ce{NO2}$.`,
       ],
       answer: t`$+4$`,
+      figure: n2o4State,
     },
+    figure: nitrogenIdea,
     visualSpec: t`A colour strip of nitrogen's oxides by oxidation state, with brown $\ce{NO2}$ fading to $\ce{N2O4}$ in the cold.`,
   },
   misconceptions: [

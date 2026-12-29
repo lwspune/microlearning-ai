@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { allotropeIdea, carbonForms, phosphorusForms, slideLayers } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Graphite: $sp^2$ layers; one delocalised electron per C; soft, conducting.`,
           t`Fullerenes: $\ce{C60}$ is a cage of 12 pentagons and 20 hexagons.`,
         ],
+        figure: carbonForms,
       },
       {
         title: "Phosphorus",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`White: discrete $\ce{P4}$ tetrahedra with strained $60^\circ$ angles; very reactive, glows in air.`,
           t`Red: polymeric chains of $\ce{P4}$ units; much more stable.`,
         ],
+        figure: phosphorusForms,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`They slide over one another.`,
       ],
       answer: t`Its layers slide easily`,
+      figure: slideLayers,
     },
+    figure: allotropeIdea,
     visualSpec: t`Rotate models of diamond, graphite and $\ce{C60}$ side by side.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { catenationIdea, catenation, piBonds, tripleBond } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c04: Concept = {
           t`C–C bond enthalpy (348 kJ/mol) far exceeds Si–Si (about 222).`,
           t`Catenation falls sharply down group 14.`,
         ],
+        figure: catenation,
       },
       {
         title: "π bonds",
@@ -31,6 +33,7 @@ export const c04: Concept = {
           t`P, Si and heavier atoms overlap poorly sideways.`,
           t`So $\ce{N2}$ is diatomic but phosphorus is $\ce{P4}$; $\ce{CO2}$ is molecular but $\ce{SiO2}$ a network.`,
         ],
+        figure: piBonds,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c04: Concept = {
         t`Its bond enthalpy is very high: 946 kJ/mol.`,
       ],
       answer: t`Its very strong triple bond`,
+      figure: tripleBond,
     },
+    figure: catenationIdea,
     visualSpec: t`Bring pairs of small and large p orbitals side by side and compare their overlap.`,
   },
   misconceptions: [

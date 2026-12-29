@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { boronIdea, boronShapes, oxoacids, tribasicAcid } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c06: Concept = {
           t`$\ce{BCl3}$ and monomeric $\ce{AlCl3}$: $sp^2$, trigonal planar.`,
           t`Diborane: four terminal B–H bonds and two B–H–B bridges (3c–2e).`,
         ],
+        figure: boronShapes,
       },
       {
         title: "Oxoacids",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`$\ce{HNO3}$: the two N–O bonds without H are equal through resonance.`,
           t`$\ce{CO2}$ is linear; $\ce{SiO2}$ is a network of $\ce{SiO4}$ tetrahedra.`,
         ],
+        figure: oxoacids,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`So three are replaceable.`,
       ],
       answer: t`3`,
+      figure: tribasicAcid,
     },
+    figure: boronIdea,
     visualSpec: t`Build diborane and see two hydrogens bridge the borons above and below the plane.`,
   },
   misconceptions: [

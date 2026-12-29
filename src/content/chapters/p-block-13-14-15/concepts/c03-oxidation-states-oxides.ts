@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { statesIdea, oxidationLadder, oxideNature, aluminaBoth } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`C shows −4 in $\ce{CH4}$ and +4 in $\ce{CO2}$.`,
           t`N cannot form $\ce{NCl5}$; P forms $\ce{PCl5}$ using 3d orbitals.`,
         ],
+        figure: oxidationLadder,
       },
       {
         title: "Oxides",
@@ -31,6 +33,7 @@ export const c03: Concept = {
           t`Group 15: $\ce{N2O5}$ and $\ce{P4O10}$ acidic; $\ce{Bi2O3}$ basic.`,
           t`Group 13: $\ce{B2O3}$ acidic, $\ce{Al2O3}$ amphoteric, $\ce{Tl2O}$ basic.`,
         ],
+        figure: oxideNature,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c03: Concept = {
         t`$\ce{Al2O3}$ reacts with acids and bases.`,
       ],
       answer: t`Amphoteric`,
+      figure: aluminaBoth,
     },
+    figure: statesIdea,
     visualSpec: t`Chart each element's oxidation states and colour its oxides from acidic to basic.`,
   },
   misconceptions: [

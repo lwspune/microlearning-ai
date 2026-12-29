@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { inertIdea, inertExamples, tinChloride } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`Pb shows the effect most in group 14.`,
           t`Down group 13 the +1 state becomes steadily more stable.`,
         ],
+        figure: inertExamples,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c02: Concept = {
         t`Sn(IV) is still stable: $\ce{SnCl4}$.`,
       ],
       answer: t`$\ce{SnCl4}$`,
+      figure: tinChloride,
     },
+    figure: inertIdea,
     visualSpec: t`Follow the $ns^2$ pair down a group and watch it stop joining in bonding.`,
   },
   misconceptions: [
