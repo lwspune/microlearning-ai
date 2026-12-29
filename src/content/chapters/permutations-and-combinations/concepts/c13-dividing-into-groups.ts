@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { fillIdea, twiceFig, namedFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -39,6 +40,7 @@ export const c13: Concept = {
           t`There are $k!$ such orders, so each split is counted $k!$ times.`,
           t`So the number of splits is $\frac{(km)!}{(m!)^k\,k!}$.`,
         ],
+        figure: twiceFig,
       },
       {
         title: "Equal groups with names",
@@ -48,6 +50,7 @@ export const c13: Concept = {
           t`Each split is then counted once, so don't divide by $k!$.`,
           t`The number of ways is $\frac{(km)!}{(m!)^k}$.`,
         ],
+        figure: namedFig,
       },
       {
         title: "Some sizes repeated",
@@ -71,6 +74,7 @@ export const c13: Concept = {
       ],
       answer: t`$\dfrac{20!}{8!\,7!\,5!}$ ways.`,
     },
+    figure: fillIdea,
     visualSpec: t`Drag coloured counters into empty boxes to form groups; when two boxes have the same size and no names, swapping their contents lights up as the same split, and the count divides by the swaps.`,
   },
   misconceptions: [

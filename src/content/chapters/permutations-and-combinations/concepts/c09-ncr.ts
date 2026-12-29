@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { teamIdea } from "../figures.ts";
 
 const t = String.raw;
 
@@ -77,6 +78,7 @@ export const c09: Concept = {
       ],
       answer: t`$11340$ ways.`,
     },
+    figure: teamIdea,
     visualSpec: t`Pick $r$ of $n$ coloured tiles; the chosen tiles shuffle through all $r!$ orders, and the $^nP_r$ ordered rows stack into piles of $r!$, one pile per combination, so the pile count is $^nC_r$.`,
   },
   misconceptions: [
