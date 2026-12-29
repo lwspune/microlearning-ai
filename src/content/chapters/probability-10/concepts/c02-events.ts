@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { evenIdea, sumFig, fiveWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -51,6 +52,7 @@ export const c02: Concept = {
           t`$n(A)$ counts these outcomes, not the different sums.`,
           t`In a committee, order does not matter: $B_1G_1$ and $G_1B_1$ are the same committee.`,
         ],
+        figure: sumFig,
       },
       {
         title: "Sure and impossible events",
@@ -74,7 +76,9 @@ export const c02: Concept = {
         t`$n(A) = 4 + 3 = 7$.`,
       ],
       answer: t`$n(A) = 7$ (seven outcomes, not the two sums $5$ and $10$).`,
+      figure: fiveWorked,
     },
+    figure: evenIdea,
     visualSpec: t`Tap each outcome of a sample space grid (two coins, two dice) to test it against a condition; the outcomes that pass light up as the event and $n(A)$ counts up.`,
   },
   misconceptions: [
