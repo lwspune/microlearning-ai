@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { matterIdea, pureKinds, mixtureKinds, sugarWater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c01: Concept = {
           t`Compound: two or more elements in a fixed ratio by mass, e.g. $\ce{H2O}$, $\ce{CO2}$.`,
           t`A compound can be separated into its elements only by chemical means.`,
         ],
+        figure: pureKinds,
       },
       {
         title: "Mixtures",
@@ -32,6 +34,7 @@ export const c01: Concept = {
           t`Homogeneous: air, salt solution, brass.`,
           t`Heterogeneous: oil and water, sand in water.`,
         ],
+        figure: mixtureKinds,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c01: Concept = {
         t`It is the same throughout: homogeneous.`,
       ],
       answer: t`A homogeneous mixture`,
+      figure: sugarWater,
     },
+    figure: matterIdea,
     visualSpec: t`Sort samples into a tree: pure or mixture, then element or compound, homogeneous or heterogeneous.`,
   },
   misconceptions: [

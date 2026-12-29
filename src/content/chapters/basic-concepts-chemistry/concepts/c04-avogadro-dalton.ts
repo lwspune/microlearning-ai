@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { avogadroIdea, avogadroLaw, daltonTheory, ammoniaVolumes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c04: Concept = {
           t`Equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.`,
           t`$\ce{H2 + Cl2 -> 2HCl}$: 1 volume + 1 volume → 2 volumes.`,
         ],
+        figure: avogadroLaw,
       },
       {
         title: "Dalton's atomic theory",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`In reactions atoms are rearranged, not created or destroyed.`,
           t`Atoms are now known to be divisible (electrons, protons, neutrons).`,
         ],
+        figure: daltonTheory,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c04: Concept = {
         t`Volumes follow the molecule numbers: 1 + 3 → 2.`,
       ],
       answer: t`2 volumes`,
+      figure: ammoniaVolumes,
     },
+    figure: avogadroIdea,
     visualSpec: t`Fill equal boxes with different gases and count the molecules in each.`,
   },
   misconceptions: [

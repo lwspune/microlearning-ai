@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { lawsIdea, massLaws, nitrogenOxides } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`**Multiple proportions**: if two elements form several compounds, the masses of one per fixed mass of the other are in simple ratios.`,
           t`**Gaseous volumes** (Gay-Lussac): gases react, and gaseous products form, in simple whole-number volume ratios at the same T and P.`,
         ],
+        figure: massLaws,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c03: Concept = {
         t`16 : 32 = 1 : 2, a simple ratio.`,
       ],
       answer: t`1 : 2, the law of multiple proportions`,
+      figure: nitrogenOxides,
     },
+    figure: lawsIdea,
     visualSpec: t`Weigh reactants and products on a balance, and line up gas syringes to compare reacting volumes.`,
   },
   misconceptions: [

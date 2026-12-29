@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { reactionTypes, joinSplit, displaceLadder, doubleSwap, zincAcid } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`By light (**photochemical**): $\ce{2AgBr -> 2Ag + Br2}$.`,
           t`By electricity (**electrolytic**): $\ce{2H2O -> 2H2 + O2}$.`,
         ],
+        figure: joinSplit,
       },
       {
         title: "Displacement",
@@ -34,6 +36,7 @@ export const c09: Concept = {
           t`$\ce{Cu + 2AgNO3}$ $\ce{-> Cu(NO3)2 + 2Ag}$: copper is above silver.`,
           t`A less reactive metal cannot displace a more reactive one.`,
         ],
+        figure: displaceLadder,
       },
       {
         title: "Double displacement",
@@ -43,6 +46,7 @@ export const c09: Concept = {
           t`$\ce{BaCl2 + Na2SO4}$ $\ce{-> BaSO4 v + 2NaCl}$.`,
           t`Reactions that give out heat are **exothermic**; those that take it in, **endothermic**.`,
         ],
+        figure: doubleSwap,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c09: Concept = {
         t`So it is a displacement reaction.`,
       ],
       answer: t`Displacement`,
+      figure: zincAcid,
     },
+    figure: reactionTypes,
     visualSpec: t`Animated equations where atoms join, split, or swap partners for each type.`,
   },
   misconceptions: [

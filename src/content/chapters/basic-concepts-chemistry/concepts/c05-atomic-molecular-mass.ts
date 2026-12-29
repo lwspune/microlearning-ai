@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { amuIdea, averageMass, moleculeMass, ethanolMass } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c05: Concept = {
           t`$1\ \mathrm{u} = \tfrac{1}{12}$ × mass of one $^{12}\mathrm{C}$ atom $= 1.66056 \times 10^{-24}$ g.`,
           t`Average atomic mass $= \dfrac{\sum (\text{isotope mass} \times \text{abundance})}{100}$.`,
         ],
+        figure: averageMass,
       },
       {
         title: "Molecular and formula mass",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`Formula mass: the same sum for an ionic formula unit: NaCl = 23 + 35.5 = 58.5 u.`,
           t`A subscript outside brackets multiplies everything inside.`,
         ],
+        figure: moleculeMass,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`24 + 6 + 16 = 46.`,
       ],
       answer: t`46 u`,
+      figure: ethanolMass,
     },
+    figure: amuIdea,
     visualSpec: t`Put atoms on a balance against carbon-12 twelfths, then add up the atoms of a molecule.`,
   },
   misconceptions: [

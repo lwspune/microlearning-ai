@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { siIdea, baseUnits, scaleFormulas, convert30 } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`Amount of substance: mole (mol); luminous intensity: candela (cd).`,
           t`The litre ($1\ \mathrm{dm^3}$) is a derived unit of volume.`,
         ],
+        figure: baseUnits,
       },
       {
         title: "Temperature scales",
@@ -33,6 +35,7 @@ export const c02: Concept = {
           t`$^\circ\mathrm{F} = \tfrac95\,{}^\circ\mathrm{C} + 32$`,
           t`The two scales agree at $-40$.`,
         ],
+        figure: scaleFormulas,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c02: Concept = {
         t`$54 + 32 = 86$.`,
       ],
       answer: t`$86\ ^\circ\mathrm{F}$`,
+      figure: convert30,
     },
+    figure: siIdea,
     visualSpec: t`Slide a marker along three thermometers side by side and read Celsius, Fahrenheit and Kelvin together.`,
   },
   misconceptions: [

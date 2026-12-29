@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { moleIdea, moleBridge, co2Moles } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`Atoms of an element in a compound = moles of compound × atoms per formula.`,
           t`12 g of carbon is a mole of atoms; 12 u is the mass of one atom.`,
         ],
+        figure: moleBridge,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c06: Concept = {
         t`$0.5 \times 6.022 \times 10^{23} = 3.011 \times 10^{23}$.`,
       ],
       answer: t`0.5 mol; $3.011 \times 10^{23}$ molecules`,
+      figure: co2Moles,
     },
+    figure: moleIdea,
     visualSpec: t`Move between mass, moles and particles on a three-way conversion map.`,
   },
   misconceptions: [

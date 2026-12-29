@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { changeIdea, changeExamples, candle, curdSetting } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`Chemical: burning, rusting, curdling milk, cooking food, digestion.`,
           t`Mass is conserved in both kinds of change.`,
         ],
+        figure: changeExamples,
       },
       {
         title: "Both together",
@@ -32,6 +34,7 @@ export const c08: Concept = {
           t`The wax melts and its vapour forms: physical.`,
           t`The vapour burns to $\ce{CO2}$ and water: chemical.`,
         ],
+        figure: candle,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c08: Concept = {
         t`So it is a chemical change.`,
       ],
       answer: t`Chemical`,
+      figure: curdSetting,
     },
+    figure: changeIdea,
     visualSpec: t`Cards for everyday changes that the learner sorts into physical and chemical.`,
   },
   misconceptions: [

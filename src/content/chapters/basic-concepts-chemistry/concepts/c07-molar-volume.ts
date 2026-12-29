@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { gasMoleIdea, molarVolume, oxygenMass } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`$1\ \mathrm{dm^3} = 1\ \mathrm{L} = 1000\ \mathrm{cm^3}$, so 1 mol = $22\,400\ \mathrm{cm^3}$.`,
           t`In a reaction, use the balanced equation's mole ratio between gases and solids.`,
         ],
+        figure: molarVolume,
       },
     ],
     worked: {
@@ -33,7 +35,9 @@ export const c07: Concept = {
         t`$0.5 \times 32 = 16$ g.`,
       ],
       answer: t`16 g`,
+      figure: oxygenMass,
     },
+    figure: gasMoleIdea,
     visualSpec: t`Fill identical 22.4 L boxes with different gases and weigh each one mole.`,
   },
   misconceptions: [
