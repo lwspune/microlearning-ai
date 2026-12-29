@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { chiralIdea, polarised, chiralCarbon, enantiomers, racemic, chloromethylbutane } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c05: Concept = {
           t`Rotation to the left (anticlockwise) is **laevorotatory**: (−) or $l$.`,
           t`The angle of rotation is measured with a **polarimeter**.`,
         ],
+        figure: polarised,
       },
       {
         title: "Chiral carbon atoms",
@@ -39,6 +41,7 @@ export const c05: Concept = {
           t`A $\ce{CH2}$ or $\ce{CH3}$ carbon has two equal H atoms, so it is never chiral.`,
           t`Holding a halogen does not make a carbon chiral; four different groups do.`,
         ],
+        figure: chiralCarbon,
       },
       {
         title: "Enantiomers",
@@ -50,6 +53,7 @@ export const c05: Concept = {
           t`One is (+), the other (−): the directions are opposite.`,
           t`A molecule that is superimposable on its mirror image is **achiral** and inactive.`,
         ],
+        figure: enantiomers,
       },
       {
         title: "Racemic mixture",
@@ -60,6 +64,7 @@ export const c05: Concept = {
           t`This cancelling between two kinds of molecule is **external compensation**.`,
           t`It is written (±) or $dl$, as in (±)-2-chlorobutane.`,
         ],
+        figure: racemic,
       },
     ],
     worked: {
@@ -71,7 +76,9 @@ export const c05: Concept = {
         t`It exists as two enantiomers that rotate light equally in opposite directions.`,
       ],
       answer: t`Yes: C-2 is chiral, so there are two enantiomers, (+) and (−).`,
+      figure: chloromethylbutane,
     },
+    figure: chiralIdea,
     visualSpec: t`Hold a carbon with four coloured groups in front of a mirror and rotate its image to try to superimpose the two; swap two groups to make them equal and watch chirality vanish.`,
   },
   misconceptions: [

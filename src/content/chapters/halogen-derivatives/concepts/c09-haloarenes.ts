@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { haloareneIdea, resists, nitroHelps, haloareneEas, chlorotoluenes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`The phenyl cation would be very unstable, so $\mathrm{S_N1}$ is impossible.`,
           t`Chlorobenzene gives phenol only with $\ce{NaOH}$ at $623\ \mathrm{K}$ and $300\ \mathrm{atm}$.`,
         ],
+        figure: resists,
       },
       {
         title: "Nitro groups help",
@@ -35,6 +37,7 @@ export const c09: Concept = {
           t`p-Nitrochlorobenzene reacts with aqueous $\ce{NaOH}$ at about $443\ \mathrm{K}$.`,
           t`More such groups help more; a meta $\ce{NO2}$ cannot share the charge, so it helps little.`,
         ],
+        figure: nitroHelps,
       },
       {
         title: "Electrophilic substitution",
@@ -44,6 +47,7 @@ export const c09: Concept = {
           t`So electrophiles enter ortho and para: chlorination, nitration, sulfonation, Friedel-Crafts.`,
           t`The ring keeps its aromatic system: it substitutes, it does not add.`,
         ],
+        figure: haloareneEas,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c09: Concept = {
         t`Chlorine directs ortho and para.`,
       ],
       answer: t`2-Chlorotoluene and 4-chlorotoluene`,
+      figure: chlorotoluenes,
     },
+    figure: haloareneIdea,
     visualSpec: t`Slide a nitro group around the ring and watch where the negative charge of the intermediate can and cannot spread.`,
   },
   misconceptions: [

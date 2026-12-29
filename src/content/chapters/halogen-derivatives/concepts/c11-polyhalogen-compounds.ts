@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { polyIdea, chlorinatedSolvents, freons, ddt, matchClues } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`With a strong base, chloroform loses $\ce{HCl}$ to give **dichlorocarbene**, $\ce{:CCl2}$.`,
           t`**Carbon tetrachloride**, $\ce{CCl4}$: solvent and fire extinguisher; it harms the liver and depletes ozone.`,
         ],
+        figure: chlorinatedSolvents,
       },
       {
         title: "Freons",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`Unreactive near the ground, they rise to the stratosphere.`,
           t`There ultraviolet light releases $\ce{Cl}$ atoms, which destroy the ozone layer.`,
         ],
+        figure: freons,
       },
       {
         title: "DDT",
@@ -44,6 +47,7 @@ export const c11: Concept = {
           t`So it builds up along food chains, harming birds and fish.`,
           t`Its use is now banned or restricted in many countries.`,
         ],
+        figure: ddt,
       },
     ],
     worked: {
@@ -54,7 +58,9 @@ export const c11: Concept = {
         t`(c) Freons, such as $\ce{CCl2F2}$, are the ozone-depleting refrigerants.`,
       ],
       answer: t`$\ce{CCl4}$; DDT; freons`,
+      figure: matchClues,
     },
+    figure: polyIdea,
     visualSpec: t`Follow a freon molecule from a refrigerator up into the stratosphere and watch its chlorine atoms break ozone apart.`,
   },
   misconceptions: [

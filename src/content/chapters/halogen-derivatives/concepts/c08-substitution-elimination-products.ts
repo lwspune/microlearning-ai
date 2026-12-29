@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { productsIdea, substitutions, ambident, saytzeff, bromoethaneThree } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c08: Concept = {
           t`$\ce{NH3}$: amine, $\ce{R-NH2}$; silver acetate: ester, $\ce{CH3COOR}$.`,
           t`Alcoholic $\ce{KCN}$: nitrile, $\ce{R-CN}$, with one carbon more than $\ce{R-X}$.`,
         ],
+        figure: substitutions,
       },
       {
         title: "Ambident nucleophiles",
@@ -36,6 +38,7 @@ export const c08: Concept = {
           t`$\ce{KNO2}$ attacks through oxygen: alkyl nitrite, $\ce{R-O-N=O}$.`,
           t`$\ce{AgNO2}$ attacks through nitrogen: nitroalkane, $\ce{R-NO2}$.`,
         ],
+        figure: ambident,
       },
       {
         title: "Elimination: Saytzeff rule",
@@ -45,6 +48,7 @@ export const c08: Concept = {
           t`When there is a choice, the more substituted alkene is the major product (**Saytzeff rule**).`,
           t`2-Bromobutane gives mainly but-2-ene, with less but-1-ene.`,
         ],
+        figure: saytzeff,
       },
     ],
     worked: {
@@ -55,7 +59,9 @@ export const c08: Concept = {
         t`(c) $\ce{CH3O-}$ replaces $\ce{Br}$: $\ce{CH3CH2-O-CH3}$, ethyl methyl ether.`,
       ],
       answer: t`Ethanol; ethene; ethyl methyl ether`,
+      figure: bromoethaneThree,
     },
+    figure: productsIdea,
     visualSpec: t`Swap the solvent between water and alcohol and the reagent between K and Ag salts, and watch which bond the attacking atom makes.`,
   },
   misconceptions: [

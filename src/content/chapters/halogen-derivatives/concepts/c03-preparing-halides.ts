@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { preparingIdea, fromAlcohols, fromAlkenes, kharasch, exchange, makingAryl, thionyl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c03: Concept = {
           t`With $\ce{SOCl2}$: $\ce{R-OH + SOCl2}$ $\ce{-> R-Cl + SO2 ^ + HCl ^}$.`,
           t`$\ce{SOCl2}$ is best: both by-products are gases and escape, leaving pure R–Cl.`,
         ],
+        figure: fromAlcohols,
       },
       {
         title: "From alkanes and alkenes",
@@ -39,6 +41,7 @@ export const c03: Concept = {
           t`**Markovnikov's rule**: H goes to the C=C carbon with more H, X to the other one.`,
           t`Reactivity of HX towards alkenes: HI > HBr > HCl.`,
         ],
+        figure: fromAlkenes,
       },
       {
         title: "The peroxide effect",
@@ -49,6 +52,7 @@ export const c03: Concept = {
           t`HCl and HI show no peroxide effect: they still add by Markovnikov's rule.`,
           t`The peroxide is not a reagent: no O or OH ends up in the product.`,
         ],
+        figure: kharasch,
       },
       {
         title: "Halogen exchange",
@@ -59,6 +63,7 @@ export const c03: Concept = {
           t`The fluorides used are AgF, $\ce{Hg2F2}$, $\ce{CoF2}$ or $\ce{SbF3}$.`,
           t`Swarts is the best route to alkyl fluorides; direct fluorination is far too violent.`,
         ],
+        figure: exchange,
       },
       {
         title: "Preparing aryl halides",
@@ -69,6 +74,7 @@ export const c03: Concept = {
           t`In sunlight, with no Fe, $\ce{Cl2}$ attacks toluene's side chain instead: benzyl chloride.`,
           t`Aryl halides are also made from diazonium salts (the Sandmeyer reaction), not from alcohols.`,
         ],
+        figure: makingAryl,
       },
     ],
     worked: {
@@ -79,7 +85,9 @@ export const c03: Concept = {
         t`$\ce{SOCl2}$ forms $\ce{SO2}$ and HCl, which are both gases and escape.`,
       ],
       answer: t`$\ce{SOCl2}$ (thionyl chloride).`,
+      figure: thionyl,
     },
+    figure: preparingIdea,
     visualSpec: t`Drop HBr onto a C=C with and without a peroxide bottle beside it, and watch the Br land on either carbon.`,
   },
   misconceptions: [

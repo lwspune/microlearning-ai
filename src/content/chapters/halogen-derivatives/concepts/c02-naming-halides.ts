@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { namingIdea, parentChain, numbering, writingNames, commonNames, dihalides, dichlorotoluene } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c02: Concept = {
           t`The parent name ends in -ane, or -ene for a chain with a C=C.`,
           t`Halogens and alkyl groups are both prefixes on that parent.`,
         ],
+        figure: parentChain,
       },
       {
         title: "Numbering the chain",
@@ -37,6 +39,7 @@ export const c02: Concept = {
           t`The halogen gets no priority over an alkyl group in this count.`,
           t`If both ends give the same set, the prefix first in the alphabet gets the lower number.`,
         ],
+        figure: numbering,
       },
       {
         title: "Writing the name",
@@ -46,6 +49,7 @@ export const c02: Concept = {
           t`Example: $\ce{CH3-CH(Cl)-CH(CH3)-CH2-CH3}$ is 2-chloro-3-methylpentane.`,
           t`Commas separate numbers; hyphens join numbers to words: 1,2-dichloroethane.`,
         ],
+        figure: writingNames,
       },
       {
         title: "Common names and rings",
@@ -56,6 +60,7 @@ export const c02: Concept = {
           t`On a ring, number round it for the lowest set: 1-chloro-4-ethylcyclohexane.`,
           t`On benzene, 1,2-, 1,3- and 1,4- are also called ortho (o-), meta (m-) and para (p-).`,
         ],
+        figure: commonNames,
       },
       {
         title: "Dihalogen compounds",
@@ -65,6 +70,7 @@ export const c02: Concept = {
           t`Two X on **adjacent** carbons: a **vicinal** (vic) dihalide, such as $\ce{Cl-CH2-CH2-Cl}$.`,
           t`Its IUPAC name is 1,2-dichloroethane; common name ethylene dichloride.`,
         ],
+        figure: dihalides,
       },
     ],
     worked: {
@@ -76,7 +82,9 @@ export const c02: Concept = {
         t`Alphabetical order: chloro before methyl (ignore di-).`,
       ],
       answer: t`1,4-Dichloro-2-methylbenzene.`,
+      figure: dichlorotoluene,
     },
+    figure: namingIdea,
     visualSpec: t`Drag a numbering arrow onto either end of a drawn chain and watch the locant set and the name update, with the lower set lighting up.`,
   },
   misconceptions: [

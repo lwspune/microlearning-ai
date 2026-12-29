@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sn2Idea, sn2Step, sn2Rate, sn2Inversion, sn2Fast, sn2Order } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c06: Concept = {
           t`In the **transition state** carbon is partly bonded to both $\ce{OH}$ and $\ce{Br}$: five groups, so it is pentacoordinate.`,
           t`$\ce{OH}$ and $\ce{Br}$ lie on opposite sides; the three hydrogens lie in one plane between them.`,
         ],
+        figure: sn2Step,
       },
       {
         title: "Rate law",
@@ -35,6 +37,7 @@ export const c06: Concept = {
           t`So rate $= k[\ce{RX}][\ce{Nu-}]$: second order overall.`,
           t`Doubling $[\ce{OH-}]$ doubles the rate, just as doubling $[\ce{RX}]$ does.`,
         ],
+        figure: sn2Rate,
       },
       {
         title: "Inversion of configuration",
@@ -43,6 +46,7 @@ export const c06: Concept = {
           t`So the product has the opposite configuration: **inversion** (Walden inversion).`,
           t`An optically active halide gives an optically active product, not a racemic mixture.`,
         ],
+        figure: sn2Inversion,
       },
       {
         title: "What makes it fast",
@@ -52,6 +56,7 @@ export const c06: Concept = {
           t`Leaving group: the weaker the $\ce{C-X}$ bond, the faster: $\ce{R-I}$ > $\ce{R-Br}$ > $\ce{R-Cl}$.`,
           t`Methyl and primary halides react mainly by $\mathrm{S_N2}$.`,
         ],
+        figure: sn2Fast,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c06: Concept = {
         t`Fewer groups, easier backside attack, faster reaction.`,
       ],
       answer: t`$\ce{CH3Br}$ > $\ce{CH3CH2Br}$ > $\ce{(CH3)2CHBr}$ > $\ce{(CH3)3CBr}$`,
+      figure: sn2Order,
     },
+    figure: sn2Idea,
     visualSpec: t`Drag a nucleophile towards the back of the carbon and watch the three groups flip like an umbrella as the halide leaves.`,
   },
   misconceptions: [

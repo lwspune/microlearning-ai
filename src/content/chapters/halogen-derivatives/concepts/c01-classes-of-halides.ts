@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { classesIdea, countingHalogens, degrees, allylBenzyl, vinylAryl, bromobutene } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c01: Concept = {
           t`Three or more give **trihalogen** and **polyhalogen** compounds, such as $\ce{CHCl3}$.`,
           t`The rest of this chapter is mostly about monohalogen compounds.`,
         ],
+        figure: countingHalogens,
       },
       {
         title: "Primary, secondary, tertiary",
@@ -36,6 +38,7 @@ export const c01: Concept = {
           t`Two carbons: **secondary** (2°), as in $\ce{CH3-CH(Cl)-CH3}$.`,
           t`Three carbons: **tertiary** (3°), as in $\ce{(CH3)3C-Cl}$.`,
         ],
+        figure: degrees,
       },
       {
         title: "Allylic and benzylic halides",
@@ -46,6 +49,7 @@ export const c01: Concept = {
           t`X on a benzylic carbon gives a **benzylic halide**: $\ce{C6H5-CH2-X}$.`,
           t`A C=C or ring further away does not count: then it is an ordinary alkyl halide.`,
         ],
+        figure: allylBenzyl,
       },
       {
         title: "Vinylic and aryl halides",
@@ -56,6 +60,7 @@ export const c01: Concept = {
           t`A lone pair on X spreads into the C=C or ring by resonance.`,
           t`So their C–X bond has partial double bond character: it is shorter and stronger.`,
         ],
+        figure: vinylAryl,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c01: Concept = {
         t`X on the $sp^3$ carbon next to a C=C makes it allylic.`,
       ],
       answer: t`An allylic halide.`,
+      figure: bromobutene,
     },
+    figure: classesIdea,
     visualSpec: t`Slide a chlorine atom along a chain that holds a C=C and a benzene ring, and watch its class label change at each carbon.`,
   },
   misconceptions: [

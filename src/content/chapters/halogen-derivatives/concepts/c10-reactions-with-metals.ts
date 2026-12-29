@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { metalsIdea, wurtzFittig, grignard, keepDry, hexane } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`**Fittig**: two aryl halides join: $\ce{2C6H5Cl + 2Na}$ $\ce{-> C6H5-C6H5 + 2NaCl}$ (biphenyl).`,
           t`**Wurtz-Fittig**: an alkyl and an aryl halide join: $\ce{C6H5Br + CH3Br}$ with Na gives toluene.`,
         ],
+        figure: wurtzFittig,
       },
       {
         title: "Grignard reagents",
@@ -35,6 +37,7 @@ export const c10: Concept = {
           t`The $\ce{C-Mg}$ bond is polar, with carbon slightly negative.`,
           t`So $\ce{RMgX}$ is a strong base and a strong nucleophile.`,
         ],
+        figure: grignard,
       },
       {
         title: "Why everything must be dry",
@@ -43,6 +46,7 @@ export const c10: Concept = {
           t`So water turns a Grignard reagent into an alkane and destroys it.`,
           t`Alcohols and acids do the same, so Grignard reactions use dry ether and dry apparatus.`,
         ],
+        figure: keepDry,
       },
     ],
     worked: {
@@ -53,7 +57,9 @@ export const c10: Concept = {
         t`$\ce{CH3CH2CH2-CH2CH2CH3}$ has six carbons in a row.`,
       ],
       answer: t`Hexane, $\ce{CH3(CH2)4CH3}$`,
+      figure: hexane,
     },
+    figure: metalsIdea,
     visualSpec: t`Pull the halogens off two alkyl halides with sodium and snap the leftover carbon groups together.`,
   },
   misconceptions: [

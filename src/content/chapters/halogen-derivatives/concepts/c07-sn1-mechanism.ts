@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { sn1Idea, sn1Steps, racemisation, cationOrder, noSn1, sn1Order } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c07: Concept = {
           t`Step 2 (fast): $\ce{(CH3)3C+ + OH-}$ $\ce{-> (CH3)3C-OH}$.`,
           t`Only the halide is in the slow step, so rate $= k[\ce{RX}]$: first order.`,
         ],
+        figure: sn1Steps,
       },
       {
         title: "Racemisation",
@@ -34,6 +36,7 @@ export const c07: Concept = {
           t`From an optically active halide, half the product has each configuration.`,
           t`The result is a **racemic mixture**: optically inactive.`,
         ],
+        figure: racemisation,
       },
       {
         title: "Carbocation stability",
@@ -43,6 +46,7 @@ export const c07: Concept = {
           t`**Allylic** and **benzylic** carbocations are stabilised by resonance, so even primary ones react fast.`,
           t`Tertiary, allylic and benzylic halides react mainly by $\mathrm{S_N1}$.`,
         ],
+        figure: cationOrder,
       },
       {
         title: "Vinylic and aryl halides",
@@ -51,6 +55,7 @@ export const c07: Concept = {
           t`It is hard to break, and the vinylic or phenyl cation is very unstable.`,
           t`So vinylic and aryl halides do not react by $\mathrm{S_N1}$.`,
         ],
+        figure: noSn1,
       },
     ],
     worked: {
@@ -61,7 +66,9 @@ export const c07: Concept = {
         t`More alkyl groups, more stable cation, faster ionisation.`,
       ],
       answer: t`$\ce{CH3CH2Br}$ < $\ce{(CH3)2CHBr}$ < $\ce{(CH3)3CBr}$`,
+      figure: sn1Order,
     },
+    figure: sn1Idea,
     visualSpec: t`Watch the halide drop off to leave a flat carbocation, then let nucleophiles land on the top and bottom faces to build a racemic mixture.`,
   },
   misconceptions: [

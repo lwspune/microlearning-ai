@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { physicalIdea, boilingSize, boilingBranch, solubility, density, bromoOrder } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c04: Concept = {
           t`For the same halogen, the boiling point rises as the alkyl group grows.`,
           t`Example: $\ce{CH3F}$ < $\ce{CH3Cl}$ < $\ce{CH3Br}$ < $\ce{CH3I}$.`,
         ],
+        figure: boilingSize,
       },
       {
         title: "Boiling point and branching",
@@ -38,6 +40,7 @@ export const c04: Concept = {
           t`2-Chloro-2-methylpropane ($51\,^\circ\mathrm{C}$) boils below 1-chlorobutane ($78\,^\circ\mathrm{C}$).`,
           t`Branching only decides between isomers; a bigger molecule still boils higher.`,
         ],
+        figure: boilingBranch,
       },
       {
         title: "Solubility",
@@ -48,6 +51,7 @@ export const c04: Concept = {
           t`So alkyl halides cannot hydrogen-bond with water, and dissolve only very slightly.`,
           t`They dissolve well in organic solvents such as ether and benzene.`,
         ],
+        figure: solubility,
       },
       {
         title: "Density",
@@ -56,6 +60,7 @@ export const c04: Concept = {
           t`It also rises with the number of halogen atoms: $\ce{CH2Cl2}$ < $\ce{CHCl3}$ < $\ce{CCl4}$.`,
           t`Bromo, iodo and polychloro compounds are denser than water and sink below it.`,
         ],
+        figure: density,
       },
     ],
     worked: {
@@ -67,7 +72,9 @@ export const c04: Concept = {
         t`Bigger molecules have stronger van der Waals forces and boil higher.`,
       ],
       answer: t`$\ce{CH3Cl}$ < $\ce{CH3Br}$ < $\ce{CH2Br2}$ < $\ce{CHBr3}$.`,
+      figure: bromoOrder,
     },
+    figure: physicalIdea,
     visualSpec: t`Line up the halomethanes and butyl bromide isomers on a thermometer scale, and see size push the boiling point up and branching pull it down.`,
   },
   misconceptions: [
