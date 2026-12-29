@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { switchIdea, powerFig, fixedFig, twelveWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c14: Concept = {
           t`A relation is a subset of $A \times B$, so here $N = mn$.`,
           t`So the number of relations from $A$ to $B$ is $2^{mn}$.`,
         ],
+        figure: powerFig,
       },
       {
         title: "Relations on a set",
@@ -57,6 +59,7 @@ export const c14: Concept = {
           t`They run from the $k$ pairs alone up to the whole of $A \times B$.`,
           t`Each fixed pair halves the count: $2^{mn}$, then $2^{mn - 1}$, and so on.`,
         ],
+        figure: fixedFig,
       },
     ],
     worked: {
@@ -68,7 +71,9 @@ export const c14: Concept = {
         t`So $2^{10} = 1024$ relations contain both pairs.`,
       ],
       answer: t`$4096$ relations from $A$ to $B$; $1024$ of them contain $(p, 1)$ and $(q, 2)$.`,
+      figure: twelveWorked,
     },
+    figure: switchIdea,
     visualSpec: t`A grid of the pairs of $A \times B$, each a switch that turns on or off; the count of relations doubles each time a pair is added to the grid, and fixing a pair on halves it.`,
   },
   misconceptions: [

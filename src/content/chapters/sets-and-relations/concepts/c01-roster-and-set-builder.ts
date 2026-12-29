@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ruleIdea, readFig, betweenWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -56,6 +57,7 @@ export const c01: Concept = {
           t`The rule $x = 3n$ turns these into $x = 3, 6, 9$.`,
           t`The elements are the values of $x$: the set is $\{3, 6, 9\}$, not $\{1, 2, 3\}$.`,
         ],
+        figure: readFig,
       },
       {
         title: "Number of elements",
@@ -85,7 +87,9 @@ export const c01: Concept = {
         t`Count them: $n(B) = 6$.`,
       ],
       answer: t`$B = \{-1, 0, 1, 2, 3, 4\}$ and $n(B) = 6$.`,
+      figure: betweenWorked,
     },
+    figure: ruleIdea,
     visualSpec: t`A slider for each end of the range of $n$, with a $<$ / $\le$ toggle and an $N$ / $W$ / $Z$ switch: each allowed $n$ drops through the rule into the set, and a value that is already there merges into it.`,
   },
   misconceptions: [
