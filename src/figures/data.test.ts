@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cells, columns, ruler, stacks } from "./data";
+import { cells, columns, ruler, span, stacks } from "./data";
 
 describe("data figures", () => {
   it("draws columns to scale, side by side on one base", () => {
@@ -15,6 +15,16 @@ describe("data figures", () => {
     const r = ruler({ y: 3, x: [1, 9], range: [0, 40], ticks: [0, 20] });
     expect(r.at(20)).toBe(5);
     expect(r.els.filter((e) => e.kind === "label").map((l) => l.at[0])).toEqual([1, 5]);
+  });
+  it("marks part of a ruler, filled where an end is in, hollow where it is out, an arrow where there is none", () => {
+    const r = ruler({ y: 3, x: [1, 9], range: [0, 40] });
+    expect(span(r, [10, "in"], [20, "out"], { step: 2 })).toMatchObject([
+      { kind: "segment", from: [3, 3], to: [5, 3], step: 2 },
+      { kind: "point", at: [3, 3], step: 2 },
+      { kind: "point", at: [5, 3], hollow: true, step: 2 },
+    ]);
+    expect(span(r, [20, "out"], undefined)).toMatchObject([{ kind: "vector", from: [5, 3], to: [9.35, 3] }, { kind: "point", hollow: true }]);
+    expect(span(r, undefined, [20, "in"])).toMatchObject([{ kind: "vector", from: [5, 3], to: [0.65, 3] }, { kind: "point" }]);
   });
   it("stacks one dot per observation", () => {
     expect(stacks([[2, 1], [5, 3]], { x: (v) => v, y: 1 }).filter((e) => e.kind === "point").map((p) => p.at)).toEqual([[2, 1], [5, 1], [5, 1.45], [5, 1.9]]);
