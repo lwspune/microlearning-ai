@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alkanesIdea, fromHalides, fromCarboxylates, wurtzEthyl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -23,6 +24,7 @@ export const c01: Concept = {
           t`Reduction: $\ce{C2H5Br}$ + Zn/HCl → $\ce{C2H6}$.`,
           t`Wurtz: $\ce{2CH3Br + 2Na}$ $\ce{-> C2H6 + 2NaBr}$ (dry ether).`,
         ],
+        figure: fromHalides,
       },
       {
         title: "From carboxylates",
@@ -30,6 +32,7 @@ export const c01: Concept = {
           t`Soda lime: $\ce{RCOONa}$ → RH, one carbon fewer.`,
           t`Kolbe electrolysis: $\ce{2CH3COONa}$ gives $\ce{C2H6}$ at the anode.`,
         ],
+        figure: fromCarboxylates,
       },
     ],
     worked: {
@@ -39,7 +42,9 @@ export const c01: Concept = {
         t`$\ce{C2H5-C2H5}$ is butane.`,
       ],
       answer: t`Butane`,
+      figure: wurtzEthyl,
     },
+    figure: alkanesIdea,
     visualSpec: t`Count carbons from reactant to alkane for each method.`,
   },
   misconceptions: [

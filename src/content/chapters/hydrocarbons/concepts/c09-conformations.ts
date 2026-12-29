@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { conformationIdea, showingConformations, torsion, turnedSixty } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c09: Concept = {
           t`The **dihedral angle** is the angle between C–H bonds on the two carbons, seen end on.`,
           t`Staggered: $60^\circ$. Eclipsed: $0^\circ$. Anything between is **skew**.`,
         ],
+        figure: showingConformations,
       },
       {
         title: "Stability",
@@ -36,6 +38,7 @@ export const c09: Concept = {
           t`The energy difference is only about $12.5\ \mathrm{kJ\,mol^{-1}}$.`,
           t`That barrier is small, so the forms interconvert and cannot be isolated.`,
         ],
+        figure: torsion,
       },
     ],
     worked: {
@@ -46,7 +49,9 @@ export const c09: Concept = {
         t`That is eclipsed, with the most torsional strain.`,
       ],
       answer: t`Eclipsed: less stable`,
+      figure: turnedSixty,
     },
+    figure: conformationIdea,
     visualSpec: t`Turn the back carbon of a Newman projection and watch the energy rise and fall every $60^\circ$.`,
   },
   misconceptions: [

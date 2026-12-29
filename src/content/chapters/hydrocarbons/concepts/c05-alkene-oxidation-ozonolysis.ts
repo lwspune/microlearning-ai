@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { oxidationIdea, oxidations, ozonolysis, acetoneOnly } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`Hot acidic $\ce{KMnO4}$: splits C=C into acids, ketones or $\ce{CO2}$.`,
           t`But-2-ene → two ethanoic acid; $\ce{(CH3)2C=CH2}$ → acetone + $\ce{CO2}$.`,
         ],
+        figure: oxidations,
       },
       {
         title: "Ozonolysis",
@@ -31,6 +33,7 @@ export const c05: Concept = {
           t`$\ce{O3}$, then Zn/water: each C=C carbon becomes C=O.`,
           t`Two ethanal → but-2-ene; acetone + ethanal → 2-methylbut-2-ene.`,
         ],
+        figure: ozonolysis,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c05: Concept = {
         t`$\ce{(CH3)2C=C(CH3)2}$.`,
       ],
       answer: t`2,3-dimethylbut-2-ene`,
+      figure: acetoneOnly,
     },
+    figure: oxidationIdea,
     visualSpec: t`Snip a double bond and cap each end with an oxygen, then reverse the process.`,
   },
   misconceptions: [

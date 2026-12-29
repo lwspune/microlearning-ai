@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alkynesIdea, alkyneAcidity, alkyneAdditions, propyneWater } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c06: Concept = {
           t`$\ce{HC#CH + LiNH2}$ $\ce{-> HC#CLi + NH3}$.`,
           t`Acetylides extend chains: $\ce{HC#CLi + C2H5Cl}$ $\ce{-> HC#C-C2H5}$.`,
         ],
+        figure: alkyneAcidity,
       },
       {
         title: "Additions",
@@ -31,6 +33,7 @@ export const c06: Concept = {
           t`Lindlar's catalyst (Pd-C with quinoline): alkyne → cis-alkene.`,
           t`$\ce{HgSO4}$/dil. $\ce{H2SO4}$: ethyne → ethanal (via an enol).`,
         ],
+        figure: alkyneAdditions,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c06: Concept = {
         t`The enol becomes acetone.`,
       ],
       answer: t`Acetone`,
+      figure: propyneWater,
     },
+    figure: alkynesIdea,
     visualSpec: t`Compare how tightly sp, sp² and sp³ carbons hold their C–H electrons.`,
   },
   misconceptions: [

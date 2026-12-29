@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alkenesIdea, eliminations, alkeneIsomers, ethanolDehydration } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`Saytzeff: the more substituted alkene is the major product.`,
           t`Dehalogenation: vicinal dihalide + Zn → alkene.`,
         ],
+        figure: eliminations,
       },
       {
         title: "Geometrical isomers",
@@ -32,6 +34,7 @@ export const c03: Concept = {
           t`Each C=C carbon must carry two different groups.`,
           t`$\ce{CH2=}$ or $\ce{(CH3)2C=}$ ends rule out cis-trans isomers.`,
         ],
+        figure: alkeneIsomers,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c03: Concept = {
         t`$\ce{CH2=CH2}$.`,
       ],
       answer: t`Ethene`,
+      figure: ethanolDehydration,
     },
+    figure: alkenesIdea,
     visualSpec: t`Remove H and X from neighbouring carbons and see which alkene can form.`,
   },
   misconceptions: [

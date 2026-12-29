@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { benzeneIdea, aromaticity, makingBenzene, cyclopentadienyl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`Benzene: 6 π electrons ($n$ = 1), all C–C bonds 139 pm.`,
           t`Cyclobutadiene (4 π) and non-planar cyclooctatetraene are not aromatic.`,
         ],
+        figure: aromaticity,
       },
       {
         title: "Preparing benzene",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`Phenol + heated zinc dust → benzene.`,
           t`Ethyne through a red-hot iron tube → benzene.`,
         ],
+        figure: makingBenzene,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`Planar, cyclic and conjugated: aromatic.`,
       ],
       answer: t`Yes`,
+      figure: cyclopentadienyl,
     },
+    figure: benzeneIdea,
     visualSpec: t`Spread six π electrons around a ring and test candidate rings against Hückel's rule.`,
   },
   misconceptions: [

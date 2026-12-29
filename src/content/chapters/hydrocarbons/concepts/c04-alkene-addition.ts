@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { additionIdea, additions, peroxideEffect, methylpropeneHCl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c04: Concept = {
           t`Markovnikov: H adds to the carbon with more H.`,
           t`Cold conc. $\ce{H2SO4}$, then water: propene → propan-2-ol.`,
         ],
+        figure: additions,
       },
       {
         title: "Peroxide effect",
@@ -32,6 +34,7 @@ export const c04: Concept = {
           t`Propene → 1-bromopropane; 2-methylpropene → 1-bromo-2-methylpropane.`,
           t`Only HBr shows the peroxide effect.`,
         ],
+        figure: peroxideEffect,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c04: Concept = {
         t`Cl goes to the carbon with two methyls.`,
       ],
       answer: t`2-chloro-2-methylpropane`,
+      figure: methylpropeneHCl,
     },
+    figure: additionIdea,
     visualSpec: t`Add HBr across a C=C and place H and Br by Markovnikov's rule, then with peroxide.`,
   },
   misconceptions: [

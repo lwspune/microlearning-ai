@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { alkaneReactionsIdea, alkaneReactions, propaneChloro } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c02: Concept = {
           t`Combustion: $\ce{C3H8 + 5O2}$ $\ce{-> 3CO2 + 4H2O}$.`,
           t`Pyrolysis: heating without air gives smaller alkanes and alkenes.`,
         ],
+        figure: alkaneReactions,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c02: Concept = {
         t`So two products.`,
       ],
       answer: t`2`,
+      figure: propaneChloro,
     },
+    figure: alkaneReactionsIdea,
     visualSpec: t`Colour each kind of hydrogen in a molecule and count the chlorination products.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { easIdea, easReactions, directing, tolueneNitration } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c08: Concept = {
           t`Halogenation: $\ce{Cl2}$/$\ce{FeCl3}$; sulfonation: fuming $\ce{H2SO4}$.`,
           t`Friedel-Crafts alkylation ($\ce{CH3Cl}$/$\ce{AlCl3}$) and acylation ($\ce{CH3COCl}$/$\ce{AlCl3}$).`,
         ],
+        figure: easReactions,
       },
       {
         title: "Directing groups",
@@ -31,6 +33,7 @@ export const c08: Concept = {
           t`Ortho-para: $\ce{-CH3}$, $\ce{-C2H5}$, $\ce{-OH}$, $\ce{-Cl}$; para usually major.`,
           t`Meta: $\ce{-NO2}$, $\ce{-CHO}$, $\ce{-COOH}$.`,
         ],
+        figure: directing,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c08: Concept = {
         t`Para is less crowded: p-nitrotoluene is major.`,
       ],
       answer: t`p-nitrotoluene (with some ortho)`,
+      figure: tolueneNitration,
     },
+    figure: easIdea,
     visualSpec: t`Bring an electrophile to the ring and see where the existing group sends it.`,
   },
   misconceptions: [
