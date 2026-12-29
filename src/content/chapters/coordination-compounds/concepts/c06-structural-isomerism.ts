@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { isomerIdea, ionisationIsomers, linkageIsomers, coordinationIsomers, hydrateIsomers, zincCopper } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`In water the first gives $\ce{Br-}$ ions, the second $\ce{SO4^2-}$ ions.`,
           t`So only the second gives white $\ce{BaSO4}$ with $\ce{BaCl2}$.`,
         ],
+        figure: ionisationIsomers,
       },
       {
         title: "Linkage isomers",
@@ -35,6 +37,7 @@ export const c06: Concept = {
           t`$\ce{SCN-}$ binds through S (thiocyanato) or through N (isothiocyanato, $\ce{NCS-}$).`,
           t`**Linkage isomers** differ only in that donor atom: $\ce{[Mn(CO)5(SCN)]}$ and $\ce{[Mn(CO)5(NCS)]}$.`,
         ],
+        figure: linkageIsomers,
       },
       {
         title: "Coordination isomers",
@@ -43,6 +46,7 @@ export const c06: Concept = {
           t`**Coordination isomers** exchange ligands between the two metals.`,
           t`Example: $\ce{[Co(NH3)6][Cr(CN)6]}$ and $\ce{[Cr(NH3)6][Co(CN)6]}$.`,
         ],
+        figure: coordinationIsomers,
       },
       {
         title: "Solvate (hydrate) isomers",
@@ -52,6 +56,7 @@ export const c06: Concept = {
           t`$\ce{[Cr(H2O)6]Cl3}$, $\ce{[Cr(H2O)5Cl]Cl2.H2O}$ and $\ce{[Cr(H2O)4Cl2]Cl.2H2O}$ are hydrate isomers.`,
           t`One mole of each gives $3$, $2$ and $1$ mole of $\ce{AgCl}$: only the outside $\ce{Cl-}$ precipitates.`,
         ],
+        figure: hydrateIsomers,
       },
     ],
     worked: {
@@ -63,7 +68,9 @@ export const c06: Concept = {
         t`Ligands are exchanged between the two metals, so they are coordination isomers.`,
       ],
       answer: t`Coordination isomers`,
+      figure: zincCopper,
     },
+    figure: isomerIdea,
     visualSpec: t`Drag a ligand across the bracket, to the other metal, or flip its donor atom, and see which kind of isomer you make.`,
   },
   misconceptions: [

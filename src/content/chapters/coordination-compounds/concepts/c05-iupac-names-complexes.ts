@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { nameIdea, nameOrder, ligandNames, alphabetical, ateNames, ferrateName } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c05: Concept = {
           t`A neutral complex has no counter ion, so its name is one word: tetracarbonylnickel(0).`,
           t`Counter ions take no number prefix: $\ce{Na3[Co(NO2)6]}$ is sodium, not trisodium, hexanitrocobaltate(III).`,
         ],
+        figure: nameOrder,
       },
       {
         title: "Naming the ligands",
@@ -37,6 +39,7 @@ export const c05: Concept = {
           t`Show how many of each with di-, tri-, tetra-, penta-, hexa-: tetraammine, dichloro.`,
           t`For a ligand like en, whose name already has a number in it, use bis-, tris- and brackets: bis(ethylenediamine).`,
         ],
+        figure: ligandNames,
       },
       {
         title: "Alphabetical order",
@@ -46,6 +49,7 @@ export const c05: Concept = {
           t`So $\ce{[Co(NH3)4Cl2]+}$ is tetraamminedichlorocobalt(III), ammine before chloro.`,
           t`$\ce{[Cr(H2O)4Cl2]+}$ and $\ce{[CrCl2(H2O)4]+}$ get the same name.`,
         ],
+        figure: alphabetical,
       },
       {
         title: "Anionic complexes end in -ate",
@@ -55,6 +59,7 @@ export const c05: Concept = {
           t`Some metals use their Latin roots: ferrate (Fe), cuprate (Cu), argentate (Ag), aurate (Au).`,
           t`The oxidation state is the metal's, not the charge on the complex ion.`,
         ],
+        figure: ateNames,
       },
     ],
     worked: {
@@ -66,7 +71,9 @@ export const c05: Concept = {
         t`Name: potassium trioxalatoferrate(III).`,
       ],
       answer: t`potassium trioxalatoferrate(III)`,
+      figure: ferrateName,
     },
+    figure: nameIdea,
     visualSpec: t`Build a name from a formula block by block: the ligand tiles slide into alphabetical order, the metal tile flips to its -ate form when the sphere's charge turns negative, and a Roman numeral drops in from the charge balance.`,
   },
   misconceptions: [

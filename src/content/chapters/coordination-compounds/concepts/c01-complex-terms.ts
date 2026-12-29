@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { complexIdea, complexParts, coordinationNumber, metalState, nickelCyanide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c01: Concept = {
           t`**Counter ions** are written outside the bracket: $\ce{Cl-}$ in $\ce{[Co(NH3)6]Cl3}$, $\ce{K+}$ in $\ce{K4[Fe(CN)6]}$.`,
           t`Counter ions balance the charge of the coordination sphere, so the compound is neutral.`,
         ],
+        figure: complexParts,
       },
       {
         title: "Coordination number",
@@ -38,6 +40,7 @@ export const c01: Concept = {
           t`Counter ions are outside the sphere, so they never count.`,
           t`Common values are 4 (tetrahedral or square planar) and 6 (octahedral).`,
         ],
+        figure: coordinationNumber,
       },
       {
         title: "Oxidation state of the metal",
@@ -48,6 +51,7 @@ export const c01: Concept = {
           t`For $\ce{[Co(NH3)6]^3+}$: $x + 6(0) = +3$, so $x = +3$.`,
           t`The oxidation state and the coordination number are different numbers; don't swap them.`,
         ],
+        figure: metalState,
       },
     ],
     worked: {
@@ -59,7 +63,9 @@ export const c01: Concept = {
         t`$x + 4(-1) = -2$, so $x = +2$.`,
       ],
       answer: t`C.N. 4; nickel is $+2$`,
+      figure: nickelCyanide,
     },
+    figure: complexIdea,
     visualSpec: t`Tap each part of a complex's formula to light up the central ion, the ligands, the coordination sphere and the counter ions, with the sphere's charge adding up as each piece is placed.`,
   },
   misconceptions: [

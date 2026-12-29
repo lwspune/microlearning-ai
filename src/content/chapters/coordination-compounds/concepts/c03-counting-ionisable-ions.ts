@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { wernerIdea, twoValencies, ammineTable, agclToFormula, platinumFive } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c03: Concept = {
           t`Secondary valencies point in fixed directions in space, which gives the complex its shape.`,
           t`A ligand anion inside the bracket, like $\ce{Cl-}$, satisfies both a primary and a secondary valency.`,
         ],
+        figure: twoValencies,
       },
       {
         title: "Werner's cobalt ammine chlorides",
@@ -36,6 +38,7 @@ export const c03: Concept = {
           t`$\ce{CoCl3.4NH3}$ gives 1 mol $\ce{AgCl}$, so it is $\ce{[Co(NH3)4Cl2]Cl}$.`,
           t`$\ce{CoCl3.3NH3}$ gives no $\ce{AgCl}$, so it is $\ce{[CoCl3(NH3)3]}$.`,
         ],
+        figure: ammineTable,
       },
       {
         title: "From AgCl to a formula",
@@ -45,6 +48,7 @@ export const c03: Concept = {
           t`Fill the coordination sphere with the $\ce{NH3}$ to reach the coordination number.`,
           t`Mass of $\ce{AgCl}$ = moles of $\ce{AgCl}$ $\times$ $143.5\ \mathrm{g\,mol^{-1}}$ (Ag 108, Cl 35.5).`,
         ],
+        figure: agclToFormula,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c03: Concept = {
         t`Charge balance: $x + 5(0) + (-1) = +3$, so $x = +4$: primary valency 4, secondary valency 6.`,
       ],
       answer: t`$\ce{[Pt(NH3)5Cl]Cl3}$; primary 4, secondary 6`,
+      figure: platinumFive,
     },
+    figure: wernerIdea,
     visualSpec: t`Pour silver nitrate into a beaker of each cobalt ammine chloride and watch only the chlorides outside the bracket drop out as white $\ce{AgCl}$, while the bonded ones stay locked to the cobalt.`,
   },
   misconceptions: [

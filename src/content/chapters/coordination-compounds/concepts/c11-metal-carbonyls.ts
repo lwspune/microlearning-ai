@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { carbonylIdea, synergic, carbonylShapes, chromiumCarbonyl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c11: Concept = {
           t`Each helps the other, so the bonding is called **synergic**.`,
           t`Electrons in $\pi^*$ weaken the C–O bond, so it is longer than in free CO.`,
         ],
+        figure: synergic,
       },
       {
         title: "Common carbonyls",
@@ -35,6 +37,7 @@ export const c11: Concept = {
           t`$\ce{[Cr(CO)6]}$: octahedral, $d^2sp^3$.`,
           t`In each, the metal and CO are neutral, so the metal's oxidation state is $0$.`,
         ],
+        figure: carbonylShapes,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c11: Concept = {
         t`Six ligands, $d^2sp^3$: octahedral.`,
       ],
       answer: t`Oxidation state $0$; octahedral`,
+      figure: chromiumCarbonyl,
     },
+    figure: carbonylIdea,
     visualSpec: t`Arrows of electron density flowing from CO to the metal and back, with the C–O bond stretching as back donation grows.`,
   },
   misconceptions: [

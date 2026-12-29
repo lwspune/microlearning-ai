@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stabilityIdea, stabilityK, stableWhy, complexUses, zincStability } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c10: Concept = {
           t`The higher the value of $K$, the greater the stability of the complex.`,
           t`Compare $K$ values by their powers of ten first: $10^{33}$ is far larger than $10^{18}$.`,
         ],
+        figure: stabilityK,
       },
       {
         title: "What makes a complex stable",
@@ -36,6 +38,7 @@ export const c10: Concept = {
           t`**Nature of the ligand**: a more basic ligand gives its lone pair more readily and binds more strongly.`,
           t`**Chelation**: a ligand that forms rings holds the metal far more firmly than separate monodentate ligands.`,
         ],
+        figure: stableWhy,
       },
       {
         title: "Uses of complexes",
@@ -46,6 +49,7 @@ export const c10: Concept = {
           t`Electroplating: $\ce{K[Ag(CN)2]}$ and $\ce{K[Au(CN)2]}$ supply the metal ions in a controlled way.`,
           t`The brown ring of the nitrate test is the complex $\ce{[Fe(H2O)5NO]^2+}$.`,
         ],
+        figure: complexUses,
       },
     ],
     worked: {
@@ -56,7 +60,9 @@ export const c10: Concept = {
         t`Two en beat four $\ce{NH3}$, though both bind through four N atoms: the chelate rings hold Zn more firmly.`,
       ],
       answer: t`$\ce{[Zn(NH3)4]^2+}$ $<$ $\ce{[Zn(en)2]^2+}$ $<$ $\ce{[Zn(CN)4]^2-}$`,
+      figure: zincStability,
     },
+    figure: stabilityIdea,
     visualSpec: t`Raise K on a slider and watch free metal ions in the flask turn into complex; swap six NH₃ for three en and see K jump.`,
   },
   misconceptions: [

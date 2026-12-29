@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { classIdea, byCharge, byLigand, classify } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c04: Concept = {
           t`**Neutral complex**: the sphere has no charge and no counter ions, as in $\ce{[Ni(CO)4]}$.`,
           t`A cationic sphere has anions outside; an anionic sphere has cations outside.`,
         ],
+        figure: byCharge,
       },
       {
         title: "Homoleptic and heteroleptic",
@@ -35,6 +37,7 @@ export const c04: Concept = {
           t`Compare the ligands themselves, not their donor atoms: $\ce{H2O}$ and $\ce{OH-}$ both bond through O, but differ.`,
           t`Only the ligands inside the bracket count; $\ce{Cl-}$ in $\ce{[Co(NH3)6]Cl3}$ is a counter ion.`,
         ],
+        figure: byLigand,
       },
     ],
     worked: {
@@ -45,7 +48,9 @@ export const c04: Concept = {
         t`Inside are two kinds of ligand, $\ce{NH3}$ and $\ce{Cl-}$, so it is heteroleptic.`,
       ],
       answer: t`cationic and heteroleptic`,
+      figure: classify,
     },
+    figure: classIdea,
     visualSpec: t`Drop a complex into two sorting trays, one for the sphere's charge and one for its ligands, with the counter ions greyed out so only the bracket decides.`,
   },
   misconceptions: [

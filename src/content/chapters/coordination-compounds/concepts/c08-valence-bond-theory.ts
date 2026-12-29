@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vbtIdea, dElectrons, hybridTable, magneticMoment, nickelVbt } from "../figures.ts";
 
 const t = String.raw;
 
@@ -27,6 +28,7 @@ export const c08: Concept = {
           t`A **strong field** ligand (donor atom C, N or P) makes the 3d electrons pair up.`,
           t`A **weak field** ligand (donor atom a halogen, O or S) leaves them unpaired.`,
         ],
+        figure: dElectrons,
       },
       {
         title: "Hybridisation and shape",
@@ -37,6 +39,7 @@ export const c08: Concept = {
           t`$sp^3d^2$: the 4s, three 4p and two 4d; **octahedral**, an **outer orbital** complex.`,
           t`A strong field ligand frees 3d orbitals by pairing, so it gives $dsp^2$ or $d^2sp^3$.`,
         ],
+        figure: hybridTable,
       },
       {
         title: "Magnetic moment",
@@ -46,6 +49,7 @@ export const c08: Concept = {
           t`Spin-only magnetic moment: $\mu = \sqrt{n(n + 2)}$ BM, with $n$ unpaired electrons.`,
           t`For example, $n = 3$ gives $\mu = \sqrt{15} = 3.87$ BM.`,
         ],
+        figure: magneticMoment,
       },
     ],
     worked: {
@@ -57,7 +61,9 @@ export const c08: Concept = {
         t`Every electron is paired, $n = 0$, so the complex is diamagnetic.`,
       ],
       answer: t`$dsp^2$, square planar, diamagnetic`,
+      figure: nickelVbt,
     },
+    figure: vbtIdea,
     visualSpec: t`Pick a metal ion and a ligand, watch the electrons pair or stay apart in the boxes, and see the hybrid and the shape.`,
   },
   misconceptions: [

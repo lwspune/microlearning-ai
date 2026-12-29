@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { ligandIdea, denticity, donorCount, chelateRing, ironOxalate } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c02: Concept = {
           t`**Tridentate** (three donors): diethylenetriamine (dien), through its three N atoms.`,
           t`**Hexadentate** (six donors): $\ce{EDTA^4-}$, through two N atoms and four O atoms.`,
         ],
+        figure: denticity,
       },
       {
         title: "Counting donor atoms",
@@ -38,6 +40,7 @@ export const c02: Concept = {
           t`In a carboxylate group only one oxygen bonds, so oxalate is bidentate, not tetradentate.`,
           t`Count donor atoms, not electrons: each donor atom gives one pair.`,
         ],
+        figure: donorCount,
       },
       {
         title: "Chelating and ambidentate",
@@ -49,6 +52,7 @@ export const c02: Concept = {
           t`$\ce{SCN-}$ bonds through S (thiocyanato) or through N (isothiocyanato).`,
           t`So an ambidentate ligand is still monodentate: it adds 1 to the coordination number.`,
         ],
+        figure: chelateRing,
       },
     ],
     worked: {
@@ -60,7 +64,9 @@ export const c02: Concept = {
         t`So $x = +3$: iron is in the $+3$ state.`,
       ],
       answer: t`C.N. 6; iron is $+3$`,
+      figure: ironOxalate,
     },
+    figure: ligandIdea,
     visualSpec: t`Drag ligands onto a metal ion and watch each donor atom snap into a bond, so en takes two places, EDTA wraps round to take six, and NO2⁻ flips between its N end and its O end.`,
   },
   misconceptions: [
