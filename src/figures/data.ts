@@ -10,7 +10,7 @@ const pick = <T>(v: Each<T> | undefined, i: number): T | undefined => (Array.isA
 
 export const dot = (at: Pt, o: Look & { hollow?: boolean; small?: boolean } = {}): FigureElement => ({ kind: "point", at: [r3(at[0]), r3(at[1])], ...o });
 
-/** Touching columns to scale on one base; `at` is the bottom left corner. `edges` name the joins, `names` the columns. */
+/** Touching columns to scale on one base; `at` is the bottom left corner. `edges` name the joins, `names` the columns; an empty value is left out. */
 export function columns(values: number[], o: { at: Pt; w: number; h: number; max?: number; gap?: number; edges?: string[]; names?: string[]; values?: boolean | string[]; step?: Each<number>; valueStep?: Each<number>; tone?: Each<Tone> }): FigureElement[] {
   const cw = o.w / values.length;
   const max = o.max ?? Math.max(...values);
@@ -20,7 +20,10 @@ export function columns(values: number[], o: { at: Pt; w: number; h: number; max
   return [
     line([r3(o.at[0] - 0.15), o.at[1]], [r3(o.at[0] + o.w + 0.15), o.at[1]], { step: base, tone: "muted" }),
     ...values.map((v, i) => box([mid(i), r3(o.at[1] + top(v) / 2)], cw - (o.gap ?? 0), r3(top(v)), undefined, { step: pick(o.step, i), tone: pick(o.tone, i) ?? "accent" })),
-    ...(o.values ? values.map((v, i) => text([mid(i), r3(o.at[1] + top(v) + 0.35)], Array.isArray(o.values) ? o.values[i] : String(v), { step: pick(o.valueStep, i) ?? pick(o.step, i) })) : []),
+    ...(o.values ? values.flatMap((v, i) => {
+      const words = Array.isArray(o.values) ? o.values[i] : String(v);
+      return words ? [text([mid(i), r3(o.at[1] + top(v) + 0.35)], words, { step: pick(o.valueStep, i) ?? pick(o.step, i) })] : [];
+    }) : []),
     ...(o.names ?? []).map((t, i) => text([mid(i), r3(o.at[1] - 0.4)], t, { step: base })),
     ...(o.edges ?? []).map((t, i) => text([r3(o.at[0] + i * cw), r3(o.at[1] - 0.4)], t, { step: base })),
   ];
