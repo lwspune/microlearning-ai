@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { stockIdea, stockNames, chromiumOxide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c03: Concept = {
           t`$\ce{Tl2O}$: thallium(I) oxide; $\ce{CuO}$: copper(II) oxide.`,
           t`Formula from name: tin(IV) oxide has $\ce{Sn^{4+}}$ and $\ce{O^{2-}}$, so $\ce{SnO2}$.`,
         ],
+        figure: stockNames,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c03: Concept = {
         t`2 × (+3) = 3 × (2): $\ce{Cr2O3}$.`,
       ],
       answer: t`$\ce{Cr2O3}$`,
+      figure: chromiumOxide,
     },
+    figure: stockIdea,
     visualSpec: t`Match a metal ion's charge with anions until the charges cancel, then name it.`,
   },
   misconceptions: [

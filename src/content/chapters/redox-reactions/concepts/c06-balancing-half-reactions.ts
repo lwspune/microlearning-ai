@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { halfIdea, halfSteps, dichromateHalf } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c06: Concept = {
           t`Equalise electrons, add, and cancel.`,
           t`In base, add $\ce{OH-}$ to both sides to turn $\ce{H+}$ into water.`,
         ],
+        figure: halfSteps,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c06: Concept = {
         t`Charge: 12 left, 6 right: add $6\ce{e-}$ on the left.`,
       ],
       answer: t`$\ce{Cr2O7^{2-} + 14H+ + 6e-}$ $\ce{-> 2Cr^{3+} + 7H2O}$`,
+      figure: dichromateHalf,
     },
+    figure: halfIdea,
     visualSpec: t`Balance two half reactions on separate lines, then slide them together so the electrons cancel.`,
   },
   misconceptions: [

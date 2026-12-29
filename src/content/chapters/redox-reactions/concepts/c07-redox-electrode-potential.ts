@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { potentialIdea, potentialUse, zincGap } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c07: Concept = {
           t`$E^0 = E^0_{\text{ox}} - E^0_{\text{red}}$ (oxidant couple minus reductant couple); positive means spontaneous.`,
           t`$E^0$ does not change when an equation is multiplied.`,
         ],
+        figure: potentialUse,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c07: Concept = {
         t`Positive: yes.`,
       ],
       answer: t`Yes, $E^0$ = 1.10 V`,
+      figure: zincGap,
     },
+    figure: potentialIdea,
     visualSpec: t`Place couples on a vertical $E^0$ ladder and draw arrows for reactions that go downhill.`,
   },
   misconceptions: [

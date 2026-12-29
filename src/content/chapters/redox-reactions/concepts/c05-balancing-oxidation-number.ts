@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { riseFall, numberSteps, permanganate } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`Balance O with $\ce{H2O}$, then H with $\ce{H+}$ (acid) or $\ce{OH-}$ (base).`,
           t`Check atoms and charge.`,
         ],
+        figure: numberSteps,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c05: Concept = {
         t`So 1 $\ce{MnO4-}$ : 5 $\ce{Fe^{2+}}$.`,
       ],
       answer: t`$\ce{MnO4- + 5Fe^{2+} + 8H+}$ $\ce{-> Mn^{2+} + 5Fe^{3+} + 4H2O}$`,
+      figure: permanganate,
     },
+    figure: riseFall,
     visualSpec: t`Put the rise and fall on a balance and add multipliers until it levels.`,
   },
   misconceptions: [

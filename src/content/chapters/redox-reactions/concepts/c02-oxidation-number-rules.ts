@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { numberIdea, numberRules, dichromateSum } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`F: always −1; group 1 metals +1, group 2 +2.`,
           t`Sum = 0 for a compound, = charge for an ion.`,
         ],
+        figure: numberRules,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c02: Concept = {
         t`$2x = 12$, so $x = +6$.`,
       ],
       answer: t`+6`,
+      figure: dichromateSum,
     },
+    figure: numberIdea,
     visualSpec: t`Fill in known oxidation numbers and balance the sum to find the unknown one.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { redoxIdea, redoxTerms, zincCopper } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`Oxidising agent: accepts electrons, so is reduced.`,
           t`Reducing agent: donates electrons, so is oxidised.`,
         ],
+        figure: redoxTerms,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c01: Concept = {
         t`So $\ce{Cu^{2+}}$ is the oxidising agent.`,
       ],
       answer: t`$\ce{Cu^{2+}}$`,
+      figure: zincCopper,
     },
+    figure: redoxIdea,
     visualSpec: t`Pass electrons from one species to another and label who is oxidised and who reduced.`,
   },
   misconceptions: [

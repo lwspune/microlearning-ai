@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { spotRedox, methaneRedox, copperOxide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`The species whose number falls is reduced: it is the oxidising agent.`,
           t`$\ce{CH4 + 2O2 -> CO2 + 2H2O}$: C rises −4 → +4; O falls 0 → −2.`,
         ],
+        figure: methaneRedox,
       },
     ],
     worked: {
@@ -34,7 +36,9 @@ export const c04: Concept = {
         t`Numbers change: yes.`,
       ],
       answer: t`Yes; $\ce{H2}$ is the reducing agent`,
+      figure: copperOxide,
     },
+    figure: spotRedox,
     visualSpec: t`Write oxidation numbers above each element and draw arrows for the ones that change.`,
   },
   misconceptions: [
