@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { hybridisationIdea, hybridTypes, hybridsWithLonePairs, ethyneHybrids } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c07: Concept = {
           t`$sp^2$: three hybrids, trigonal planar, $120^\circ$ ($\ce{BF3}$, ethene).`,
           t`$sp^3$: four hybrids, tetrahedral, $109.5^\circ$ ($\ce{CH4}$).`,
         ],
+        figure: hybridTypes,
       },
       {
         title: "With lone pairs",
@@ -32,6 +34,7 @@ export const c07: Concept = {
           t`$\ce{H2O}$: $sp^3$, two lone pairs, bent, $104.5^\circ$.`,
           t`Unhybridised p orbitals form π bonds in ethene and ethyne.`,
         ],
+        figure: hybridsWithLonePairs,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c07: Concept = {
         t`Two hybrids: $sp$; two p orbitals form the π bonds.`,
       ],
       answer: t`$sp$`,
+      figure: ethyneHybrids,
     },
+    figure: hybridisationIdea,
     visualSpec: t`Mix one s and several p orbitals and watch the hybrids rearrange into a shape.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { octetIdea, kindsOfBond, octetExceptions, nitrogenLewis } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c01: Concept = {
           t`**Coordinate**: both electrons of the pair come from one atom.`,
           t`Lewis structures show bonding pairs as lines and lone pairs as dots.`,
         ],
+        figure: kindsOfBond,
       },
       {
         title: "Exceptions to the octet rule",
@@ -33,6 +35,7 @@ export const c01: Concept = {
           t`Expanded octet: S in $\ce{SF6}$ has 12.`,
           t`Odd-electron molecules: NO, $\ce{NO2}$.`,
         ],
+        figure: octetExceptions,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c01: Concept = {
         t`A triple bond (6) and one lone pair on each N (4).`,
       ],
       answer: t`N≡N, one lone pair on each N`,
+      figure: nitrogenLewis,
     },
+    figure: octetIdea,
     visualSpec: t`Move and share electron dots between atoms until each has a full outer shell.`,
   },
   misconceptions: [

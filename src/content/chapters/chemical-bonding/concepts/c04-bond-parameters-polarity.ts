@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { bondParametersIdea, bondParameters, polarityFigure, bf3Dipoles } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c04: Concept = {
           t`C–C 348, C=C 612, C≡C 837 kJ/mol: higher bond order, shorter and stronger.`,
           t`Strength: covalent > hydrogen bond > van der Waals.`,
         ],
+        figure: bondParameters,
       },
       {
         title: "Polarity",
@@ -33,6 +35,7 @@ export const c04: Concept = {
           t`Dipole moment = charge × distance.`,
           t`Symmetric molecules ($\ce{CO2}$, $\ce{BF3}$, $\ce{CH4}$) have zero dipole moment.`,
         ],
+        figure: polarityFigure,
       },
     ],
     worked: {
@@ -42,7 +45,9 @@ export const c04: Concept = {
         t`Trigonal planar: the three dipoles cancel.`,
       ],
       answer: t`No, it is nonpolar`,
+      figure: bf3Dipoles,
     },
+    figure: bondParametersIdea,
     visualSpec: t`Draw each bond as an arrow and add the arrows to find the molecule's overall dipole.`,
   },
   misconceptions: [

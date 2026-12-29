@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { formalChargeIdea, formalChargeFormula, thiocyanateStructures, carbonDioxideCharge } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c03: Concept = {
           t`$V$: valence electrons of the free atom; $N$: non-bonding (lone-pair) electrons; $B$: bonding electrons.`,
           t`The formal charges add up to the overall charge.`,
         ],
+        figure: formalChargeFormula,
       },
       {
         title: "Choosing a structure",
@@ -31,6 +33,7 @@ export const c03: Concept = {
           t`Prefer the smallest formal charges.`,
           t`Put any negative charge on the more electronegative atom.`,
         ],
+        figure: thiocyanateStructures,
       },
     ],
     worked: {
@@ -40,7 +43,9 @@ export const c03: Concept = {
         t`FC = 4 − 0 − 4 = 0.`,
       ],
       answer: t`0`,
+      figure: carbonDioxideCharge,
     },
+    figure: formalChargeIdea,
     visualSpec: t`Split each bond's electrons between its two atoms and tally what each atom owns.`,
   },
   misconceptions: [

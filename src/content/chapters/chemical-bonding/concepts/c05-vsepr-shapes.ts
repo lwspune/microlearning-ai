@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { vseprIdea, vseprShapes, lonePairSqueeze, hydrogenSulphide } from "../figures.ts";
 
 const t = String.raw;
 
@@ -24,6 +25,7 @@ export const c05: Concept = {
           t`3 pairs: trigonal planar, $120^\circ$ ($\ce{BF3}$).`,
           t`4 pairs: tetrahedral, $109.5^\circ$ ($\ce{CH4}$).`,
         ],
+        figure: vseprShapes,
       },
       {
         title: "Lone pairs",
@@ -32,6 +34,7 @@ export const c05: Concept = {
           t`$\ce{NH3}$: one lone pair, pyramidal, $107^\circ$.`,
           t`$\ce{H2O}$: two lone pairs, bent, $104.5^\circ$.`,
         ],
+        figure: lonePairSqueeze,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c05: Concept = {
         t`Four pairs, two of them lone: bent.`,
       ],
       answer: t`Bent (angular)`,
+      figure: hydrogenSulphide,
     },
+    figure: vseprIdea,
     visualSpec: t`Tie balloons together as electron pairs and see the shapes they push into.`,
   },
   misconceptions: [

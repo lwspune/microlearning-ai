@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { overlapIdea, sigmaAndPi, overlapExamples, etheneBonds } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c06: Concept = {
           t`A single bond is σ; a double bond σ + π; a triple bond σ + 2π.`,
           t`Head-on overlap is greater, so σ bonds are stronger.`,
         ],
+        figure: sigmaAndPi,
       },
       {
         title: "Examples",
@@ -32,6 +34,7 @@ export const c06: Concept = {
           t`$\ce{H2}$: 1s–1s; HF: H 1s with F 2p; $\ce{F2}$: 2p–2p, all head-on.`,
           t`Overlapping orbitals point in definite directions, so covalent bonds are directional.`,
         ],
+        figure: overlapExamples,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c06: Concept = {
         t`5 σ and 1 π.`,
       ],
       answer: t`5 σ, 1 π`,
+      figure: etheneBonds,
     },
+    figure: overlapIdea,
     visualSpec: t`Bring two orbitals together end-on and side-on and compare how much they overlap.`,
   },
   misconceptions: [

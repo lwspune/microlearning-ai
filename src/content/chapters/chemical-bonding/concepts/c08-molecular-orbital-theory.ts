@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { moIdea, bondOrder, oxygenMo, nitrogenMo } from "../figures.ts";
 
 const t = String.raw;
 
@@ -25,6 +26,7 @@ export const c08: Concept = {
           t`Bond order 0: the molecule does not exist ($\ce{He2}$).`,
           t`$\ce{H2}$ 1, $\ce{N2}$ 3, $\ce{O2}$ 2.`,
         ],
+        figure: bondOrder,
       },
       {
         title: "Magnetism",
@@ -32,6 +34,7 @@ export const c08: Concept = {
           t`Unpaired electrons make a molecule paramagnetic.`,
           t`$\ce{O2}$ has two unpaired electrons in its π* orbitals.`,
         ],
+        figure: oxygenMo,
       },
     ],
     worked: {
@@ -41,7 +44,9 @@ export const c08: Concept = {
         t`= 3.`,
       ],
       answer: t`3`,
+      figure: nitrogenMo,
     },
+    figure: moIdea,
     visualSpec: t`Fill a molecular orbital diagram electron by electron and read off the bond order.`,
   },
   misconceptions: [

@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { latticeIdea, latticeChart, kclVersusNacl } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c02: Concept = {
           t`Same charges, smaller ions: larger lattice energy.`,
           t`$\ce{AlCl3}$ 5492 > $\ce{BeF2}$ 3020 > $\ce{CaCl2}$ 2258 > LiCl 853 > NaCl 788 kJ/mol.`,
         ],
+        figure: latticeChart,
       },
     ],
     worked: {
@@ -35,7 +37,9 @@ export const c02: Concept = {
         t`$\ce{Na+}$ is smaller than $\ce{K+}$, so the ions are closer.`,
       ],
       answer: t`NaCl`,
+      figure: kclVersusNacl,
     },
+    figure: latticeIdea,
     visualSpec: t`Shrink the ions and raise their charges, and watch the attraction holding the lattice together grow.`,
   },
   misconceptions: [
