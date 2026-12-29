@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { mergeIdea, mergeRadius, mergeEnergy, mergeWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -26,6 +27,7 @@ export const c05: Concept = {
           t`The radius does not grow $n$ times; only the volume does.`,
           t`Splitting a drop of radius $R$ into $n$ droplets gives each a radius $r = \dfrac{R}{n^{1/3}}$.`,
         ],
+        figure: mergeRadius,
       },
       {
         title: "Energy released or needed",
@@ -36,6 +38,7 @@ export const c05: Concept = {
           t`Each drop has only one surface, so there is no factor of 2 as for a bubble.`,
           t`Use the change in energy, not the energy of either state alone.`,
         ],
+        figure: mergeEnergy,
       },
     ],
     worked: {
@@ -47,7 +50,9 @@ export const c05: Concept = {
         t`Energy released $= T \times 1.51 \times 10^{-4}$ $\approx 1.09 \times 10^{-5}\ \mathrm{J}$.`,
       ],
       answer: t`$\approx 1.09 \times 10^{-5}\ \mathrm{J}$`,
+      figure: mergeWorked,
     },
+    figure: mergeIdea,
     visualSpec: t`Merge more and more droplets with a slider and watch the total volume stay fixed while the total surface, and its energy, falls.`,
   },
   misconceptions: [

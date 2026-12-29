@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { viscosityIdea, viscosityLaw, reynoldsFig, oilWorked } from "../figures.ts";
 
 const t = String.raw;
 
@@ -28,6 +29,7 @@ export const c08: Concept = {
           t`SI unit: $\mathrm{N\,s/m^2}$; dimensions $[M^1L^{-1}T^{-1}]$.`,
           t`Heating lowers the viscosity of a liquid but raises that of a gas.`,
         ],
+        figure: viscosityLaw,
       },
       {
         title: "Streamline and turbulent flow",
@@ -38,6 +40,7 @@ export const c08: Concept = {
           t`Flow is streamline for $R_n$ below about 2000 and turbulent above about 3000.`,
           t`So $v_c = \dfrac{R_n\eta}{\rho d}$: viscous fluids in narrow pipes stay streamline.`,
         ],
+        figure: reynoldsFig,
       },
     ],
     worked: {
@@ -49,7 +52,9 @@ export const c08: Concept = {
         t`$\eta = 1.2\ \mathrm{N\,s/m^2}$.`,
       ],
       answer: t`$\eta = 1.2\ \mathrm{N\,s/m^2}$`,
+      figure: oilWorked,
     },
+    figure: viscosityIdea,
     visualSpec: t`Slide a plate over a fluid layer with a speed slider and watch the layers' speeds fan out, with the drag $\eta A\dfrac{v}{d}$ shown as an arrow.`,
   },
   misconceptions: [
