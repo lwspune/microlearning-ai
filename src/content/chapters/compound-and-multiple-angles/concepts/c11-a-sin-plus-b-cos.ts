@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { addIdea, sideFig, liftFig } from "../figures.ts";
 
 const t = String.raw;
 
@@ -29,6 +30,7 @@ export const c11: Concept = {
           t`The angle $\alpha$ has $\cos\alpha = \frac{a}{R}$ and $\sin\alpha = \frac{b}{R}$, so $\tan\alpha = \frac{b}{a}$.`,
           t`For example, $3\sin\theta + 4\cos\theta$ $= 5\sin(\theta + \alpha)$, with $\tan\alpha = \frac{4}{3}$.`,
         ],
+        figure: sideFig,
       },
       {
         title: "Greatest and least values",
@@ -49,6 +51,7 @@ export const c11: Concept = {
           t`For $3\cos\theta + 4\sin\theta + 5$: $R = 5$, so it runs from $0$ to $10$.`,
           t`Keep the constant to the end: without it you get $-5$ to $5$.`,
         ],
+        figure: liftFig,
       },
       {
         title: "Where the greatest value is",
@@ -94,6 +97,7 @@ export const c11: Concept = {
       ],
       answer: t`Greatest value $\sqrt{3}$, least value $-\sqrt{3}$, reached at $\theta = \frac{4\pi}{3}$.`,
     },
+    figure: addIdea,
     visualSpec: t`Drag $a$ and $b$: the graphs of $a\sin\theta$, $b\cos\theta$ and their sum, with the sum's peak height $\sqrt{a^2 + b^2}$ and the $\theta$ where it occurs.`,
   },
   misconceptions: [
