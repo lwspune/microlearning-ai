@@ -118,21 +118,21 @@ export const octetExceptions = fig(
 
 export const nitrogenLewis = fig(
   "Top: two separate nitrogen atoms with five outer electrons each. Bottom: the Lewis structure of nitrogen, a triple bond between the two atoms and one lone pair on the far side of each.",
-  5.4,
-  pairs([3, 4.4], [180], { step: 1 }),
-  [90, 0, 270].map((d) => electron(polarPt([3, 4.4], 0.6, d), { step: 1, tone: "bad" })),
-  pairs([6, 4.4], [0], { step: 1 }),
-  [90, 180, 270].map((d) => electron(polarPt([6, 4.4], 0.6, d), { step: 1, tone: "bad" })),
-  atom([3, 4.4], "N", 0.42, { step: 1 }),
-  atom([6, 4.4], "N", 0.42, { step: 1 }),
-  text([4.5, 3.3], "5 + 5 = 10 electrons", { step: 1 }),
-  arrow([4.5, 2.95], [4.5, 2.2], { step: 2 }),
-  bond([3.6, 1.5], [5.4, 1.5], { order: 3, step: 2, tone: "bad" }),
-  pairs([3.6, 1.5], [180], { step: 2 }),
-  pairs([5.4, 1.5], [0], { step: 2 }),
-  atom([3.6, 1.5], "N", 0.42, { step: 2 }),
-  atom([5.4, 1.5], "N", 0.42, { step: 2 }),
-  text([4.5, 0.4], "3 bonding pairs (6) + 2 lone pairs (4)", { step: 2 }),
+  4.7,
+  pairs([3, 3.95], [180], { step: 1 }),
+  [90, 0, 270].map((d) => electron(polarPt([3, 3.95], 0.6, d), { step: 1, tone: "bad" })),
+  pairs([6, 3.95], [0], { step: 1 }),
+  [90, 180, 270].map((d) => electron(polarPt([6, 3.95], 0.6, d), { step: 1, tone: "bad" })),
+  atom([3, 3.95], "N", 0.42, { step: 1 }),
+  atom([6, 3.95], "N", 0.42, { step: 1 }),
+  text([4.5, 2.95], "5 + 5 = 10 electrons", { step: 1 }),
+  arrow([4.5, 2.6], [4.5, 2], { step: 2 }),
+  bond([3.6, 1.35], [5.4, 1.35], { order: 3, step: 2, tone: "bad" }),
+  pairs([3.6, 1.35], [180], { step: 2 }),
+  pairs([5.4, 1.35], [0], { step: 2 }),
+  atom([3.6, 1.35], "N", 0.42, { step: 2 }),
+  atom([5.4, 1.35], "N", 0.42, { step: 2 }),
+  text([4.5, 0.35], "3 bonding pairs (6) + 2 lone pairs (4)", { step: 2 }),
 );
 
 // ---------------------------------------------------------------- C02 Lattice energy
@@ -184,17 +184,17 @@ export const latticeChart = fig(
 
 export const kclVersusNacl = fig(
   "A potassium ion touching a chloride ion, above a sodium ion touching a chloride ion, sizes to scale. All charges are 1. A line joins the two centres of each pair: it is shorter for sodium chloride because the sodium ion is smaller.",
-  6.4,
-  ionPair([1.6, 5], ["K⁺", 0.76], ["Cl⁻", 1]),
-  text([5.2, 5.4], "KCl", { left: true }),
-  text([5.2, 4.8], "charges 1+ and 1−", { left: true, step: 1 }),
-  ionPair([1.6, 1.9], ["Na⁺", 0.56], ["Cl⁻", 1]),
-  text([5.2, 2.3], "NaCl", { left: true }),
-  text([5.2, 1.7], "charges 1+ and 1−", { left: true, step: 1 }),
-  line([1.6, 3.7], [3.36, 3.7], { step: 2, tone: "accent" }),
-  text([3.5, 3.7], "centres farther apart", { left: true, step: 2 }),
-  line([1.6, 0.6], [3.16, 0.6], { step: 2, tone: "bad" }),
-  text([3.5, 0.6], "closer: stronger pull", { left: true, step: 2, tone: "bad" }),
+  5.4,
+  ionPair([1.6, 4.3], ["K⁺", 0.76], ["Cl⁻", 1]),
+  text([5.2, 4.7], "KCl", { left: true }),
+  text([5.2, 4.1], "charges 1+ and 1−", { left: true, step: 1 }),
+  ionPair([1.6, 1.75], ["Na⁺", 0.56], ["Cl⁻", 1]),
+  text([5.2, 2.15], "NaCl", { left: true }),
+  text([5.2, 1.55], "charges 1+ and 1−", { left: true, step: 1 }),
+  line([1.6, 3.05], [3.36, 3.05], { step: 2, tone: "accent" }),
+  text([3.5, 3.05], "centres farther apart", { left: true, step: 2 }),
+  line([1.6, 0.45], [3.16, 0.45], { step: 2, tone: "bad" }),
+  text([3.5, 0.45], "closer: stronger pull", { left: true, step: 2, tone: "bad" }),
 );
 
 // ---------------------------------------------------------------- C03 Formal charge
@@ -599,22 +599,22 @@ export const overlapExamples = fig(
   text([5, 0.7], "covalent bonds have directions", { step: 2 }),
 );
 
-const ETH: { c: [Pt, Pt]; h: Pt[] } = { c: [[3.9, 2.9], [6.1, 2.9]], h: [[2.5, 4.4], [2.5, 1.4], [7.5, 4.4], [7.5, 1.4]] };
+const ETH: { c: [Pt, Pt]; h: Pt[] } = { c: [[3.9, 2.75], [6.1, 2.75]], h: [[2.5, 4.2], [2.5, 1.3], [7.5, 4.2], [7.5, 1.3]] };
 export const etheneBonds = fig(
   "Ethene: two carbons joined by a double bond, each with two hydrogens. The four C–H bonds and one line of the double bond are sigma, 5 in all; the other line of the double bond is pi.",
-  5.8,
+  5,
   ETH.h.flatMap((h, i) => bond(ETH.c[i < 2 ? 0 : 1], h)),
-  line([3.9, 2.8], [6.1, 2.8]),
-  line([3.9, 3.05], [6.1, 3.05], { tone: "bad" }),
+  line([3.9, 2.65], [6.1, 2.65]),
+  line([3.9, 2.9], [6.1, 2.9], { tone: "bad" }),
   ETH.h.map((h) => atom(h, "H", 0.36, { tone: "muted" })),
   ETH.c.map((c) => atom(c, "C", 0.42)),
-  text([3.5, 3.95], "σ", { step: 1 }),
-  text([3.5, 1.85], "σ", { step: 1 }),
-  text([6.5, 3.95], "σ", { step: 1 }),
-  text([6.5, 1.85], "σ", { step: 1 }),
-  text([5, 2.45], "σ", { step: 1 }),
-  text([5, 3.4], "π", { step: 1, tone: "bad" }),
-  text([5, 0.5], "4 + 1 = 5 σ, and 1 π", { step: 2 }),
+  text([3.5, 3.8], "σ", { step: 1 }),
+  text([3.5, 1.7], "σ", { step: 1 }),
+  text([6.5, 3.8], "σ", { step: 1 }),
+  text([6.5, 1.7], "σ", { step: 1 }),
+  text([5, 2.3], "σ", { step: 1 }),
+  text([5, 3.25], "π", { step: 1, tone: "bad" }),
+  text([5, 0.4], "4 + 1 = 5 σ, and 1 π", { step: 2 }),
 );
 
 // ---------------------------------------------------------------- C07 Hybridisation
@@ -622,7 +622,7 @@ export const etheneBonds = fig(
 /** An sp-type hybrid: a big lobe, and a small one behind the nucleus. */
 const hybrid = (c: Pt, deg: number, len = 1.3, o: Look = {}): FigureElement[] => [lobe(c, deg, len, len * 0.55, o), lobe(c, deg + 180, len * 0.28, len * 0.22, { ...o, tone: "good" })];
 /** A row of orbital boxes, one entry a box: "↑↓", "↑" or "". */
-const cells = (x: number, y: number, fill: string[], o: Look = {}): FigureElement[] => fill.map((f, i) => box([r2(x + i * 0.7), y], 0.7, 0.7, f || undefined, o));
+const cells = (x: number, y: number, fill: string[], o: Look = {}): FigureElement[] => fill.map((f, i) => box([r2(x + i * 0.7), y], 0.7, 0.62, f || undefined, o));
 
 export const hybridisationIdea = fig(
   "Top: a round s orbital plus a two-lobed p orbital mix into hybrid orbitals, each with one big lobe and one small one. Second row, orbital boxes: one s and three p orbitals make four equal sp³ hybrids. Third row: the four hybrids point apart to the corners of a tetrahedron, 109.5 degrees; beside them, the same four with one holding a lone pair.",
@@ -695,27 +695,27 @@ export const hybridsWithLonePairs = fig(
 
 export const ethyneHybrids = fig(
   "Top: ethyne, H–C≡C–H, in a straight line. Bottom: the same molecule's orbitals. Each carbon has two sp hybrids along the axis, one towards hydrogen and one towards the other carbon, and two p orbitals across it, one upright and one drawn slanting for the one that comes out of the page.",
-  7,
-  bond([1.6, 6], [3.6, 6], { step: 1 }),
-  bond([3.6, 6], [6.4, 6], { order: 3, step: 1 }),
-  bond([6.4, 6], [8.4, 6], { step: 1 }),
-  atom([1.6, 6], "H", 0.36, { step: 1, tone: "muted" }),
-  atom([3.6, 6], "C", 0.42, { step: 1 }),
-  atom([6.4, 6], "C", 0.42, { step: 1 }),
-  atom([8.4, 6], "H", 0.36, { step: 1, tone: "muted" }),
-  text([5, 5.1], "each C: 2 neighbours, no lone pair", { step: 1 }),
+  5.1,
+  bond([1.6, 4.6], [3.6, 4.6], { step: 1 }),
+  bond([3.6, 4.6], [6.4, 4.6], { order: 3, step: 1 }),
+  bond([6.4, 4.6], [8.4, 4.6], { step: 1 }),
+  atom([1.6, 4.6], "H", 0.36, { step: 1, tone: "muted" }),
+  atom([3.6, 4.6], "C", 0.42, { step: 1 }),
+  atom([6.4, 4.6], "C", 0.42, { step: 1 }),
+  atom([8.4, 4.6], "H", 0.36, { step: 1, tone: "muted" }),
+  text([5, 3.85], "each C: 2 neighbours, no lone pair", { step: 1 }),
   [3.6, 6.4].flatMap((x) => [
-    ...[0, 180].map((d) => lobe([x, 2.7], d, 1.5, 0.75, { step: 2 })),
-    ...[90, 270].map((d) => lobe([x, 2.7], d, 1.45, 0.75, { step: 2, tone: "good" })),
-    ...[40, 220].map((d) => lobe([x, 2.7], d, 1.15, 0.55, { step: 2, tone: "bad" })),
-    nucleus([x, 2.7], 2),
+    ...[0, 180].map((d) => lobe([x, 2], d, 1.5, 0.75, { step: 2 })),
+    ...[90, 270].map((d) => lobe([x, 2], d, 1.25, 0.7, { step: 2, tone: "good" })),
+    ...[40, 220].map((d) => lobe([x, 2], d, 1.05, 0.5, { step: 2, tone: "bad" })),
+    nucleus([x, 2], 2),
   ]),
-  atom([1.7, 2.7], "H", 0.36, { step: 2, tone: "muted" }),
-  atom([8.3, 2.7], "H", 0.36, { step: 2, tone: "muted" }),
-  text([5, 3.55], "sp", { step: 2 }),
-  text([2.8, 3.95], "p", { step: 2 }),
-  text([4.6, 3.95], "p", { step: 2, tone: "bad" }),
-  text([5, 0.6], "2 sp along the axis, 2 p for the π bonds", { step: 2 }),
+  atom([1.7, 2], "H", 0.36, { step: 2, tone: "muted" }),
+  atom([8.3, 2], "H", 0.36, { step: 2, tone: "muted" }),
+  text([5, 2.7], "sp", { step: 2 }),
+  text([2.95, 3], "p", { step: 2 }),
+  text([4.6, 3], "p", { step: 2, tone: "bad" }),
+  text([5, 0.35], "2 sp along the axis, 2 p for the π bonds", { step: 2 }),
 );
 
 // ---------------------------------------------------------------- C08 Molecular orbital theory
@@ -778,7 +778,7 @@ function lift(e: FigureElement, dy: number): FigureElement {
 type Level = { name: string; fill: string[]; anti?: boolean; tone?: FigureElement["tone"]; step?: number };
 const ladder = (x: number, y0: number, levels: Level[]): FigureElement[] =>
   levels.flatMap((l, i) => {
-    const y = r2(y0 + i * 0.85);
+    const y = r2(y0 + i * 0.7);
     const tone = l.tone ?? (l.anti ? "bad" : "accent");
     return [...cells(x - ((l.fill.length - 1) * 0.7) / 2, y, l.fill, { tone, ...at(l.step) }), text([x - 2.3, y], l.name, { tone, ...at(l.step) })];
   });
@@ -792,35 +792,35 @@ const CORE: Level[] = [
 
 export const oxygenMo = fig(
   "Oxygen's molecular orbitals as a ladder, lowest first: sigma 1s, sigma star 1s, sigma 2s, sigma star 2s, sigma 2p and the two pi 2p are full, two electrons in each orbital. Above them the two pi star 2p orbitals hold one electron each, both unpaired. Sigma star 2p at the top is empty.",
-  7.6,
-  arrow([0.5, 0.4], [0.5, 7]),
-  text([0.8, 7.3], "energy", { tone: "muted" }),
-  ladder(4.2, 0.6, [
+  6.2,
+  arrow([0.5, 0.2], [0.5, 5.5]),
+  text([0.8, 5.85], "energy", { tone: "muted" }),
+  ladder(4.2, 0.45, [
     ...CORE,
     { name: "σ2p", fill: [PAIR] },
     { name: "π2p", fill: [PAIR, PAIR] },
     { name: "π*2p", fill: ["↑", "↑"], anti: true },
     { name: "σ*2p", fill: [""], anti: true },
   ]),
-  text([5.6, 2.3], "all paired below", { left: true, step: 1 }),
-  box([4.2, 5.7], 1.7, 0.98, undefined, { tone: "bad", step: 2 }),
-  text([5.4, 5.9], "2 unpaired electrons:", { left: true, step: 2, tone: "bad" }),
-  text([5.4, 5.3], "a magnet attracts O₂", { left: true, step: 2, tone: "bad" }),
+  text([5.6, 1.9], "all paired below", { left: true, step: 1 }),
+  box([4.2, 4.65], 1.6, 0.78, undefined, { tone: "bad", step: 2 }),
+  text([5.4, 4.95], "2 unpaired electrons:", { left: true, step: 2, tone: "bad" }),
+  text([5.4, 4.35], "a magnet attracts O₂", { left: true, step: 2, tone: "bad" }),
 );
 
 export const nitrogenMo = fig(
   "Nitrogen's molecular orbitals as a ladder, lowest first: sigma 1s, sigma star 1s, sigma 2s, sigma star 2s, the two pi 2p and sigma 2p, each full; pi star 2p and sigma star 2p above are empty. Blue bonding orbitals hold 10 electrons and red antibonding orbitals 4, so the bond order is half of 10 minus 4, which is 3.",
-  7.6,
-  arrow([0.5, 0.4], [0.5, 7]),
-  text([0.8, 7.3], "energy", { tone: "muted" }),
-  ladder(4.2, 0.6, [
+  6.2,
+  arrow([0.5, 0.2], [0.5, 5.5]),
+  text([0.8, 5.85], "energy", { tone: "muted" }),
+  ladder(4.2, 0.45, [
     ...CORE,
     { name: "π2p", fill: [PAIR, PAIR] },
     { name: "σ2p", fill: [PAIR] },
     { name: "π*2p", fill: ["", ""], anti: true },
     { name: "σ*2p", fill: [""], anti: true },
   ]),
-  text([5.6, 4.4], "bonding: 10", { left: true, step: 1, tone: "accent" }),
-  text([5.6, 3.2], "antibonding: 4", { left: true, step: 1, tone: "bad" }),
-  text([5.6, 1.6], "½(10 − 4) = 3", { left: true, step: 2 }),
+  text([5.6, 3.6], "bonding: 10", { left: true, step: 1, tone: "accent" }),
+  text([5.6, 2.6], "antibonding: 4", { left: true, step: 1, tone: "bad" }),
+  text([5.6, 1.2], "½(10 − 4) = 3", { left: true, step: 2 }),
 );

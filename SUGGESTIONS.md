@@ -523,6 +523,16 @@ and lattices, with the current labels and steps; (b) WebGL through three.js for 
 loaded only on slides that use it). A start view that teaches on its own (phone, print, reduced motion); turn by
 keyboard as well as by drag; alt text as now.
 
+## Backfill ledger: figures in physics, chemistry and maths (logged 2026-12-29)
+Concepts with no lesson figure on main: chemistry 258 of 276, physics 152 of 291, maths 224 of 621 (many of maths'
+need none). Pilot: Chemical Bonding (8 concepts, 31 figures, branch `chemical-bonding-figures`), waiting for the
+owner's OK. Then, if approved: chemistry structure, organic, physical, inorganic; physics; maths' real misses (3D
+Geometry, Sphere).
+
+**Text bug found by the pilot, not fixed (needs the owner's OK).** Chemical Bonding C08's Magnetism slide shows
+"π *orbitals*" for "π* orbitals": a bare `*` starts italics, so the antibonding star is lost. Lines 35, 110, 122, 206
+and 212 of `c08-molecular-orbital-theory.ts` write a bare `π*`; `$\pi^*$` is safe where the field takes maths.
+
 ## Figure toolkit: `box` height in charts (logged 2026-12-24)
 `FigureView.tsx` draws a `box` with one scale for both sides (`[el.w * f.scale, el.h * f.scale]`). With `axes` set and
 a y range unlike the x range (a chart with years across and per cent up), the box comes out a thin pill. Found in NDA

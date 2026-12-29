@@ -178,6 +178,13 @@ is. Figures are data ([types.ts](types.ts) `Figure`), drawn by
       redrawn with boxes and arrows after the book's figure (Photosynthesis
       `zScheme.ts`). Give every mark, place and bar the step of the point
       that names it, and check the slides on `/review/<chapter>/<concept>/slides`.
+    - **Chemistry drawings** ([figures/molecule.ts](../figures/molecule.ts),
+      2026-12-29): `atom`, `bond` (order 1 to 3), `lonePair`, `electron`,
+      `wedge`, `hash`, `lobe`, `pOrbital`, `sphere` and `dipole`, on a view 10
+      wide; list bonds and lobes before atoms. Example:
+      `chapters/chemical-bonding/figures.ts`. On a phone the worked example
+      shows its answer above the figure: keep that figure about 5 units tall
+      (6 at most, under a short question) so it is not cut off.
     (Added 2026-10-21: equal scales had flattened Std X charts and hidden their
     numbers.)
 
