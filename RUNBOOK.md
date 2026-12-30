@@ -283,7 +283,9 @@ Guests are anonymous logins with no profile.
    `.content/<chapter>.json` files into a scratch folder, and run
    `python -u verify/verify_content.py <folder>` (Std IX Algebra: 348 items in
    22 s). Run the whole pool only when shared verifier code (`verify/*.py`
-   other than figures) changes. Seed the same way: `npm run content:seed --
+   other than figures) changes. A slow chapter goes faster one concept per file
+   (Definite Integration whole: over 12 minutes; its 10 concepts apart: about
+   a minute, 2026-12-30). Seed the same way: `npm run content:seed --
    <chapter> ...` checks and seeds only the named chapters (one chapter in
    15 s); the bare command runs the whole-pool verify first.
    Look for KaTeX errors and sideways scrolling: `node scripts/overflow-probe.mjs <chapter> <slug>...`
@@ -334,7 +336,7 @@ written by me (owner, 2026-10-25: I approve; they check in the app).
 6. **Definition of done:**
    - `npm run lint` · `npm run typecheck` · `npm test` · `npm run test:verify` · `npm run test:db` · `npm run content:verify`
    - Deploy build: plain `npm run build` (review pages off, as in production) must pass too.
-   - Production check (first stop anything still listening on 3103, *before* building: a leftover server keeps serving its old build, and it also writes its not-found answers for new pages into the new build's `.next/server/route-cache`, so a fresh server then returns 404 for them until you rebuild): `REVIEW_ENABLED=true npm run build`, `npx next start -p 3103`, then `npm run smoke -- http://localhost:3103`, `npm run e2e -- http://localhost:3103` and `npm run e2e:roles -- http://localhost:3103` and `npm run e2e:people -- http://localhost:3103` and `npm run e2e:performance -- http://localhost:3103`
+   - Production check (first stop anything still listening on 3103, *before* building: a leftover server keeps serving its old build, and it also writes its not-found answers for new pages into the new build's `.next/server/route-cache`, so a fresh server then returns 404 for them until you rebuild): `REVIEW_ENABLED=true npm run build` (put `CIRCLE_NODE_TOTAL=4` in front for 3 workers when other sessions are busy: with 11 the build ran out of memory, 2026-12-30; keep 4 GB of disk free, build 1.5 GB and the smoke run's route cache 1.4 GB), `npx next start -p 3103`, then `npm run smoke -- http://localhost:3103`, `npm run e2e -- http://localhost:3103` and `npm run e2e:roles -- http://localhost:3103` and `npm run e2e:people -- http://localhost:3103` and `npm run e2e:performance -- http://localhost:3103`
    - Screenshot sheet: before (`main`) vs after, phone + desktop, light + dark (`SCHEME`/`VIEWPORT`/`SHOTS` env on `npm run e2e`). List copy changes old vs new and screens that couldn't be captured. Not for chapter content (new concepts, slide reworks, item fixes): the owner reviews those live (2026-10-18); app and UI changes still need it.
      **Save it in the project:** `screenshots/<date>-<topic>/before-after.png`, raw shots in subfolders beside it (point `SHOTS` there). Never only in a temp folder. `screenshots/` is git-ignored.
    - Leave no test data behind (check `auth.users` and `attempts`).

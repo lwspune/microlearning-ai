@@ -2141,3 +2141,34 @@ lesson page's `?course=`. No course: both versions, labelled, and the renderer l
 The PYQ Vault bundle ships the labelled form (one chapter serves exams of both books) and names each course's book.
 Not covered: figure labels (they keep a hand-written label), question stems and options (the validator refuses
 markers there: one answer for every course).
+
+## UP Board Class 12 (approved 2026-12-30, branch `up-board`)
+
+Uttar Pradesh's Class 12 board (UPMSP), picked after NEET by PYQ Vault's user numbers. Its papers follow the rationalised
+NCERT books, so the course is CBSE's Std XII list plus what UP asks beyond it.
+
+**Source:** PYQ Vault's `up-board-12` questions, 2023–26 (about 3,985; 2,980 from 2024 on), read-only. There is no official key.
+
+**Phase 1 (built 2026-12-30): the course.** `upBoard()` in `courses.ts`: CBSE's 50 Std XII chapters (397 concepts) plus 19
+that the pool already had, 416 in all:
+- The 8 the plan named: tangents and normals (2), radioactivity (3), Brewster's law, responses and adaptations (2).
+- 11 more from reading the 2024–26 questions: properties of determinants, Cayley–Hamilton, ordered pairs and counting
+  relations (2), forming a differential equation and reducing one to separable (2), probability of an event and the addition
+  theorem (2), the metre bridge, eddy currents, and concentration units, which open Solutions (about 25 questions).
+- Every chapter links to its UP questions on PYQ Vault (`practiceLink`, now one name per subject: PYQ Vault calls maths
+  `mathematics` for this exam). All 50 links opened on 2026-12-30. The course joins the PYQ Vault export (4 bundles).
+- Out: what only the 2023 papers asked (solid state, surface chemistry, p-block, transistors, logic gates, potentiometer,
+  planes, triple products), the old syllabus.
+
+**Phase 2 (read 2026-12-30, waiting for the owner's pick): what no lesson teaches.** Question counts are 2023–26:
+- New concepts: mutation and chromosomal aberrations (10); the iodoform test (about 10); named organic reactions (Kolbe
+  electrolysis, benzoin, Perkin, Tischenko, Schmidt, Hunsdiecker, Frankland: 9); making methanol and ethanol, with the Lucas
+  test (7); artificial hybridisation and false fruits (10); capacitance of a sphere (5).
+- In the pool but not in the course, 1–5 questions each: water pollution, ozone, succession, tissue culture, bee keeping,
+  plant breeding.
+- A line or two in a lesson: bioinformatics and DNA polymorphism (5), water and desert plants (4), the velocity selector (2),
+  hormones in chemistry (2), amniocentesis (2), effective atomic number (1).
+
+**Phase 3 (later): Hindi.** PYQ Vault shows this exam in Hindi first; only our Std XI maths has Hindi lessons.
+
+Sheets: `screenshots/2026-12-30-up-board/`.
