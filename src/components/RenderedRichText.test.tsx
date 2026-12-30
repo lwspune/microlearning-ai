@@ -6,9 +6,17 @@ import { RenderedInlineNodes, RenderedRichText } from "./RenderedRichText";
 describe("RenderedInlineNodes", () => {
   it("keeps math and the punctuation touching it on one line", () => {
     const out = renderToStaticMarkup(<RenderedInlineNodes nodes={renderInlineText("so ($d = 6$). Next")} />);
-    const glued = out.match(/<span class="whitespace-nowrap">\(<span><span><span class="katex">[\s\S]*?<\/span>\)\.<\/span>/);
+    const glued = out.match(/<span class="[^"]*\bwhitespace-nowrap\b[^"]*">\(<span><span><span class="katex">[\s\S]*?<\/span>\)\.<\/span>/);
     expect(glued).not.toBeNull();
     expect(out).toContain(" Next");
+  });
+
+  // A box no wider than its line: a short formula still moves down whole, one wider than the line breaks inside (27 ran
+  // off a 390 px phone, 2026-12-30). Checked in a browser with scripts/overflow-probe.mjs.
+  it("lets a formula wider than its line wrap, its punctuation still attached", () => {
+    const out = renderToStaticMarkup(<RenderedInlineNodes nodes={renderInlineText("so $d = 6$.")} />);
+    const wrapper = out.match(/<span class="([^"]*)"><span><span><span class="katex">/)?.[1].split(" ");
+    expect(wrapper).toEqual(expect.arrayContaining(["inline-block", "max-w-full", "whitespace-nowrap", "[&amp;_.katex-html]:whitespace-normal"]));
   });
 
   it("escapes glued punctuation as text", () => {
