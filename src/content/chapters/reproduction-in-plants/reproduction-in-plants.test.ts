@@ -13,10 +13,10 @@ describe("Std XII Reproduction in Lower and Higher Plants chapter", () => {
     expect([reproductionInPlants.subject, reproductionInPlants.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 12 concepts, 11 edges", () => {
+  it("keeps the graph: 13 concepts, 12 edges", () => {
     const edges = reproductionInPlants.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(reproductionInPlants.graph).toHaveLength(12);
-    expect(edges).toBe(11);
+    expect(reproductionInPlants.graph).toHaveLength(13);
+    expect(edges).toBe(12);
   });
 
   it("keeps edges transitively reduced", () => {

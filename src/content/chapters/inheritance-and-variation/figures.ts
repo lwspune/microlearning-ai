@@ -1,3 +1,4 @@
+import * as D from "../../../figures/draw.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../figures/book.ts";
 import type { Figure, FigureElement, Pt } from "../../types.ts";
 
@@ -779,3 +780,50 @@ export const downKaryotype = bookFigure({
   alt: "The textbook's karyotype of Down's syndrome: chromosome pairs 1 to 22 in order, with three copies of chromosome 21 ringed and labelled trisomy, and the sex chromosomes XX or XY in a box",
   marks: [mark([3.39, 2.61], 1.6, 0.48, 2), mark([5.6, 0.38], 0.6, 0.48, 2)],
 });
+
+// ---- C12 Mutation and chromosomal aberrations --------------------------------------------------------------
+
+/** Genes along a chromosome, one small box each, from `x`; `tones` colours single genes by place. */
+const genes = (x: number, y: number, letters: string, o: { step?: number; tones?: Record<number, Tone> } = {}): FigureElement[] =>
+  [...letters].map((g, i) => D.box([x + i * 0.72, y], 0.66, 0.66, g, { step: o.step, tone: o.tones?.[i] }));
+/** `n` copies of a chromosome of height `h`, side by side, centred on `x`. */
+const copies = (x: number, y: number, n: number, h: number, tone: Tone, step: number): FigureElement[] =>
+  Array.from({ length: n }, (_, i) => D.box([x + (i - (n - 1) / 2) * 0.32, y], 0.2, h, undefined, { step, tone }));
+
+export const mutationLevels = D.fig("A mutation is a change in DNA. A gene mutation changes one or a few base pairs; a chromosomal aberration changes a chromosome's structure or number. Mutagens such as UV rays, X-rays and chemicals cause mutations. A change in a germ cell can pass to the child", 6.4,
+  D.tag([5, 5.8], "mutation: DNA changes", { step: 1 }),
+  D.arrow([3.9, 5.35], [2.6, 4.75], { step: 2 }), D.tag([2.3, 4.3], "gene mutation", { step: 2, tone: "accent" }), D.text([2.3, 3.6], "a few base pairs", { step: 2, tone: "muted" }),
+  D.arrow([6.1, 5.35], [7.2, 4.75], { step: 3 }), D.tag([7.2, 4.3], "chromosomal aberration", { step: 3, tone: "good" }), D.text([7.2, 3.6], "structure or number", { step: 3, tone: "muted" }),
+  D.text([5, 2.4], "mutagens: UV rays, X-rays, chemicals", { step: 4, tone: "bad" }),
+  D.flow(1.2, ["germ cell changed", "child has it too"], { step: 5 }));
+
+export const geneMutations = D.fig("Normal codon GAG gives glutamic acid; with one base replaced, GUG gives valine: sickle-cell anaemia. Below, AUG GCU ACU GAA loses its first C and is read AUG GUA CUG AA: every codon after the loss is different", 7.6,
+  D.text([5, 7.1], "one base replaced", { step: 1, tone: "muted" }),
+  D.box([2.2, 6.2], 1.6, 0.8, "GAG", { step: 1 }), D.text([5.6, 6.2], "glutamic acid: normal", { step: 1 }),
+  D.box([2.2, 5.1], 1.6, 0.8, "GUG", { step: 2, tone: "bad" }), D.text([5.6, 5.1], "valine: sickle cells", { step: 2, tone: "bad" }),
+  D.text([5, 3.8], "one base lost", { step: 3, tone: "muted" }),
+  ["AUG", "GCU", "ACU", "GAA"].map((w, i) => D.box([2 + i * 2, 2.9], 1.6, 0.8, w, { step: 3, tone: i ? undefined : "good" })),
+  ["AUG", "GUA", "CUG", "AA"].map((w, i) => D.box([2 + i * 2, 1.7], 1.6, 0.8, w, { step: 4, tone: i ? "bad" : "good" })),
+  D.text([5, 0.7], "every later codon changes", { step: 4, tone: "bad" }));
+
+export const structureChanges = D.fig("A chromosome with genes A B C D E F. Deletion: C is lost. Duplication: B C appears twice. Inversion: B C D is turned round. Translocation: a piece X Y from another pair joins it", 7,
+  D.text([1.6, 6.4], "normal", { tone: "muted" }), genes(3.6, 6.4, "ABCDEF"),
+  D.text([1.6, 5.2], "deletion", { step: 1 }), genes(3.6, 5.2, "ABDEF", { step: 1 }), D.text([8.3, 5.2], "C lost", { step: 1, tone: "bad" }),
+  D.text([1.6, 4], "duplication", { step: 2 }), genes(3.6, 4, "ABCBCDEF", { step: 2, tones: { 3: "good", 4: "good" } }),
+  D.text([1.6, 2.8], "inversion", { step: 3 }), genes(3.6, 2.8, "ADCBEF", { step: 3, tones: { 1: "good", 2: "good", 3: "good" } }),
+  D.text([1.6, 1.6], "translocation", { step: 4 }), genes(3.6, 1.6, "ABCDXY", { step: 4, tones: { 4: "bad", 5: "bad" } }), D.text([5.5, 0.7], "X Y came from another pair", { step: 4, tone: "bad" }));
+
+export const numberChanges = D.fig("A cell with two pairs of chromosomes, 2n. Trisomy has one chromosome extra, 2n + 1; monosomy has one missing, 2n − 1. Triploid cells have three whole sets, 3n; tetraploid cells four, 4n", 6.6,
+  D.text([1.4, 6.1], "2n", { step: 1 }), copies(1, 4.9, 2, 1.5, "accent", 1), copies(1.9, 4.9, 2, 0.9, "good", 1), D.text([1.4, 3.7], "normal", { step: 1, tone: "muted" }),
+  D.text([5, 6.1], "2n + 1", { step: 2 }), copies(4.4, 4.9, 3, 1.5, "bad", 2), copies(5.6, 4.9, 2, 0.9, "good", 2), D.text([5, 3.7], "trisomy", { step: 2, tone: "muted" }),
+  D.text([8.4, 6.1], "2n − 1", { step: 2 }), copies(8, 4.9, 1, 1.5, "bad", 2), copies(8.8, 4.9, 2, 0.9, "good", 2), D.text([8.4, 3.7], "monosomy", { step: 2, tone: "muted" }),
+  D.text([3, 2.8], "3n", { step: 3 }), copies(2.4, 1.7, 3, 1.5, "accent", 3), copies(3.6, 1.7, 3, 0.9, "good", 3), D.text([3, 0.5], "triploid", { step: 3, tone: "muted" }),
+  D.text([7, 2.8], "4n", { step: 3 }), copies(6.2, 1.7, 4, 1.5, "accent", 3), copies(7.7, 1.7, 4, 0.9, "good", 3), D.text([7, 0.5], "tetraploid", { step: 3, tone: "muted" }));
+
+export const syndromes = D.fig("Down's syndrome: 47 chromosomes, an extra 21. Klinefelter's: 47, sex chromosomes XXY. Turner's: 45, a single X", 4.4,
+  D.table(["", "total", "what differs"], [["Down's", "47", "extra 21"], ["Klinefelter's", "47", "XXY"], ["Turner's", "45", "one X only"]], { top: 3.9, widths: [3.2, 1.8, 3.6], steps: true, tones: [undefined, "accent", "bad"] }));
+
+export const inversionWorked = D.fig("Genes A B C D E F G; after the mutation A B E D C F G, with C D E turned round", 4.4,
+  D.text([1.5, 3.7], "before", { tone: "muted" }), genes(3.4, 3.7, "ABCDEFG", { tones: { 2: "good", 3: "good", 4: "good" } }),
+  D.text([1.5, 2.4], "after", { tone: "muted" }), genes(3.4, 2.4, "ABEDCFG", { tones: { 2: "bad", 3: "bad", 4: "bad" } }),
+  D.text([5.5, 1.1], "same genes, C D E turned round", { step: 3, tone: "bad" }));

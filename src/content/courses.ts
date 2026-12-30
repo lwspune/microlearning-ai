@@ -113,6 +113,7 @@ const cnMaharashtra: Coverage = {
 // Cayley–Hamilton, two circles and angle between curves, NDA's phase 2c concepts (owner, 2026-10-19), and the
 // physics other courses ask (2026-11-26: PLAN.md "Physics for CBSE, MHT-CET, JEE Main, NEET and NDA", phase 2), and the
 // chemistry they ask (2026-11-27: PLAN.md "Chemistry for CBSE, MHT-CET, JEE Main, NEET and NDA", phase 2).
+// The concepts written for UP Board (2026-12-30) are kept out the same way, of JEE Main's Electrostatics too.
 // Keeps MH Board's and MHT-CET's maps as they were.
 const book = (chapter: string, last: number): CourseChapter => ({ chapter, coverage: { ids: range(1, last), status: "approved" } });
 
@@ -212,7 +213,7 @@ function ncertPhysics(exam: NcertExam): CourseChapter[] {
       ],
     }),
     ...(exam === "jee"
-      ? [xii("electrostatics", "Electrostatics", { chapter: "electrostatics", more: [{ chapter: "electrostatics-12" }] })]
+      ? [xii("electrostatics", "Electrostatics", { chapter: "electrostatics", more: [book("electrostatics-12", 14)] })]
       : [
           xii("electric-charges-and-fields", "Electric Charges and Fields", { ...phy("electrostatics", range(1, 6)), more: [phy("electrostatics-12", range(1, 4))] }),
           xii("electrostatic-potential-and-capacitance", "Electrostatic Potential and Capacitance", phy("electrostatics-12", range(5, 14))),
@@ -339,8 +340,8 @@ function ncertChemistry(exam: NcertExam): CourseChapter[] {
     // Metal carbonyls are NEET's and JEE's; the rationalised book dropped them.
     xii("coordination-compounds", "Coordination Compounds", exam === "cbse" ? chm("coordination-compounds", range(1, 10)) : { chapter: "coordination-compounds" }),
     xii("haloalkanes-and-haloarenes", "Haloalkanes and Haloarenes", { chapter: "halogen-derivatives" }),
-    xii("alcohols-phenols-and-ethers", "Alcohols, Phenols and Ethers", { chapter: "alcohols-phenols-ethers" }),
-    xii("aldehydes-ketones-and-carboxylic-acids", "Aldehydes, Ketones and Carboxylic Acids", { chapter: "aldehydes-ketones-acids" }),
+    xii("alcohols-phenols-and-ethers", "Alcohols, Phenols and Ethers", chm("alcohols-phenols-ethers", range(1, 8))),
+    xii("aldehydes-ketones-and-carboxylic-acids", "Aldehydes, Ketones and Carboxylic Acids", chm("aldehydes-ketones-acids", range(1, 10))),
     xii("amines", "Amines", { chapter: "amines" }),
     xii("biomolecules", "Biomolecules", { chapter: "biomolecules" }),
   ];
@@ -485,6 +486,12 @@ function upBoard(): CourseChapter[] {
     // Molarity, molality and mole fraction: about 25 questions in three years, and the chapter rests on them.
     solutions: { ...chm("analytical-chemistry", ["C08"]), more: [{ chapter: "solutions" }] },
     "organisms-and-populations": bio("organisms-populations", range(1, 6)),
+    // The last concept of each list, and aldehydes' last two, were written for UP's papers (owner, 2026-12-30).
+    "electrostatic-potential-and-capacitance": phy("electrostatics-12", range(5, 15)),
+    "alcohols-phenols-and-ethers": chm("alcohols-phenols-ethers", range(1, 9)),
+    "aldehydes-ketones-and-carboxylic-acids": chm("aldehydes-ketones-acids", range(1, 12)),
+    "sexual-reproduction-in-flowering-plants": bio("reproduction-in-plants", range(2, 13)),
+    "principles-of-inheritance-and-variation": bio("inheritance-and-variation", [...range(1, 6), ...range(8, 12)]),
   };
   /** Chapters PYQ Vault names differently; the rest share our slug. */
   const vault: Record<string, string> = {
@@ -604,7 +611,7 @@ export const courses: Course[] = [
       { chapter: "oscillations" },
       { chapter: "superposition-of-waves" },
       { chapter: "wave-optics" },
-      { chapter: "electrostatics-12" },
+      book("electrostatics-12", 14),
       { chapter: "current-electricity" },
       { chapter: "magnetic-fields-current" },
       { chapter: "magnetic-materials" },
@@ -641,8 +648,8 @@ export const courses: Course[] = [
       book("transition-elements", 9),
       book("coordination-compounds", 10),
       { chapter: "halogen-derivatives" },
-      { chapter: "alcohols-phenols-ethers" },
-      { chapter: "aldehydes-ketones-acids" },
+      book("alcohols-phenols-ethers", 8),
+      book("aldehydes-ketones-acids", 10),
       { chapter: "amines" },
       book("biomolecules", 7),
       { chapter: "polymers" },
@@ -665,9 +672,9 @@ export const courses: Course[] = [
       { chapter: "excretion-osmoregulation" },
       { chapter: "skeleton-movement" },
       // Std XII Biology, Balbharati book order (PLAN.md "Std XI and XII Biology").
-      { chapter: "reproduction-in-plants" },
+      book("reproduction-in-plants", 12),
       { chapter: "reproduction-in-animals" },
-      { chapter: "inheritance-and-variation" },
+      book("inheritance-and-variation", 11),
       { chapter: "molecular-basis-of-inheritance" },
       { chapter: "origin-and-evolution-of-life" },
       { chapter: "plant-water-relation" },
@@ -826,7 +833,7 @@ export const courses: Course[] = [
       { chapter: "oscillations" },
       { chapter: "superposition-of-waves" },
       { chapter: "wave-optics" },
-      { ...book("electrostatics", 6), standard: 12, more: [{ chapter: "electrostatics-12" }] },
+      { ...book("electrostatics", 6), standard: 12, more: [book("electrostatics-12", 14)] },
       { ...book("electric-current", 6), slug: "current-electricity", title: "Current Electricity", standard: 12, more: [{ chapter: "current-electricity" }] },
       { chapter: "magnetic-fields-current", title: "Magnetic Fields Due to Electric Current" },
       { chapter: "magnetism", slug: "magnetic-materials", title: "Magnetic Materials", standard: 12, more: [{ chapter: "magnetic-materials" }] },
@@ -863,8 +870,8 @@ export const courses: Course[] = [
       book("transition-elements", 9),
       book("coordination-compounds", 10),
       { chapter: "halogen-derivatives" },
-      { chapter: "alcohols-phenols-ethers" },
-      { chapter: "aldehydes-ketones-acids" },
+      book("alcohols-phenols-ethers", 8),
+      book("aldehydes-ketones-acids", 10),
       { chapter: "amines" },
       book("biomolecules", 7),
       { chapter: "polymers" },
@@ -877,9 +884,9 @@ export const courses: Course[] = [
       { chapter: "respiration-energy-transfer" },
       book("human-nutrition", 6),
       { chapter: "excretion-osmoregulation" },
-      { chapter: "reproduction-in-plants" },
+      book("reproduction-in-plants", 12),
       { chapter: "reproduction-in-animals" },
-      { chapter: "inheritance-and-variation" },
+      book("inheritance-and-variation", 11),
       { chapter: "molecular-basis-of-inheritance" },
       { chapter: "origin-and-evolution-of-life" },
       { chapter: "plant-water-relation" },
