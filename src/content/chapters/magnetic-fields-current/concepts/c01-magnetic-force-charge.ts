@@ -1,4 +1,5 @@
 import type { Concept } from "../../../types.ts";
+import { velocitySelector } from "../figures.ts";
 
 const t = String.raw;
 
@@ -86,6 +87,17 @@ export const c01: Concept = {
           t`$qE$ does not depend on the velocity; $qvB\sin\theta$ does.`,
           t`$q\vec{E}$ acts along $\vec{E}$ and can do work; $q\vec{v} \times \vec{B}$ is at right angles to $\vec{v}$ and does none.`,
           t`Together they make the **Lorentz force** $\vec{F} = q\left(\vec{E} + \vec{v} \times \vec{B}\right)$.`,
+        ],
+      },
+      {
+        title: "The velocity selector",
+        figure: velocitySelector,
+        points: [
+          t`$\vec{E}$ and $\vec{B}$ are set at right angles to each other and to the velocity.`,
+          t`The electric force $qE$ and the magnetic force $qvB$ then act in opposite directions.`,
+          t`They balance when $qE = qvB$, so $v = \dfrac{E}{B}$: that charge goes straight.`,
+          t`Faster and slower charges bend to opposite sides and are stopped.`,
+          t`The speed picked does not depend on $q$ or $m$.`,
         ],
       },
     ],

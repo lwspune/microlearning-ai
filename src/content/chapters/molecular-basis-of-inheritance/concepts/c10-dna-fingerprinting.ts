@@ -19,6 +19,16 @@ export const c10: Concept = {
     figure: F.vntr,
     formal: [
       {
+        title: "DNA polymorphism",
+        figure: F.dnaPolymorphism,
+        points: [
+          t`**DNA polymorphism**: an inherited difference in DNA found in more than 1% of a population.`,
+          t`It arises by mutation, mostly in DNA that does not code for proteins.`,
+          t`It may be one base (an SNP) or the number of repeats (a VNTR).`,
+          t`Being inherited, it is the basis of fingerprinting and of mapping genes.`,
+        ],
+      },
+      {
         title: "Steps",
         figure: F.fingerprintSteps,
         points: [
