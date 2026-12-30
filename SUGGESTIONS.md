@@ -538,14 +538,11 @@ stage follows the newest worked step, opens every new slide at its top, and keep
 wide screens (`followScroll.ts`); the lone stars show (`LONE_STAR_KNOWN` is gone); and all 255 figures that opened empty,
 in 53 chapters, draw something at step 1 (`EMPTY_OPEN_KNOWN` is gone, so `validate.ts` checks every chapter).
 
-**27 more formulas a little too wide for a phone (found 2026-12-30, needs the owner's OK).** 2 to 34 px over at 390 px,
-out of 11,117 measured. Cause: a formula with punctuation touching it is set not to wrap (`RenderedRichText.tsx`,
-`whitespace-nowrap`), so a long one ending a sentence can't break. Worst first: Probability C11 (formal 2 point 5, formal 6
-point 2), Sets (Std IX) C07, Trigonometric Functions C07, Rotational Dynamics C09, Functions C02, Trigonometry (Std IX) C04,
-Oscillations C05 and C12, Chemical Equilibrium C04, Sequences and Series C17, Magnetic Fields due to Current C11 and C06,
-Statistics (Std IX) C05, Conic Sections C14, Constructions (Std X) C02, Matrices C09, Straight Line C12, Trigonometric
-Functions (Std XII) C11, Triangles (Std IX) C05, Thermodynamics C08 and C11, Probability C09, Coordinate Geometry (Std X) C01,
-Basic Concepts (chemistry) C06. Fix once in the renderer: keep only the formula's last piece with its full stop.
+**27 more formulas a little too wide for a phone (found 2026-12-30, fixed 2026-12-30).** 2 to 34 px over at 390 px, out of
+11,117 measured: a formula with punctuation touching it was set not to wrap. Now its wrapper is a box no wider than the
+line (`RenderedRichText.tsx`), so a short formula still moves down whole and a longer one breaks between its own pieces,
+full stop attached. Measured on the 24 lessons that had them and 45 others (5,393 formulas): none over, and nothing moved
+in the other 45. Sheet: `screenshots/2026-12-30-wide-formulas/`.
 
 ## Figure toolkit: `box` height in charts (logged 2026-12-24)
 `FigureView.tsx` draws a `box` with one scale for both sides (`[el.w * f.scale, el.h * f.scale]`). With `axes` set and
