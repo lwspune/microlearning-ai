@@ -29,6 +29,21 @@ describe("Tabs", () => {
     }
   });
 
+  // Std XII has six subjects, one of them "Computer Science": equal columns would overlap, so the pills wrap instead.
+  it("wraps five or more tabs, each as wide as its title, with the chosen one filled in", () => {
+    const render = (n: number) => {
+      const many = Array.from({ length: n }, (_, i) => ({ id: String(i), title: `Subject ${i}` }));
+      return renderToStaticMarkup(<Tabs label="Your subject" tabs={many} initial="1" panels={{}} />);
+    };
+    const six = render(6);
+    expect(six).toMatch(/role="tablist"[^>]*class="[^"]*flex-wrap/);
+    expect(six).not.toContain("grid-template-columns");
+    const filled = [...six.matchAll(/<button[^>]*class="([^"]+)"[^>]*>([^<]*)/g)].filter(([, cls]) => cls.split(" ").includes("bg-accent")).map((m) => m[2]);
+    expect(filled).toEqual(["Subject 1"]);
+    expect(render(4)).toContain("grid-template-columns");
+    expect(render(4)).not.toContain("flex-wrap");
+  });
+
   it("opens on the initial tab: the only one selected and in the tab order", () => {
     const buttons = [...html().matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map(([b, title]) => ({
       title,

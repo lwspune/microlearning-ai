@@ -28,6 +28,8 @@ export function Tabs({
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
   const index = Math.max(0, tabs.findIndex((t) => t.id === active));
+  // Up to four tabs share equal columns under a sliding pill. More (Std XII's subjects) are as wide as their titles and wrap.
+  const wraps = tabs.length > 4;
 
   const select = (i: number, focus = false) => {
     const tab = tabs[i];
@@ -50,14 +52,14 @@ export function Tabs({
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="relative inline-grid rounded-full border border-border bg-card p-1 shadow-card"
-        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        className={`relative border border-border bg-card p-1 shadow-card ${wraps ? "flex w-fit max-w-full flex-wrap gap-1 rounded-3xl" : "inline-grid rounded-full"}`}
+        style={wraps ? undefined : { gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
       >
-        <span
+        {!wraps && <span
           aria-hidden="true"
           className="absolute inset-y-1 left-1 rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
           style={{ width: `calc((100% - 0.5rem) / ${tabs.length})`, transform: `translateX(${index * 100}%)` }}
-        />
+        />}
         {tabs.map((t, i) => (
           <button
             key={t.id}
@@ -71,9 +73,9 @@ export function Tabs({
             aria-controls={`${base}-panel-${t.id}`}
             tabIndex={t.id === active ? 0 : -1}
             onClick={() => select(i)}
-            // Equal columns are as wide as the longest title, so four or more tabs shrink on phones to fit 390 px.
-            className={`relative rounded-full ${tabs.length >= 4 ? "px-2 text-[13px]" : "px-5 text-sm"} py-2.5 font-semibold whitespace-nowrap transition-colors duration-300 sm:px-7 sm:text-base ${
-              t.id === active ? "text-background" : "text-muted hover:text-foreground"
+            // Equal columns are as wide as the longest title, so four tabs shrink on phones to fit 390 px.
+            className={`relative rounded-full ${wraps ? "px-3.5 text-sm" : tabs.length === 4 ? "px-2 text-[13px]" : "px-5 text-sm"} py-2.5 font-semibold whitespace-nowrap transition-colors duration-300 ${wraps ? "sm:px-5" : "sm:px-7"} sm:text-base ${
+              t.id === active ? `text-background ${wraps ? "bg-accent" : ""}` : "text-muted hover:text-foreground"
             }`}
           >
             {t.title}
