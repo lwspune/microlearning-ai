@@ -50,6 +50,10 @@ describe("pyqvaultBundle", () => {
       ["nda-geography", "nda", "geography", 12],
       ["nda-english", "nda", "english", 12],
       ["mh-hsc-12-computer-science", "mh-hsc-12", "computer-science", 12],
+      ["up-board-12-maths", "up-board-12", "maths", 12],
+      ["up-board-12-physics", "up-board-12", "physics", 12],
+      ["up-board-12-chemistry", "up-board-12", "chemistry", 12],
+      ["up-board-12-biology", "up-board-12", "biology", 12],
     ]);
   });
 
@@ -81,6 +85,10 @@ describe("pyqvaultBundle", () => {
     expect(size("nda-geography")).toBe(7);
     expect(size("nda-english")).toBe(8);
     expect(size("mh-hsc-12-computer-science")).toBe(9);
+    expect(size("up-board-12-maths")).toBe(13);
+    expect(size("up-board-12-physics")).toBe(14);
+    expect(size("up-board-12-chemistry")).toBe(10);
+    expect(size("up-board-12-biology")).toBe(13);
   });
 
   it("exports NDA across Std XI and XII: each chapter keeps its own standard, the course takes the highest", () => {

@@ -51,7 +51,7 @@ export type PyqVaultBundle = { courses: BundleCourse[]; chapters: SeedPayload[] 
  * every year. NEET biology joined once PYQ Vault's link step looked for a biology chapter in its Botany and Zoology
  * too (2026-12-23). NDA's General Ability subjects (polity, economics, history, geography, english) and Std XII
  * Computer Science joined once PYQ Vault's Learn took those subjects (owner, 2026-12-26; its migration 0386).
- * CDS, AFCAT and CAPF have no chapters.
+ * UP Board Class 12 joined on 2026-12-30. CDS, AFCAT and CAPF have no chapters.
  */
 export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "mh-board", exam: "mh-hsc-12", subject: "maths", standard: 12 },
@@ -92,6 +92,10 @@ export const PYQVAULT_TARGETS: BundleTarget[] = [
   { course: "nda", exam: "nda", subject: "geography" },
   { course: "nda", exam: "nda", subject: "english" },
   { course: "mh-board", exam: "mh-hsc-12", subject: "computer-science", standard: 12 },
+  { course: "up-board", exam: "up-board-12", subject: "maths", standard: 12 },
+  { course: "up-board", exam: "up-board-12", subject: "physics", standard: 12 },
+  { course: "up-board", exam: "up-board-12", subject: "chemistry", standard: 12 },
+  { course: "up-board", exam: "up-board-12", subject: "biology", standard: 12 },
 ];
 
 /** `verified` must only be true when the sympy verifier has passed for these chapters. */
