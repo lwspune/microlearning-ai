@@ -1023,10 +1023,7 @@ describe("the catalog", () => {
     const up = findCourse("up-board")!;
     const upOnly: Record<string, string[]> = {
       "electrostatic-potential-and-capacitance": ["electrostatics-12 C15"],
-      "alcohols-phenols-and-ethers": ["alcohols-phenols-ethers C09"],
-      "aldehydes-ketones-and-carboxylic-acids": ["aldehydes-ketones-acids C11", "aldehydes-ketones-acids C12"],
-      "sexual-reproduction-in-flowering-plants": ["reproduction-in-plants C13"],
-      "principles-of-inheritance-and-variation": ["inheritance-and-variation C12"],
+      "aldehydes-ketones-and-carboxylic-acids": ["aldehydes-ketones-acids C12"],
     };
     const resolved = up.chapters.map((e) => resolveEntry(e, chapters));
     const lists = (slug: string) => {
@@ -1076,12 +1073,21 @@ describe("the catalog", () => {
 
     // Written for UP Board (owner, 2026-12-30): a new concept in a shared pool chapter must not slip into the
     // courses that used to list that chapter whole.
-    it("alone lists the six concepts written for its papers", () => {
-      for (const id of Object.values(upOnly).flat()) {
-        const [slug, concept] = id.split(" ");
-        const pool = chapters.find((c) => c.slug === slug)!;
-        expect(courses.filter((c) => coveredIds(c, pool).has(concept)).map((c) => c.slug), id).toEqual(["up-board"]);
-      }
+    const listedBy = (id: string) => {
+      const [slug, concept] = id.split(" ");
+      const pool = chapters.find((c) => c.slug === slug)!;
+      return courses.filter((c) => coveredIds(c, pool).has(concept)).map((c) => c.slug).sort();
+    };
+    it("alone lists the named reactions and the capacitance of a sphere", () => {
+      for (const id of Object.values(upOnly).flat()) expect(listedBy(id), id).toEqual(["up-board"]);
+    });
+
+    // NCERT topics too (owner, 2026-12-30); JEE Main has no biology.
+    it("shares the other four with the courses that follow NCERT", () => {
+      for (const id of ["alcohols-phenols-ethers C09", "aldehydes-ketones-acids C11"])
+        expect(listedBy(id), id).toEqual(["cbse", "jee-main", "neet", "up-board"]);
+      for (const id of ["reproduction-in-plants C13", "inheritance-and-variation C12"])
+        expect(listedBy(id), id).toEqual(["cbse", "neet", "up-board"]);
     });
 
     it("opens Solutions with concentration units, which the rest of the chapter uses", () => {
@@ -1918,7 +1924,7 @@ describe("the catalog", () => {
         expect(parts(slug, "chemical-coordination-and-integration")).toEqual(["control-coordination C08,C09,C10,C11"]);
         expect(parts(slug, "plant-growth-and-development")).toEqual(["plant-growth-mineral-nutrition C01,C02,C03,C04,C05"]);
         expect(parts(slug, "locomotion-and-movement")).toEqual(["skeleton-movement C01,C02,C04,C05,C06"]);
-        expect(parts(slug, "sexual-reproduction-in-flowering-plants")).toEqual([`reproduction-in-plants ${["C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"].join(",")}`]);
+        expect(parts(slug, "sexual-reproduction-in-flowering-plants")).toEqual([`reproduction-in-plants ${["C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13"].join(",")}`]);
         expect(parts(slug, "human-reproduction")).toEqual(["reproduction-in-animals C02,C03,C04,C05,C06,C07,C08,C09,C10"]);
         expect(parts(slug, "reproductive-health")).toEqual(["reproduction-in-animals C11,C12"]);
         expect(parts(slug, "microbes-in-human-welfare")).toEqual(["enhancement-food-production C05,C06,C07,C08,C09"]);

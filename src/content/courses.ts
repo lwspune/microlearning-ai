@@ -113,7 +113,7 @@ const cnMaharashtra: Coverage = {
 // Cayley–Hamilton, two circles and angle between curves, NDA's phase 2c concepts (owner, 2026-10-19), and the
 // physics other courses ask (2026-11-26: PLAN.md "Physics for CBSE, MHT-CET, JEE Main, NEET and NDA", phase 2), and the
 // chemistry they ask (2026-11-27: PLAN.md "Chemistry for CBSE, MHT-CET, JEE Main, NEET and NDA", phase 2).
-// The concepts written for UP Board (2026-12-30) are kept out the same way, of JEE Main's Electrostatics too.
+// The concepts written for UP Board (2026-12-30) are kept out the same way; the NCERT courses take four of the six.
 // Keeps MH Board's and MHT-CET's maps as they were.
 const book = (chapter: string, last: number): CourseChapter => ({ chapter, coverage: { ids: range(1, last), status: "approved" } });
 
@@ -340,8 +340,8 @@ function ncertChemistry(exam: NcertExam): CourseChapter[] {
     // Metal carbonyls are NEET's and JEE's; the rationalised book dropped them.
     xii("coordination-compounds", "Coordination Compounds", exam === "cbse" ? chm("coordination-compounds", range(1, 10)) : { chapter: "coordination-compounds" }),
     xii("haloalkanes-and-haloarenes", "Haloalkanes and Haloarenes", { chapter: "halogen-derivatives" }),
-    xii("alcohols-phenols-and-ethers", "Alcohols, Phenols and Ethers", chm("alcohols-phenols-ethers", range(1, 8))),
-    xii("aldehydes-ketones-and-carboxylic-acids", "Aldehydes, Ketones and Carboxylic Acids", chm("aldehydes-ketones-acids", range(1, 10))),
+    xii("alcohols-phenols-and-ethers", "Alcohols, Phenols and Ethers", chm("alcohols-phenols-ethers", range(1, 9))),
+    xii("aldehydes-ketones-and-carboxylic-acids", "Aldehydes, Ketones and Carboxylic Acids", chm("aldehydes-ketones-acids", range(1, 11))),
     xii("amines", "Amines", { chapter: "amines" }),
     xii("biomolecules", "Biomolecules", { chapter: "biomolecules" }),
   ];
@@ -395,10 +395,10 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
     xi("chemical-coordination-and-integration", "Chemical Coordination and Integration", bio("control-coordination", range(8, 11))),
   ];
   const classXII = [
-    xii("sexual-reproduction-in-flowering-plants", "Sexual Reproduction in Flowering Plants", bio("reproduction-in-plants", range(2, 12))),
+    xii("sexual-reproduction-in-flowering-plants", "Sexual Reproduction in Flowering Plants", bio("reproduction-in-plants", range(2, 13))),
     xii("human-reproduction", "Human Reproduction", bio("reproduction-in-animals", range(2, 10))),
     xii("reproductive-health", "Reproductive Health", bio("reproduction-in-animals", range(11, 12))),
-    xii("principles-of-inheritance-and-variation", "Principles of Inheritance and Variation", bio("inheritance-and-variation", [...range(1, 6), ...range(8, 11)])),
+    xii("principles-of-inheritance-and-variation", "Principles of Inheritance and Variation", bio("inheritance-and-variation", [...range(1, 6), ...range(8, 12)])),
     xii("molecular-basis-of-inheritance", "Molecular Basis of Inheritance", { chapter: "molecular-basis-of-inheritance" }),
     xii("evolution", "Evolution", { chapter: "origin-and-evolution-of-life" }),
     // C09 and C10, more diseases and their vectors, are NDA's.
@@ -486,12 +486,9 @@ function upBoard(): CourseChapter[] {
     // Molarity, molality and mole fraction: about 25 questions in three years, and the chapter rests on them.
     solutions: { ...chm("analytical-chemistry", ["C08"]), more: [{ chapter: "solutions" }] },
     "organisms-and-populations": bio("organisms-populations", range(1, 6)),
-    // The last concept of each list, and aldehydes' last two, were written for UP's papers (owner, 2026-12-30).
+    // The last concept of each list was written for UP's papers (owner, 2026-12-30).
     "electrostatic-potential-and-capacitance": phy("electrostatics-12", range(5, 15)),
-    "alcohols-phenols-and-ethers": chm("alcohols-phenols-ethers", range(1, 9)),
     "aldehydes-ketones-and-carboxylic-acids": chm("aldehydes-ketones-acids", range(1, 12)),
-    "sexual-reproduction-in-flowering-plants": bio("reproduction-in-plants", range(2, 13)),
-    "principles-of-inheritance-and-variation": bio("inheritance-and-variation", [...range(1, 6), ...range(8, 12)]),
   };
   /** Chapters PYQ Vault names differently; the rest share our slug. */
   const vault: Record<string, string> = {
