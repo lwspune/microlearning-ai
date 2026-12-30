@@ -44,7 +44,7 @@ export const c05: Concept = {
     worked: {
       prompt: t`$1$ mole of a monatomic ideal gas is warmed by $20\ \mathrm{K}$ at constant pressure. Find the work it does, the rise in its internal energy and the heat supplied. (Take $R = 8.314\ \mathrm{J\,mol^{-1}K^{-1}}$.)`,
       steps: [
-        t`$W = nR\,\Delta T = 1 \times 8.314 \times 20 \approx 166.3\ \mathrm{J}$.`,
+        t`$W = nR\,\Delta T$ $= 1 \times 8.314 \times 20$ $\approx 166.3\ \mathrm{J}$.`,
         t`$\Delta U = nC_V\,\Delta T = \dfrac{3}{2} \times 8.314 \times 20 \approx 249.4\ \mathrm{J}$.`,
         t`$Q = \Delta U + W \approx 249.4 + 166.3 = 415.7\ \mathrm{J}$.`,
         t`Check: $Q = nC_P\,\Delta T = \dfrac{5}{2} \times 8.314 \times 20 \approx 415.7\ \mathrm{J}$.`,
