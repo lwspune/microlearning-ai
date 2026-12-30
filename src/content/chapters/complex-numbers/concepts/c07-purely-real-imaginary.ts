@@ -47,7 +47,7 @@ export const c07: Concept = {
           view: { x: [-1.5, 6], y: [-4, 4] },
           elements: [
             { kind: "segment", from: [2, 3], to: [2, -3], dashed: true, tone: "muted", step: 2 },
-            { kind: "point", at: [2, 3], label: "z = 2 + 3i", labelAt: "e", step: 2 },
+            { kind: "point", at: [2, 3], label: "z = 2 + 3i", labelAt: "e", step: 1 },
             { kind: "point", at: [2, -3], label: "z̄ = 2 − 3i", labelAt: "e", step: 2 },
             { kind: "point", at: [4, 0], label: "z = z̄ = 4", labelAt: "n", tone: "good", step: 3 },
           ],
@@ -67,8 +67,8 @@ export const c07: Concept = {
           alt: "The purely imaginary number z = 3i as an arrow up the imaginary axis, and its conjugate, the mirror image −3i, as an arrow down it: z̄ = −3i = −z.",
           view: { x: [-3, 4], y: [-4, 4] },
           elements: [
-            { kind: "vector", to: [0, 3], step: 2 },
-            { kind: "point", at: [0, 3], label: "z = 3i", labelAt: "e", step: 2 },
+            { kind: "vector", to: [0, 3], step: 1 },
+            { kind: "point", at: [0, 3], label: "z = 3i", labelAt: "e", step: 1 },
             { kind: "vector", to: [0, -3], tone: "good", step: 2 },
             { kind: "point", at: [0, -3], label: "z̄ = −3i = −z", labelAt: "e", tone: "good", step: 2 },
           ],

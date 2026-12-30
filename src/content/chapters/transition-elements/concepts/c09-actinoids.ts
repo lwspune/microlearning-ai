@@ -38,7 +38,7 @@ export const c09: Concept = {
           t`The early members reach the highest states: U up to $+6$, Np and Pu up to $+7$.`,
           t`High states appear in oxocations such as $\ce{UO2^2+}$ and $\ce{PuO2^2+}$.`,
           t`Nobelium, $[\mathrm{Rn}]\,5f^{14}\,7s^2$, loses its $7s$ pair to give $\ce{No^2+}$.`,
-          t`$\ce{No^2+}$ has a full $5f^{14}$ subshell, so nobelium is the only actinoid with a $+2$ state.`,
+          t`$\ce{No^2+}$ has a full $5f^{14}$ subshell, so nobelium is the only actinoid whose usual state is $+2$.`,
         ],
         figure: actStates,
       },

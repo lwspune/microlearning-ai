@@ -29,7 +29,7 @@ export const c06: Concept = {
       axes: "none",
       view: { x: [0, 10], y: [0, 5.5] },
       elements: [
-        ...tagged.map((w, i): FigureElement => ({ kind: "label", at: [0.2, rowY(i)], label: w, labelAt: "e", step: i === 0 ? 2 : 3 })),
+        ...tagged.map((w, i): FigureElement => ({ kind: "label", at: [0.2, rowY(i)], label: w, labelAt: "e", step: i === 0 ? 1 : 3 })),
         ...tagged.map((_, i): FigureElement => ({ kind: "vector", from: [2.7, rowY(i)], to: [5.9, wordY], tone: "muted", step: 4 })),
         { kind: "label", at: [6, wordY], label: "UBUNTU", labelAt: "e", tone: "good", step: 4 },
         { kind: "label", at: [6, 2], label: "counted 3! = 6 times", labelAt: "e", tone: "good", step: 5 },

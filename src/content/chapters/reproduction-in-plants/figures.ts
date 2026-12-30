@@ -366,9 +366,9 @@ export const twoFusions = fig(
   "Two fusions: male gamete 1 (n) plus egg (n), by syngamy, gives the zygote (2n); male gamete 2 (n) plus the secondary nucleus (2n), by triple fusion, gives the primary endosperm nucleus, PEN (3n)",
   4.8,
   [
-    box([2.5, 4.1], 4, "Male gamete 1 (n)", 2),
-    text([2.5, 3.2], "+", "n", 2),
-    box([2.5, 2.8], 4, "Egg (n)", 2),
+    box([2.5, 4.1], 4, "Male gamete 1 (n)", 1),
+    text([2.5, 3.2], "+", "n", 1),
+    box([2.5, 2.8], 4, "Egg (n)", 1),
     arrow([2.5, 2.47], [2.5, 1.53], 2),
     text([2.3, 2.0], "syngamy", "w", 2),
     box([2.5, 1.2], 3, "Zygote (2n)", 2, "good"),
@@ -406,8 +406,8 @@ export const endospermEmbryoIdea = fig(
   "The primary endosperm nucleus, PEN (3n), divides first into the endosperm; the zygote (2n) then grows into the embryo, which the endosperm feeds",
   3.6,
   [
-    text([2.9, 3.0], "primary endosperm nucleus", "n", 2),
-    box([2.9, 2.6], 3, "PEN (3n)", 2),
+    text([2.9, 3.0], "primary endosperm nucleus", "n", 1),
+    box([2.9, 2.6], 3, "PEN (3n)", 1),
     arrow([2.9, 2.27], [2.9, 0.93], 2),
     text([3.1, 1.6], "first", "e", 2),
     box([2.9, 0.6], 3, "Endosperm", 2, "good"),

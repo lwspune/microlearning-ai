@@ -33,7 +33,7 @@ export const c09: Concept = {
           axes: "xy",
           view: { x: [-4.5, 6.5], y: [-4, 4.8] },
           elements: [
-            { kind: "circle", centre: [2, 1], r: 3, step: 2 },
+            { kind: "circle", centre: [2, 1], r: 3, step: 1 },
             { kind: "point", at: [2, 1], step: 2, label: "C₁(2, 1)", labelAt: "e" },
             { kind: "segment", from: [2, 1], to: [2, 4], step: 2, label: "3", labelAt: "w" },
             { kind: "circle", centre: [-2, -2], r: 1, step: 3 },
@@ -224,7 +224,7 @@ export const c09: Concept = {
           axes: "xy",
           view: { x: [-5, 11], y: [-4, 11.5] },
           elements: [
-            { kind: "circle", centre: [0, 0], r: 2, step: 2 },
+            { kind: "circle", centre: [0, 0], r: 2, step: 1 },
             { kind: "point", at: [3, 4], step: 2, label: "(3, 4)", labelAt: "e" },
             { kind: "segment", from: [0, 0], to: [3, 4], dashed: true, tone: "muted", step: 3 },
             { kind: "circle", centre: [3, 4], r: 3, tone: "good", step: 4 },

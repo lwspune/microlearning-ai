@@ -123,8 +123,8 @@ const messageFigure: Figure = {
   axes: "none",
   view: { x: [-6.4, 6.4], y: [-1.2, 2] },
   elements: [
-    { kind: "box", at: [-4.3, 0.5], w: 3.8, h: 1.4, label: "Other object", step: 3 },
-    { kind: "box", at: [4.5, 0.5], w: 3.4, h: 1.4, label: "employee", tone: "good", step: 3 },
+    { kind: "box", at: [-4.3, 0.5], w: 3.8, h: 1.4, label: "Other object", step: 1 },
+    { kind: "box", at: [4.5, 0.5], w: 3.4, h: 1.4, label: "employee", tone: "good", step: 1 },
     { kind: "vector", from: [-2.4, 0.8], to: [2.8, 0.8], step: 4 },
     { kind: "label", at: [0.2, 0.8], label: "salary(name)", labelAt: "n", step: 4 },
     { kind: "vector", from: [2.8, 0.2], to: [-2.4, 0.2], tone: "good", step: 5 },

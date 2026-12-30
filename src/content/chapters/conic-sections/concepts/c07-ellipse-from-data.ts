@@ -130,10 +130,10 @@ export const c07: Concept = {
           axes: "xy",
           view: { x: [-19, 19], y: [-14.5, 14.5] },
           elements: [
-            { kind: "point", at: [13, 0], label: "A", labelAt: "ne", step: 2 },
-            { kind: "point", at: [-13, 0], label: "A′", labelAt: "nw", step: 2 },
-            { kind: "point", at: [5, 0], label: "S", labelAt: "ne", step: 2 },
-            { kind: "point", at: [-5, 0], label: "S′", labelAt: "nw", step: 2 },
+            { kind: "point", at: [13, 0], label: "A", labelAt: "ne", step: 1 },
+            { kind: "point", at: [-13, 0], label: "A′", labelAt: "nw", step: 1 },
+            { kind: "point", at: [5, 0], label: "S", labelAt: "ne", step: 1 },
+            { kind: "point", at: [-5, 0], label: "S′", labelAt: "nw", step: 1 },
             { kind: "point", at: [0, 12], label: "B(0, 12)", labelAt: "ne", step: 3 },
             { kind: "ellipse", centre: [0, 0], rx: 13, ry: 12, tone: "good", step: 4 },
             { kind: "label", at: [-18.5, -13.3], label: "x²/169 + y²/144 = 1", labelAt: "e", tone: "good", step: 4 },
@@ -413,7 +413,7 @@ export const c07: Concept = {
           axes: "xy",
           view: { x: [-13, 13], y: [-7.5, 7.5] },
           elements: [
-            { kind: "point", at: [-8, 3], label: "P(−8, 3)", labelAt: "nw", step: 2 },
+            { kind: "point", at: [-8, 3], label: "P(−8, 3)", labelAt: "nw", step: 1 },
             { kind: "point", at: [0, 5], label: "B(0, 5)", labelAt: "ne", step: 2 },
             { kind: "label", at: [3, 1.2], label: "a² = 100", labelAt: "e", tone: "accent", step: 2 },
             { kind: "ellipse", centre: [0, 0], rx: 10, ry: 5, tone: "good", step: 3 },

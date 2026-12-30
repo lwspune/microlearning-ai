@@ -62,9 +62,9 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-1, 7] },
           elements: [
-            { kind: "circle", centre: [0, 1], r: 1, step: 2 },
-            { kind: "circle", centre: [0, 2], r: 2, step: 2 },
-            { kind: "circle", centre: [0, 3], r: 3, step: 2 },
+            { kind: "circle", centre: [0, 1], r: 1, step: 1 },
+            { kind: "circle", centre: [0, 2], r: 2, step: 1 },
+            { kind: "circle", centre: [0, 3], r: 3, step: 1 },
             { kind: "point", at: [0, 3], label: "(0, k)", labelAt: "nw", step: 2 },
             { kind: "segment", from: [0, 3], to: [3, 3], dashed: true, tone: "muted", step: 2 },
             { kind: "label", at: [0.7, 2.75], label: "k", labelAt: "s", tone: "muted", step: 2 },

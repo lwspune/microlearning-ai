@@ -17,7 +17,7 @@ const groupsFigure: Figure = {
   chart: { x: 10, y: 100, xTitle: "Latitude (°N)" },
   view: { x: [0, 90], y: [0, 10] },
   elements: [
-    rect(0, 23.5, 8.2, 9.4, { label: "A Tropical", tone: "bad", step: 2 }),
+    rect(0, 23.5, 8.2, 9.4, { label: "A Tropical", tone: "bad", step: 1 }),
     rect(15, 60, 6.4, 7.6, { label: "B Dry", tone: "muted", step: 3 }),
     rect(30, 50, 4.6, 5.8, { label: "C", tone: "good", step: 4 }),
     { kind: "label", at: [51, 5.2], label: "Warm temperate", labelAt: "e", tone: "good", step: 4 },

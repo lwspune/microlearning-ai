@@ -56,7 +56,7 @@ export const c24: Concept = {
           elements: [
             { kind: "point", at: [-1, 2], label: "−1 + 2i", labelAt: "sw", step: 3 },
             { kind: "segment", from: [-1, 2], to: [-3, 2], label: "2", labelAt: "n", tone: "muted", step: 3 },
-            { kind: "circle", centre: [-1, 2], r: 2, step: 3 },
+            { kind: "circle", centre: [-1, 2], r: 2, step: 1 },
             { kind: "point", at: [1, -2], hollow: true, label: "not 1 − 2i", labelAt: "e", tone: "bad", step: 4 },
             { kind: "point", at: [-1, -2], hollow: true, label: "not −1 − 2i", labelAt: "w", tone: "bad", step: 5 },
           ],
@@ -78,7 +78,7 @@ export const c24: Concept = {
           elements: [
             { kind: "point", at: [1, 2], label: "1 + 2i", labelAt: "sw", step: 4 },
             { kind: "segment", from: [1, 2], to: [4, 2], label: "3", labelAt: "n", tone: "muted", step: 4 },
-            { kind: "circle", centre: [1, 2], r: 3, step: 4 },
+            { kind: "circle", centre: [1, 2], r: 3, step: 1 },
             { kind: "point", at: [2, 4], hollow: true, label: "not 2 + 4i", labelAt: "w", tone: "bad", step: 5 },
           ],
         },
@@ -122,7 +122,7 @@ export const c24: Concept = {
           elements: [
             { kind: "point", at: [-3, 0], hollow: true, label: "not −3", labelAt: "n", tone: "bad", step: 4 },
             { kind: "point", at: [3, 0], label: "3", labelAt: "nw", step: 5 },
-            { kind: "circle", centre: [3, 0], r: 2, step: 5 },
+            { kind: "circle", centre: [3, 0], r: 2, step: 1 },
             { kind: "segment", from: [3, 0], to: [3, 2], label: "2", labelAt: "e", tone: "muted", step: 6 },
           ],
         },
@@ -242,8 +242,8 @@ export const c24: Concept = {
           alt: "The circle with centre 1 − i and radius 2.",
           view: { x: [-2, 4.5], y: [-3.8, 1.8] },
           elements: [
-            { kind: "point", at: [1, -1], label: "1 − i", labelAt: "sw", step: 2 },
-            { kind: "segment", from: [1, -1], to: [3, -1], label: "2", labelAt: "n", tone: "muted", step: 2 },
+            { kind: "point", at: [1, -1], label: "1 − i", labelAt: "sw", step: 1 },
+            { kind: "segment", from: [1, -1], to: [3, -1], label: "2", labelAt: "n", tone: "muted", step: 1 },
             { kind: "circle", centre: [1, -1], r: 2, step: 3 },
           ],
         },
@@ -270,8 +270,8 @@ export const c24: Concept = {
           alt: "The circle with centre 2 − i and radius 3.",
           view: { x: [-1.8, 6], y: [-4.8, 2.6] },
           elements: [
-            { kind: "point", at: [2, -1], label: "2 − i", labelAt: "sw", step: 2 },
-            { kind: "segment", from: [2, -1], to: [5, -1], label: "3", labelAt: "n", tone: "muted", step: 2 },
+            { kind: "point", at: [2, -1], label: "2 − i", labelAt: "sw", step: 1 },
+            { kind: "segment", from: [2, -1], to: [5, -1], label: "3", labelAt: "n", tone: "muted", step: 1 },
             { kind: "circle", centre: [2, -1], r: 3, step: 3 },
           ],
         },
@@ -300,7 +300,7 @@ export const c24: Concept = {
           elements: [
             { kind: "point", at: [2, 0], label: "2", labelAt: "nw", step: 3 },
             { kind: "segment", from: [2, 0], to: [2, 2.236], label: "√5", labelAt: "e", tone: "muted", step: 3 },
-            { kind: "circle", centre: [2, 0], r: 2.236, step: 3 },
+            { kind: "circle", centre: [2, 0], r: 2.236, step: 1 },
           ],
         },
       },
@@ -326,8 +326,8 @@ export const c24: Concept = {
           alt: "The circle with centre −3 and radius 2.",
           view: { x: [-6, 1], y: [-2.8, 2.8] },
           elements: [
-            { kind: "point", at: [-3, 0], label: "−3", labelAt: "nw", step: 2 },
-            { kind: "segment", from: [-3, 0], to: [-3, 2], label: "2", labelAt: "e", tone: "muted", step: 2 },
+            { kind: "point", at: [-3, 0], label: "−3", labelAt: "nw", step: 1 },
+            { kind: "segment", from: [-3, 0], to: [-3, 2], label: "2", labelAt: "e", tone: "muted", step: 1 },
             { kind: "circle", centre: [-3, 0], r: 2, step: 3 },
           ],
         },
@@ -354,8 +354,8 @@ export const c24: Concept = {
           alt: "The circle with centre 2i and radius 3.",
           view: { x: [-4, 4.5], y: [-1.8, 5.8] },
           elements: [
-            { kind: "point", at: [0, 2], label: "2i", labelAt: "w", step: 2 },
-            { kind: "segment", from: [0, 2], to: [3, 2], label: "3", labelAt: "n", tone: "muted", step: 2 },
+            { kind: "point", at: [0, 2], label: "2i", labelAt: "w", step: 1 },
+            { kind: "segment", from: [0, 2], to: [3, 2], label: "3", labelAt: "n", tone: "muted", step: 1 },
             { kind: "circle", centre: [0, 2], r: 3, step: 3 },
           ],
         },

@@ -183,9 +183,9 @@ export const c08: Concept = {
       axes: "xy",
       view: { x: [-3, 4.5], y: [-3, 4] },
       elements: [
-        { kind: "curve", points: [[-3, -2], [-1, 0], [1, 2]], step: 2 },
-        { kind: "point", at: [1, 2], step: 2 },
-        { kind: "label", at: [-2, -1], label: "y = x + 1", labelAt: "se", step: 2 },
+        { kind: "curve", points: [[-3, -2], [-1, 0], [1, 2]], step: 1 },
+        { kind: "point", at: [1, 2], step: 1 },
+        { kind: "label", at: [-2, -1], label: "y = x + 1", labelAt: "se", step: 1 },
         { kind: "curve", points: [[1, -1], [2.75, 0.75], [4.5, 2.5]], step: 3 },
         { kind: "point", at: [1, -1], hollow: true, step: 3 },
         { kind: "label", at: [3.6, 1.6], label: "y = x − 2", labelAt: "se", step: 3 },

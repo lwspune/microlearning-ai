@@ -72,8 +72,8 @@ export const c10: Concept = {
           alt: "The axes cut the Argand plane into four quadrants: I top right with 2 + i, II top left with −2 + i, III bottom left with −2 − i, and IV bottom right with 2 − i.",
           view: { x: [-3.5, 3.5], y: [-2.5, 2.5] },
           elements: [
-            { kind: "label", at: [1.2, 1.9], label: "I", tone: "muted", step: 2 },
-            { kind: "point", at: [2, 1], label: "2 + i", labelAt: "s", step: 2 },
+            { kind: "label", at: [1.2, 1.9], label: "I", tone: "muted", step: 1 },
+            { kind: "point", at: [2, 1], label: "2 + i", labelAt: "s", step: 1 },
             { kind: "label", at: [-1.2, 1.9], label: "II", tone: "muted", step: 3 },
             { kind: "point", at: [-2, 1], label: "−2 + i", labelAt: "s", step: 3 },
             { kind: "label", at: [-1.2, -1.9], label: "III", tone: "muted", step: 4 },
@@ -97,7 +97,7 @@ export const c10: Concept = {
           alt: "5 − 7i: five units right along the real axis, then seven units down, at the point (5, −7) in quadrant IV, right of the imaginary axis.",
           view: { x: [-1.5, 7], y: [-8, 1.5] },
           elements: [
-            { kind: "segment", from: [0, 0], to: [5, 0], label: "5 right", labelAt: "n", step: 2 },
+            { kind: "segment", from: [0, 0], to: [5, 0], label: "5 right", labelAt: "n", step: 1 },
             { kind: "segment", from: [5, 0], to: [5, -7], label: "7 down", labelAt: "e", step: 3 },
             { kind: "point", at: [5, -7], label: "5 − 7i", labelAt: "w", step: 4 },
             { kind: "label", at: [2.5, -3.5], label: "IV", tone: "muted", step: 4 },
@@ -128,7 +128,7 @@ export const c10: Concept = {
       alt: "The Argand plane with the point 3 + 2i: three units right along the real axis, then two units up, with an arrow from the origin to the point.",
       view: { x: [-2, 5], y: [-1.5, 3.5] },
       elements: [
-        { kind: "segment", from: [0, 0], to: [3, 0], label: "3 right", labelAt: "n", step: 3 },
+        { kind: "segment", from: [0, 0], to: [3, 0], label: "3 right", labelAt: "n", step: 1 },
         { kind: "segment", from: [3, 0], to: [3, 2], label: "2 up", labelAt: "e", step: 4 },
         { kind: "point", at: [3, 2], label: "3 + 2i", step: 5 },
         { kind: "vector", to: [3, 2], tone: "muted", step: 6 },

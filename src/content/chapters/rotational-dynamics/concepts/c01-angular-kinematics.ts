@@ -109,8 +109,8 @@ export const c01: Concept = {
           chart: { x: 1, y: 1, xTitle: "t (s)", yTitle: "ω (rad/s)" },
           view: { x: [0, 6], y: [0, 5] },
           elements: [
-            { kind: "point", at: [0, 1], label: "ω₀", labelAt: "se", step: 2 },
-            { kind: "segment", from: [0, 1], to: [5, 4], label: "ω = ω₀ + αt", labelAt: "nw", step: 2 },
+            { kind: "point", at: [0, 1], label: "ω₀", labelAt: "se", step: 1 },
+            { kind: "segment", from: [0, 1], to: [5, 4], label: "ω = ω₀ + αt", labelAt: "nw", step: 1 },
             { kind: "region", tone: "muted", within: [{ kind: "halfPlane", through: [[0, 0], [5, 0]] }, { kind: "halfPlane", through: [[5, 0], [5, 4]] }, { kind: "halfPlane", through: [[5, 4], [0, 1]] }, { kind: "halfPlane", through: [[0, 1], [0, 0]] }], step: 5 },
             { kind: "label", at: [2.5, 1.2], label: "θ = area", step: 5 },
           ],

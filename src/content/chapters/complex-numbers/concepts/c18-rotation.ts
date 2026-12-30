@@ -33,7 +33,7 @@ export const c18: Concept = {
           alt: "An arrow z from the origin. Multiplying by e^(iα) keeps its length, so its tip stays on the same circle about the origin; the arrow turns anticlockwise through α to the image z′ = z e^(iα).",
           view: { x: [-1.2, 3.4], y: [-0.8, 3.2] },
           elements: [
-            { kind: "vector", to: [2.443, 0.889], label: "z", labelAt: "e", tone: "good", step: 2 },
+            { kind: "vector", to: [2.443, 0.889], label: "z", labelAt: "e", tone: "good", step: 1 },
             { kind: "arc", centre: [0, 0], r: 2.6, from: 20, to: 80, tone: "muted", step: 3 },
             { kind: "turn", r: 2.6, from: 20, to: 80, label: "z′ = z e^(iα)", labelAt: "ne", step: 4 },
             { kind: "label", at: [0.696, 0.696], label: "α", labelAt: "ne", step: 4 },
@@ -134,7 +134,7 @@ export const c18: Concept = {
       alt: "The arrow z = 3 + i from the origin, and the arrow i of length 1 at angle π/2. Multiplying z by i keeps its length and turns it a quarter-turn anticlockwise about the origin, to iz = −1 + 3i.",
       view: { x: [-2.5, 4.2], y: [-0.8, 3.8] },
       elements: [
-        { kind: "vector", to: [3, 1], label: "z = 3 + i", labelAt: "e", tone: "good", step: 2 },
+        { kind: "vector", to: [3, 1], label: "z = 3 + i", labelAt: "e", tone: "good", step: 1 },
         { kind: "vector", to: [0, 1], label: "i", labelAt: "e", tone: "muted", step: 3 },
         { kind: "turn", r: 3.162, from: 18.435, to: 108.435, label: "iz = −1 + 3i", labelAt: "nw", step: 4 },
         { kind: "label", at: [0.58, 1.16], label: "π/2", labelAt: "ne", step: 4 },

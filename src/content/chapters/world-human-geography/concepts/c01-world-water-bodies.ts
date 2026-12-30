@@ -90,8 +90,8 @@ const suezPlan: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0, 7] },
   elements: [
-    text([2.2, 3.9], "Africa", "n", 2, "muted"),
-    text([7.8, 5.0], "Sinai (Asia)", "n", 2, "muted"),
+    text([2.2, 3.9], "Africa", "n", 1, "muted"),
+    text([7.8, 5.0], "Sinai (Asia)", "n", 1, "muted"),
     box([5, 6.4], 6, "Mediterranean Sea", 3),
     { kind: "point", at: [5, 5.75], label: "Port Said", labelAt: "e", step: 3 },
     { kind: "segment", from: [5, 5.75], to: [5, 4.1], tone: "good", step: 3 },
@@ -132,7 +132,7 @@ const tradeStraits: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0, 5.6] },
   elements: [
-    ...pair(4.8, "Atlantic", "Gibraltar", "Mediterranean", 2),
+    ...pair(4.8, "Atlantic", "Gibraltar", "Mediterranean", 1),
     ...pair(3.5, "Red Sea", "Bab-el-Mandeb", "Gulf of Aden", 3),
     ...pair(2.2, "Persian Gulf", "Hormuz", "Gulf of Oman", 4),
     ...pair(0.9, "Andaman Sea", "Malacca", "South China Sea", 5),

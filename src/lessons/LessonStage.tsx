@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RenderedInlineNodes } from "@/components/RenderedRichText";
 import { card, compactButtonSize, primaryButtonShape, secondaryButtonShape } from "@/components/ui";
+import { followScroll } from "./followScroll";
 import { type Position, backward, forward, offersStart, startAt } from "./navigation";
 import type { RenderedSlide } from "./renderDeck";
 import { SlideBody } from "./SlideBody";
@@ -83,24 +84,31 @@ export function LessonStage({
     headingRef.current?.focus({ preventScroll: true });
   }, [pos.index]);
 
-  // A new point can land below the fold (on phones the figure sits under the points): scroll so the
-  // newest point shows, with the figure under it when both fit.
+  // A new point or worked step can land below the fold (on phones the figure sits under the text):
+  // scroll so it shows, with the figure under it when both fit. A slide entered afresh starts at its top.
   useEffect(() => {
     const scroller = scrollRef.current;
-    const point = scroller?.querySelector<HTMLElement>("ul[aria-live] > li:last-child");
-    if (!scroller || !point || pos.shown < 2) return;
-    const top = (el: HTMLElement) => el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-    const pointTop = top(point);
-    let bottom = pointTop + point.offsetHeight;
-    const figure = scroller.querySelector<HTMLElement>("[data-slide-figure]");
-    if (figure && top(figure) > pointTop) {
-      const figureBottom = top(figure) + figure.offsetHeight;
-      if (figureBottom - pointTop <= scroller.clientHeight - 32) bottom = figureBottom;
+    if (!scroller) return;
+    if (pos.shown < 2 && !(slide.kind === "worked" && slide.step > 1)) {
+      scroller.scrollTop = 0;
+      return;
     }
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    if (bottom + 16 > scroller.scrollTop + scroller.clientHeight) scroller.scrollTo({ top: bottom + 16 - scroller.clientHeight, behavior });
-    else if (pointTop - 16 < scroller.scrollTop) scroller.scrollTo({ top: pointTop - 16, behavior });
-  }, [pos.index, pos.shown]);
+    const newest = scroller.querySelector<HTMLElement>("ul[aria-live] > li:last-child, [data-slide-steps] > ol > li:last-child");
+    if (!newest) return;
+    const span = (el: HTMLElement) => {
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      return { top, bottom: top + el.offsetHeight };
+    };
+    const figure = scroller.querySelector<HTMLElement>("[data-slide-figure]");
+    const answer = scroller.querySelector<HTMLElement>("[data-slide-answer]");
+    const top = followScroll({
+      view: { scrollTop: scroller.scrollTop, height: scroller.clientHeight },
+      newest: { top: span(newest).top, bottom: span(answer ?? newest).bottom },
+      figure: figure ? span(figure) : undefined,
+    });
+    if (top === null) return;
+    scroller.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [pos.index, pos.shown, slide]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

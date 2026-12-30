@@ -41,7 +41,7 @@ export const c01: Concept = {
           axes: "xy",
           view: { x: [-5.5, 5.5], y: [-5.5, 5.5] },
           elements: [
-            { kind: "circle", centre: [0, 0], r: 4, tone: "good", step: 2 },
+            { kind: "circle", centre: [0, 0], r: 4, tone: "good", step: 1 },
             { kind: "segment", from: [0, 0], to: [-3.2, -2.4], dashed: true, label: "4", labelAt: "nw", step: 2 },
             { kind: "label", at: [1.2, 4.9], label: "x² + y² = 16", labelAt: "e", tone: "good", step: 3 },
             { kind: "point", at: [2.4, 3.2], label: "(2.4, 3.2)", labelAt: "e", tone: "good", step: 3 },
@@ -185,9 +185,9 @@ export const c01: Concept = {
       axes: "xy",
       view: { x: [-1, 10], y: [-1, 10] },
       elements: [
-        { kind: "segment", from: [3, 2], to: [7, 4], tone: "muted", step: 2 },
-        { kind: "point", at: [3, 2], label: "A(3, 2)", labelAt: "w", step: 2 },
-        { kind: "point", at: [7, 4], label: "B(7, 4)", labelAt: "e", step: 2 },
+        { kind: "segment", from: [3, 2], to: [7, 4], tone: "muted", step: 1 },
+        { kind: "point", at: [3, 2], label: "A(3, 2)", labelAt: "w", step: 1 },
+        { kind: "point", at: [7, 4], label: "B(7, 4)", labelAt: "e", step: 1 },
         { kind: "segment", from: [3, 7], to: [3, 2], dashed: true, label: "5", labelAt: "w", step: 3 },
         { kind: "segment", from: [3, 7], to: [7, 4], dashed: true, label: "5", labelAt: "ne", step: 3 },
         { kind: "point", at: [3, 7], label: "P(3, 7)", labelAt: "ne", step: 3 },

@@ -142,8 +142,8 @@ export const c07: Concept = {
           axes: "xy",
           view: view326,
           elements: [
-            ...line326(3),
-            { kind: "point", at: [2, 3], label: "A(2, 3)", labelAt: "ne", tone: "bad", step: 3 },
+            ...line326(1),
+            { kind: "point", at: [2, 3], label: "A(2, 3)", labelAt: "ne", tone: "bad", step: 1 },
             { kind: "point", at: [2, 0], label: "(2, 0)", labelAt: "ne", tone: "good", step: 5 },
           ],
         },

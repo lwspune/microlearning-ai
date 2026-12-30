@@ -132,7 +132,7 @@ export const c01: Concept = {
       axes: "xy",
       view: { x: [-1.2, 12], y: [-1.2, 6] },
       elements: [
-        { kind: "point", at: [10, 0], label: "(10, 0)", labelAt: "ne", step: 4 },
+        { kind: "point", at: [10, 0], label: "(10, 0)", labelAt: "ne", step: 1 },
         { kind: "point", at: [0, 4], label: "(0, 4)", labelAt: "ne", step: 5 },
         { kind: "line", through: [[0, 4], [-5, 6]], step: 6 },
         { kind: "label", at: [6.5, 2.8], label: "2x + 5y = 20", step: 6 },

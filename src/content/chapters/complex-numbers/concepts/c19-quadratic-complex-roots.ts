@@ -22,8 +22,8 @@ export const c19: Concept = {
       alt: "The roots of x² − 2x + 5 = 0 on the Argand plane: 1 + 2i above the real axis and 1 − 2i the same distance below it, joined by a dashed line that the real axis cuts in half. They are mirror images in the real axis.",
       view: { x: [-2, 4], y: [-3, 3] },
       elements: [
-        { kind: "point", at: [1, 2], label: "1 + 2i", labelAt: "e", step: 5 },
-        { kind: "point", at: [1, -2], label: "1 − 2i", labelAt: "e", step: 5 },
+        { kind: "point", at: [1, 2], label: "1 + 2i", labelAt: "e", step: 1 },
+        { kind: "point", at: [1, -2], label: "1 − 2i", labelAt: "e", step: 1 },
         { kind: "segment", from: [1, 2], to: [1, -2], dashed: true, tone: "good", step: 6 },
       ],
     },
@@ -53,7 +53,7 @@ export const c19: Concept = {
           alt: "The root 2 + i and its conjugate 2 − i, mirror images in the real axis, joined by a dashed line. The negative −2 − i, opposite 2 + i through the origin, and −2 + i, with only the real part flipped, are marked as wrong.",
           view: { x: [-4.5, 4.5], y: [-2.5, 2.5] },
           elements: [
-            { kind: "point", at: [2, 1], label: "2 + i", labelAt: "e", step: 3 },
+            { kind: "point", at: [2, 1], label: "2 + i", labelAt: "e", step: 1 },
             { kind: "segment", from: [2, 1], to: [2, -1], dashed: true, tone: "good", step: 3 },
             { kind: "point", at: [2, -1], label: "2 − i", labelAt: "e", tone: "good", step: 3 },
             { kind: "segment", from: [2, 1], to: [-2, -1], dashed: true, tone: "muted", step: 4 },

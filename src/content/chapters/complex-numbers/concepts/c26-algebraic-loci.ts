@@ -151,8 +151,8 @@ export const c26: Concept = {
       alt: "The points −3 and 0. The points z with |z + 3| = 2|z| (twice as far from −3 as from 0) form a circle, centre 1 and radius 2. For example 1 + 2i is 2√5 from −3 and √5 from 0.",
       view: { x: [-4, 4], y: [-2.6, 2.9] },
       elements: [
-        { kind: "point", at: [-3, 0], label: "−3", labelAt: "nw", step: 2 },
-        { kind: "point", at: [0, 0], label: "0", labelAt: "nw", step: 2 },
+        { kind: "point", at: [-3, 0], label: "−3", labelAt: "nw", step: 1 },
+        { kind: "point", at: [0, 0], label: "0", labelAt: "nw", step: 1 },
         { kind: "segment", from: [1, 2], to: [-3, 0], label: "2√5", labelAt: "nw", tone: "muted", step: 3 },
         { kind: "segment", from: [1, 2], to: [0, 0], label: "√5", labelAt: "e", tone: "muted", step: 3 },
         { kind: "point", at: [1, 2], label: "1 + 2i", labelAt: "ne", step: 3 },

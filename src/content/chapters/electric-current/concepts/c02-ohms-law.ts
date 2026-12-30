@@ -57,13 +57,13 @@ export const c02: Concept = {
           t`Its slope is $\dfrac{I}{V} = \dfrac{1}{R}$: a less steep line means a larger resistance.`,
         ],
         figure: {
-          alt: "Current I against potential difference V for two metal wires at constant temperature. Step 2: wire A's graph, a straight line through the origin. Step 3: wire B's line is less steep: the same V drives a smaller current, so B has the larger resistance.",
+          alt: "Current I against potential difference V for two metal wires at constant temperature. Step 1: wire A's graph, a straight line through the origin. Step 3: wire B's line is less steep: the same V drives a smaller current, so B has the larger resistance.",
           axes: "xy",
           chart: { x: 1, y: 0.5, xTitle: "V (volt)", yTitle: "I (A)" },
           view: { x: [0, 5], y: [0, 2.5] },
           elements: [
-            { kind: "curve", points: [[0, 0], [2.4, 2.2]], step: 2 },
-            { kind: "label", at: [2.4, 2.2], label: "A: smaller R", labelAt: "e", step: 2 },
+            { kind: "curve", points: [[0, 0], [2.4, 2.2]], step: 1 },
+            { kind: "label", at: [2.4, 2.2], label: "A: smaller R", labelAt: "e", step: 1 },
             { kind: "curve", points: [[0, 0], [4.6, 1.15]], tone: "bad", step: 3 },
             { kind: "label", at: [4.6, 1.15], label: "B: larger R", labelAt: "n", tone: "bad", step: 3 },
           ],
@@ -79,13 +79,13 @@ export const c02: Concept = {
           t`Their resistance at a voltage $V$ is $R = \dfrac{dV}{dI}$, found from the curve there.`,
         ],
         figure: {
-          alt: "Current I against potential difference V for two non-ohmic devices. Step 2: a filament lamp, a curve that bends towards the V axis as the filament heats. Step 3: a junction diode, almost no current until about 0.7 V, then a steep rise. Step 5: the resistance at a point is dV/dI, found from the slope of the tangent there.",
+          alt: "Current I against potential difference V for two non-ohmic devices. Step 1: a filament lamp, a curve that bends towards the V axis as the filament heats. Step 3: a junction diode, almost no current until about 0.7 V, then a steep rise. Step 5: the resistance at a point is dV/dI, found from the slope of the tangent there.",
           axes: "xy",
           chart: { x: 1, y: 0.5, xTitle: "V (volt)", yTitle: "I (A)" },
           view: { x: [0, 4.2], y: [0, 2.2] },
           elements: [
-            { kind: "curve", points: [[0, 0], [0.1, 0.1884], [0.2, 0.2855], [0.3, 0.3642], [0.4, 0.4328], [0.5, 0.4948], [0.6, 0.552], [0.7, 0.6055], [0.8, 0.656], [0.9, 0.7041], [1, 0.75], [1.1, 0.7941], [1.2, 0.8367], [1.3, 0.8779], [1.4, 0.9178], [1.5, 0.9566], [1.6, 0.9943], [1.7, 1.0312], [1.8, 1.0671], [1.9, 1.1023], [2, 1.1368], [2.1, 1.1706], [2.2, 1.2037], [2.3, 1.2362], [2.4, 1.2682], [2.5, 1.2996], [2.6, 1.3306], [2.7, 1.3611], [2.8, 1.3911], [2.9, 1.4207], [3, 1.4499], [3.1, 1.4787], [3.2, 1.5071], [3.3, 1.5352], [3.4, 1.563], [3.5, 1.5904], [3.6, 1.6175], [3.7, 1.6443], [3.8, 1.6708], [3.9, 1.6971], [4, 1.723]], tone: "bad", dashed: true, step: 2 },
-            { kind: "label", at: [3.2, 1.15], label: "lamp", labelAt: "se", tone: "bad", step: 2 },
+            { kind: "curve", points: [[0, 0], [0.1, 0.1884], [0.2, 0.2855], [0.3, 0.3642], [0.4, 0.4328], [0.5, 0.4948], [0.6, 0.552], [0.7, 0.6055], [0.8, 0.656], [0.9, 0.7041], [1, 0.75], [1.1, 0.7941], [1.2, 0.8367], [1.3, 0.8779], [1.4, 0.9178], [1.5, 0.9566], [1.6, 0.9943], [1.7, 1.0312], [1.8, 1.0671], [1.9, 1.1023], [2, 1.1368], [2.1, 1.1706], [2.2, 1.2037], [2.3, 1.2362], [2.4, 1.2682], [2.5, 1.2996], [2.6, 1.3306], [2.7, 1.3611], [2.8, 1.3911], [2.9, 1.4207], [3, 1.4499], [3.1, 1.4787], [3.2, 1.5071], [3.3, 1.5352], [3.4, 1.563], [3.5, 1.5904], [3.6, 1.6175], [3.7, 1.6443], [3.8, 1.6708], [3.9, 1.6971], [4, 1.723]], tone: "bad", dashed: true, step: 1 },
+            { kind: "label", at: [3.2, 1.15], label: "lamp", labelAt: "se", tone: "bad", step: 1 },
             { kind: "curve", points: [[0, 0], [0.0186, 0.0007], [0.0372, 0.0015], [0.0559, 0.0024], [0.0745, 0.0034], [0.0931, 0.0047], [0.1117, 0.0062], [0.1304, 0.0079], [0.149, 0.0098], [0.1676, 0.0122], [0.1862, 0.0149], [0.2049, 0.0181], [0.2235, 0.0218], [0.2421, 0.0261], [0.2607, 0.0311], [0.2794, 0.037], [0.298, 0.0439], [0.3166, 0.052], [0.3352, 0.0614], [0.3539, 0.0723], [0.3725, 0.0852], [0.3911, 0.1001], [0.4098, 0.1176], [0.4284, 0.138], [0.447, 0.1619], [0.4656, 0.1897], [0.4843, 0.2223], [0.5029, 0.2603], [0.5215, 0.3046], [0.5401, 0.3564], [0.5588, 0.417], [0.5774, 0.4876], [0.596, 0.5702], [0.6146, 0.6666], [0.6332, 0.7792], [0.6519, 0.9107], [0.6705, 1.0643], [0.6891, 1.2436], [0.7077, 1.4531], [0.7264, 1.6978], [0.745, 1.9835]], step: 3 },
             { kind: "label", at: [0.74, 2.05], label: "diode", labelAt: "e", step: 3 },
             { kind: "segment", from: [0.55, 0.2031], to: [0.75, 1.584], tone: "good", dashed: true, step: 5 },
@@ -118,12 +118,12 @@ export const c02: Concept = {
       },
     },
     figure: {
-      alt: "Current I against potential difference V. Step 2: 1 V across a metal wire drives 0.5 A. Step 3: 2 V and 3 V drive 1 A and 1.5 A. Step 4: the points lie on a straight line through the origin. Step 5: V/I is the same everywhere, 2 Ω, the wire's resistance. Step 6: a filament lamp's graph is a curve that bends towards the V axis.",
+      alt: "Current I against potential difference V. Step 1: 1 V across a metal wire drives 0.5 A. Step 3: 2 V and 3 V drive 1 A and 1.5 A. Step 4: the points lie on a straight line through the origin. Step 5: V/I is the same everywhere, 2 Ω, the wire's resistance. Step 6: a filament lamp's graph is a curve that bends towards the V axis.",
       axes: "xy",
       chart: { x: 1, y: 0.5, xTitle: "V (volt)", yTitle: "I (A)" },
       view: { x: [0, 4.2], y: [0, 2.2] },
       elements: [
-        { kind: "point", at: [1, 0.5], step: 2 },
+        { kind: "point", at: [1, 0.5], step: 1 },
         { kind: "point", at: [2, 1], step: 3 },
         { kind: "point", at: [3, 1.5], step: 3 },
         { kind: "curve", points: [[0, 0], [4.2, 2.1]], step: 4 },

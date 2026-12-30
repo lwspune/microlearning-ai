@@ -8,12 +8,12 @@ import type { RenderedInline } from "@/lib/renderedText";
 /** Seconds between steps when a figure plays through on its own (the idea slide). */
 const FIGURE_STAGGER_S = 0.9;
 
-/** Text beside its figure on tablet and up; the figure below the text on phones. */
+/** Text beside its figure on tablet and up, where it stays put as the text scrolls; below the text on phones. */
 function WithFigure({ figure, children }: { figure: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-10">
       <div>{children}</div>
-      <div data-slide-figure>
+      <div data-slide-figure className="md:sticky md:top-0">
         <FigureFrame>{figure}</FigureFrame>
       </div>
     </div>
@@ -77,11 +77,11 @@ export function SlideBody({ slide, shown }: { slide: RenderedSlide; shown?: numb
       const body = (
         <>
           <RenderedRichText blocks={slide.prompt} />
-          <div className="mt-5">
+          <div className="mt-5" data-slide-steps>
             <StepList steps={slide.steps} current={slide.steps.length - 1} />
           </div>
           {slide.answer && (
-            <p className="mt-6 rounded-2xl bg-success-surface px-5 py-4 motion-safe:animate-rise">
+            <p data-slide-answer className="mt-6 rounded-2xl bg-success-surface px-5 py-4 motion-safe:animate-rise">
               <span className="font-semibold">Answer: </span>
               <RenderedInlineNodes nodes={slide.answer} />
             </p>

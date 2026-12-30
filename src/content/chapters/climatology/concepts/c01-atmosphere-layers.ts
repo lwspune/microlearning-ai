@@ -8,7 +8,7 @@ const gasesFigure: Figure = {
   axes: "none",
   view: { x: [-2, 102], y: [4, 32] },
   elements: [
-    { kind: "box", at: [39, 22], w: 78, h: 12, label: "N₂ 78%", step: 2 },
+    { kind: "box", at: [39, 22], w: 78, h: 12, label: "N₂ 78%", step: 1 },
     { kind: "box", at: [88.5, 22], w: 21, h: 12, label: "O₂ 21%", step: 3 },
     { kind: "box", at: [99.5, 22], w: 1, h: 12, tone: "muted", step: 4 },
     { kind: "label", at: [100, 14], label: "Argon, CO₂, others: about 1%", labelAt: "sw", tone: "muted", step: 4 },

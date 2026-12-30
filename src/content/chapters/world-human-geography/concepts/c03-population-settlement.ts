@@ -143,8 +143,8 @@ const ruralTypesFigure: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0.2, 6.9] },
   elements: [
-    { kind: "segment", from: [5, 0.4], to: [5, 6.7], tone: "muted", step: 2 },
-    { kind: "segment", from: [0.3, 3.55], to: [9.7, 3.55], tone: "muted", step: 2 },
+    { kind: "segment", from: [5, 0.4], to: [5, 6.7], tone: "muted", step: 1 },
+    { kind: "segment", from: [0.3, 3.55], to: [9.7, 3.55], tone: "muted", step: 1 },
     ...dots([
       [2.0, 5.0], [2.3, 5.05], [2.6, 4.95], [2.9, 5.05], [2.05, 5.3], [2.35, 5.35], [2.65, 5.3], [2.95, 5.35],
       [2.0, 5.6], [2.3, 5.65], [2.6, 5.6], [2.9, 5.65], [2.15, 5.9], [2.45, 5.95], [2.75, 5.9],
@@ -185,9 +185,9 @@ const villageShapesFigure: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0.2, 6.9] },
   elements: [
-    { kind: "segment", from: [5, 0.4], to: [5, 6.7], tone: "muted", step: 2 },
-    { kind: "segment", from: [0.3, 3.55], to: [9.7, 3.55], tone: "muted", step: 2 },
-    { kind: "segment", from: [0.4, 5.45], to: [4.6, 5.45], tone: "muted", step: 2 },
+    { kind: "segment", from: [5, 0.4], to: [5, 6.7], tone: "muted", step: 1 },
+    { kind: "segment", from: [0.3, 3.55], to: [9.7, 3.55], tone: "muted", step: 1 },
+    { kind: "segment", from: [0.4, 5.45], to: [4.6, 5.45], tone: "muted", step: 1 },
     ...dots([0.8, 1.3, 1.8, 2.3, 2.8, 3.3, 3.8].flatMap((x): Pt[] => [[x, 5.75], [x + 0.25, 5.15]]), 2),
     text([2.5, 3.85], "Linear", "n", 2),
     { kind: "circle", centre: [2.5, 2.0], r: 0.6, tone: "muted", step: 4 },
@@ -238,9 +238,9 @@ const urbanChart: Figure = {
   chart: { x: 20, y: 10, xTitle: "Census year", yTitle: "Urban %" },
   view: { x: [1891, 2021], y: [0, 36] },
   elements: [
-    ...URBAN_SHARE.map(([year, pct]) => rect(year - 3.5, year + 3.5, 0, pct, { tone: year === 2011 ? "good" : "accent", step: 2 })),
-    text([1901, 10.84], "10.84", "n", 2),
-    text([2011, 31.16], "31.16", "n", 2, "good"),
+    ...URBAN_SHARE.map(([year, pct]) => rect(year - 3.5, year + 3.5, 0, pct, { tone: year === 2011 ? "good" : "accent", step: 1 })),
+    text([1901, 10.84], "10.84", "n", 1),
+    text([2011, 31.16], "31.16", "n", 1, "good"),
   ],
 };
 

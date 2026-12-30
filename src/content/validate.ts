@@ -20,23 +20,9 @@ export const OPTIONS = 4;
  * separately by the sympy verifier. Returns one message per problem; [] = valid.
  */
 const EMPTY_OPEN = "nothing is drawn at step 1 (it would open as an empty frame)";
-/** Chapters that shipped with a figure that opens empty, before this rule (SUGGESTIONS.md backfill ledger). Don't add to it. */
-const EMPTY_OPEN_KNOWN = new Set([
-  "8085-instruction-set-and-programming", "application-of-derivatives", "basic-geometry-9", "binomial-distribution",
-  "binomial-theorem", "c-programming", "circle", "climatology", "complex-numbers", "conic-sections", "continuity",
-  "control-coordination", "data-structures", "definite-integration", "differential-equations", "differentiation",
-  "differentiation-12", "earth-structure-landforms", "electric-current", "fill-in-the-blanks", "functions",
-  "grammar", "html", "indefinite-integration", "india-economic", "india-physical", "intel-microprocessors",
-  "kinetic-theory", "limits", "linear-equations-10", "linear-programming", "logarithms", "mathematical-logic",
-  "pair-of-straight-lines", "permutations-and-combinations", "probability", "probability-distributions",
-  "quadratic-equations", "reading-comprehension", "real-numbers-9", "reproduction-in-plants", "rotational-dynamics",
-  "sequences-and-series", "sets-and-relations", "spotting-errors", "statistics", "statistics-10", "straight-line",
-  "thermal-properties", "thermodynamics", "trigonometric-functions-12", "units-measurements",
-  "world-human-geography",
-]);
 
 export function validateChapter(chapter: Chapter): string[] {
-  const errors = [
+  return [
     ...validateGraph(chapter.graph),
     ...validateConcepts(chapter),
     ...validateTeaching(chapter),
@@ -45,7 +31,6 @@ export function validateChapter(chapter: Chapter): string[] {
     ...translatedText(chapter),
     ...physicsLabels(chapter),
   ];
-  return EMPTY_OPEN_KNOWN.has(chapter.slug) ? errors.filter((e) => !e.endsWith(EMPTY_OPEN)) : errors;
 }
 
 /**
@@ -153,12 +138,8 @@ function bookProblems(v: string, path: string): string[] {
 /** Not shown as rich text: figure labels and alt text, checks, notes. */
 const UNRENDERED_PATH = /(^|\.)(figure|verify|value|visualSpec|engineNotes|source)(\.|$)/;
 
-/** Shipped text with the fault, left as it is until the owner OKs a fix (SUGGESTIONS.md, "A single star"). */
-const LONE_STAR_KNOWN = ["Yuvraj 183*", "Thinks * has higher precedence", "the two pi* electrons of O2"];
-
 /** A `*` left over once code, maths and `**` are taken out: the renderer would eat it and slant the rest. */
 function loneStar(src: string): boolean {
-  if (LONE_STAR_KNOWN.some((known) => src.includes(known))) return false;
   const text = src.replace(FENCED_OR_INLINE_CODE, "").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, "").replaceAll("**", "");
   return text.split("*").length % 2 === 0;
 }

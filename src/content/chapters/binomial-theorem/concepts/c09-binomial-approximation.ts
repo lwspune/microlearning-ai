@@ -29,8 +29,8 @@ export const c09: Concept = {
       axes: "xy",
       view: { x: [-1.3, 1.8], y: [-0.4, 2.1] },
       elements: [
-        { kind: "curve", points: rootCurve, step: 3 },
-        { kind: "label", at: [0.9, 1.25], label: "y = √(1 + x)", labelAt: "se", step: 3 },
+        { kind: "curve", points: rootCurve, step: 1 },
+        { kind: "label", at: [0.9, 1.25], label: "y = √(1 + x)", labelAt: "se", step: 1 },
         { kind: "line", through: [[0, 1], [1, 1.5]], tone: "good", step: 4 },
         { kind: "label", at: [-0.4, 0.95], label: "y = 1 + x/2", labelAt: "nw", tone: "good", step: 4 },
         { kind: "point", at: [0, 1], label: "(0, 1)", labelAt: "se", tone: "muted", step: 5 },

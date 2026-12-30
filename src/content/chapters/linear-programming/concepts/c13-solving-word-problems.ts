@@ -149,7 +149,7 @@ export const c13: Concept = {
       view: bakeryView,
       elements: [
         { kind: "region", within: bakeryRegion, step: 3 },
-        ...limitLines(2),
+        ...limitLines(1),
         { kind: "point", at: [0, 0], label: "(0, 0)", labelAt: "ne", step: 4 },
         { kind: "point", at: [12, 0], label: "(12, 0)", labelAt: "ne", step: 4 },
         { kind: "point", at: [0, 8], label: "(0, 8)", labelAt: "ne", step: 4 },

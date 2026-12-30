@@ -90,7 +90,7 @@ export const c30: Concept = {
           alt: "The dashed vertical line Re z = 1 with the half-plane to its right shaded, then the dashed horizontal line Im z = 2 with the half-plane below it shaded in a fainter colour.",
           view: { x: [-2, 4], y: [-1.5, 3.5] },
           elements: [
-            { kind: "line", through: [[1, 3], [1, -1]], dashed: true, tone: "muted", label: "Re z = 1", labelAt: "e", step: 2 },
+            { kind: "line", through: [[1, 3], [1, -1]], dashed: true, tone: "muted", label: "Re z = 1", labelAt: "e", step: 1 },
             { kind: "region", within: [{ kind: "halfPlane", through: [[1, 0], [1, -1]] }], step: 2 },
             { kind: "line", through: [[-1, 2], [3, 2]], dashed: true, tone: "muted", label: "Im z = 2", labelAt: "n", step: 3 },
             { kind: "region", within: [{ kind: "halfPlane", through: [[1, 2], [0, 2]] }], tone: "muted", step: 3 },

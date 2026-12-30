@@ -136,8 +136,8 @@ export const c03: Concept = {
       axes: "xy",
       view: { x: [-0.9, 9], y: [-0.9, 9] },
       elements: [
-        { ...line1, step: 3 },
-        { ...label1, step: 3 },
+        { ...line1, step: 1 },
+        { ...label1, step: 1 },
         { kind: "region", within: [h1, ...firstQuadrant], tone: "muted", step: 3 },
         { ...line2, step: 4 },
         { ...label2, step: 4 },

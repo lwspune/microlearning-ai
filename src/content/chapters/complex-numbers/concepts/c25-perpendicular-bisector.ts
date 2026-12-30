@@ -33,8 +33,8 @@ export const c25: Concept = {
           alt: "The points a = 1 and b = 3 + 2i. The point 3 is 2 from each, so it lies on their perpendicular bisector, the line x + y = 3, which crosses the segment ab at its midpoint 2 + i at a right angle.",
           view: { x: [-1, 5], y: [-1.2, 3.8] },
           elements: [
-            { kind: "point", at: [1, 0], label: "a = 1", labelAt: "nw", step: 2 },
-            { kind: "point", at: [3, 2], label: "b = 3 + 2i", labelAt: "ne", step: 2 },
+            { kind: "point", at: [1, 0], label: "a = 1", labelAt: "nw", step: 1 },
+            { kind: "point", at: [3, 2], label: "b = 3 + 2i", labelAt: "ne", step: 1 },
             { kind: "segment", from: [3, 0], to: [1, 0], label: "2", labelAt: "n", tone: "good", step: 3 },
             { kind: "segment", from: [3, 0], to: [3, 2], label: "2", labelAt: "e", tone: "good", step: 3 },
             { kind: "point", at: [3, 0], label: "3", labelAt: "ne", tone: "good", step: 3 },
@@ -60,8 +60,8 @@ export const c25: Concept = {
           alt: "A point z = x + iy on the line x + y = 3, joined to the points 1 and 3 + 2i. Squaring its two distances and cancelling x² and y² leaves the straight line x + y = 3.",
           view: { x: [-1.5, 4.5], y: [-1.2, 4.5] },
           elements: [
-            { kind: "point", at: [1, 0], label: "1", labelAt: "nw", step: 2 },
-            { kind: "point", at: [3, 2], label: "3 + 2i", labelAt: "e", step: 2 },
+            { kind: "point", at: [1, 0], label: "1", labelAt: "nw", step: 1 },
+            { kind: "point", at: [3, 2], label: "3 + 2i", labelAt: "e", step: 1 },
             { kind: "segment", from: [-0.5, 3.5], to: [1, 0], label: "|z − 1|", labelAt: "e", tone: "muted", step: 3 },
             { kind: "segment", from: [-0.5, 3.5], to: [3, 2], label: "|z − 3 − 2i|", labelAt: "ne", tone: "muted", step: 3 },
             { kind: "point", at: [-0.5, 3.5], label: "z = x + iy", labelAt: "ne", step: 3 },
@@ -83,8 +83,8 @@ export const c25: Concept = {
           alt: "|z + 2| is the distance from −2, not from 2, and |z − 3i| is the distance from 3i, not from −3i. The locus |z + 2| = |z − 3i| is the perpendicular bisector of the segment from −2 to 3i.",
           view: { x: [-3.5, 3.5], y: [-4, 4] },
           elements: [
-            { kind: "point", at: [-2, 0], label: "−2", labelAt: "nw", tone: "good", step: 3 },
-            { kind: "point", at: [2, 0], label: "not 2", labelAt: "n", tone: "bad", step: 3 },
+            { kind: "point", at: [-2, 0], label: "−2", labelAt: "nw", tone: "good", step: 1 },
+            { kind: "point", at: [2, 0], label: "not 2", labelAt: "n", tone: "bad", step: 1 },
             { kind: "point", at: [0, 3], label: "3i", labelAt: "e", tone: "good", step: 4 },
             { kind: "point", at: [0, -3], label: "not −3i", labelAt: "e", tone: "bad", step: 4 },
             { kind: "segment", from: [-2, 0], to: [0, 3], dashed: true, tone: "muted", step: 5 },
@@ -106,8 +106,8 @@ export const c25: Concept = {
           alt: "The points 2 and −2. The locus |(z − 2)/(z + 2)| = 1 is their perpendicular bisector, the imaginary axis x = 0. With the ratio 1/3 instead, the locus is a circle around 2.5 of radius 1.5.",
           view: { x: [-3, 4.5], y: [-2.5, 2.5] },
           elements: [
-            { kind: "point", at: [2, 0], label: "2", labelAt: "nw", step: 2 },
-            { kind: "point", at: [-2, 0], label: "−2", labelAt: "nw", step: 2 },
+            { kind: "point", at: [2, 0], label: "2", labelAt: "nw", step: 1 },
+            { kind: "point", at: [-2, 0], label: "−2", labelAt: "nw", step: 1 },
             { kind: "segment", from: [0, -2.5], to: [0, 2.5], tone: "good", step: 3 },
             { kind: "label", at: [0, 1.8], label: "x = 0", labelAt: "e", tone: "good", step: 3 },
             { kind: "circle", centre: [2.5, 0], r: 1.5, dashed: true, tone: "muted", step: 6 },

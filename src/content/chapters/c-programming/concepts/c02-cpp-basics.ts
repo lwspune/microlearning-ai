@@ -64,7 +64,7 @@ const incFigure: Figure = {
   axes: "none",
   view: { x: [-0.4, 13.2], y: [-0.2, 5.3] },
   elements: [
-    ...lane(3.6, "y = ++x;", ["x = 5", "x = 6", "y = 6"], ["add 1", "copy"], 2),
+    ...lane(3.6, "y = ++x;", ["x = 5", "x = 6", "y = 6"], ["add 1", "copy"], 1),
     ...lane(0.8, "y = x++;", ["x = 5", "y = 5", "x = 6"], ["copy", "add 1"], 3),
   ],
 };
@@ -80,11 +80,11 @@ const precFigure: Figure = {
   axes: "none",
   view: { x: [-0.4, 12.6], y: [-0.6, 5.2] },
   elements: [
-    ...tokRow(4.4, ["2", "+", "9", "%", "4", "×", "5"], 2, ["%", "×"]),
+    ...tokRow(4.4, ["2", "+", "9", "%", "4", "×", "5"], 1, ["%", "×"]),
     ...tokRow(3, ["2", "+", "1", "×", "5"], 3, [], "9 % 4 = 1"),
     ...tokRow(1.6, ["2", "+", "5"], 4, [], "1 × 5 = 5"),
     ...tokRow(0.2, ["7"], 4, ["7"], "2 + 5 = 7"),
-    { kind: "label", at: [1.8, 0.2], label: "(× is C++'s * operator)", labelAt: "e", tone: "muted", step: 2 },
+    { kind: "label", at: [1.8, 0.2], label: "(× is C++'s * operator)", labelAt: "e", tone: "muted", step: 1 },
   ],
 };
 
@@ -289,7 +289,7 @@ She expects \`3.75\`. What does it print?`,
     },
     {
       id: "C02-M5",
-      mistake: "Thinks * has higher precedence than %, so works the multiplication first.",
+      mistake: "Thinks `*` has higher precedence than `%`, so works the multiplication first.",
       remediation: t`\`*\`, \`/\` and \`%\` share one precedence level and go left to right, so \`9 % 4 * 5\` is \`(9 % 4) * 5\`, which is 5, not \`9 % 20\`.`,
       fallback: { kind: "none" },
     },

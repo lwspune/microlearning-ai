@@ -59,9 +59,9 @@ export const c18: Concept = {
           axes: "none",
           view: { x: [-1, 7], y: [-1.8, 1.4] },
           elements: [
-            { kind: "point", at: [0, 0], label: "5", labelAt: "s", step: 3 },
-            { kind: "point", at: [3, 0], label: "7", labelAt: "s", step: 3 },
-            { kind: "point", at: [6, 0], label: "9", labelAt: "s", step: 3 },
+            { kind: "point", at: [0, 0], label: "5", labelAt: "s", step: 1 },
+            { kind: "point", at: [3, 0], label: "7", labelAt: "s", step: 1 },
+            { kind: "point", at: [6, 0], label: "9", labelAt: "s", step: 1 },
             { kind: "vector", from: [0.3, 0.35], to: [2.7, 0.35], tone: "good", step: 3 },
             { kind: "label", at: [1.5, 0.35], label: "+ 2", labelAt: "n", tone: "good", step: 3 },
             { kind: "vector", from: [3.3, 0.35], to: [5.7, 0.35], tone: "good", step: 3 },

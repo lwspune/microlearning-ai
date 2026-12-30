@@ -36,7 +36,7 @@ export const c02: Concept = {
           elements: [
             { kind: "point", at: [5, 0], tone: "muted", step: 3 },
             { kind: "point", at: [0, 5], tone: "muted", step: 3 },
-            { kind: "line", through: [[0, 5], [-1, 6]], step: 3 },
+            { kind: "line", through: [[0, 5], [-1, 6]], step: 1 },
             { kind: "label", at: [3.5, 1.5], label: "x + y = 5", labelAt: "ne", step: 3 },
             { kind: "label", at: [0.8, 1.2], label: "x + y < 5", tone: "muted", step: 4 },
             { kind: "label", at: [4.4, 4.4], label: "x + y > 5", tone: "muted", step: 4 },

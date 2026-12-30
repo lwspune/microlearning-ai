@@ -34,9 +34,9 @@ export const c03: Concept = {
           axes: "none",
           view: { x: [0, 11], y: [0.4, 5.3] },
           elements: [
-            { kind: "box", at: [1, 4.7], w: 1.5, h: 0.7, label: "up", step: 2 },
-            { kind: "vector", from: [2.9, 4.3], to: [2.9, 5.1], step: 2, tone: "good" },
-            { kind: "label", at: [3.9, 4.7], label: "upward; completely", labelAt: "e", step: 2 },
+            { kind: "box", at: [1, 4.7], w: 1.5, h: 0.7, label: "up", step: 1 },
+            { kind: "vector", from: [2.9, 4.3], to: [2.9, 5.1], step: 1, tone: "good" },
+            { kind: "label", at: [3.9, 4.7], label: "upward; completely", labelAt: "e", step: 1 },
             { kind: "box", at: [1, 3.5], w: 1.5, h: 0.7, label: "down", step: 3 },
             { kind: "vector", from: [2.9, 3.9], to: [2.9, 3.1], step: 3, tone: "good" },
             { kind: "label", at: [3.9, 3.5], label: "downward; less; on paper", labelAt: "e", step: 3 },

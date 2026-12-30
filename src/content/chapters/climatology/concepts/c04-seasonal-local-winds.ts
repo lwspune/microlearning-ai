@@ -9,9 +9,9 @@ const breezeFigure: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [-0.2, 10.5] },
   elements: [
-    { kind: "area", points: [[0.2, 5.4], [5, 5.4], [5, 6.2], [0.2, 6.2]], label: "Sea", tone: "accent", step: 2 },
-    { kind: "area", points: [[5, 5.4], [9.8, 5.4], [9.8, 6.6], [5, 6.6]], label: "Land", tone: "good", step: 2 },
-    { kind: "label", at: [0.3, 10], label: "Day", labelAt: "e", step: 2 },
+    { kind: "area", points: [[0.2, 5.4], [5, 5.4], [5, 6.2], [0.2, 6.2]], label: "Sea", tone: "accent", step: 1 },
+    { kind: "area", points: [[5, 5.4], [9.8, 5.4], [9.8, 6.6], [5, 6.6]], label: "Land", tone: "good", step: 1 },
+    { kind: "label", at: [0.3, 10], label: "Day", labelAt: "e", step: 1 },
     { kind: "vector", from: [7.4, 7.1], to: [7.4, 8.9], step: 2 },
     { kind: "label", at: [8.7, 6.6], label: "Low", labelAt: "n", step: 2 },
     { kind: "vector", from: [2.8, 6.95], to: [6.8, 6.95], tone: "good", step: 3 },

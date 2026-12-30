@@ -343,7 +343,7 @@ export const c12: Concept = {
           elements: [
             { kind: "segment", from: [1.5, 1], to: [1.5, 2], tone: "muted", label: "y up 1", labelAt: "w", step: 2 },
             { kind: "segment", from: [1.5, 2], to: [2.58, 2], tone: "good", label: "x up 1.08", labelAt: "n", step: 2 },
-            { kind: "line", through: [[1.5, 1], [2.58, 2]], label: "x on y", labelAt: "se", step: 2 },
+            { kind: "line", through: [[1.5, 1], [2.58, 2]], label: "x on y", labelAt: "se", step: 1 },
           ],
         },
       },
@@ -370,7 +370,7 @@ export const c12: Concept = {
           axes: "xy",
           view: { x: [-10, 80], y: [-10, 80] },
           elements: [
-            { kind: "point", at: [65, 67], tone: "good", label: "(65, 67)", labelAt: "nw", step: 2 },
+            { kind: "point", at: [65, 67], tone: "good", label: "(65, 67)", labelAt: "nw", step: 1 },
             { kind: "line", through: [[0, -5.8], [70, 72.6]], step: 3 },
             { kind: "label", at: [2, 72], label: "y = 1.12x − 5.8", labelAt: "e", step: 3 },
           ],
@@ -399,7 +399,7 @@ export const c12: Concept = {
           axes: "xy",
           view: { x: [0, 20], y: [80, 100] },
           elements: [
-            { kind: "point", at: [10, 90], tone: "good", label: "(10, 90)", labelAt: "e", step: 2 },
+            { kind: "point", at: [10, 90], tone: "good", label: "(10, 90)", labelAt: "e", step: 1 },
             { kind: "line", through: [[8, 80], [12, 100]], step: 3 },
             { kind: "label", at: [12.5, 97], label: "x = 0.2y − 8", labelAt: "e", step: 3 },
           ],

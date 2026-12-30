@@ -164,8 +164,8 @@ export const c27: Concept = {
           view: { x: [-3.2, 3.2], y: [-2.9, 2.6] },
           elements: [
             { kind: "circle", centre: [0, 0], r: 2, dashed: true, tone: "muted", step: 2 },
-            { kind: "point", at: A, label: "2", labelAt: "ne", hollow: true, step: 2 },
-            { kind: "point", at: B, label: "−2", labelAt: "nw", hollow: true, step: 2 },
+            { kind: "point", at: A, label: "2", labelAt: "ne", hollow: true, step: 1 },
+            { kind: "point", at: B, label: "−2", labelAt: "nw", hollow: true, step: 1 },
             { kind: "point", at: [0, -2], label: "z = −2i", labelAt: "se", step: 3 },
             { kind: "segment", from: [0, -2], to: B, tone: "good", step: 5 },
             { kind: "turn", centre: [0, -2], r: dist([0, -2], A), from: dir([0, -2], B), to: dir([0, -2], A), step: 5 },
@@ -200,7 +200,7 @@ export const c27: Concept = {
       alt: "arg(z − 2) = π/4: the arrow from 2 to 3 + i turns π/4 anticlockwise from the initial arm, pointing right from 2. The locus is the ray from 2 in that direction, through 3 + i and 4 + 2i, with 2 itself left out.",
       view: { x: [-0.8, 5], y: [-0.8, 3.2] },
       elements: [
-        { kind: "vector", from: [2, 0], to: [3, 1], label: "3 + i", labelAt: "se", step: 2 },
+        { kind: "vector", from: [2, 0], to: [3, 1], label: "3 + i", labelAt: "se", step: 1 },
         { kind: "segment", from: [2, 0], to: [4.6, 0], tone: "good", step: 3 },
         { kind: "label", at: [4.1, 0], label: "initial arm", labelAt: "n", tone: "good", step: 3 },
         { kind: "turn", centre: [2, 0], r: Math.SQRT2, to: 45, step: 4 },

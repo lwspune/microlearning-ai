@@ -135,10 +135,10 @@ const andamanMap: Figure = seaFigure(
 const channelMap: Figure = seaFigure(
   "A sea map of the Andaman and Nicobar chain drawn as points, with its channels as dashed lines: the Duncan Passage between South Andaman and Little Andaman, the Ten Degree Channel between Little Andaman and Car Nicobar, the Six Degree Channel between Great Nicobar and Sumatra, Indira Point at Great Nicobar's southern tip, and the Coco Islands of Myanmar north of North Andaman",
   [
-    place(92.7, 11.75, "South Andaman", "w", 2),
+    place(92.7, 11.75, "South Andaman", "w", 1),
     channel(11.2, [92.1, 93.2], 2),
     note(93.2, 11.2, "Duncan Passage", "e", 2),
-    place(92.53, 10.7, "Little Andaman", "w", 2),
+    place(92.53, 10.7, "Little Andaman", "w", 1),
     channel(10.0, [91.9, 93.5], 3),
     note(93.5, 10.0, "Ten Degree Channel", "e", 3),
     place(92.77, 9.17, "Car Nicobar", "w", 3),

@@ -376,7 +376,7 @@ export const c22: Concept = {
           alt: "The fourth roots of unity, ±1 and ±i, scaled by 2 to the circle of radius 2: the roots of z⁴ = 16 are ±2 and ±2i.",
           view: { x: [-3.2, 3.2], y: [-2.8, 2.8] },
           elements: [
-            { kind: "circle", centre: [0, 0], r: 1, dashed: true, tone: "muted", step: 2 },
+            { kind: "circle", centre: [0, 0], r: 1, dashed: true, tone: "muted", step: 1 },
             { kind: "point", at: [1, 0], tone: "muted", step: 2 },
             { kind: "point", at: [0, 1], tone: "muted", step: 2 },
             { kind: "point", at: [-1, 0], tone: "muted", step: 2 },

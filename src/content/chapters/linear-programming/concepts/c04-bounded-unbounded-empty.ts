@@ -32,7 +32,7 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-0.9, 8.5], y: [-0.9, 8.5] },
           elements: [
-            { kind: "line", through: [[0, 6], [-1, 7]], step: 3 },
+            { kind: "line", through: [[0, 6], [-1, 7]], step: 1 },
             { kind: "region", within: [{ kind: "halfPlane", through: [[0, 6], [-1, 7]] }, { kind: "halfPlane", through: [[0, 0], [0, -1]] }, { kind: "halfPlane", through: [[0, 0], [1, 0]] }], step: 3 },
             { kind: "label", at: [2.6, 2.2], label: "x + y ≤ 6", labelAt: "sw", step: 3 },
             { kind: "segment", from: [6, 0], to: [6, 7.2], dashed: true, tone: "good", step: 4 },
@@ -80,8 +80,8 @@ export const c04: Concept = {
           view: { x: [-0.9, 9.5], y: [-0.9, 9] },
           elements: [
             { kind: "region", within: [{ kind: "halfPlane", through: [[0, 3], [-2, 4]] }, { kind: "halfPlane", through: [[0, 0], [0, -1]] }, { kind: "halfPlane", through: [[0, 0], [1, 0]] }], tone: "muted", step: 2 },
-            { kind: "line", through: [[0, 3], [-2, 4]], step: 2 },
-            { kind: "label", at: [0.3, 3.45], label: "x + 2y ≤ 6", labelAt: "e", step: 2 },
+            { kind: "line", through: [[0, 3], [-2, 4]], step: 1 },
+            { kind: "label", at: [0.3, 3.45], label: "x + 2y ≤ 6", labelAt: "e", step: 1 },
             { kind: "region", within: [{ kind: "halfPlane", through: [[0, 8], [1, 7]] }, { kind: "halfPlane", through: [[0, 0], [0, -1]] }, { kind: "halfPlane", through: [[0, 0], [1, 0]] }], tone: "muted", step: 3 },
             { kind: "line", through: [[0, 8], [-1, 9]], step: 3 },
             { kind: "label", at: [6.3, 3.2], label: "x + y ≥ 8", labelAt: "e", step: 3 },
@@ -102,9 +102,9 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-0.9, 9], y: [-1.4, 9] },
           elements: [
-            { kind: "line", through: [[0, -1], [2, 0]], step: 2 },
+            { kind: "line", through: [[0, -1], [2, 0]], step: 1 },
             { kind: "region", within: [{ kind: "halfPlane", through: [[0, -1], [2, 0]] }, { kind: "halfPlane", through: [[0, 0], [0, -1]] }, { kind: "halfPlane", through: [[0, 0], [1, 0]] }], step: 2 },
-            { kind: "label", at: [6, 2], label: "x − 2y ≤ 2", labelAt: "se", step: 2 },
+            { kind: "label", at: [6, 2], label: "x − 2y ≤ 2", labelAt: "se", step: 1 },
             { kind: "vector", from: [1.5, 2], to: [1.5, 8.6], label: "towards (0, 100)", labelAt: "e", step: 3 },
             { kind: "label", at: [5, 6], label: "unbounded", step: 4 },
           ],

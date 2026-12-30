@@ -57,8 +57,8 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
-            { kind: "line", through: [[0, 0], [0, 3]], step: 3, tone: "good" },
-            { kind: "label", at: [0.1, 2.5], label: "x = 0", labelAt: "e", step: 3, tone: "good" },
+            { kind: "line", through: [[0, 0], [0, 3]], step: 1, tone: "good" },
+            { kind: "label", at: [0.1, 2.5], label: "x = 0", labelAt: "e", step: 1, tone: "good" },
             { kind: "line", through: [[0, 0], [2.846, -0.949]], step: 3 },
             { kind: "label", at: [3.036, -1.012], label: "x + 3y = 0", labelAt: "sw", step: 3 },
           ],
@@ -78,6 +78,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [2.496, 1.664]], step: 4 },
             { kind: "label", at: [2.663, 1.775], label: "2x − 3y = 0", labelAt: "nw", step: 4 },
             { kind: "line", through: [[0, 0], [2.496, -1.664]], step: 4, tone: "good" },
@@ -125,6 +126,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [0.776, 2.898]], step: 3 },
             { kind: "label", at: [0.828, 3.091], label: "m = 2 + √3", labelAt: "se", step: 3 },
             { kind: "line", through: [[0, 0], [2.898, 0.776]], step: 3, tone: "good" },
@@ -147,6 +149,7 @@ export const c02: Concept = {
         axes: "xy",
         view: { x: [-4, 4], y: [-4, 4] },
         elements: [
+          { kind: "point", at: [0, 0] },
           { kind: "line", through: [[0, 0], [2.736, 1.23]], step: 3 },
           { kind: "label", at: [2.919, 1.312], label: "m = √6 − 2", labelAt: "nw", step: 3 },
           { kind: "line", through: [[0, 0], [0.658, -2.927]], step: 3, tone: "good" },
@@ -238,6 +241,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [2.496, 1.664]], step: 3 },
             { kind: "label", at: [2.663, 1.775], label: "2x − 3y = 0", labelAt: "nw", step: 3 },
             { kind: "line", through: [[0, 0], [2.846, -0.949]], step: 3, tone: "good" },
@@ -272,6 +276,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [1.543, 2.572]], step: 3 },
             { kind: "label", at: [1.95, 3.5], label: "5x − 3y = 0", labelAt: "w", step: 3 },
             { kind: "line", through: [[0, 0], [2.121, 2.121]], step: 3, tone: "good" },
@@ -302,6 +307,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [0, 3]], step: 2, tone: "good" },
             { kind: "label", at: [0.1, 2.5], label: "x = 0", labelAt: "e", step: 2, tone: "good" },
             { kind: "line", through: [[0, 0], [2.91, 0.728]], step: 2 },
@@ -332,6 +338,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [2.405, 1.793]], step: 3 },
             { kind: "label", at: [2.566, 1.912], label: "√5 x − 3y = 0", labelAt: "nw", step: 3 },
             { kind: "line", through: [[0, 0], [2.405, -1.793]], step: 3, tone: "good" },
@@ -362,6 +369,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [1.031, 2.817]], step: 3 },
             { kind: "label", at: [1.1, 3.005], label: "m = 1 + √3", labelAt: "se", step: 3 },
             { kind: "line", through: [[0, 0], [2.421, -1.772]], step: 3, tone: "good" },
@@ -392,6 +400,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [1.5, 2.598]], step: 3 },
             { kind: "label", at: [1.6, 2.771], label: "m = √3", labelAt: "se", step: 3 },
             { kind: "line", through: [[0, 0], [1.5, -2.598]], step: 3, tone: "good" },

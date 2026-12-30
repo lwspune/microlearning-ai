@@ -56,7 +56,7 @@ export const c12: Concept = {
           alt: "The arrow to −1 + 3i has length √10 and the arrow to 1 − i has length √2. Their quotient, −2 + i, has length √5 = √10 ÷ √2.",
           view: { x: [-3.2, 2.4], y: [-1.8, 3.6] },
           elements: [
-            { kind: "vector", to: [-1, 3], label: "−1 + 3i", labelAt: "w", tone: "muted", step: 2 },
+            { kind: "vector", to: [-1, 3], label: "−1 + 3i", labelAt: "w", tone: "muted", step: 1 },
             { kind: "label", at: [-0.5, 1.5], label: "√10", labelAt: "w", tone: "muted", step: 2 },
             { kind: "vector", to: [1, -1], label: "1 − i", labelAt: "e", tone: "muted", step: 3 },
             { kind: "label", at: [0.5, -0.5], label: "√2", labelAt: "sw", tone: "muted", step: 3 },
@@ -79,7 +79,7 @@ export const c12: Concept = {
           alt: "The arrow to √3 + i has length 2. Its square, 2 + 2√3i, has length 4, and its cube, 8i, has length 8: each power doubles the length.",
           view: { x: [-1.2, 4.8], y: [-0.8, 8.8] },
           elements: [
-            { kind: "vector", to: [1.732, 1], label: "√3 + i", labelAt: "e", tone: "muted", step: 2 },
+            { kind: "vector", to: [1.732, 1], label: "√3 + i", labelAt: "e", tone: "muted", step: 1 },
             { kind: "label", at: [0.866, 0.5], label: "2", labelAt: "se", tone: "muted", step: 2 },
             { kind: "vector", to: [2, 3.464], label: "2 + 2√3i", labelAt: "e", tone: "muted", step: 3 },
             { kind: "label", at: [1, 1.732], label: "4", labelAt: "nw", tone: "muted", step: 3 },
