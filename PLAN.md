@@ -2177,3 +2177,19 @@ now 422 concepts.
 **Phase 3 (later): Hindi.** PYQ Vault shows this exam in Hindi first; only our Std XI maths has Hindi lessons.
 
 Sheets: `screenshots/2026-12-30-up-board/`.
+
+## Std XII Geography, Maharashtra State Board (approved 2026-12-30, branch `hsc-geography-12`)
+
+Owner, 2026-12-30: finish every HSC subject before UP Board Hindi; Geography Std XII first, with as many visuals as possible.
+- 8 chapters, 44 concepts, 264 questions, in Balbharati's order, written from the Balbharati book (not from NDA's NCERT-based
+  lessons). Chapters: Population parts 1 and 2, Human Settlements and Land Use, Primary, Secondary and Tertiary Economic
+  Activities, Region and Regional Development, Geography: Nature and Scope. MH Board course only.
+- Board questions are mostly written answers; their topics became our own multiple-choice questions.
+- Every idea, slide and worked example has a figure: 31 crops from the book, the rest our own drawings and world maps
+  (`src/figures/geography.ts`, `src/figures/maps/world.ts`).
+- Book slip: the captions of Figs. 8.2 and 8.3 (Hecataeus, Strabo) are swapped. The lesson shows each map under the right
+  name and says so. The MSME investment limits are given as the book's, since the government has changed them.
+- Not changed: the course tagline ("SSC and HSC Science") and the PYQ Vault export target.
+
+Remaining HSC subjects, each planned and approved first: Geography XI (9 chapters, no question bank), Information Technology
+XII and XI (needs the Science edition; the copy on disk is Arts), English, Marathi, Hindi.
