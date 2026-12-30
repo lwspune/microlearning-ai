@@ -1021,6 +1021,13 @@ describe("the catalog", () => {
   // lists (owner, 2026-12-30; PLAN.md "UP Board Class 12").
   describe("UP Board", () => {
     const up = findCourse("up-board")!;
+    const upOnly: Record<string, string[]> = {
+      "electrostatic-potential-and-capacitance": ["electrostatics-12 C15"],
+      "alcohols-phenols-and-ethers": ["alcohols-phenols-ethers C09"],
+      "aldehydes-ketones-and-carboxylic-acids": ["aldehydes-ketones-acids C11", "aldehydes-ketones-acids C12"],
+      "sexual-reproduction-in-flowering-plants": ["reproduction-in-plants C13"],
+      "principles-of-inheritance-and-variation": ["inheritance-and-variation C12"],
+    };
     const resolved = up.chapters.map((e) => resolveEntry(e, chapters));
     const lists = (slug: string) => {
       const course = findCourse(slug)!;
@@ -1063,7 +1070,18 @@ describe("the catalog", () => {
         nuclei: ["atoms-nuclei C08", "atoms-nuclei C09", "atoms-nuclei C10"],
         solutions: ["analytical-chemistry C08"],
         "organisms-and-populations": ["organisms-populations C01", "organisms-populations C02"],
+        ...upOnly,
       });
+    });
+
+    // Written for UP Board (owner, 2026-12-30): a new concept in a shared pool chapter must not slip into the
+    // courses that used to list that chapter whole.
+    it("alone lists the six concepts written for its papers", () => {
+      for (const id of Object.values(upOnly).flat()) {
+        const [slug, concept] = id.split(" ");
+        const pool = chapters.find((c) => c.slug === slug)!;
+        expect(courses.filter((c) => coveredIds(c, pool).has(concept)).map((c) => c.slug), id).toEqual(["up-board"]);
+      }
     });
 
     it("opens Solutions with concentration units, which the rest of the chapter uses", () => {
@@ -1198,7 +1216,7 @@ describe("the catalog", () => {
         expect(parts(slug, "moving-charges-and-magnetism").slice(1)).toEqual(["current-electricity C09,C10", "magnetic-materials C03"]);
         expect(parts(slug, "atoms")[0]).toMatch(/^atoms-nuclei C01,C02,C03,C04,C05/);
       }
-      expect(parts("jee-main", "electrostatics")).toEqual(["electrostatics", "electrostatics-12"]);
+      expect(parts("jee-main", "electrostatics")).toEqual(["electrostatics", "electrostatics-12 C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14"]);
       expect(parts("cbse", "electric-charges-and-fields")).toEqual(["electrostatics C01,C02,C03,C04,C05,C06", "electrostatics-12 C01,C02,C03,C04"]);
       expect(parts("cbse", "electrostatic-potential-and-capacitance")).toEqual(["electrostatics-12 C05,C06,C07,C08,C09,C10,C11,C12,C13,C14"]);
     });

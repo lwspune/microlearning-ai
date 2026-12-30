@@ -13,10 +13,10 @@ describe("Std XII Alcohols, Phenols and Ethers chapter", () => {
     expect([alcoholsPhenolsEthers.subject, alcoholsPhenolsEthers.standard]).toEqual(["chemistry", 12]);
   });
 
-  it("keeps the graph: 8 concepts, 7 edges", () => {
+  it("keeps the graph: 9 concepts, 9 edges", () => {
     const edges = alcoholsPhenolsEthers.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(alcoholsPhenolsEthers.graph).toHaveLength(8);
-    expect(edges).toBe(7);
+    expect(alcoholsPhenolsEthers.graph).toHaveLength(9);
+    expect(edges).toBe(9);
   });
 
   it("keeps edges transitively reduced", () => {

@@ -13,10 +13,10 @@ describe("Std XII Electrostatics chapter", () => {
     expect([electrostatics12.subject, electrostatics12.standard]).toEqual(["physics", 12]);
   });
 
-  it("keeps the graph: 14 concepts, 15 edges", () => {
+  it("keeps the graph: 15 concepts, 17 edges", () => {
     const edges = electrostatics12.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(electrostatics12.graph).toHaveLength(14);
-    expect(edges).toBe(15);
+    expect(electrostatics12.graph).toHaveLength(15);
+    expect(edges).toBe(17);
   });
 
   it("keeps edges transitively reduced", () => {

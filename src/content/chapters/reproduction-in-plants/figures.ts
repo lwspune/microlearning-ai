@@ -1,3 +1,4 @@
+import * as D from "../../../figures/draw.ts";
 import { BALBHARATI_XII_BIO, bookFigure } from "../../../figures/book.ts";
 import type { Figure, FigureElement, Pt } from "../../types.ts";
 
@@ -504,3 +505,54 @@ export const parthenocarpy = fig(
     arrow([4.35, 2.87], [4.35, 2.15], 3),
   ],
 );
+
+// ---- C13 Artificial hybridisation and false fruits ---------------------------------------------------------
+
+type Flower = { step?: number; anthers?: boolean; cut?: boolean; pollen?: boolean; bag?: boolean };
+/** A flower cut open: petals, the pistil and, unless cut away, two stamens. */
+const cutFlower = (x: number, y: number, o: Flower): FigureElement[] => {
+  const s = { step: o.step };
+  return [
+    { kind: "curve", points: [[x - 0.25, y - 0.9], [x - 0.75, y - 0.3], [x - 0.8, y + 0.5]], tone: "muted", ...s },
+    { kind: "curve", points: [[x + 0.25, y - 0.9], [x + 0.75, y - 0.3], [x + 0.8, y + 0.5]], tone: "muted", ...s },
+    { kind: "ellipse", centre: [x, y - 0.65], rx: 0.22, ry: 0.3, tone: "good", ...s },
+    D.line([x, y - 0.35], [x, y + 0.45], { ...s, tone: "good" }),
+    { kind: "point", at: [x, y + 0.5], tone: "good", ...s },
+    ...(o.anthers ? [-1, 1].flatMap((d) => [D.line([x + d * 0.2, y - 0.7], [x + d * 0.42, y + 0.2], { ...s, tone: "bad" }), D.box([x + d * 0.42, y + 0.33], 0.2, 0.3, undefined, { ...s, tone: "bad" })]) : []),
+    ...(o.cut ? [-1, 1].map((d) => D.line([x + d * 0.2, y - 0.7], [x + d * 0.42, y + 0.2], { ...s, tone: "bad", dashed: true })) : []),
+    ...(o.pollen ? [[-0.18, 0.75], [0.05, 0.85], [0.22, 0.7]].map(([a, b]): FigureElement => ({ kind: "point", at: [x + a, y + b], small: true, tone: "bad", ...s })) : []),
+    ...(o.bag ? [D.box([x, y], 1.95, 2.3, undefined, { ...s, tone: "accent" })] : []),
+  ];
+};
+const strawberry = (x: number, y: number, k: number, step?: number): FigureElement[] => [
+  D.area([[x, y - 1.1 * k], [x - 0.75 * k, y - 0.1 * k], [x - 0.8 * k, y + 0.5 * k], [x - 0.35 * k, y + 0.85 * k], [x + 0.35 * k, y + 0.85 * k], [x + 0.8 * k, y + 0.5 * k], [x + 0.75 * k, y - 0.1 * k]], { step, tone: "bad" }),
+  ...[[-0.4, 0.45], [0.05, 0.5], [0.45, 0.4], [-0.3, 0], [0.2, 0], [-0.05, -0.5]].map(([a, b]): FigureElement => ({ kind: "point", at: [x + a * k, y + b * k], small: true, tone: "good", ...(step && { step }) })),
+];
+
+export const crossIdea = D.fig("A breeder carries pollen from the chosen male parent to the stigma of the female parent. After fertilization the ovary alone gives a true fruit; ovary and thalamus together give a false fruit", 6.6,
+  D.tag([2, 5.6], "male parent", { step: 1, tone: "accent" }), D.tag([7.9, 5.6], "female parent", { step: 1, tone: "good" }),
+  D.arrow([3.5, 5.6], [6.2, 5.6], { step: 2 }), D.text([4.85, 6.05], "breeder", { step: 2, tone: "muted" }), D.text([4.85, 5.1], "chosen pollen", { step: 3, tone: "bad" }),
+  D.flow(3.2, ["ovary", "true fruit"], { step: 4 }), D.flow(1.5, ["ovary + thalamus", "false fruit"], { step: 5, tone: "bad" }));
+
+export const emasculationSteps = D.fig("Four flowers in a row. First the anthers are cut out of the bud. Then a bag covers the flower. Then chosen pollen is dusted on the stigma. Then the bag goes back on. A female flower starts at the second step", 6,
+  cutFlower(1.3, 3.8, { step: 1, cut: true }), D.text([1.3, 2.2], "cut anthers", { step: 1, tone: "bad" }),
+  cutFlower(3.8, 3.8, { step: 2, bag: true }), D.text([3.8, 2.2], "bag", { step: 2, tone: "accent" }),
+  cutFlower(6.2, 3.8, { step: 3, pollen: true }), D.text([6.2, 2.2], "dust pollen", { step: 3 }),
+  cutFlower(8.7, 3.8, { step: 4, pollen: true, bag: true }), D.text([8.7, 2.2], "bag again", { step: 4, tone: "accent" }),
+  D.text([5, 1], "female flowers: start at the bag", { step: 5, tone: "muted" }));
+
+export const breedingWhy = D.fig("A high-yield plant crossed with a disease-resistant one gives a hybrid with both characters, often stronger than either parent", 6,
+  D.tag([2.4, 5.2], "high yield", { step: 1, tone: "accent" }), D.text([4.65, 5.2], "×", { step: 1 }), D.tag([7.4, 5.2], "resists disease", { step: 1, tone: "good" }),
+  D.text([5, 4.2], "both parents known", { step: 2, tone: "muted" }), D.arrow([5, 3.9], [5, 3], { step: 3 }),
+  D.tag([5, 2.5], "hybrid: often stronger", { step: 3, tone: "bad" }), D.text([5, 1.3], "a new crop variety", { step: 4 }));
+
+export const falseFruits = D.fig("A mango: all of it grows from the ovary, a true fruit. A strawberry: the red flesh is thalamus and the dots are tiny true fruits. An apple cut open: the flesh is thalamus, and the core around the seeds comes from the ovary", 6,
+  { kind: "ellipse", centre: [1.6, 3.9], rx: 0.95, ry: 1.2, tone: "good", step: 1 }, { kind: "ellipse", centre: [1.6, 3.8], rx: 0.4, ry: 0.65, tone: "muted", step: 1 }, D.text([1.6, 2.1], "mango", { step: 1 }), D.text([1.6, 1.3], "all ovary", { step: 1, tone: "good" }),
+  D.text([6.6, 5.6], "thalamus joins in", { step: 2, tone: "bad" }),
+  strawberry(5, 3.9, 1.1, 3), D.text([5, 2.1], "strawberry", { step: 3 }), D.text([5, 1.3], "thalamus", { step: 3, tone: "bad" }),
+  D.circle([8.4, 3.8], 1.2, { step: 4, tone: "bad" }), D.circle([8.4, 3.8], 0.55, { step: 4, tone: "good", dashed: true }), { kind: "ellipse", centre: [8.25, 3.8], rx: 0.1, ry: 0.2, tone: "muted", step: 4 }, { kind: "ellipse", centre: [8.55, 3.8], rx: 0.1, ry: 0.2, tone: "muted", step: 4 }, D.line([8.4, 5], [8.5, 5.3], { step: 4 }),
+  D.text([8.4, 2.1], "apple", { step: 4 }), D.text([8.4, 1.3], "core: ovary", { step: 4, tone: "good" }));
+
+export const strawberryWorked = D.fig("A strawberry: red flesh from the thalamus, with small dots that are achenes, each a tiny true fruit", 4.6,
+  strawberry(2.8, 2.5, 1.7, 1), D.line([3.7, 2.7], [5.3, 3.5], { step: 1 }), D.text([7.2, 3.5], "flesh: thalamus", { step: 1, tone: "bad" }),
+  D.line([3.14, 2.5], [5.3, 1.5], { step: 2 }), D.text([7.3, 1.5], "dot: a true fruit", { step: 2, tone: "good" }));

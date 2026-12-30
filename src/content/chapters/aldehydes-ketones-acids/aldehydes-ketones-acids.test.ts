@@ -13,10 +13,10 @@ describe("Std XII Aldehydes, Ketones and Carboxylic Acids chapter", () => {
     expect([aldehydesKetonesAcids.subject, aldehydesKetonesAcids.standard]).toEqual(["chemistry", 12]);
   });
 
-  it("keeps the graph: 10 concepts, 9 edges", () => {
+  it("keeps the graph: 12 concepts, 12 edges", () => {
     const edges = aldehydesKetonesAcids.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(aldehydesKetonesAcids.graph).toHaveLength(10);
-    expect(edges).toBe(9);
+    expect(aldehydesKetonesAcids.graph).toHaveLength(12);
+    expect(edges).toBe(12);
   });
 
   it("keeps edges transitively reduced", () => {

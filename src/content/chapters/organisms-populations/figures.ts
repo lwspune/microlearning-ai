@@ -1,3 +1,4 @@
+import * as D from "../../../figures/draw.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../figures/book.ts";
 import type { Figure, FigureElement, Pt } from "../../types.ts";
 
@@ -439,3 +440,16 @@ export const frogsLocusts: Figure = {
     box([5, 1.1], 5.4, "Locusts multiply, swarm", "good", 2),
   ],
 };
+
+/** C02 additions: plants of dry places and of water (UP Board's papers, 2026-12-30). */
+export const xerophytes = D.fig("Opuntia: leaves are spines and the flat green stem makes food. A thick cuticle covers the surface, stomata sit in pits and open at night, and roots go deep", 6.6,
+  { kind: "ellipse", centre: [2.3, 4.2], rx: 1, ry: 1.5, tone: "good", step: 1 }, ...[[1.6, 4.9], [2.3, 5.2], [3, 4.9], [1.7, 4], [2.4, 4.2], [2.9, 3.8], [2.2, 3.3]].map(([x, y]) => D.line([x, y], [x + 0.22, y + 0.3], { step: 1, tone: "bad" })),
+  D.text([4, 5.6], "leaves are spines", { left: true, step: 1, tone: "bad" }), D.text([4, 4.8], "the stem makes food", { left: true, step: 1, tone: "good" }),
+  D.text([4, 3.9], "thick cuticle, sunk stomata", { left: true, step: 2 }), D.text([4, 3], "stomata open at night", { left: true, step: 3 }),
+  D.line([0.4, 2.7], [3.8, 2.7], { step: 4, tone: "muted" }), D.line([2.3, 2.7], [2.3, 0.6], { step: 4 }), D.line([2.3, 2], [1.4, 1.1], { step: 4 }), D.line([2.3, 2], [3.2, 1.1], { step: 4 }), D.text([4, 1.5], "deep or wide roots", { left: true, step: 4 }));
+export const hydrophytes = D.fig("Water plants: large air spaces keep them up. A floating lotus leaf has its stomata on the upper side; an underwater leaf is thin and has none. Roots are small", 6.6,
+  D.line([0.3, 4.8], [9.7, 4.8], { tone: "accent" }), D.text([9, 5.2], "water", { tone: "accent" }),
+  ...[1.2, 1.7, 2.2].map((x) => D.circle([x, 3.7], 0.2, { step: 1 })), D.text([1.7, 3], "air spaces", { step: 1 }),
+  { kind: "ellipse", centre: [5, 4.85], rx: 1.4, ry: 0.16, tone: "good", step: 2 }, D.line([5, 4.7], [5, 1.4], { step: 2, tone: "good" }), D.text([5, 5.6], "stomata on top", { step: 2, tone: "good" }),
+  D.line([8, 1.4], [8, 4], { step: 3, tone: "good" }), ...[1.8, 2.4, 3, 3.6].flatMap((y) => [-1, 1].map((d) => D.line([8, y], [8 + d * 0.5, y + 0.3], { step: 3, tone: "good" }))), D.text([8, 0.9], "thin, no stomata", { step: 3 }),
+  D.line([5, 1.4], [4.6, 1], { step: 4 }), D.line([5, 1.4], [5.3, 1], { step: 4 }), D.text([4.2, 0.5], "small roots", { step: 4 }));

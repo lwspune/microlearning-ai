@@ -29,6 +29,15 @@ export const c09: Concept = {
           t`It helps find disease genes.`,
         ],
       },
+      {
+        title: "Bioinformatics",
+        figure: F.bioinformatics,
+        points: [
+          t`The project gave far too much data to handle by hand.`,
+          t`**Bioinformatics**: storing, searching and analysing biological data with computers.`,
+          t`It finds genes, compares the DNA of species and helps design drugs.`,
+        ],
+      },
     ],
     worked: {
       figure: F.codingShare,

@@ -1,3 +1,4 @@
+import * as D from "../../../figures/draw.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../figures/book.ts";
 import type { Figure, FigureElement, Pt } from "../../types.ts";
 
@@ -659,3 +660,14 @@ export const paternityGel = fig(
     band(5, 1.7, "good", 2),
   ],
 );
+
+/* ---------- C09 and C10 additions: bioinformatics and DNA polymorphism (UP Board's papers, 2026-12-30) ---------- */
+export const bioinformatics = D.fig("The genome project's data goes into computer databases, where programs search and compare it. This finds genes, compares species and helps design drugs", 6,
+  D.tag([5, 5.3], "3 billion base pairs", { step: 1 }), D.arrow([5, 4.85], [5, 4.15], { step: 2 }), D.tag([5, 3.7], "computer database", { step: 2, tone: "accent" }),
+  D.arrow([3.6, 3.25], [2, 2.45], { step: 3 }), D.arrow([5, 3.25], [5, 2.45], { step: 3 }), D.arrow([6.4, 3.25], [8, 2.45], { step: 3 }),
+  D.tag([1.7, 2], "find genes", { step: 3, tone: "good" }), D.box([5, 2], 2.9, 0.86, "compare DNA", { step: 3, tone: "good" }), D.tag([8.3, 2], "design drugs", { step: 3, tone: "good" }));
+export const dnaPolymorphism = D.fig("The same place in three people's DNA. One base differs in person 2: an SNP. Below, a short sequence is repeated three, five and four times", 7.4,
+  ["ATGCA", "ATACA", "ATGCA"].map((w, i) => [D.text([1.7, 6.5 - i * 0.85], `person ${i + 1}`, { step: 1, tone: "muted" }), ...[...w].map((b, j) => D.box([4 + j * 0.8, 6.5 - i * 0.85], 0.72, 0.72, b, { step: 1, tone: i === 1 && j === 2 ? "bad" : undefined }))]).flat(),
+  D.text([5, 3.9], "one base differs: an SNP", { step: 3, tone: "bad" }),
+  [3, 5, 4].map((n, i) => [D.text([1.7, 2.9 - i * 0.75], `person ${i + 1}`, { step: 3, tone: "muted" }), ...Array.from({ length: n }, (_, j) => D.box([4 + j * 0.8, 2.9 - i * 0.75], 0.74, 0.5, undefined, { step: 3, tone: "accent" }))]).flat(),
+  D.text([5, 0.5], "repeats differ: VNTRs", { step: 3, tone: "accent" }));

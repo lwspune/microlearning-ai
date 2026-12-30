@@ -1,3 +1,4 @@
+import * as D from "../../../figures/draw.ts";
 import type { Figure, FigureElement, Pt } from "../../types.ts";
 
 /**
@@ -373,3 +374,9 @@ export const ivfFlow = fig(
     box([5, 0.6], 9, "transferred into the fallopian tube", 2, "good"),
   ],
 );
+
+/** C11 addition: amniocentesis (UP Board's papers, 2026-12-30). */
+export const amniocentesis = D.fig("A needle takes a little amniotic fluid, which has cells of the foetus in it. The cells are grown and their chromosomes checked for disorders such as Down's syndrome. Using it to find the sex is banned", 6.8,
+  D.tag([5, 6.1], "needle takes amniotic fluid", { step: 1 }), D.arrow([5, 5.65], [5, 4.95], { step: 2 }), D.tag([5, 4.5], "cells of the foetus grown", { step: 2, tone: "accent" }),
+  D.arrow([5, 4.05], [5, 3.35], { step: 3 }), D.tag([5, 2.9], "chromosomes checked", { step: 3, tone: "good" }), D.text([5, 2.1], "e.g. for Down's syndrome", { step: 3, tone: "muted" }),
+  D.text([5, 1], "to find the sex: banned", { step: 4, tone: "bad" }));

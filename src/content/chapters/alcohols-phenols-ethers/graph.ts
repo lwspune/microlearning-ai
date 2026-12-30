@@ -54,4 +54,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Williamson synthesis needs a primary halide (else elimination wins); hot HI cleaves ethers, anisole to phenol and $\ce{CH3I}$; ethers form peroxides in air`,
     prereqs: ["C01"], ext: ["SN1 and SN2 (Halogen Derivatives)"], sources: [S("Ethers")],
   },
+  // Methanol and ethanol in bulk, and the Lucas test (UP Board's papers, 2026-12-30)
+  {
+    id: "C09", slug: "methanol-ethanol-lucas", title: "Methanol, ethanol and the Lucas test", group: "Alcohols in use", tier: "core",
+    oneLiner: t`Water gas and hydrogen give methanol; yeast ferments sugar to ethanol; with conc. HCl and $\ce{ZnCl2}$ (Lucas reagent) tertiary alcohols turn cloudy at once, primary ones do not`,
+    prereqs: ["C02", "C06"], ext: [], sources: ["up-board-12/alcohols-phenols-and-ethers"],
+  },
 ];

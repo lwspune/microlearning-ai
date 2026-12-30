@@ -13,6 +13,7 @@ import { c11 } from "./concepts/c11-capacitance.ts";
 import { c12 } from "./concepts/c12-capacitor-combinations.ts";
 import { c13 } from "./concepts/c13-capacitor-dielectric.ts";
 import { c14 } from "./concepts/c14-capacitor-energy.ts";
+import { c15 } from "./concepts/c15-capacitance-sphere.ts";
 import { graph } from "./graph.ts";
 
 export const electrostatics12: Chapter = {
@@ -23,5 +24,5 @@ export const electrostatics12: Chapter = {
   // Balbharati Physics Std XII (PLAN.md "Std XI and XII Physics").
   standard: 12,
   graph,
-  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15],
 };

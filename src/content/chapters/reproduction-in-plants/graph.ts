@@ -77,4 +77,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Apomixis forms seeds without fertilization; polyembryony gives several embryos in one seed (nucellar in Citrus); parthenocarpy gives seedless fruits`,
     prereqs: ["C11"], ext: [], sources: [S("Apomixis"), S("Polyembryony"), S("Parthenocarpy")],
   },
+  // Breeding, and fruits that are not all ovary (UP Board's papers, 2026-12-30)
+  {
+    id: "C13", slug: "artificial-hybridisation-false-fruits", title: "Artificial hybridisation and false fruits", group: "Breeding and fruits", tier: "core",
+    oneLiner: t`A breeder removes the anthers (emasculation), bags the flower, dusts chosen pollen and bags it again; in a false fruit, such as an apple, the thalamus forms the flesh`,
+    prereqs: ["C11"], ext: [], sources: ["up-board-12/sexual-reproduction-in-flowering-plants"],
+  },
 ];

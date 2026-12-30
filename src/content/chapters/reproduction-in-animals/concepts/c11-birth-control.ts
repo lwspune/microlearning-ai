@@ -1,6 +1,6 @@
 import type { Concept } from "../../../types.ts";
 import { BALBHARATI_XII_BIO, bookFigure, mark } from "../../../../figures/book.ts";
-import { contraceptiveTree } from "../figures.ts";
+import { amniocentesis, contraceptiveTree } from "../figures.ts";
 
 const t = String.raw;
 
@@ -35,6 +35,16 @@ export const c11: Concept = {
         points: [
           t`**Vasectomy**: the vas deferens is tied and cut.`,
           t`**Tubectomy**: the fallopian tubes are tied and cut.`,
+        ],
+      },
+      {
+        title: "Amniocentesis",
+        figure: amniocentesis,
+        points: [
+          t`**Amniocentesis**: a needle takes a little amniotic fluid from round the foetus.`,
+          t`The fluid has foetal cells in it, which are grown and tested.`,
+          t`It finds chromosome disorders such as Down's syndrome before birth.`,
+          t`It was misused to find the sex and abort girls, so sex determination is banned by law.`,
         ],
       },
     ],

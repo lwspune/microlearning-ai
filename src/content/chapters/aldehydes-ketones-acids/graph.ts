@@ -64,4 +64,15 @@ export const graph: GraphNode[] = [
     oneLiner: t`Acids give salts and $\ce{CO2}$ with $\ce{NaHCO3}$, esters with alcohols, acid chlorides with $\ce{SOCl2}$; $\ce{LiAlH4}$ or diborane reduces them to alcohols`,
     prereqs: ["C08"], ext: [], sources: [S("Chemical Properties of Carboxylic Acids")],
   },
+  // Tests and named reactions (UP Board's papers, 2026-12-30)
+  {
+    id: "C11", slug: "iodoform-test", title: "The haloform reaction and iodoform test", group: "Tests and named reactions", tier: "core",
+    oneLiner: t`Halogen and alkali cut a methyl ketone into a haloform and an acid salt; with iodine, yellow $\ce{CHI3}$ shows a $\ce{CH3CO-}$ or $\ce{CH3CH(OH)-}$ group`,
+    prereqs: ["C06"], ext: [], sources: ["up-board-12/aldehydes-ketones-and-carboxylic-acids"],
+  },
+  {
+    id: "C12", slug: "named-reactions", title: "Named reactions of aldehydes and acids", group: "Tests and named reactions", tier: "core",
+    oneLiner: t`Benzoin, Perkin and Tischenko join aldehydes; Kolbe electrolysis, Hunsdiecker and Schmidt take $\ce{CO2}$ from acids; Frankland joins alkyl halides with zinc`,
+    prereqs: ["C07", "C10"], ext: ["alkyl halides (Halogen Derivatives)"], sources: ["up-board-12/aldehydes-ketones-and-carboxylic-acids", "up-board-12/amines", "up-board-12/haloalkanes-and-haloarenes"],
+  },
 ];

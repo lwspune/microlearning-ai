@@ -84,4 +84,9 @@ export const graph: GraphNode[] = [
     oneLiner: t`$U = \dfrac{Q^2}{2C} = \dfrac{1}{2}CV^2$, stored in the field at $\dfrac{1}{2}\varepsilon_0E^2$ per cubic metre`,
     prereqs: ["C12"], ext: [], sources: [S("Energy Stored in a Capacitor")],
   },
+  {
+    id: "C15", slug: "capacitance-sphere", title: "Capacitance of a sphere", group: "Capacitors", tier: "core",
+    oneLiner: t`An isolated sphere has $C = 4\pi\varepsilon_0R$ (the Earth: about $711\ \mu\mathrm{F}$); joined conductors share charge until their potentials are equal, and lose energy`,
+    prereqs: ["C02", "C14"], ext: [], sources: ["up-board-12/electrostatic-potential-and-capacitance"],
+  },
 ];

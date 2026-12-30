@@ -13,10 +13,10 @@ describe("Std XII Inheritance and Variation chapter", () => {
     expect([inheritanceAndVariation.subject, inheritanceAndVariation.standard]).toEqual(["biology", 12]);
   });
 
-  it("keeps the graph: 11 concepts, 11 edges", () => {
+  it("keeps the graph: 12 concepts, 12 edges", () => {
     const edges = inheritanceAndVariation.graph.reduce((n, node) => n + node.prereqs.length, 0);
-    expect(inheritanceAndVariation.graph).toHaveLength(11);
-    expect(edges).toBe(11);
+    expect(inheritanceAndVariation.graph).toHaveLength(12);
+    expect(edges).toBe(12);
   });
 
   it("keeps edges transitively reduced", () => {

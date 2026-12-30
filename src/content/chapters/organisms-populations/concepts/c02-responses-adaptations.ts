@@ -1,5 +1,5 @@
 import type { Concept } from "../../../types.ts";
-import { fourResponses, lizardDay, regulateConform, suspendActivity } from "../figures.ts";
+import { fourResponses, hydrophytes, lizardDay, regulateConform, suspendActivity, xerophytes } from "../figures.ts";
 
 const t = String.raw;
 
@@ -34,6 +34,26 @@ export const c02: Concept = {
           t`**Dormancy**: plant seeds lower their metabolism. Desert animals hide by day and conserve water.`,
         ],
         figure: suspendActivity,
+      },
+      {
+        title: "Plants of dry places",
+        figure: xerophytes,
+        points: [
+          t`**Xerophytes** save water. In *Opuntia* leaves are spines, and the flat green stem makes food.`,
+          t`A thick cuticle and stomata sunk in pits cut water loss.`,
+          t`In **CAM** plants the stomata open at night and stay shut by day.`,
+          t`Roots go deep or spread wide; fleshy stems store water.`,
+        ],
+      },
+      {
+        title: "Plants of water",
+        figure: hydrophytes,
+        points: [
+          t`**Hydrophytes** have large air spaces, which keep them afloat and hold oxygen.`,
+          t`Floating leaves (lotus) have stomata on the upper side.`,
+          t`Leaves under water (*Hydrilla*) are thin, with little cuticle and no working stomata.`,
+          t`Roots are small or absent, as the whole surface takes in water.`,
+        ],
       },
     ],
     worked: {

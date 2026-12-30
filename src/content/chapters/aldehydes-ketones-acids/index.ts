@@ -9,6 +9,8 @@ import { c07 } from "./concepts/c07-aldol-cannizzaro.ts";
 import { c08 } from "./concepts/c08-preparing-carboxylic-acids.ts";
 import { c09 } from "./concepts/c09-acidity-carboxylic-acids.ts";
 import { c10 } from "./concepts/c10-reactions-carboxylic-acids.ts";
+import { c11 } from "./concepts/c11-iodoform-test.ts";
+import { c12 } from "./concepts/c12-named-reactions.ts";
 import { graph } from "./graph.ts";
 
 export const aldehydesKetonesAcids: Chapter = {
@@ -19,5 +21,5 @@ export const aldehydesKetonesAcids: Chapter = {
   // Balbharati Chemistry Std XII (PLAN.md "Std XI and XII Chemistry").
   standard: 12,
   graph,
-  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10],
+  concepts: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12],
 };

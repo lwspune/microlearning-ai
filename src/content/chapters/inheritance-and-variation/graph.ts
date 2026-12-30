@@ -69,4 +69,10 @@ export const graph: GraphNode[] = [
     oneLiner: t`Non-disjunction gives aneuploids: Down's (trisomy 21, 47), Turner's (44 + XO), Klinefelter's (44 + XXY); PKU and sickle-cell anaemia are autosomal recessive`,
     prereqs: ["C07"], ext: [], sources: [S("Genetic Disorders"), S("Autosomal Inheritance")],
   },
+  // Mutation (UP Board's papers, 2026-12-30)
+  {
+    id: "C12", slug: "mutation-aberrations", title: "Mutation and chromosomal aberrations", group: "Mutation", tier: "core",
+    oneLiner: t`A mutation changes DNA: a point mutation swaps one base pair (sickle-cell anaemia), a frameshift adds or loses one; aberrations change a chromosome's structure or number`,
+    prereqs: ["C11"], ext: ["the genetic code (Molecular Basis of Inheritance)"], sources: ["up-board-12/principles-of-inheritance-and-variation"],
+  },
 ];
