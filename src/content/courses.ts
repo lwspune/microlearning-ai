@@ -695,6 +695,15 @@ export const courses: Course[] = [
       { chapter: "8051-microcontroller" },
       { chapter: "intel-microprocessors" },
       { chapter: "networking" },
+      // Std XII Geography, Balbharati book order (PLAN.md "Std XII Geography"). Pool chapters take PYQ Vault's slugs and names.
+      { chapter: "population-part-1" },
+      { chapter: "population-part-2" },
+      { chapter: "human-settlements-and-land-use" },
+      { chapter: "primary-economic-activities" },
+      { chapter: "secondary-economic-activities" },
+      { chapter: "tertiary-economic-activities" },
+      { chapter: "region-and-regional-development" },
+      { chapter: "geography-nature-and-scope" },
     ],
   },
   {

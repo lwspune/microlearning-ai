@@ -297,6 +297,10 @@ Guests are anonymous logins with no profile.
    each "After step n" frame, labels clear of axis numbers and of each other.
    A per-figure contact sheet beats a full-page screenshot (figures are too
    small to judge at full-page scale): `node scripts/figure-sheet.mjs <outDir> <chapter> <slug>...`.
+   No dev server needed: `node scripts/figure-static.mjs <outDir> <chapter> [C01 …] [--dark]` draws a chapter's figures in
+   seconds (idea, sections, worked example, question figures). Write a crop's alt text while looking at the crop.
+   World maps: `worldFigure` in `src/figures/maps/world.ts`; pins, houses and cards: `src/figures/geography.ts`.
+   Book maps printed sideways: the `rotate` option of `scripts/crop-figure.py`.
    Then read the lesson as a learner meets it, on `/review/<chapter>/<slug>/slides`
    (the live deck reads published content, so this is the only place to see
    unpublished slides): every term defined before it is used, every formal

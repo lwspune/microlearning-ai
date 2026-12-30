@@ -2384,7 +2384,7 @@ describe("the catalog", () => {
 
     it("comes after biology, in the syllabus order and with PYQ Vault's chapter names", () => {
       const subjects = rows.map((r) => r.subject);
-      expect(subjects.slice(subjects.lastIndexOf("biology") + 1)).toEqual(pool.map(() => "computer-science"));
+      expect(subjects.slice(subjects.lastIndexOf("biology") + 1, subjects.indexOf("geography"))).toEqual(pool.map(() => "computer-science"));
       expect(of("computer-science").map((r) => [r.slug, r.title])).toEqual(pool);
       for (const r of of("computer-science")) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
     });
@@ -2398,6 +2398,44 @@ describe("the catalog", () => {
         const ch = chapters.find((c) => c.slug === slug)!;
         expect([ch.group, ch.subject], slug).toEqual(["school", "computer-science"]);
         expect(ch.graph.every((n) => n.sources.length > 0 && n.sources.every((s) => s.startsWith(`mh-hsc-12/${slug}#`))), slug).toBe(true);
+        const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
+        expect(have, slug).toEqual(["mh-board"]);
+      }
+    });
+  });
+
+  // Std XII Geography (PLAN.md "Std XII Geography"): the Balbharati book's eight chapters, one pool chapter each.
+  describe("geography for MH Board", () => {
+    const board = findCourse("mh-board")!;
+    const rows = board.chapters.map((e) => resolveEntry(e, chapters));
+    const geography = rows.filter((r) => r.subject === "geography");
+    // Pool chapter slug and PYQ Vault's chapter name; its question refs use the same slug.
+    const pool: [slug: string, pyqVault: string][] = [
+      ["population-part-1", "Population: Part 1"],
+      ["population-part-2", "Population: Part 2"],
+      ["human-settlements-and-land-use", "Human Settlements and Land Use"],
+      ["primary-economic-activities", "Primary Economic Activities"],
+      ["secondary-economic-activities", "Secondary Economic Activities"],
+      ["tertiary-economic-activities", "Tertiary Economic Activities"],
+      ["region-and-regional-development", "Region and Regional Development"],
+      ["geography-nature-and-scope", "Geography: Nature and Scope"],
+    ];
+
+    it("comes last, in the book's order and with its chapter names", () => {
+      expect(rows.slice(rows.findIndex((r) => r.subject === "geography")).map((r) => [r.slug, r.title])).toEqual(pool);
+      for (const r of geography) expect(r.parts.map((p) => [p.chapter.slug, p.coverage])).toEqual([[r.slug, undefined]]);
+    });
+
+    it("files every chapter under Std XII", () => {
+      expect(byStandard(geography).map((g) => [g.standard, g.chapters.length])).toEqual([[12, pool.length]]);
+    });
+
+    it("keeps the chapters in MH Board alone, sourced from the HSC papers, every lesson taught with pictures", () => {
+      for (const [slug] of pool) {
+        const ch = chapters.find((c) => c.slug === slug)!;
+        expect([ch.group, ch.subject], slug).toEqual(["school", "geography"]);
+        expect(ch.graph.every((n) => n.visual && n.sources.length > 0 && n.sources.every((s) => s.startsWith(`mh-hsc-12/${slug}#`))), slug).toBe(true);
+        expect(ch.concepts.map((c) => c.id), slug).toEqual(ch.graph.map((n) => n.id));
         const have = coursesIn("school").filter((c) => c.chapters.some((e) => partsOf(e).some((p) => p.chapter === slug))).map((c) => c.slug);
         expect(have, slug).toEqual(["mh-board"]);
       }

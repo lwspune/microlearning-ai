@@ -1,6 +1,6 @@
 """Crop a figure off a textbook PDF page into public/figures/<chapter>/<name>.webp.
 
-    python scripts/crop-figure.py <book.pdf> <page> <x0> <y0> <x1> <y1> public/figures/<chapter>/<name>.webp [blank=x0,y0,x1,y1 ...]
+    python scripts/crop-figure.py <book.pdf> <page> <x0> <y0> <x1> <y1> public/figures/<chapter>/<name>.webp [blank=x0,y0,x1,y1 ...] [rotate]
 
 <page> counts from 1 as the PDF viewer does; the box is in page FRACTIONS (0 to 1, origin top left), the way
 PYQ Vault's figure briefs give them. The page is rendered at 3x, so the book's labels (text in the PDF) stay
@@ -9,6 +9,7 @@ Prints the size, which gives the image element's aspect ratio (w / h). A `blank=
 painted white first: a line of the book's text that pokes into the figure's box.
 Then it lists the book's labels inside the picture as figure coordinates (the view is x 0 to 10, y 0 to 10 / ratio,
 y up), so a `box` element can be put exactly on the label a slide talks about.
+`rotate` turns a map printed sideways (its top to the page's left) upright; its labels are then not listed.
 Needs PyMuPDF (fitz) and Pillow.
 """
 import io
@@ -21,6 +22,8 @@ MAX_WIDTH = 900
 
 
 def main(pdf, page, x0, y0, x1, y1, out, *blanks):
+    rotate = "rotate" in blanks
+    blanks = [b for b in blanks if b != "rotate"]
     doc = fitz.open(pdf)
     pg = doc[int(page) - 1]
     r = pg.rect
@@ -38,12 +41,16 @@ def main(pdf, page, x0, y0, x1, y1, out, *blanks):
         pad = 12
         left, top = max(box[0] - pad, 0), max(box[1] - pad, 0)
         img = img.crop((left, top, min(box[2] + pad, img.width), min(box[3] + pad, img.height)))
+    if rotate:
+        img = img.transpose(Image.Transpose.ROTATE_270)
     cw, ch = img.width, img.height  # cropped size at 3x, before any resize
     if img.width > MAX_WIDTH:
         img = img.resize((MAX_WIDTH, round(img.height * MAX_WIDTH / img.width)), Image.LANCZOS)
     img.save(out, "WEBP", quality=82, method=6)
     ratio = img.width / img.height
     print(f"{out}: {img.width} x {img.height} (w/h {ratio:.3f}; view x 0-10, y 0-{10 / ratio:.3f})")
+    if rotate:
+        return
     # Labels: each text line inside the clip, as a centre and size in view units.
     for b in pg.get_text("dict", clip=clip)["blocks"]:
         for line in b.get("lines", []):
