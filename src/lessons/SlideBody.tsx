@@ -8,12 +8,12 @@ import type { RenderedInline } from "@/lib/renderedText";
 /** Seconds between steps when a figure plays through on its own (the idea slide). */
 const FIGURE_STAGGER_S = 0.9;
 
-/** Text beside its figure on tablet and up; the figure below the text on phones. */
+/** Text beside its figure on tablet and up, where it stays put as the text scrolls; below the text on phones. */
 function WithFigure({ figure, children }: { figure: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-10">
       <div>{children}</div>
-      <div data-slide-figure>
+      <div data-slide-figure className="md:sticky md:top-0">
         <FigureFrame>{figure}</FigureFrame>
       </div>
     </div>
