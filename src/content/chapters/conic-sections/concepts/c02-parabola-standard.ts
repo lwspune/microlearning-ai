@@ -143,7 +143,7 @@ export const c02: Concept = {
           axes: "xy",
           view: { x: [-3, 7], y: [-5, 5] },
           elements: [
-            { kind: "point", at: [1, 0], label: "S(1, 0)", labelAt: "ne", step: 2 },
+            { kind: "point", at: [1, 0], label: "S(1, 0)", labelAt: "ne", step: 1 },
             { kind: "line", through: [[-1, 0], [-1, 1]], dashed: true, tone: "muted", step: 3 },
             { kind: "label", at: [-1, 4.3], label: "x = −1", labelAt: "w", tone: "muted", step: 3 },
             { kind: "point", at: [1, 2], label: "L(1, 2)", labelAt: "se", tone: "good", step: 4 },

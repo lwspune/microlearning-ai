@@ -134,8 +134,8 @@ export const c08: Concept = {
           axes: "none",
           view: { x: [-2.7, 2.7], y: [-1.45, 1.45] },
           elements: [
-            { kind: "circle", centre: [0, 0], r: 1, step: 3 },
-            { kind: "segment", from: [0, 0], to: [0, 1], step: 3 },
+            { kind: "circle", centre: [0, 0], r: 1, step: 1 },
+            { kind: "segment", from: [0, 0], to: [0, 1], step: 1 },
             { kind: "segment", from: [0, 0], to: [-0.5, -0.866], step: 4 },
             { kind: "label", at: [-1.043, 0.28], label: "P 150°", labelAt: "w", step: 5 },
             { kind: "segment", from: [0, 0], to: [1, 0], step: 4 },

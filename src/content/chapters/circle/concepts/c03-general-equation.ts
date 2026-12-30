@@ -78,8 +78,8 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-7.5, 3.5], y: [-3.8, 5.8] },
           elements: [
-            { kind: "circle", centre: [-2, 1], r: 3.1623, step: 3 },
-            { kind: "label", at: [-2.9, 4.2], label: "2x² + 2y² + 8x − 4y − 10 = 0", labelAt: "n", step: 3 },
+            { kind: "circle", centre: [-2, 1], r: 3.1623, step: 1 },
+            { kind: "label", at: [-2.9, 4.2], label: "2x² + 2y² + 8x − 4y − 10 = 0", labelAt: "n", step: 1 },
             { kind: "label", at: [-2.8, -2.2], label: "x² + y² + 4x − 2y − 5 = 0", labelAt: "s", tone: "good", step: 4 },
             { kind: "point", at: [-2, 1], label: "(−2, 1)", labelAt: "ne", step: 5 },
             { kind: "segment", from: [-2, 1], to: [-5.1623, 1], label: "r = √10", labelAt: "n", step: 6 },
@@ -101,8 +101,8 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-2.5, 8.5], y: [-7, 3] },
           elements: [
-            { kind: "circle", centre: [3, -2], r: 4, step: 3 },
-            { kind: "label", at: [3, 2], label: "c = −3: r = 4", labelAt: "n", step: 3 },
+            { kind: "circle", centre: [3, -2], r: 4, step: 1 },
+            { kind: "label", at: [3, 2], label: "c = −3: r = 4", labelAt: "n", step: 1 },
             { kind: "point", at: [3, -2], label: "(3, −2)", labelAt: "n", tone: "good", step: 4 },
             { kind: "label", at: [3, -2], label: "c = 13: point circle", labelAt: "s", tone: "good", step: 5 },
             { kind: "label", at: [3, -6.1], label: "c = 18: no point", labelAt: "s", tone: "bad", step: 6 },
@@ -286,7 +286,7 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-3.5, 5.5], y: [-6, 2] },
           elements: [
-            { kind: "point", at: [1, -2], label: "(1, −2)", labelAt: "s", step: 2 },
+            { kind: "point", at: [1, -2], label: "(1, −2)", labelAt: "s", step: 1 },
             { kind: "circle", centre: [1, -2], r: 3, step: 3 },
             { kind: "segment", from: [1, -2], to: [4, -2], label: "r = 3", labelAt: "n", step: 3 },
           ],
@@ -343,7 +343,7 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-7.5, 3.5], y: [-8.5, 2.5] },
           elements: [
-            { kind: "point", at: [-2, -3], label: "(−2, −3)", labelAt: "s", step: 2 },
+            { kind: "point", at: [-2, -3], label: "(−2, −3)", labelAt: "s", step: 1 },
             { kind: "circle", centre: [-2, -3], r: 4.0825, step: 3 },
             { kind: "segment", from: [-2, -3], to: [-6.0825, -3], label: "r = 5√6/3", labelAt: "n", step: 3 },
           ],

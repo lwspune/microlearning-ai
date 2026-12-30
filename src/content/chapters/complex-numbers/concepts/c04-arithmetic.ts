@@ -22,9 +22,9 @@ export const c04: Concept = {
       alt: "Multiplying out (3 + i)(1 + i) gives 3 + 4i + i². The arrow to 3 + 4i goes 3 across and 4 up. The i² term is −1, so it moves the point one unit left, to the product 2 + 4i.",
       view: { x: [-1, 5], y: [-1, 5] },
       elements: [
-        { kind: "segment", from: [0, 0], to: [3, 0], dashed: true, label: "3 across", labelAt: "n", tone: "muted", step: 4 },
-        { kind: "segment", from: [3, 0], to: [3, 4], dashed: true, label: "4 up", labelAt: "e", tone: "muted", step: 4 },
-        { kind: "vector", to: [3, 4], label: "3 + 4i", labelAt: "e", tone: "muted", step: 4 },
+        { kind: "segment", from: [0, 0], to: [3, 0], dashed: true, label: "3 across", labelAt: "n", tone: "muted", step: 1 },
+        { kind: "segment", from: [3, 0], to: [3, 4], dashed: true, label: "4 up", labelAt: "e", tone: "muted", step: 1 },
+        { kind: "vector", to: [3, 4], label: "3 + 4i", labelAt: "e", tone: "muted", step: 1 },
         { kind: "vector", from: [3, 4], to: [2, 4], step: 5 },
         { kind: "label", at: [2.5, 4.1], label: "i² = −1", labelAt: "n", step: 5 },
         { kind: "vector", to: [2, 4], label: "2 + 4i", labelAt: "w", step: 6 },
@@ -45,8 +45,8 @@ export const c04: Concept = {
           alt: "The arrows to 2 + i and 1 + 3i, and their sum 3 + 4i: real parts add to 3 and imaginary parts to 4. The arrow of 1 + 3i, moved to start at the tip of 2 + i, ends at 3 + 4i.",
           view: { x: [-1, 4.5], y: [-1, 5] },
           elements: [
-            { kind: "vector", to: [2, 1], label: "2 + i", labelAt: "se", tone: "muted", step: 4 },
-            { kind: "vector", to: [1, 3], label: "1 + 3i", labelAt: "nw", tone: "muted", step: 4 },
+            { kind: "vector", to: [2, 1], label: "2 + i", labelAt: "se", tone: "muted", step: 1 },
+            { kind: "vector", to: [1, 3], label: "1 + 3i", labelAt: "nw", tone: "muted", step: 1 },
             { kind: "vector", to: [3, 4], label: "3 + 4i", labelAt: "ne", step: 5 },
             { kind: "vector", from: [2, 1], to: [3, 4], tone: "muted", step: 6 },
           ],
@@ -66,7 +66,7 @@ export const c04: Concept = {
           alt: "The arrow to 4 + 3i. Taking away 1 + 2i moves its tip one unit left and two units down, to 3 + i.",
           view: { x: [-1, 5.5], y: [-1, 4] },
           elements: [
-            { kind: "vector", to: [4, 3], label: "4 + 3i", labelAt: "ne", tone: "muted", step: 4 },
+            { kind: "vector", to: [4, 3], label: "4 + 3i", labelAt: "ne", tone: "muted", step: 1 },
             { kind: "vector", from: [4, 3], to: [3, 1], step: 5 },
             { kind: "label", at: [3.6, 2], label: "− (1 + 2i)", labelAt: "e", step: 5 },
             { kind: "vector", to: [3, 1], label: "3 + i", labelAt: "se", step: 6 },
@@ -87,8 +87,8 @@ export const c04: Concept = {
           alt: "The products 4, 2i and 4i of (1 + i)(4 + 2i), laid tip to tail: 4 across, then 2 up, then 4 up, reaching 4 + 6i. The last product, 2i², is −2, so it moves the point two units left, to the product 2 + 6i.",
           view: { x: [-1, 6], y: [-1, 7] },
           elements: [
-            { kind: "vector", to: [4, 0], tone: "muted", step: 3 },
-            { kind: "label", at: [2, 0.1], label: "4", labelAt: "n", tone: "muted", step: 3 },
+            { kind: "vector", to: [4, 0], tone: "muted", step: 1 },
+            { kind: "label", at: [2, 0.1], label: "4", labelAt: "n", tone: "muted", step: 1 },
             { kind: "vector", from: [4, 0], to: [4, 2], tone: "muted", step: 3 },
             { kind: "label", at: [4.1, 1], label: "2i", labelAt: "e", tone: "muted", step: 3 },
             { kind: "vector", from: [4, 2], to: [4, 6], tone: "muted", step: 3 },
@@ -114,7 +114,7 @@ export const c04: Concept = {
           alt: "The arrow to 2 + i. Its square multiplies out to 4 + 4i + i²; the i² term is −1, so it moves the point 4 + 4i one unit left, to the square 3 + 4i.",
           view: { x: [-1, 5.5], y: [-1, 5] },
           elements: [
-            { kind: "vector", to: [2, 1], label: "2 + i", labelAt: "se", tone: "muted", step: 3 },
+            { kind: "vector", to: [2, 1], label: "2 + i", labelAt: "se", tone: "muted", step: 1 },
             { kind: "point", at: [4, 4], label: "4 + 4i", labelAt: "e", tone: "muted", step: 3 },
             { kind: "vector", from: [4, 4], to: [3, 4], step: 4 },
             { kind: "label", at: [3.5, 4.1], label: "i² = −1", labelAt: "n", step: 4 },
@@ -135,6 +135,7 @@ export const c04: Concept = {
         alt: "The product 11 + 10i as a point; subtracting 1 + 2i moves it one unit left and two down, to 10 + 8i.",
         view: { x: [-1, 14], y: [-1, 12] },
         elements: [
+          { kind: "vector", to: [1, 2], label: "1 + 2i", labelAt: "ne", tone: "muted" },
           { kind: "vector", to: [11, 10], tone: "muted", step: 2 },
           { kind: "point", at: [11, 10], label: "11 + 10i", labelAt: "ne", step: 2 },
           { kind: "vector", from: [11, 10], to: [10, 8], step: 3 },

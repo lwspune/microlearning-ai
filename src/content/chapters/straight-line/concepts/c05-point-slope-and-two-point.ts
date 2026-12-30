@@ -105,7 +105,7 @@ export const c05: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-5.5, 6] },
           elements: [
-            { kind: "point", at: [-1, 4], label: "(−1, 4)", labelAt: "nw", step: 2 },
+            { kind: "point", at: [-1, 4], label: "(−1, 4)", labelAt: "nw", step: 1 },
             { kind: "line", through: [[-1, 4], [0, 5]], step: 2 },
             { kind: "label", at: [0.2, 3.4], label: "y − 4 = m(x + 1)", labelAt: "e", step: 2 },
             { kind: "point", at: [1, -4], label: "(1, −4)", labelAt: "nw", tone: "bad", step: 3 },

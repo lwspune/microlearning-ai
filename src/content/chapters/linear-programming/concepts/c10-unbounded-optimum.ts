@@ -125,7 +125,7 @@ export const c10: Concept = {
           axes: "xy",
           view: hookView,
           elements: [
-            hookRegion(2),
+            hookRegion(1),
             ...hookCorners(3),
             { kind: "label", at: [4.5, 4.5], label: "minimum 3", tone: "good", step: 4 },
           ],

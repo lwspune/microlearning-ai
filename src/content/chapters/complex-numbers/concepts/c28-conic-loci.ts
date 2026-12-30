@@ -33,8 +33,8 @@ export const c28: Concept = {
           alt: "Foci a = −3 + i and b = 3 + i, a distance d apart. A point z has distances to them adding to k; all such points form an ellipse round both foci. Its major axis, through both foci, is k long, so it reaches k/2 from the centre each way, to −4 + i and 4 + i.",
           view: { x: [-6, 6], y: [-2.3, 4.6] },
           elements: [
-            { kind: "point", at: [-3, 1], label: "a = −3 + i", labelAt: "s", step: 2 },
-            { kind: "point", at: [3, 1], label: "b = 3 + i", labelAt: "s", step: 2 },
+            { kind: "point", at: [-3, 1], label: "a = −3 + i", labelAt: "s", step: 1 },
+            { kind: "point", at: [3, 1], label: "b = 3 + i", labelAt: "s", step: 1 },
             { kind: "segment", from: [-3, 1], to: [3, 1], dashed: true, tone: "muted", step: 2 },
             { kind: "label", at: [-1.5, 1], label: "d", labelAt: "n", tone: "muted", step: 2 },
             { kind: "point", at: [0, 3.646], label: "z", labelAt: "ne", step: 3 },

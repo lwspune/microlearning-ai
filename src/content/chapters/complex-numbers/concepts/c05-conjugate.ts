@@ -32,7 +32,7 @@ export const c05: Concept = {
           view: { x: [-5.5, 4.5], y: [-4, 4] },
           elements: [
             { kind: "segment", from: [2, 3], to: [2, -3], dashed: true, tone: "muted", step: 2 },
-            { kind: "point", at: [2, 3], label: "2 + 3i", labelAt: "e", step: 2 },
+            { kind: "point", at: [2, 3], label: "2 + 3i", labelAt: "e", step: 1 },
             { kind: "point", at: [2, -3], label: "2 − 3i", labelAt: "e", tone: "good", step: 2 },
             { kind: "segment", from: [-3, -2], to: [-3, 2], dashed: true, tone: "muted", step: 3 },
             { kind: "point", at: [-3, -2], label: "−3 − 2i", labelAt: "w", step: 3 },

@@ -60,8 +60,8 @@ export const c05: Concept = {
           axes: "xy",
           view: { x: [-3, 8], y: [-1.5, 7.5] },
           elements: [
-            { kind: "curve", points: [[3, 0], [5.5, 2.5], [8, 5]], step: 2 },
-            { kind: "label", at: [6.5, 3.5], label: "y = x − 3", labelAt: "se", step: 2 },
+            { kind: "curve", points: [[3, 0], [5.5, 2.5], [8, 5]], step: 1 },
+            { kind: "label", at: [6.5, 3.5], label: "y = x − 3", labelAt: "se", step: 1 },
             { kind: "curve", points: [[-3, 6], [0, 3], [3, 0]], step: 3 },
             { kind: "label", at: [-1.4, 4.0], label: "y = 3 − x", labelAt: "w", step: 3 },
             { kind: "point", at: [3, 0], step: 4 },
@@ -87,9 +87,9 @@ export const c05: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-2, 2] },
           elements: [
-            { kind: "segment", from: [0, 1], to: [4, 1], step: 2 },
-            { kind: "point", at: [0, 1], hollow: true, step: 2 },
-            { kind: "label", at: [2.5, 1], label: "y = 1", labelAt: "n", step: 2 },
+            { kind: "segment", from: [0, 1], to: [4, 1], step: 1 },
+            { kind: "point", at: [0, 1], hollow: true, step: 1 },
+            { kind: "label", at: [2.5, 1], label: "y = 1", labelAt: "n", step: 1 },
             { kind: "segment", from: [-4, -1], to: [0, -1], step: 3 },
             { kind: "point", at: [0, -1], hollow: true, step: 3 },
             { kind: "label", at: [-2.5, -1], label: "y = −1", labelAt: "s", step: 3 },

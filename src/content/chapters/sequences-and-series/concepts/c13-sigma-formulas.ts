@@ -48,7 +48,7 @@ export const c13: Concept = {
       axes: "none",
       view: { x: [0, 11.4], y: [-1.2, 4] },
       elements: [
-        ...row("S =", ROW_TOP, ["1", "2", "3", "⋯", "n"], 2, undefined, 0, WIDE),
+        ...row("S =", ROW_TOP, ["1", "2", "3", "⋯", "n"], 1, undefined, 0, WIDE),
         ...row("S =", ROW_BACK, ["n", "n − 1", "n − 2", "⋯", "1"], 3, undefined, 0, WIDE),
         { kind: "segment", from: [0.6, ROW_SUM + 0.75], to: [11, ROW_SUM + 0.75], tone: "muted", step: 4 },
         ...row("2S =", ROW_SUM, ["n + 1", "n + 1", "n + 1", "⋯", "n + 1"], 4, "good", 0, WIDE),

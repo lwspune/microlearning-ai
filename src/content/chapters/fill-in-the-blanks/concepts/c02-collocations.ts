@@ -85,9 +85,9 @@ export const c02: Concept = {
           axes: "none",
           view: { x: [0, 10], y: [0.3, 4] },
           elements: [
-            { kind: "box", at: [2, 3.4], w: 2.8, h: 0.7, label: "doctor", step: 2 },
-            { kind: "box", at: [8, 3.4], w: 2.8, h: 0.7, label: "patient", step: 2 },
-            { kind: "box", at: [5, 0.9], w: 3.2, h: 0.7, label: "medicine", step: 2, tone: "good" },
+            { kind: "box", at: [2, 3.4], w: 2.8, h: 0.7, label: "doctor", step: 1 },
+            { kind: "box", at: [8, 3.4], w: 2.8, h: 0.7, label: "patient", step: 1 },
+            { kind: "box", at: [5, 0.9], w: 3.2, h: 0.7, label: "medicine", step: 1, tone: "good" },
             { kind: "vector", from: [2.6, 3], to: [4.2, 1.3], step: 2 },
             { kind: "vector", from: [7.4, 3], to: [5.8, 1.3], step: 2 },
             { kind: "label", at: [3, 2.15], label: "prescribes", labelAt: "w", step: 2 },

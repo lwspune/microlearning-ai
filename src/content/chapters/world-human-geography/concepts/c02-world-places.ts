@@ -96,7 +96,7 @@ const capitalsFigure: Figure = {
   axes: "none",
   view: { x: [72, 94], y: [22.9, 30] },
   elements: [
-    { kind: "point", at: [77.21, 28.61], label: "New Delhi", labelAt: "w", step: 2 },
+    { kind: "point", at: [77.21, 28.61], label: "New Delhi", labelAt: "w", step: 1 },
     { kind: "segment", from: [77.21, 28.61], to: [94, 28.61], tone: "muted", step: 2, dashed: true },
     { kind: "label", at: [93.9, 29.25], label: "28.6° N", labelAt: "w", tone: "muted", step: 2 },
     { kind: "point", at: [85.32, 27.72], label: "Kathmandu", labelAt: "w", step: 3 },

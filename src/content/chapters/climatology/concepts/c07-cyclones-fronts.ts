@@ -62,8 +62,8 @@ const temperateFigure: Figure = {
   axes: "none",
   view: { x: [-0.2, 10.2], y: [-0.2, 8.4] },
   elements: [
-    { kind: "label", at: [1.6, 6.9], label: "Cold air", labelAt: "n", tone: "accent", step: 3 },
-    { kind: "point", at: [4.6, 4.8], label: "Low", labelAt: "nw", step: 4 },
+    { kind: "label", at: [1.6, 6.9], label: "Cold air", labelAt: "n", tone: "accent", step: 1 },
+    { kind: "point", at: [4.6, 4.8], label: "Low", labelAt: "nw", step: 1 },
     { kind: "vector", from: [5.4, 6.3], to: [4.0, 6.3], tone: "accent", step: 4 },
     { kind: "vector", from: [2.8, 5.6], to: [2.8, 4.2], tone: "accent", step: 4 },
     { kind: "vector", from: [3.9, 3.0], to: [5.3, 3.0], tone: "bad", step: 4 },

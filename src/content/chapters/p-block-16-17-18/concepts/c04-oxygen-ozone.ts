@@ -109,7 +109,7 @@ export const c04: Concept = {
     },
     {
       id: "C04-M2",
-      mistake: "Ignores Hund's rule and pairs the two pi* electrons of O2 in one orbital.",
+      mistake: t`Ignores Hund's rule and pairs the two $\pi^*$ electrons of $\ce{O2}$ in one orbital.`,
       remediation: t`By Hund's rule, electrons entering orbitals of equal energy, $\pi^*2p_x$ and $\pi^*2p_y$, go in singly first. So $\ce{O2}$ has two unpaired electrons.`,
       fallback: { kind: "ext", topic: "Hund's rule (Std XI Chemistry)" },
     },

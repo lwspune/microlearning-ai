@@ -29,8 +29,8 @@ const spanFigure: Figure = {
   axes: "none",
   view: { x: [-6.2, 18.6], y: [-1.2, 5.4] },
   elements: [
-    { kind: "box", at: [6, 4], w: 12, h: 1.6, label: "Sports Day", step: 2 },
-    { kind: "label", at: [12.9, 4], label: "colspan=\"3\"", labelAt: "e", tone: "good", step: 2 },
+    { kind: "box", at: [6, 4], w: 12, h: 1.6, label: "Sports Day", step: 1 },
+    { kind: "label", at: [12.9, 4], label: "colspan=\"3\"", labelAt: "e", tone: "good", step: 1 },
     { kind: "box", at: [2, 1.6], w: 4, h: 3.2, label: "Race", step: 3 },
     { kind: "box", at: [6, 2.4], w: 4, h: 1.6, label: "Boys", step: 3 },
     { kind: "box", at: [10, 2.4], w: 4, h: 1.6, label: "Girls", step: 3 },
@@ -202,10 +202,10 @@ Yet the table shows two full rows, with no gap. Where is the second row's missin
       },
     ],
     worked: {
-      prompt: t`An HSC question (2024) asks for the code of a cricket scorecard. Its caption, IND v/s ENG, sits above it. IND 387 is one cell, two rows tall, beside Yuvraj 183* and then Dhoni 83. ENG 238 is the same, beside Peterson 58 and then Bopara 49. The last row is one cell, IND WIN by 149 Runs, across both columns. Write the code row by row: how many \`<td>\` does each \`<tr>\` hold?`,
+      prompt: t`An HSC question (2024) asks for the code of a cricket scorecard. Its caption, IND v/s ENG, sits above it. IND 387 is one cell, two rows tall, beside Yuvraj 183$^*$ and then Dhoni 83. ENG 238 is the same, beside Peterson 58 and then Bopara 49. The last row is one cell, IND WIN by 149 Runs, across both columns. Write the code row by row: how many \`<td>\` does each \`<tr>\` hold?`,
       steps: [
         t`Open with \`<table border="1">\`, then \`<caption>IND v/s ENG</caption>\`, which shows above the table.`,
-        t`Row 1: a \`<td rowspan="2">\` holds IND 387, then a plain \`<td>\` holds Yuvraj 183*: 2 cells, 2 columns.`,
+        t`Row 1: a \`<td rowspan="2">\` holds IND 387, then a plain \`<td>\` holds Yuvraj 183$^*$: 2 cells, 2 columns.`,
         t`Row 2: column 1 is already filled by IND 387, so the row writes only \`<td>Dhoni 83</td>\`: 1 cell.`,
         t`Rows 3 and 4 do the same for ENG 238, with Peterson 58 and then Bopara 49: 2 cells, then 1.`,
         t`Row 5: one \`<td colspan="2">\` holds IND WIN by 149 Runs across both columns; \`</table>\` closes the table.`,

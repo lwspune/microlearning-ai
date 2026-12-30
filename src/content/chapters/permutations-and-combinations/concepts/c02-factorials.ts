@@ -54,7 +54,7 @@ export const c02: Concept = {
       axes: "none",
       view: { x: [-1.3, 9.7], y: [-0.4, 3.6] },
       elements: [
-        ...tiles(9, 1.4, "9!", 2),
+        ...tiles(9, 1.4, "9!", 1),
         ...bracket(2.05, 8.95, "7!", 4),
         { kind: "segment", from: [0, 1.2], to: [9, 1.2], step: 5 },
         ...tiles(7, 0, "7!", 5),

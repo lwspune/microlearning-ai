@@ -127,11 +127,11 @@ export const c01: Concept = {
       axes: "none",
       view: { x: [0, 10], y: [0.4, 4.4] },
       elements: [
-        { kind: "label", at: [0.3, 3.6], label: "and, also, moreover", labelAt: "e", step: 3 },
+        { kind: "label", at: [0.3, 3.6], label: "and, also, moreover", labelAt: "e", step: 1 },
         { kind: "vector", from: [4.2, 3.6], to: [6.1, 3.6], step: 3, tone: "good" },
         { kind: "vector", from: [6.3, 3.6], to: [8.2, 3.6], step: 3, tone: "good" },
         { kind: "label", at: [6.2, 3.3], label: "same way", labelAt: "s", step: 3 },
-        { kind: "label", at: [0.3, 1.9], label: "but, although", labelAt: "e", step: 3 },
+        { kind: "label", at: [0.3, 1.9], label: "but, although", labelAt: "e", step: 1 },
         { kind: "vector", from: [4.2, 1.9], to: [7.4, 1.9], step: 3, tone: "good" },
         { kind: "vector", from: [7.4, 1.5], to: [4.8, 1.5], step: 3, tone: "bad" },
         { kind: "label", at: [6.1, 1.2], label: "turns round", labelAt: "s", step: 3 },

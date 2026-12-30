@@ -22,8 +22,8 @@ export const c06: Concept = {
       alt: "The Argand plane with the bottom 2 − i as an arrow from the origin and its conjugate 2 + i as its mirror image across the real axis. Their product, 5, is an arrow along the positive real axis.",
       view: { x: [-1, 7.5], y: [-2, 2.2] },
       elements: [
-        { kind: "vector", to: [2, -1], step: 2 },
-        { kind: "point", at: [2, -1], label: "2 − i", labelAt: "se", step: 2 },
+        { kind: "vector", to: [2, -1], step: 1 },
+        { kind: "point", at: [2, -1], label: "2 − i", labelAt: "se", step: 1 },
         { kind: "segment", from: [2, -1], to: [2, 1], dashed: true, tone: "muted", step: 3 },
         { kind: "vector", to: [2, 1], tone: "muted", step: 3 },
         { kind: "point", at: [2, 1], label: "2 + i", labelAt: "ne", step: 3 },

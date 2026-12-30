@@ -522,7 +522,7 @@ export const otherOrgans = own(
       ] as const
     ).flatMap(([organ, hormone, step], i): FigureElement[] => {
       const y = 3.1 - 0.9 * i;
-      return [box([1.8, y], 3.4, organ, step), arrow([3.55, y], [3.9, y], step), box([6.95, y], 6.0, hormone, step, "good")];
+      return [box([1.8, y], 3.4, organ, 1), arrow([3.55, y], [3.9, y], step), box([6.95, y], 6.0, hormone, step, "good")];
     }),
     text([5, 0.3], "All are peptide hormones", "n", 5),
   ],
@@ -562,7 +562,7 @@ export const gutHormones = own(
       ] as const
     ).flatMap(([hormone, effect], i): FigureElement[] => {
       const y = 3.4 - 0.9 * i;
-      return [box([1.3, y], 2.4, hormone, i + 2), box([6.3, y], 7.3, effect, i + 2, "muted")];
+      return [box([1.3, y], 2.4, hormone, 1), box([6.3, y], 7.3, effect, i + 2, "muted")];
     }),
   ],
 );

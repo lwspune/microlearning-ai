@@ -31,10 +31,10 @@ const sectorsFigure: Figure = {
   axes: "none",
   view: { x: [0, 10], y: [0.5, 10.3] },
   elements: ROWS.flatMap(([y, name, example, collar], i): FigureElement[] => [
-    box([2.3, y], 4.0, 1.1, name, i + 2, i === 0 ? "good" : "accent"),
+    box([2.3, y], 4.0, 1.1, name, 1, i === 0 ? "good" : "accent"),
     text([4.7, y + 0.25], example, "e", i + 2, "accent"),
     ...(collar ? [text([4.7, y - 0.4], collar, "e", i + 2)] : []),
-    ...(i > 0 ? [arrow([2.3, y + 1.4], [2.3, y + 0.6], i + 2, "muted")] : []),
+    ...(i > 0 ? [arrow([2.3, y + 1.4], [2.3, y + 0.6], 1, "muted")] : []),
   ]),
 };
 

@@ -87,8 +87,8 @@ export const c06: Concept = {
           axes: "xy",
           view: { x: [-1, 4.5], y: [-1, 3.5] },
           elements: [
-            { kind: "line", through: [[3, 0], [0, 2]], step: 2 },
-            { kind: "label", at: [1.7, 1.8], label: "2x + 3y = 6", labelAt: "ne", step: 2 },
+            { kind: "line", through: [[3, 0], [0, 2]], step: 1 },
+            { kind: "label", at: [1.7, 1.8], label: "2x + 3y = 6", labelAt: "ne", step: 1 },
             { kind: "label", at: [1.7, 1.3], label: "x/3 + y/2 = 1", labelAt: "ne", tone: "good", step: 3 },
             { kind: "point", at: [3, 0], label: "3", labelAt: "ne", tone: "good", step: 4 },
             { kind: "point", at: [0, 2], label: "2", labelAt: "ne", tone: "good", step: 4 },

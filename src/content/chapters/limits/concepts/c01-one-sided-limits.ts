@@ -88,8 +88,8 @@ export const c01: Concept = {
           axes: "xy",
           view: { x: [-3, 5], y: [-2, 6.5] },
           elements: [
-            { kind: "curve", points: [[-3, -2], [1, 2], [5, 6]], step: 2 },
-            { kind: "point", at: [2, 3], hollow: true, step: 2 },
+            { kind: "curve", points: [[-3, -2], [1, 2], [5, 6]], step: 1 },
+            { kind: "point", at: [2, 3], hollow: true, step: 1 },
             { kind: "point", at: [2, 5], label: "f(2) = 5", labelAt: "nw", step: 2 },
             { kind: "vector", from: [-0.5, 0.5], to: [1.7, 2.7], tone: "good", step: 3 },
             { kind: "vector", from: [4.5, 5.5], to: [2.3, 3.3], tone: "good", step: 3 },
@@ -112,9 +112,9 @@ export const c01: Concept = {
           axes: "xy",
           view: { x: [-1.5, 3.5], y: [-1.5, 3.5] },
           elements: [
-            { kind: "point", at: [1.5, 1], label: "[1.5] = 1", labelAt: "se", tone: "good", step: 2 },
-            { kind: "point", at: [2, 2], label: "[2] = 2", labelAt: "nw", tone: "good", step: 2 },
-            { kind: "point", at: [-0.5, -1], label: "[−0.5] = −1", labelAt: "n", tone: "good", step: 2 },
+            { kind: "point", at: [1.5, 1], label: "[1.5] = 1", labelAt: "se", tone: "good", step: 1 },
+            { kind: "point", at: [2, 2], label: "[2] = 2", labelAt: "nw", tone: "good", step: 1 },
+            { kind: "point", at: [-0.5, -1], label: "[−0.5] = −1", labelAt: "n", tone: "good", step: 1 },
             { kind: "segment", from: [-1, -1], to: [0, -1], step: 3 },
             { kind: "point", at: [-1, -1], step: 3 },
             { kind: "point", at: [0, -1], hollow: true, step: 3 },

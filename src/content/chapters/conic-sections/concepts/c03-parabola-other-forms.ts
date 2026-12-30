@@ -47,9 +47,9 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-5, 5], y: [-5, 5] },
           elements: [
-            { kind: "curve", points: leftRight(1, 4.4), step: 2 },
-            { kind: "label", at: [2.6, -1], label: "y² = 4ax", labelAt: "e", step: 2 },
-            { kind: "point", at: [1, 0], step: 2 },
+            { kind: "curve", points: leftRight(1, 4.4), step: 1 },
+            { kind: "label", at: [2.6, -1], label: "y² = 4ax", labelAt: "e", step: 1 },
+            { kind: "point", at: [1, 0], step: 1 },
             { kind: "curve", points: leftRight(-1, 4.4), step: 3 },
             { kind: "label", at: [-2.6, -1], label: "y² = −4ax", labelAt: "w", step: 3 },
             { kind: "point", at: [-1, 0], step: 3 },
@@ -106,8 +106,8 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-5.5, 1.8] },
           elements: [
-            { kind: "curve", points: upDown(0, 0, -0.6, -3.7, 3.7), step: 2 },
-            { kind: "label", at: [0.3, -3.6], label: "5x² = −12y", labelAt: "e", step: 2 },
+            { kind: "curve", points: upDown(0, 0, -0.6, -3.7, 3.7), step: 1 },
+            { kind: "label", at: [0.3, -3.6], label: "5x² = −12y", labelAt: "e", step: 1 },
             { kind: "label", at: [-0.3, -2.4], label: "a = 3/5", labelAt: "w", tone: "good", step: 3 },
             { kind: "point", at: [0, -0.6], label: "S", labelAt: "e", step: 4 },
             { kind: "line", through: [[-1, 0.6], [1, 0.6]], dashed: true, tone: "muted", step: 5 },
@@ -130,8 +130,8 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-8, 4], y: [-2.4, 7] },
           elements: [
-            { kind: "curve", points: upDown(-3, 2, 1, -7.6, 1.6), step: 2 },
-            { kind: "label", at: [-5.2, -1.9], label: "(x + 3)² = 4(y − 2)", labelAt: "n", step: 2 },
+            { kind: "curve", points: upDown(-3, 2, 1, -7.6, 1.6), step: 1 },
+            { kind: "label", at: [-5.2, -1.9], label: "(x + 3)² = 4(y − 2)", labelAt: "n", step: 1 },
             { kind: "segment", from: [-3, 0], to: [-3, 7], dashed: true, tone: "muted", step: 5 },
             { kind: "label", at: [-3, 6.6], label: "X = 0", labelAt: "e", tone: "muted", step: 5 },
             { kind: "line", through: [[0, 2], [1, 2]], dashed: true, tone: "muted", step: 5 },
@@ -371,7 +371,7 @@ export const c03: Concept = {
           axes: "xy",
           view: { x: [-13, 13], y: [-8.5, 2.5] },
           elements: [
-            { kind: "point", at: [-10, -5], label: "P(−10, −5)", labelAt: "se", step: 2 },
+            { kind: "point", at: [-10, -5], label: "P(−10, −5)", labelAt: "se", step: 1 },
             { kind: "curve", points: [[-13, -8.45], [-12.675, -8.033], [-12.35, -7.626], [-12.025, -7.23], [-11.7, -6.845], [-11.375, -6.47], [-11.05, -6.105], [-10.725, -5.751], [-10.4, -5.408], [-10.075, -5.075], [-9.75, -4.753], [-9.425, -4.442], [-9.1, -4.14], [-8.775, -3.85], [-8.45, -3.57], [-8.125, -3.301], [-7.8, -3.042], [-7.475, -2.794], [-7.15, -2.556], [-6.825, -2.329], [-6.5, -2.113], [-6.175, -1.907], [-5.85, -1.711], [-5.525, -1.526], [-5.2, -1.352], [-4.875, -1.188], [-4.55, -1.035], [-4.225, -0.893], [-3.9, -0.761], [-3.575, -0.639], [-3.25, -0.528], [-2.925, -0.428], [-2.6, -0.338], [-2.275, -0.259], [-1.95, -0.19], [-1.625, -0.132], [-1.3, -0.085], [-0.975, -0.048], [-0.65, -0.021], [-0.325, -0.005], [0, 0], [0.325, -0.005], [0.65, -0.021], [0.975, -0.048], [1.3, -0.085], [1.625, -0.132], [1.95, -0.19], [2.275, -0.259], [2.6, -0.338], [2.925, -0.428], [3.25, -0.528], [3.575, -0.639], [3.9, -0.76], [4.225, -0.893], [4.55, -1.035], [4.875, -1.188], [5.2, -1.352], [5.525, -1.526], [5.85, -1.711], [6.175, -1.907], [6.5, -2.113], [6.825, -2.329], [7.15, -2.556], [7.475, -2.794], [7.8, -3.042], [8.125, -3.301], [8.45, -3.57], [8.775, -3.85], [9.1, -4.141], [9.425, -4.442], [9.75, -4.753], [10.075, -5.075], [10.4, -5.408], [10.725, -5.751], [11.05, -6.105], [11.375, -6.47], [11.7, -6.845], [12.025, -7.23], [12.35, -7.626], [12.675, -8.033], [13, -8.45]], step: 3 },
             { kind: "point", at: [0, -5], label: "S(0, −5)", labelAt: "e", tone: "muted", step: 3 },
           ],

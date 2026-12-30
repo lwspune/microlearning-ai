@@ -117,8 +117,8 @@ export const c12: Concept = {
           axes: "xy",
           view: { x: [-13, 13], y: [-11, 11] },
           elements: [
-            { kind: "point", at: [3, 0], step: 3, label: "(3, 0)", labelAt: "nw" },
-            { kind: "point", at: [6, 9], step: 3, label: "(6, 9)", labelAt: "e" },
+            { kind: "point", at: [3, 0], step: 1, label: "(3, 0)", labelAt: "nw" },
+            { kind: "point", at: [6, 9], step: 1, label: "(6, 9)", labelAt: "e" },
             { kind: "point", at: [-3, 0], step: 4 },
             { kind: "hyperbola", centre: [0, 0], a: 3, b: 5.196, axis: "x", branch: 1, step: 6, tone: "good" },
             { kind: "hyperbola", centre: [0, 0], a: 3, b: 5.196, axis: "x", branch: -1, step: 6, tone: "good" },

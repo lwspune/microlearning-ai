@@ -381,8 +381,8 @@ export const c11: Concept = {
           view: { x: [-6, 8], y: [-8, 4] },
           elements: [
             { kind: "point", at: [1, -2], label: "(1, −2)", labelAt: "s", step: 2 },
-            { kind: "hyperbola", centre: [1, -2], a: 1.7321, b: 4, axis: "x", branch: 1, step: 2 },
-            { kind: "hyperbola", centre: [1, -2], a: 1.7321, b: 4, axis: "x", branch: -1, step: 2 },
+            { kind: "hyperbola", centre: [1, -2], a: 1.7321, b: 4, axis: "x", branch: 1, step: 1 },
+            { kind: "hyperbola", centre: [1, -2], a: 1.7321, b: 4, axis: "x", branch: -1, step: 1 },
             { kind: "segment", from: [1, -2], to: [2.7321, -2], label: "a = √3", labelAt: "n", tone: "good", step: 2 },
           ],
         },

@@ -33,8 +33,8 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-2, 5], y: [-1, 7.5] },
           elements: [
-            { kind: "line", through: [[0, 7], [1, 5]], step: 2 },
-            { kind: "label", at: [3.2, 0.6], label: "2x + y = 7", labelAt: "e", step: 2 },
+            { kind: "line", through: [[0, 7], [1, 5]], step: 1 },
+            { kind: "label", at: [3.2, 0.6], label: "2x + y = 7", labelAt: "e", step: 1 },
             { kind: "line", through: [[0, 1], [1, 2]], tone: "muted", step: 3 },
             { kind: "label", at: [-1, 0], label: "x − y = −1", labelAt: "nw", tone: "muted", step: 3 },
             { kind: "point", at: [2, 3], label: "(2, 3)", labelAt: "e", tone: "good", step: 4 },
@@ -107,8 +107,8 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-1.5, 3.5], y: [-1.5, 5] },
           elements: [
-            { kind: "line", through: [[0, 2], [1, 0]], step: 2 },
-            { kind: "label", at: [-0.6, 3.2], label: "2x + y = 2", labelAt: "w", step: 2 },
+            { kind: "line", through: [[0, 2], [1, 0]], step: 1 },
+            { kind: "label", at: [-0.6, 3.2], label: "2x + y = 2", labelAt: "w", step: 1 },
             { kind: "line", through: [[0, 4], [1, 2]], tone: "muted", step: 2 },
             { kind: "label", at: [1.2, 1.6], label: "4x + 2y = 8", labelAt: "e", tone: "muted", step: 2 },
             { kind: "label", at: [1.6, 4.2], label: "never meet: no solution", labelAt: "e", tone: "bad", step: 6 },

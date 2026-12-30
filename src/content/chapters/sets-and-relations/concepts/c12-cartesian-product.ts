@@ -72,7 +72,7 @@ export const c12: Concept = {
           axes: "xy",
           view: { x: [-0.8, 4.6], y: [-0.8, 4.4] },
           elements: [
-            { kind: "point", at: [2, 3], label: "(2, 3)", labelAt: "nw", step: 3 },
+            { kind: "point", at: [2, 3], label: "(2, 3)", labelAt: "nw", step: 1 },
             { kind: "point", at: [3, 2], label: "(3, 2)", labelAt: "se", step: 3 },
             { kind: "point", at: [3, 3], label: "(3, 3)", labelAt: "ne", tone: "good", step: 4 },
           ],
@@ -93,7 +93,7 @@ export const c12: Concept = {
           view: { x: [-0.8, 6.6], y: [-0.8, 4.4] },
           elements: [
             ...gridOf([1, 3, 5], [2, 3], { step: 4, labelled: true }),
-            ...guides([1, 3, 5], [2, 3], 5),
+            ...guides([1, 3, 5], [2, 3], 1),
           ],
         },
       },

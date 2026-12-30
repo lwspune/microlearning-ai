@@ -16,14 +16,14 @@ const MID = 0.3;
  */
 const GRID: FigureElement[] = [
   ...[4.5, 3.5, 2.5, 1.5].map((y): FigureElement => (
-    { kind: "segment", from: [1.75, y], to: [6.25, y], tone: "muted", step: 2 }
+    { kind: "segment", from: [1.75, y], to: [6.25, y], tone: "muted", step: 1 }
   )),
   ...[1.75, 3.25, 4.75, 6.25].map((x): FigureElement => (
-    { kind: "segment", from: [x, 1.5], to: [x, 4.5], tone: "muted", step: 2 }
+    { kind: "segment", from: [x, 1.5], to: [x, 4.5], tone: "muted", step: 1 }
   )),
-  { kind: "label", at: [1, 5 - MID], label: "×", tone: "muted", step: 2 },
-  ...SECOND.map((b, j): FigureElement => ({ kind: "label", at: [COLS[j], 5 - MID], label: `${b}`, step: 2 })),
-  ...FIRST.map((a, i): FigureElement => ({ kind: "label", at: [1, ROWS[i] - MID], label: `${a}`, step: 2 })),
+  { kind: "label", at: [1, 5 - MID], label: "×", tone: "muted", step: 1 },
+  ...SECOND.map((b, j): FigureElement => ({ kind: "label", at: [COLS[j], 5 - MID], label: `${b}`, step: 1 })),
+  ...FIRST.map((a, i): FigureElement => ({ kind: "label", at: [1, ROWS[i] - MID], label: `${a}`, step: 1 })),
   ...FIRST.flatMap((a, i) => SECOND.map((b, j): FigureElement => ({
     kind: "label",
     at: [COLS[j], ROWS[i] - MID],

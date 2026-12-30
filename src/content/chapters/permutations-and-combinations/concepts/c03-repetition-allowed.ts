@@ -83,7 +83,7 @@ export const c03: Concept = {
           axes: "none",
           view: { x: [-0.4, 8.6], y: [-1.1, 1.4] },
           elements: [
-            ...[0, 1.5, 3, 4.5, 6].flatMap((x) => box([x, 0], 1, 1, 3)),
+            ...[0, 1.5, 3, 4.5, 6].flatMap((x) => box([x, 0], 1, 1, 1)),
             { kind: "segment", from: [0, -0.3], to: [7, -0.3], tone: "muted", step: 3 },
             { kind: "label", at: [3.5, -0.3], label: "5 letters: 5 places", labelAt: "s", tone: "muted", step: 3 },
             ...[0, 1.5, 3, 4.5, 6].map((x) => mid(9, [x + 0.5, 0.5], "3", 4)),
@@ -106,9 +106,9 @@ export const c03: Concept = {
           axes: "none",
           view: { x: [-1.75, 5.25], y: [-0.4, 2.9] },
           elements: [
-            { kind: "label", at: [1.25, 2.3], label: "with repetition", labelAt: "n", tone: "muted", step: 3 },
-            ...box([0, 1.5], 1, 0.8, 3),
-            ...box([1.5, 1.5], 1, 0.8, 3),
+            { kind: "label", at: [1.25, 2.3], label: "with repetition", labelAt: "n", tone: "muted", step: 1 },
+            ...box([0, 1.5], 1, 0.8, 1),
+            ...box([1.5, 1.5], 1, 0.8, 1),
             mid(7, [0.5, 1.9], "6", 3),
             mid(7, [1.25, 1.9], "×", 3),
             mid(7, [2, 1.9], "6", 3),

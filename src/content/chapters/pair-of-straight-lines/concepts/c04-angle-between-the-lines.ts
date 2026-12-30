@@ -272,6 +272,7 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [0.615, 0.788]], step: 2 },
             { kind: "line", through: [[0, 0], [-0.788, 0.615]], step: 2 },
             { kind: "angle", at: [0, 0], from: 52.02, to: 142.02, step: 2 },
@@ -302,6 +303,7 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [0.526, 0.851]], step: 2 },
             { kind: "line", through: [[0, 0], [-0.851, 0.526]], step: 2 },
             { kind: "angle", at: [0, 0], from: 58.28, to: 148.28, step: 2 },
@@ -333,6 +335,7 @@ export const c04: Concept = {
           axes: "xy",
           view: { x: [-4, 4], y: [-4, 4] },
           elements: [
+            { kind: "point", at: [0, 0] },
             { kind: "line", through: [[0, 0], [-0.949, 0.316]], step: 2 },
             { kind: "label", at: [0.6, 2.2], label: "(x + 3y)² = 0", labelAt: "ne", step: 3 },
           ],

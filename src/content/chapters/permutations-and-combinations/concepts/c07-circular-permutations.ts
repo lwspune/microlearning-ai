@@ -52,9 +52,9 @@ export const c07: Concept = {
       axes: "none",
       view: { x: [-4.3, 4.3], y: [-2.4, 2] },
       elements: [
-        { kind: "circle", centre: left, r: R, tone: "muted", step: 2 },
-        ...seats(left, [["A", 0], ["B", 90], ["C", 180], ["D", 270]], 2),
-        { kind: "label", at: [-2.4, -1.75], label: "a seating", labelAt: "s", tone: "muted", step: 2 },
+        { kind: "circle", centre: left, r: R, tone: "muted", step: 1 },
+        ...seats(left, [["A", 0], ["B", 90], ["C", 180], ["D", 270]], 1),
+        { kind: "label", at: [-2.4, -1.75], label: "a seating", labelAt: "s", tone: "muted", step: 1 },
         { kind: "circle", centre: right, r: R, tone: "muted", step: 3 },
         ...seats(right, [["D", 0], ["A", 90], ["B", 180], ["C", 270]], 3),
         { kind: "segment", from: right, to: on(right, 0, 1.1), label: "start", labelAt: "s", tone: "good", step: 3 },

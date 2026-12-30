@@ -34,9 +34,9 @@ export const c02: Concept = {
           axes: "none",
           view: { x: [0, 10], y: [0.9, 5.2] },
           elements: [
-            { kind: "box", at: [1.4, 2.9], w: 2.2, h: 0.7, label: "The toll", tone: "good", step: 2 },
-            { kind: "box", at: [4.6, 2.9], w: 3.3, h: 0.7, label: "of the floods", step: 2 },
-            { kind: "box", at: [8.1, 2.9], w: 2.7, h: 0.7, label: "have risen", tone: "bad", step: 2 },
+            { kind: "box", at: [1.4, 2.9], w: 2.2, h: 0.7, label: "The toll", tone: "good", step: 1 },
+            { kind: "box", at: [4.6, 2.9], w: 3.3, h: 0.7, label: "of the floods", step: 1 },
+            { kind: "box", at: [8.1, 2.9], w: 2.7, h: 0.7, label: "have risen", tone: "bad", step: 1 },
             { kind: "segment", from: [8.1, 3.25], to: [8.1, 4], dashed: true, tone: "bad", step: 3 },
             { kind: "segment", from: [8.1, 4], to: [5.2, 4], dashed: true, tone: "bad", step: 3 },
             { kind: "vector", from: [5.2, 4], to: [5.2, 3.3], tone: "bad", step: 3 },

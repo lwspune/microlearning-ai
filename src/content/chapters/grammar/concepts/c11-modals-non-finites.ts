@@ -136,7 +136,7 @@ export const c11: Concept = {
           axes: "none",
           view: { x: [0, 10], y: [0, 5] },
           elements: [
-            { kind: "vector", from: [0.5, 3.4], to: [9.5, 3.4], tone: "muted", step: 2 },
+            { kind: "vector", from: [0.5, 3.4], to: [9.5, 3.4], tone: "muted", step: 1 },
             { kind: "point", at: [2.5, 3.4], label: "1 remember", labelAt: "n", tone: "good", step: 2 },
             { kind: "point", at: [7.5, 3.4], label: "2 post", labelAt: "n", step: 2 },
             { kind: "label", at: [5, 3.4], label: "remember to post", labelAt: "s", tone: "good", step: 2 },

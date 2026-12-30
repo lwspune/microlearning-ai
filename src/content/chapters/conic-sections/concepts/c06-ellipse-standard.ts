@@ -472,7 +472,7 @@ export const c06: Concept = {
           axes: "xy",
           view: { x: [-6, 10], y: [-4, 14.5] },
           elements: [
-            { kind: "ellipse", centre: [2, 5], rx: 6.0093, ry: 8.0623, step: 2 },
+            { kind: "ellipse", centre: [2, 5], rx: 6.0093, ry: 8.0623, step: 1 },
             { kind: "point", at: [2, 5], label: "(2, 5)", labelAt: "e", step: 2 },
             { kind: "line", through: [[2, 0], [2, 1]], tone: "good", step: 3 },
             { kind: "label", at: [2, 13.6], label: "x = 2", labelAt: "e", tone: "good", step: 3 },

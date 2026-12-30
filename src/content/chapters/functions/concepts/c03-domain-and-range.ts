@@ -62,7 +62,7 @@ export const c03: Concept = {
           axes: "none",
           view: { x: [-7.1, 7.1], y: [-0.9, 2.7] },
           elements: [
-            { kind: "segment", from: [-6.9, 1.6], to: [6.9, 1.6], tone: "muted", step: 3 },
+            { kind: "segment", from: [-6.9, 1.6], to: [6.9, 1.6], tone: "muted", step: 1 },
             { kind: "segment", from: [-3, 1.6], to: [3, 1.6], step: 3, tone: "good" },
             { kind: "point", at: [-3, 1.6], step: 3, tone: "good" },
             { kind: "point", at: [3, 1.6], step: 3, tone: "good" },
@@ -92,7 +92,7 @@ export const c03: Concept = {
           axes: "none",
           view: { x: [-7.1, 5.1], y: [-0.9, 4.3] },
           elements: [
-            { kind: "segment", from: [-6.9, 3.2], to: [4.9, 3.2], tone: "muted", step: 5 },
+            { kind: "segment", from: [-6.9, 3.2], to: [4.9, 3.2], tone: "muted", step: 1 },
             { kind: "vector", from: [-2, 3.2], to: [-6.9, 3.2], step: 5 },
             { kind: "point", at: [-2, 3.2], hollow: true, step: 5 },
             { kind: "vector", from: [2, 3.2], to: [4.9, 3.2], step: 5 },
@@ -100,7 +100,7 @@ export const c03: Concept = {
             { kind: "label", at: [-2, 3.2], label: "−2", labelAt: "s", tone: "muted", step: 5 },
             { kind: "label", at: [2, 3.2], label: "2", labelAt: "s", tone: "muted", step: 5 },
             { kind: "label", at: [-7, 3.65], label: "x² − 4 > 0", labelAt: "e", step: 5 },
-            { kind: "segment", from: [-6.9, 1.6], to: [4.9, 1.6], tone: "muted", step: 5 },
+            { kind: "segment", from: [-6.9, 1.6], to: [4.9, 1.6], tone: "muted", step: 1 },
             { kind: "segment", from: [-5, 1.6], to: [-4, 1.6], step: 5 },
             { kind: "point", at: [-5, 1.6], hollow: true, step: 5 },
             { kind: "point", at: [-4, 1.6], hollow: true, step: 5 },

@@ -324,7 +324,7 @@ const expressionFigure: Figure = {
     { kind: "segment", from: [15.4, -8.6], to: [13.2, -9.6], step: 5 },
     { kind: "segment", from: [15.4, -8.6], to: [17.6, -9.6], step: 5 },
     { kind: "segment", from: [19.8, -0.8], to: [22, -1.8], step: 4 },
-    { kind: "box", at: [19.8, 0], w: 1.6, h: 1.6, label: "/", tone: "accent", step: 3 },
+    { kind: "box", at: [19.8, 0], w: 1.6, h: 1.6, label: "/", tone: "accent", step: 1 },
     { kind: "box", at: [6.6, -2.6], w: 1.6, h: 1.6, label: "+", tone: "accent", step: 4 },
     { kind: "box", at: [2.2, -5.2], w: 1.6, h: 1.6, label: "^", tone: "accent", step: 5 },
     { kind: "box", at: [0, -7.8], w: 1.6, h: 1.6, label: "a", tone: "good", step: 5 },

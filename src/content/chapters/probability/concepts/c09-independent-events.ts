@@ -124,7 +124,7 @@ export const c09: Concept = {
           axes: "none",
           view,
           elements: [
-            ...square(2),
+            ...square(1),
             ...strips(3),
             rect(0, X, 0, Y, "good", 4),
             area(0, X, 0, Y, "pq", 4),
