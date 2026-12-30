@@ -532,28 +532,20 @@ against textbook pages. **Complete 2026-12-30.** 137 maths concepts still have n
 the page and a picture would add nothing (all of Matrices and Binary Numbers, most of Indefinite Integration, the Binomial
 Theorem, Logarithms, factorising, rationalising, the shortcut methods for a mean, parts of Financial Planning).
 
-**A formula too wide for a phone (found 2026-12-30, needs the owner's OK).** Thermodynamics C05's worked example,
-step 1, is one unbreakable formula (`W = nRΔT = 1 × 8.314 × 20 ≈ 166.3 J`), so the whole page scrolls sideways at 390 px
-(444 px wide). Fix: split it into two `$...$` pieces so it can wrap. Same words, no change of meaning.
+**Five small faults: fixed 2026-12-30 (owner's OK the same day).** Thermodynamics C05's long formulas wrap (all four
+steps, not only step 1); Transition Elements C09 says nobelium is the only actinoid "whose usual state is +2"; the lesson
+stage follows the newest worked step, opens every new slide at its top, and keeps the figure in view beside the text on
+wide screens (`followScroll.ts`); the lone stars show (`LONE_STAR_KNOWN` is gone); and all 255 figures that opened empty,
+in 53 chapters, draw something at step 1 (`EMPTY_OPEN_KNOWN` is gone, so `validate.ts` checks every chapter).
 
-**Lesson text to check (found 2026-12-30, needs the owner's OK).** Transition Elements C09 says nobelium is "the only
-actinoid with a +2 state"; Md²⁺ and Am²⁺ are known too. Likely fix: "the only actinoid whose usual state is +2".
-
-**Worked examples on phones do not follow the newest step (found 2026-12-30, needs the owner's OK).** `LessonStage.tsx`
-scrolls the newest point and its figure into view on points slides only (`ul[aria-live]`). A worked example's steps are
-an `ol`, so on a phone a long one leaves the newest step or the figure below the fold until the learner scrolls (up to
-about 300 px, every subject with worked figures). Fix: let the same effect follow the last step of a worked slide.
-
-**A single star is eaten as italics (found 2026-12-29).** Chemical Bonding C08's five bare `π*` are fixed (`$\pi^*$`)
-and `validate.ts` now refuses a star with no partner. Left for the owner's OK, listed in `LONE_STAR_KNOWN`: HTML C02's
-worked example, "Yuvraj 183*" (prompt and step 2, students see it), and two teacher-only misconception labels (C++ C02
-"Thinks * has higher precedence", Groups 16-18 C04 "the two pi* electrons of O2").
-
-## Backfill: 53 chapters have a figure that opens empty (logged 2026-12-30)
-On a points or worked slide these figures draw nothing at step 1, so the learner first sees an empty frame. New content
-can't do it: `validate.ts` rejects it (`EMPTY_OPEN`). The chapters live before the rule are listed in
-`EMPTY_OPEN_KNOWN` there. Fix: give each such figure something at step 1, then take its chapter off the list. Figures
-only, no lesson text. Needs the owner's OK.
+**27 more formulas a little too wide for a phone (found 2026-12-30, needs the owner's OK).** 2 to 34 px over at 390 px,
+out of 11,117 measured. Cause: a formula with punctuation touching it is set not to wrap (`RenderedRichText.tsx`,
+`whitespace-nowrap`), so a long one ending a sentence can't break. Worst first: Probability C11 (formal 2 point 5, formal 6
+point 2), Sets (Std IX) C07, Trigonometric Functions C07, Rotational Dynamics C09, Functions C02, Trigonometry (Std IX) C04,
+Oscillations C05 and C12, Chemical Equilibrium C04, Sequences and Series C17, Magnetic Fields due to Current C11 and C06,
+Statistics (Std IX) C05, Conic Sections C14, Constructions (Std X) C02, Matrices C09, Straight Line C12, Trigonometric
+Functions (Std XII) C11, Triangles (Std IX) C05, Thermodynamics C08 and C11, Probability C09, Coordinate Geometry (Std X) C01,
+Basic Concepts (chemistry) C06. Fix once in the renderer: keep only the formula's last piece with its full stop.
 
 ## Figure toolkit: `box` height in charts (logged 2026-12-24)
 `FigureView.tsx` draws a `box` with one scale for both sides (`[el.w * f.scale, el.h * f.scale]`). With `axes` set and
