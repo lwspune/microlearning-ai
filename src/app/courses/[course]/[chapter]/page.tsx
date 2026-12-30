@@ -17,7 +17,8 @@ function find(courseSlug: string, chapterSlug: string) {
   const course = findCourse(courseSlug);
   const entry = course?.chapters.find((e) => slugOf(e) === chapterSlug);
   if (!course || !entry) return null;
-  return { course, chapter: resolveEntry(entry, lightChapters), practice: practiceLink(course, entry) };
+  const chapter = resolveEntry(entry, lightChapters);
+  return { course, chapter, practice: practiceLink(course, entry, chapter.subject) };
 }
 
 export async function generateMetadata({ params }: PageProps<"/courses/[course]/[chapter]">): Promise<Metadata> {

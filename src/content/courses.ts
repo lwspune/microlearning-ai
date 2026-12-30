@@ -61,8 +61,8 @@ export type Course = {
   board?: true;
   /** The year a board's page opens on for a student who hasn't picked one; default: its first. */
   defaultStandard?: Standard;
-  /** The course's exam and subject on PYQ Vault (its URL slugs), for chapters that link there. */
-  pyqvault?: { exam: string; subject: string };
+  /** The course's exam on PYQ Vault and that exam's subjects (its URL slugs), for chapters that link there. */
+  pyqvault?: { exam: string; subjects: Partial<Record<SubjectId, string>> };
   /** The book its lessons follow where the books differ (AUTHORING rule 31, src/lib/bookText.ts). */
   book: Book;
   chapters: CourseChapter[];
@@ -412,6 +412,94 @@ function ncertBiology(exam: "neet" | "cbse"): CourseChapter[] {
   return [...classXI, ...classXII];
 }
 
+/** CBSE's Std XII maths, in NCERT's order; UP Board takes the same chapters. */
+function cbseMathsXII(): CourseChapter[] {
+  return [
+    {
+      ...cbse("sets-and-relations", ["C15", "C16"]),
+      slug: "relations-and-functions-12",
+      title: "Relations and Functions",
+      standard: 12,
+      more: [cbse("functions", ["C04", "C10", "C11"])],
+    },
+    { ...cbse("trigonometric-functions-12", range(12, 15)), slug: "inverse-trigonometric-functions", title: "Inverse Trigonometric Functions" },
+    { ...cbse("determinants-and-matrices", range(7, 12)), slug: "matrices", title: "Matrices", standard: 12 },
+    {
+      ...cbse("determinants-and-matrices", ["C01", "C02", "C06"]),
+      slug: "determinants",
+      title: "Determinants",
+      standard: 12,
+      more: [cbse("matrices", [...range(4, 9), "C11"])],
+    },
+    {
+      ...cbse("continuity", [...range(1, 3), "C05"]),
+      slug: "continuity-and-differentiability",
+      title: "Continuity and Differentiability",
+      standard: 12,
+      more: [cbse("differentiation", ["C02"]), { chapter: "differentiation-12" }],
+    },
+    cbse("application-of-derivatives", ["C03", "C04", ...range(8, 10), "C12"]),
+    {
+      ...cbse("indefinite-integration", [...range(1, 4), ...range(6, 11)]),
+      slug: "integrals",
+      title: "Integrals",
+      more: [cbse("definite-integration", [...range(2, 7), "C10"])],
+    },
+    { chapter: "application-of-definite-integration", slug: "application-of-integrals", title: "Application of Integrals" },
+    cbse("differential-equations", ["C01", "C03", "C04", ...range(6, 9)]),
+    { ...cbse("vectors", [...range(1, 6), "C08", "C09"]), slug: "vector-algebra", title: "Vector Algebra" },
+    {
+      ...cbse("vectors", ["C07"]),
+      slug: "three-dimensional-geometry",
+      title: "Three Dimensional Geometry",
+      more: [cbse("line-and-plane", range(1, 5))],
+    },
+    lpp(["C12", "C13"]),
+    { ...cbse("probability", range(7, 10)), slug: "probability-12", standard: 12 },
+  ];
+}
+
+/**
+ * Uttar Pradesh Class 12: UPMSP follows the rationalised NCERT books, so it takes CBSE's Std XII chapters, plus what its
+ * 2024–26 papers ask beyond CBSE's lists (read question by question, 2026-12-30; PLAN.md "UP Board Class 12"). What only
+ * the 2023 papers asked (solid state, surface chemistry, the p-block, transistors, logic gates, planes) is out.
+ */
+function upBoard(): CourseChapter[] {
+  const extra: Record<string, Partial<CourseChapter>> = {
+    // Ordered pairs, and how many relations two sets allow.
+    "relations-and-functions-12": cbse("sets-and-relations", ["C12", ...range(14, 16)]),
+    // Determinants by their properties; an inverse from the equation a matrix satisfies.
+    determinants: {
+      ...cbse("determinants-and-matrices", ["C01", "C02", "C03", "C06"]),
+      more: [cbse("matrices", [...range(4, 9), "C11", "C12"])],
+    },
+    "application-of-derivatives": cbse("application-of-derivatives", [...range(1, 4), ...range(8, 10), "C12"]),
+    // Forming an equation from a family of curves, and equations that reduce to separable ones.
+    "differential-equations": cbse("differential-equations", range(1, 9)),
+    // Dice, coins and leap years, and the addition theorem: CBSE's Class 11.
+    "probability-12": cbse("probability", ["C02", "C05", ...range(7, 10)]),
+    "current-electricity": { more: [phy("current-electricity", range(1, 5))] },
+    "electromagnetic-induction": phy("electromagnetic-induction", [...range(1, 5), "C07", "C08", "C10", "C11", "C06"]),
+    "wave-optics": phy("wave-optics", [...range(1, 4), "C08", "C10", "C09", "C11", "C13", "C14", "C06", "C07"]),
+    nuclei: phy("atoms-nuclei", range(6, 11)),
+    // Molarity, molality and mole fraction: about 25 questions in three years, and the chapter rests on them.
+    solutions: { ...chm("analytical-chemistry", ["C08"]), more: [{ chapter: "solutions" }] },
+    "organisms-and-populations": bio("organisms-populations", range(1, 6)),
+  };
+  /** Chapters PYQ Vault names differently; the rest share our slug. */
+  const vault: Record<string, string> = {
+    "relations-and-functions-12": "relations-and-functions",
+    "probability-12": "probability",
+    "semiconductor-electronics": "semiconductor-electronics-materials-devices-and-simple-circuits",
+    "d-and-f-block-elements": "the-d-and-f-block-elements",
+  };
+  const sciences = [...ncertPhysics("cbse"), ...ncertChemistry("cbse"), ...ncertBiology("cbse")].filter((e) => e.standard === 12);
+  return [...cbseMathsXII(), ...sciences].map((entry) => {
+    const slug = slugOf(entry);
+    return { ...entry, ...extra[slug], pyqvault: vault[slug] ?? slug };
+  });
+}
+
 export const courses: Course[] = [
   {
     slug: "mh-board",
@@ -656,52 +744,23 @@ export const courses: Course[] = [
       // Mean deviation (with correcting a mean), then the book's range, variance and S.D.
       { ...cbse("statistics", ["C04", "C10"]), more: [cbse("measures-of-dispersion", range(1, 5))] },
       cbse("probability", range(1, 6)),
-      {
-        ...cbse("sets-and-relations", ["C15", "C16"]),
-        slug: "relations-and-functions-12",
-        title: "Relations and Functions",
-        standard: 12,
-        more: [cbse("functions", ["C04", "C10", "C11"])],
-      },
-      { ...cbse("trigonometric-functions-12", range(12, 15)), slug: "inverse-trigonometric-functions", title: "Inverse Trigonometric Functions" },
-      { ...cbse("determinants-and-matrices", range(7, 12)), slug: "matrices", title: "Matrices", standard: 12 },
-      {
-        ...cbse("determinants-and-matrices", ["C01", "C02", "C06"]),
-        slug: "determinants",
-        title: "Determinants",
-        standard: 12,
-        more: [cbse("matrices", [...range(4, 9), "C11"])],
-      },
-      {
-        ...cbse("continuity", [...range(1, 3), "C05"]),
-        slug: "continuity-and-differentiability",
-        title: "Continuity and Differentiability",
-        standard: 12,
-        more: [cbse("differentiation", ["C02"]), { chapter: "differentiation-12" }],
-      },
-      cbse("application-of-derivatives", ["C03", "C04", ...range(8, 10), "C12"]),
-      {
-        ...cbse("indefinite-integration", [...range(1, 4), ...range(6, 11)]),
-        slug: "integrals",
-        title: "Integrals",
-        more: [cbse("definite-integration", [...range(2, 7), "C10"])],
-      },
-      { chapter: "application-of-definite-integration", slug: "application-of-integrals", title: "Application of Integrals" },
-      cbse("differential-equations", ["C01", "C03", "C04", ...range(6, 9)]),
-      { ...cbse("vectors", [...range(1, 6), "C08", "C09"]), slug: "vector-algebra", title: "Vector Algebra" },
-      {
-        ...cbse("vectors", ["C07"]),
-        slug: "three-dimensional-geometry",
-        title: "Three Dimensional Geometry",
-        more: [cbse("line-and-plane", range(1, 5))],
-      },
-      lpp(["C12", "C13"]),
-      { ...cbse("probability", range(7, 10)), slug: "probability-12", standard: 12 },
+      ...cbseMathsXII(),
       ...ncertPhysics("cbse"),
       ...ncertChemistry("cbse"),
       // Class 12 biology (owner, 2026-12-23); Class 11 has no board exam.
       ...ncertBiology("cbse"),
     ],
+  },
+  {
+    slug: "up-board",
+    book: "ncert",
+    title: "UP Board",
+    short: "UP Board",
+    group: "school",
+    tagline: "Uttar Pradesh Board Class 12 Science, NCERT syllabus",
+    board: true,
+    pyqvault: { exam: "up-board-12", subjects: { maths: "mathematics", physics: "physics", chemistry: "chemistry", biology: "biology" } },
+    chapters: upBoard(),
   },
   {
     slug: "mht-cet",
@@ -711,7 +770,7 @@ export const courses: Course[] = [
     group: "school",
     tagline: "Maharashtra engineering entrance",
     // Two-way link with PYQ Vault, piloted on Circle (owner, 2026-10-19; PLAN.md "PYQ Vault link").
-    pyqvault: { exam: "mht-cet", subject: "maths" },
+    pyqvault: { exam: "mht-cet", subjects: { maths: "maths" } },
     // PYQ Vault's chapters and names (owner, 2026-10-19; PLAN.md "MHT-CET Maths course"): the whole
     // Std XII book and the Std XI chapters CET asks. Measures of Dispersion is out: none of the 2025–26
     // papers ask it, and the syllabus reportedly swapped it for Conic Sections.
@@ -1263,6 +1322,10 @@ export function validateCatalog(list: Course[], chapters: Chapter[]): string[] {
       if (!SLUG.test(slug)) errors.push(`${course.slug}: course chapter slug ${slug} must be lowercase words joined by hyphens`);
       if (entry.pyqvault !== undefined) {
         if (!course.pyqvault) errors.push(`${course.slug}: chapter ${slug} links to PYQ Vault, but the course names no PYQ Vault exam`);
+        else {
+          const subject = chapters.find((c) => c.slug === entry.chapter)?.subject;
+          if (subject && !course.pyqvault.subjects[subject]) errors.push(`${course.slug}: chapter ${slug} links to PYQ Vault, but the course names no PYQ Vault subject for ${subject}`);
+        }
         if (!SLUG.test(entry.pyqvault)) errors.push(`${course.slug}: PYQ Vault slug ${entry.pyqvault} must be lowercase words joined by hyphens`);
       }
     }
@@ -1408,11 +1471,11 @@ export function mapLink(
 const PYQ_VAULT = "https://www.pyqvault.com";
 
 /** Where a course chapter's past papers are practised on PYQ Vault, or null if it doesn't link there. */
-export function practiceLink(course: Course, entry: CourseChapter): { href: string; label: string } | null {
-  if (!course.pyqvault || !entry.pyqvault) return null;
-  const { exam, subject } = course.pyqvault;
+export function practiceLink(course: Course, entry: CourseChapter, subject: SubjectId): { href: string; label: string } | null {
+  const vaultSubject = course.pyqvault?.subjects[subject];
+  if (!course.pyqvault || !vaultSubject || !entry.pyqvault) return null;
   return {
-    href: `${PYQ_VAULT}/questions/${exam}/${subject}/${entry.pyqvault}?ref=conceptladder`,
+    href: `${PYQ_VAULT}/questions/${course.pyqvault.exam}/${vaultSubject}/${entry.pyqvault}?ref=conceptladder`,
     label: `Practise ${course.short} questions on PYQ Vault`,
   };
 }

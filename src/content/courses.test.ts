@@ -53,6 +53,7 @@ describe("the book each course follows (AUTHORING rule 31)", () => {
       "mh-board": "mh",
       "mht-cet": "mh",
       cbse: "ncert",
+      "up-board": "ncert",
       "jee-main": "ncert",
       neet: "ncert",
       nda: "ncert",
@@ -421,11 +422,11 @@ describe("withCourse", () => {
 
 describe("practiceLink", () => {
   const withVault = (pyqvault?: string) =>
-    course("a", { pyqvault: { exam: "mht-cet", subject: "maths" }, chapters: [{ chapter: "ch", pyqvault }] });
+    course("a", { pyqvault: { exam: "mht-cet", subjects: { maths: "maths" } }, chapters: [{ chapter: "ch", pyqvault }] });
 
   it("points a course chapter at its PYQ Vault chapter, marked as coming from Concept Ladder", () => {
     const c = withVault("circle");
-    expect(practiceLink(c, c.chapters[0])).toEqual({
+    expect(practiceLink(c, c.chapters[0], "maths")).toEqual({
       href: "https://www.pyqvault.com/questions/mht-cet/maths/circle?ref=conceptladder",
       label: "Practise a questions on PYQ Vault",
     });
@@ -433,7 +434,15 @@ describe("practiceLink", () => {
 
   it("is null for a chapter without a PYQ Vault chapter", () => {
     const c = withVault(undefined);
-    expect(practiceLink(c, c.chapters[0])).toBeNull();
+    expect(practiceLink(c, c.chapters[0], "maths")).toBeNull();
+  });
+
+  it("uses the exam's own name for the subject, and is null for a subject the exam doesn't list", () => {
+    const c = course("a", { pyqvault: { exam: "up-board-12", subjects: { maths: "mathematics" } }, chapters: [{ chapter: "ch", pyqvault: "matrices" }] });
+    expect(practiceLink(c, c.chapters[0], "maths")?.href).toBe("https://www.pyqvault.com/questions/up-board-12/mathematics/matrices?ref=conceptladder");
+    expect(practiceLink(c, c.chapters[0], "physics")).toBeNull();
+    const noSubject = course("a", { pyqvault: { exam: "up-board-12", subjects: {} }, chapters: [{ chapter: "ch", pyqvault: "matrices" }] });
+    expect(validateCatalog([noSubject], [ch])).toContain("a: chapter ch links to PYQ Vault, but the course names no PYQ Vault subject for maths");
   });
 
   it("is checked: a chapter's PYQ Vault slug needs the course's exam, in slug form", () => {
@@ -443,11 +452,14 @@ describe("practiceLink", () => {
     expect(validateCatalog([withVault("circle")], [ch])).toEqual([]);
   });
 
-  it("links MHT-CET's Circle in the pilot, and nothing else yet (owner, 2026-10-19)", () => {
+  it("links MHT-CET's Circle (the pilot, owner 2026-10-19) and every UP Board chapter (owner, 2026-12-30)", () => {
+    const linked = courses.flatMap((c) =>
+      c.chapters.filter((e) => practiceLink(c, e, resolveEntry(e, chapters).subject)).map((e) => `${c.slug}/${slugOf(e)}`),
+    );
+    const up = findCourse("up-board")!.chapters.map((e) => `up-board/${slugOf(e)}`);
+    expect(linked).toEqual([...up, "mht-cet/circle"]);
     const cet = findCourse("mht-cet")!;
-    const linked = courses.flatMap((c) => c.chapters.filter((e) => practiceLink(c, e)).map((e) => `${c.slug}/${slugOf(e)}`));
-    expect(linked).toEqual(["mht-cet/circle"]);
-    expect(practiceLink(cet, entryFor(cet, "circle")!)?.href).toBe("https://www.pyqvault.com/questions/mht-cet/maths/circle?ref=conceptladder");
+    expect(practiceLink(cet, entryFor(cet, "circle")!, "maths")?.href).toBe("https://www.pyqvault.com/questions/mht-cet/maths/circle?ref=conceptladder");
   });
 });
 
@@ -471,11 +483,11 @@ describe("the catalog", () => {
   });
 
   it("splits only the boards by standard; entrance exams span both years in one list", () => {
-    expect(courses.filter((c) => c.board).map((c) => c.slug)).toEqual(["mh-board", "cbse"]);
+    expect(courses.filter((c) => c.board).map((c) => c.slug)).toEqual(["mh-board", "cbse", "up-board"]);
   });
 
   it("names a board without its years: the standard is picked on its page", () => {
-    expect(courses.filter((c) => c.board).map((c) => c.title)).toEqual(["Maharashtra Board", "CBSE"]);
+    expect(courses.filter((c) => c.board).map((c) => c.title)).toEqual(["Maharashtra Board", "CBSE", "UP Board"]);
   });
 
   it("puts every course in exactly one group", () => {
@@ -484,13 +496,14 @@ describe("the catalog", () => {
   });
 
   it("lists the K-12 and Graduate courses", () => {
-    expect(coursesIn("school").map((c) => c.short)).toEqual(["MH Board", "CBSE", "MHT-CET", "JEE Main", "NEET", "NDA"]);
+    expect(coursesIn("school").map((c) => c.short)).toEqual(["MH Board", "CBSE", "UP Board", "MHT-CET", "JEE Main", "NEET", "NDA"]);
     expect(coursesIn("graduate").map((c) => c.short)).toEqual(["CDS", "AFCAT", "CAPF"]);
   });
 
-  it("has Complex Numbers in every K-12 course that teaches maths (confirmed by the owner, 2026-10-14)", () => {
-    const teachesMaths = (c: (typeof courses)[number]) => c.chapters.some((x) => resolveEntry(x, chapters).subject === "maths");
-    expect(coursesIn("school").filter((c) => !teachesMaths(c)).map((c) => c.slug)).toEqual(["neet"]);
+  it("has Complex Numbers in every K-12 course that teaches Std XI maths (confirmed by the owner, 2026-10-14)", () => {
+    const teachesMaths = (c: (typeof courses)[number]) =>
+      c.chapters.map((x) => resolveEntry(x, chapters)).some((x) => x.subject === "maths" && x.standard === 11);
+    expect(coursesIn("school").filter((c) => !teachesMaths(c)).map((c) => c.slug)).toEqual(["up-board", "neet"]);
     for (const c of coursesIn("school").filter(teachesMaths)) expect(c.chapters.map((x) => x.chapter)).toContain("complex-numbers");
   });
 
@@ -1000,6 +1013,79 @@ describe("the catalog", () => {
 
     it("has every list approved (owner: 'you approve', 2026-10-20)", () => {
       const statuses = cbse.chapters.flatMap(partsOf).flatMap((p) => (p.coverage ? [p.coverage.status] : []));
+      expect(new Set(statuses)).toEqual(new Set(["approved"]));
+    });
+  });
+
+  // Uttar Pradesh Class 12: the rationalised NCERT books, like CBSE, plus what UPMSP's 2024–26 papers ask beyond CBSE's
+  // lists (owner, 2026-12-30; PLAN.md "UP Board Class 12").
+  describe("UP Board", () => {
+    const up = findCourse("up-board")!;
+    const resolved = up.chapters.map((e) => resolveEntry(e, chapters));
+    const lists = (slug: string) => {
+      const course = findCourse(slug)!;
+      const twelve = course.chapters.filter((e) => resolveEntry(e, chapters).standard === 12);
+      return new Map(
+        twelve.map((e) => [
+          slugOf(e),
+          partsOf(e).flatMap((p) => {
+            const pool = chapters.find((c) => c.slug === p.chapter)!;
+            return [...partScope(course, p, pool)].map((id) => `${p.chapter} ${id}`);
+          }),
+        ]),
+      );
+    };
+
+    it("lists CBSE's 50 Std XII chapters, in CBSE's order and under its names", () => {
+      expect(new Set(resolved.map((r) => r.standard))).toEqual(new Set([12]));
+      const cbse = findCourse("cbse")!.chapters.map((e) => resolveEntry(e, chapters)).filter((r) => r.standard === 12);
+      expect(resolved.map((r) => [r.subject, r.slug, r.title])).toEqual(cbse.map((r) => [r.subject, r.slug, r.title]));
+      expect(resolved).toHaveLength(50);
+    });
+
+    it("keeps every CBSE concept and adds only what UP's papers ask beyond them", () => {
+      const cbse = lists("cbse");
+      const added: Record<string, string[]> = {};
+      for (const [slug, ids] of lists("up-board")) {
+        expect(cbse.get(slug)!.filter((id) => !ids.includes(id)), slug).toEqual([]);
+        const more = ids.filter((id) => !cbse.get(slug)!.includes(id)).sort();
+        if (more.length) added[slug] = more;
+      }
+      expect(added).toEqual({
+        "relations-and-functions-12": ["sets-and-relations C12", "sets-and-relations C14"],
+        determinants: ["determinants-and-matrices C03", "matrices C12"],
+        "application-of-derivatives": ["application-of-derivatives C01", "application-of-derivatives C02"],
+        "differential-equations": ["differential-equations C02", "differential-equations C05"],
+        "probability-12": ["probability C02", "probability C05"],
+        "current-electricity": ["current-electricity C05"],
+        "electromagnetic-induction": ["electromagnetic-induction C07"],
+        "wave-optics": ["wave-optics C07"],
+        nuclei: ["atoms-nuclei C08", "atoms-nuclei C09", "atoms-nuclei C10"],
+        solutions: ["analytical-chemistry C08"],
+        "organisms-and-populations": ["organisms-populations C01", "organisms-populations C02"],
+      });
+    });
+
+    it("opens Solutions with concentration units, which the rest of the chapter uses", () => {
+      expect(resolved.find((r) => r.slug === "solutions")!.parts.map((p) => p.chapter.slug)).toEqual(["analytical-chemistry", "solutions"]);
+    });
+
+    // PYQ Vault's own chapter slugs, read from its UP Board page (2026-12-30).
+    it("links every chapter to its UP Board questions on PYQ Vault", () => {
+      const href = (slug: string) => {
+        const r = resolved.find((x) => x.slug === slug)!;
+        return practiceLink(up, up.chapters.find((e) => slugOf(e) === slug)!, r.subject)?.href.replace("https://www.pyqvault.com/questions/up-board-12/", "");
+      };
+      expect(href("matrices")).toBe("mathematics/matrices?ref=conceptladder");
+      expect(href("relations-and-functions-12")).toBe("mathematics/relations-and-functions?ref=conceptladder");
+      expect(href("probability-12")).toBe("mathematics/probability?ref=conceptladder");
+      expect(href("semiconductor-electronics")).toBe("physics/semiconductor-electronics-materials-devices-and-simple-circuits?ref=conceptladder");
+      expect(href("d-and-f-block-elements")).toBe("chemistry/the-d-and-f-block-elements?ref=conceptladder");
+      expect(href("ecosystem")).toBe("biology/ecosystem?ref=conceptladder");
+    });
+
+    it("has every list approved (owner, 2026-12-30)", () => {
+      const statuses = up.chapters.flatMap(partsOf).flatMap((p) => (p.coverage ? [p.coverage.status] : []));
       expect(new Set(statuses)).toEqual(new Set(["approved"]));
     });
   });
@@ -1659,7 +1745,7 @@ describe("the catalog", () => {
         ["organic-chemistry-basics", "estimating-elements", NCERT],
         ["hydrocarbons", "conformations", NCERT],
         // NDA biology's Human Physiology takes it too (2026-12-23).
-        ["biomolecules", "vitamins", [...NCERT, "nda"]],
+        ["biomolecules", "vitamins", [...NCERT, "up-board", "nda"]],
         ["analytical-chemistry", "equivalents-normality", ["jee-main"]],
         ["coordination-compounds", "metal-carbonyls", ["neet", "jee-main"]],
         ["transition-elements", "tests-for-metal-ions", ["jee-main"]],
@@ -1893,9 +1979,9 @@ describe("the catalog", () => {
       ["cell-structure", "cytoskeleton-cilia-centrioles", ["neet", "cbse", "nda"]],
       ["cell-structure", "cell-theory-microscope", ["neet", "cbse", "nda"]],
       ["control-coordination", "heart-kidney-gut-hormones", ["neet", "cbse", "nda"]],
-      ["biotechnology", "selecting-recombinants-hosts", ["neet", "cbse"]],
-      ["biotechnology", "isolating-dna-bioreactors", ["neet", "cbse"]],
-      ["biotechnology", "rna-interference", ["neet", "cbse"]],
+      ["biotechnology", "selecting-recombinants-hosts", ["neet", "cbse", "up-board"]],
+      ["biotechnology", "isolating-dna-bioreactors", ["neet", "cbse", "up-board"]],
+      ["biotechnology", "rna-interference", ["neet", "cbse", "up-board"]],
     ];
 
     it("puts each gap concept in its pool chapter, covered by exactly the courses that ask it", () => {
@@ -2351,16 +2437,16 @@ describe("the catalog", () => {
       ["optics", "scattering-of-light", ["nda"]],
       ["electrostatics", "charge-in-uniform-field", ["jee-main"]],
       ["electric-current", "electricity-at-home", ["nda"]],
-      ["em-waves-communication", "displacement-current", ["cbse", "neet", "jee-main"]],
-      ["em-waves-communication", "em-wave-energy", ["cbse", "neet", "jee-main"]],
+      ["em-waves-communication", "displacement-current", ["cbse", "up-board", "neet", "jee-main"]],
+      ["em-waves-communication", "em-wave-energy", ["cbse", "up-board", "neet", "jee-main"]],
       // The smaller gaps and NDA's two chapters the books don't have (owner, 2026-11-26: "do all three").
-      ["optics", "reflecting-telescope", ["cbse", "neet", "jee-main"]],
+      ["optics", "reflecting-telescope", ["cbse", "up-board", "neet", "jee-main"]],
       ["electrostatics", "field-of-ring-and-rod", ["jee-main"]],
       ["kinetic-theory", "molecular-speeds", ["jee-main"]],
       ["thermal-properties", "thermal-stress", ["jee-main"]],
       ["laws-of-motion", "levers-and-pulleys", ["nda"]],
-      ["dual-nature", "electron-emission", ["cbse", "neet"]],
-      ["atoms-nuclei", "de-broglie-bohr", ["cbse", "neet"]],
+      ["dual-nature", "electron-emission", ["cbse", "up-board", "neet"]],
+      ["atoms-nuclei", "de-broglie-bohr", ["cbse", "up-board", "neet"]],
       ["energy-sources", "sources-of-energy", ["nda"]],
       ["astronomy-and-space", "solar-system-and-universe", ["nda"]],
     ];
