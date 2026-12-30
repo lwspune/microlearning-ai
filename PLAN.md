@@ -2160,14 +2160,18 @@ that the pool already had, 416 in all:
 - Out: what only the 2023 papers asked (solid state, surface chemistry, p-block, transistors, logic gates, potentiometer,
   planes, triple products), the old syllabus.
 
-**Phase 2 (read 2026-12-30, waiting for the owner's pick): what no lesson teaches.** Question counts are 2023–26:
-- New concepts: mutation and chromosomal aberrations (10); the iodoform test (about 10); named organic reactions (Kolbe
-  electrolysis, benzoin, Perkin, Tischenko, Schmidt, Hunsdiecker, Frankland: 9); making methanol and ethanol, with the Lucas
-  test (7); artificial hybridisation and false fruits (10); capacitance of a sphere (5).
-- In the pool but not in the course, 1–5 questions each: water pollution, ozone, succession, tissue culture, bee keeping,
-  plant breeding.
-- A line or two in a lesson: bioinformatics and DNA polymorphism (5), water and desert plants (4), the velocity selector (2),
-  hormones in chemistry (2), amniocentesis (2), effective atomic number (1).
+**Phase 2 (built 2026-12-30, owner's pick the same day): what no lesson taught.** Question counts are 2023–26. The course is
+now 422 concepts.
+- Six new concepts, in the UP Board course only: mutation and chromosomal aberrations (10); the iodoform test (about 10); named
+  organic reactions (Kolbe electrolysis, benzoin, Perkin, Tischenko, Schmidt, Hunsdiecker, Frankland: 9); making methanol and
+  ethanol, with the Lucas test (7); artificial hybridisation and false fruits (10); capacitance of a sphere (5).
+- Slides added to shared lessons, so every course that has the lesson shows them: bioinformatics and DNA polymorphism (5),
+  water and desert plants (4), the velocity selector (2), amniocentesis (2).
+- Skipped for now, 1–5 questions each: water pollution, ozone, succession, tissue culture, bee keeping, plant breeding,
+  hormones in chemistry, effective atomic number.
+- Open: the haloform, Lucas, mutation, hybridisation and false-fruit lessons are NCERT topics too. Offer them to CBSE, NEET and
+  JEE (needs the owner's OK).
+- Figures are our own drawings: the NCERT PDFs are marked "not to be republished".
 
 **Phase 3 (later): Hindi.** PYQ Vault shows this exam in Hindi first; only our Std XI maths has Hindi lessons.
 
