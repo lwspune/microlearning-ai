@@ -37,6 +37,16 @@ describe("SlideBody: points", () => {
   });
 });
 
+describe("SlideBody: worked", () => {
+  const last: RenderedSlide = { ...worked, steps: [text("s1"), text("s2")], answer: text("42"), step: 2 };
+
+  it("marks the steps and the answer, which the stage scrolls to on phones", () => {
+    const out = renderToStaticMarkup(<SlideBody slide={last} />);
+    expect(out).toMatch(/<div[^>]*data-slide-steps[^>]*><ol/);
+    expect(out).toMatch(/<p[^>]*data-slide-answer/);
+  });
+});
+
 describe("LessonStage", () => {
   const html = () => renderToStaticMarkup(<LessonStage slides={[points, worked]} label="T lesson" />);
 

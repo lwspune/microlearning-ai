@@ -77,11 +77,11 @@ export function SlideBody({ slide, shown }: { slide: RenderedSlide; shown?: numb
       const body = (
         <>
           <RenderedRichText blocks={slide.prompt} />
-          <div className="mt-5">
+          <div className="mt-5" data-slide-steps>
             <StepList steps={slide.steps} current={slide.steps.length - 1} />
           </div>
           {slide.answer && (
-            <p className="mt-6 rounded-2xl bg-success-surface px-5 py-4 motion-safe:animate-rise">
+            <p data-slide-answer className="mt-6 rounded-2xl bg-success-surface px-5 py-4 motion-safe:animate-rise">
               <span className="font-semibold">Answer: </span>
               <RenderedInlineNodes nodes={slide.answer} />
             </p>
